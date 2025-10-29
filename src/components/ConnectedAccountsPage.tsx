@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
+import { Input } from "./ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "./ui/dialog";
 import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -28,6 +30,9 @@ const socialAccounts: SocialAccount[] = [
 export function ConnectedAccountsPage() {
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedAccount, setSelectedAccount] = useState<SocialAccount | null>(null);
+  const [username, setUsername] = useState("");
 
   // Load connections from Supabase on mount
   useEffect(() => {
@@ -81,61 +86,86 @@ export function ConnectedAccountsPage() {
     }
   };
 
-  const handleConnect = async (account: SocialAccount) => {
-    setLoading({ ...loading, [account.id]: true });
+  const handleConnect = async () => {
+    if (!selectedAccount || !username.trim()) {
+      return;
+    }
+
+    setLoading({ ...loading, [selectedAccount.id]: true });
 
     try {
-      // Check if Supabase is configured
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-      
-      // Simulate OAuth flow - in production, redirect to OAuth provider
-      const username = prompt(`Entrez votre nom d'utilisateur ${account.platform}:`);
-      if (!username) {
-        setLoading({ ...loading, [account.id]: false });
-        return;
-      }
 
-      // If Supabase is configured, save to database
       if (supabaseUrl && supabaseKey) {
-        const { data, error } = await supabase
+        // Insert or update connection - check if exists first
+        const { data: existing } = await supabase
           .from('social_connections')
-          .upsert({
-            platform: account.platform,
-            username: username,
-            connected: true,
-            followers_count: '0',
-            last_sync_at: new Date().toISOString(),
-          }, {
-            onConflict: 'platform',
-          })
-          .select()
+          .select('id')
+          .eq('platform', selectedAccount.platform)
           .single();
+
+        let error;
+        if (existing) {
+          // Update existing
+          const { error: updateError } = await supabase
+            .from('social_connections')
+            .update({
+              username: username.trim(),
+              connected: true,
+              followers_count: '0',
+              last_sync_at: new Date().toISOString(),
+            })
+            .eq('platform', selectedAccount.platform);
+          error = updateError;
+        } else {
+          // Insert new
+          const { error: insertError } = await supabase
+            .from('social_connections')
+            .insert({
+              platform: selectedAccount.platform,
+              username: username.trim(),
+              connected: true,
+              followers_count: '0',
+              last_sync_at: new Date().toISOString(),
+            });
+          error = insertError;
+        }
 
         if (error) {
           console.error('Error connecting account:', error);
           alert('Erreur lors de la connexion. Veuillez réessayer.');
         } else {
-          // Update local state
           await loadConnections();
-          alert(`${account.platform} connecté avec succès !`);
+          alert(`${selectedAccount.platform} connecté avec succès !`);
+          setDialogOpen(false);
+          setUsername("");
+          setSelectedAccount(null);
         }
       } else {
         // Local state only (demo mode)
         const updatedAccounts = accounts.map(acc => 
-          acc.id === account.id 
-            ? { ...acc, connected: true, username: username }
+          acc.id === selectedAccount.id 
+            ? { ...acc, connected: true, username: username.trim() }
             : acc
         );
         setAccounts(updatedAccounts);
-        alert(`${account.platform} connecté avec succès ! (Mode démo)`);
+        alert(`${selectedAccount.platform} connecté avec succès ! (Mode démo)`);
+        setDialogOpen(false);
+        setUsername("");
+        setSelectedAccount(null);
       }
     } catch (err) {
       console.error('Error in handleConnect:', err);
       alert('Une erreur est survenue.');
     } finally {
-      setLoading({ ...loading, [account.id]: false });
+      setLoading({ ...loading, [selectedAccount.id]: false });
     }
+  };
+
+  const openConnectDialog = (account: SocialAccount) => {
+    setSelectedAccount(account);
+    setDialogOpen(true);
   };
 
   const handleDisconnect = async (account: SocialAccount) => {
@@ -287,10 +317,9 @@ export function ConnectedAccountsPage() {
                     ) : (
                       <Button 
                         className="gold-gradient hover:gold-glow"
-                        onClick={() => handleConnect(account)}
-                        disabled={isLoading}
+                        onClick={() => openConnectDialog(account)}
                       >
-                        {isLoading ? 'Connexion...' : 'Connecter'}
+                        Connecter
                       </Button>
                     )}
                   </div>
@@ -342,6 +371,69 @@ export function ConnectedAccountsPage() {
           </Button>
         </Card>
       </motion.div>
+
+      {/* Connection Dialog */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle className="text-gold-gradient">
+              Connecter {selectedAccount?.platform}
+            </DialogTitle>
+            <DialogDescription>
+              Entrez votre nom d'utilisateur pour {selectedAccount?.platform}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4 space-y-4">
+            {selectedAccount && (
+              <div className="flex items-center gap-3 p-4 rounded-lg bg-accent/10">
+                {(() => {
+                  const Icon = selectedAccount.icon;
+                  return <Icon className="w-6 h-6" style={{ color: selectedAccount.color }} />;
+                })()}
+                <div>
+                  <p className="font-medium">{selectedAccount.platform}</p>
+                  <p className="text-sm text-muted-foreground">Préparez-vous à vous connecter</p>
+                </div>
+              </div>
+            )}
+            <div className="space-y-2">
+              <label htmlFor="username" className="text-sm font-medium">
+                Nom d'utilisateur
+              </label>
+              <Input
+                id="username"
+                placeholder={`@votre_nom_${selectedAccount?.platform.toLowerCase()}`}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && username.trim()) {
+                    handleConnect();
+                  }
+                }}
+                className="focus:border-gold focus:ring-gold/50"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setDialogOpen(false);
+                setUsername("");
+              }}
+            >
+              Annuler
+            </Button>
+            <Button
+              onClick={handleConnect}
+              disabled={!username.trim() || loading[selectedAccount?.id || 0]}
+              className="gold-gradient hover:gold-glow"
+            >
+              {loading[selectedAccount?.id || 0] ? 'Connexion...' : 'Connecter'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
