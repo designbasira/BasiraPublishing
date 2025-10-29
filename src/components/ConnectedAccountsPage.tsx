@@ -1,10 +1,9 @@
+import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { useState, useEffect } from "react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "./ui/dialog";
 import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
@@ -31,9 +30,8 @@ const socialAccounts: SocialAccount[] = [
 export function ConnectedAccountsPage() {
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedAccount, setSelectedAccount] = useState<SocialAccount | null>(null);
-  const [username, setUsername] = useState("");
+  const [expandedAccount, setExpandedAccount] = useState<number | null>(null);
+  const [usernameInput, setUsernameInput] = useState<Record<number, string>>({});
 
   // Load connections from Supabase on mount
   useEffect(() => {
@@ -87,12 +85,14 @@ export function ConnectedAccountsPage() {
     }
   };
 
-  const handleConnect = async () => {
-    if (!selectedAccount || !username.trim()) {
+  const handleConnect = async (account: SocialAccount) => {
+    const username = usernameInput[account.id]?.trim();
+    if (!username) {
+      alert('Veuillez entrer un nom d\'utilisateur');
       return;
     }
 
-    setLoading({ ...loading, [selectedAccount.id]: true });
+    setLoading({ ...loading, [account.id]: true });
 
     try {
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -103,7 +103,7 @@ export function ConnectedAccountsPage() {
         const { data: existing } = await supabase
           .from('social_connections')
           .select('id')
-          .eq('platform', selectedAccount.platform)
+          .eq('platform', account.platform)
           .single();
 
         let error;
@@ -112,20 +112,20 @@ export function ConnectedAccountsPage() {
           const { error: updateError } = await supabase
             .from('social_connections')
             .update({
-              username: username.trim(),
+              username: username,
               connected: true,
               followers_count: '0',
               last_sync_at: new Date().toISOString(),
             })
-            .eq('platform', selectedAccount.platform);
+            .eq('platform', account.platform);
           error = updateError;
         } else {
           // Insert new
           const { error: insertError } = await supabase
             .from('social_connections')
             .insert({
-              platform: selectedAccount.platform,
-              username: username.trim(),
+              platform: account.platform,
+              username: username,
               connected: true,
               followers_count: '0',
               last_sync_at: new Date().toISOString(),
@@ -138,42 +138,32 @@ export function ConnectedAccountsPage() {
           alert('Erreur lors de la connexion. Veuillez réessayer.');
         } else {
           await loadConnections();
-          alert(`${selectedAccount.platform} connecté avec succès !`);
-          setDialogOpen(false);
-          setUsername("");
-          setSelectedAccount(null);
+          alert(`${account.platform} connecté avec succès !`);
+          setExpandedAccount(null);
+          setUsernameInput({ ...usernameInput, [account.id]: '' });
         }
       } else {
         // Local state only (demo mode)
         const updatedAccounts = accounts.map(acc => 
-          acc.id === selectedAccount.id 
-            ? { ...acc, connected: true, username: username.trim() }
+          acc.id === account.id 
+            ? { ...acc, connected: true, username: username }
             : acc
         );
         setAccounts(updatedAccounts);
-        alert(`${selectedAccount.platform} connecté avec succès ! (Mode démo)`);
-        setDialogOpen(false);
-        setUsername("");
-        setSelectedAccount(null);
+        alert(`${account.platform} connecté avec succès ! (Mode démo)`);
+        setExpandedAccount(null);
+        setUsernameInput({ ...usernameInput, [account.id]: '' });
       }
     } catch (err) {
       console.error('Error in handleConnect:', err);
       alert('Une erreur est survenue.');
     } finally {
-      setLoading({ ...loading, [selectedAccount.id]: false });
+      setLoading({ ...loading, [account.id]: false });
     }
   };
 
-  const openConnectDialog = (account: SocialAccount) => {
-    console.log('Opening dialog for:', account.platform);
-    console.log('Current dialogOpen state:', dialogOpen);
-    setSelectedAccount(account);
-    setDialogOpen(true);
-    console.log('Dialog state updated, dialogOpen should now be true');
-    // Force a re-render after state update
-    setTimeout(() => {
-      console.log('After timeout, dialogOpen should be:', true);
-    }, 0);
+  const toggleExpandAccount = (accountId: number) => {
+    setExpandedAccount(expandedAccount === accountId ? null : accountId);
   };
 
   const handleDisconnect = async (account: SocialAccount) => {
@@ -325,13 +315,58 @@ export function ConnectedAccountsPage() {
                     ) : (
                       <Button 
                         className="gold-gradient hover:gold-glow"
-                        onClick={() => openConnectDialog(account)}
+                        onClick={() => toggleExpandAccount(account.id)}
                       >
                         Connecter
                       </Button>
                     )}
                   </div>
                 </div>
+
+                {/* Connection Form (expands on click) */}
+                {!account.connected && expandedAccount === account.id && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-4 pt-4 border-t border-border"
+                  >
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-foreground">
+                          Nom d'utilisateur {account.platform}
+                        </label>
+                        <Input
+                          placeholder={`@votre_nom_${account.platform.toLowerCase()}`}
+                          value={usernameInput[account.id] || ''}
+                          onChange={(e) => setUsernameInput({ ...usernameInput, [account.id]: e.target.value })}
+                          className="focus:border-gold focus:ring-gold/50"
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              handleConnect(account);
+                            }
+                          }}
+                        />
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Button
+                          onClick={() => handleConnect(account)}
+                          disabled={!usernameInput[account.id]?.trim() || isLoading}
+                          className="gold-gradient hover:gold-glow flex-1"
+                        >
+                          {isLoading ? 'Connexion...' : 'Confirmer'}
+                        </Button>
+                        <Button
+                          variant="outline"
+                          onClick={() => setExpandedAccount(null)}
+                          disabled={isLoading}
+                        >
+                          Annuler
+                        </Button>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
 
                 {/* Additional Info for Connected Accounts */}
                 {account.connected && (
@@ -380,70 +415,6 @@ export function ConnectedAccountsPage() {
         </Card>
       </motion.div>
 
-      {/* Connection Dialog */}
-      {dialogOpen && selectedAccount && (
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle className="text-gold-gradient">
-                Connecter {selectedAccount.platform}
-              </DialogTitle>
-              <DialogDescription>
-                Entrez votre nom d'utilisateur pour {selectedAccount.platform}
-              </DialogDescription>
-            </DialogHeader>
-          <div className="py-4 space-y-4">
-            {selectedAccount && (
-              <div className="flex items-center gap-3 p-4 rounded-lg bg-accent/10">
-                {(() => {
-                  const Icon = selectedAccount.icon;
-                  return <Icon className="w-6 h-6" style={{ color: selectedAccount.color }} />;
-                })()}
-                <div>
-                  <p className="font-medium">{selectedAccount.platform}</p>
-                  <p className="text-sm text-muted-foreground">Préparez-vous à vous connecter</p>
-                </div>
-              </div>
-            )}
-            <div className="space-y-2">
-              <label htmlFor="username" className="text-sm font-medium">
-                Nom d'utilisateur
-              </label>
-              <Input
-                id="username"
-                placeholder={`@votre_nom_${selectedAccount?.platform.toLowerCase()}`}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && username.trim()) {
-                    handleConnect();
-                  }
-                }}
-                className="focus:border-gold focus:ring-gold/50"
-              />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setDialogOpen(false);
-                setUsername("");
-              }}
-            >
-              Annuler
-            </Button>
-            <Button
-              onClick={handleConnect}
-              disabled={!username.trim() || loading[selectedAccount?.id || 0]}
-              className="gold-gradient hover:gold-glow"
-            >
-              {loading[selectedAccount?.id || 0] ? 'Connexion...' : 'Connecter'}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-      )}
     </div>
   );
 }
