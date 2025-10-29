@@ -164,8 +164,10 @@ export function ConnectedAccountsPage() {
   };
 
   const openConnectDialog = (account: SocialAccount) => {
+    console.log('Opening dialog for:', account.platform);
     setSelectedAccount(account);
     setDialogOpen(true);
+    console.log('Dialog state updated, dialogOpen should be true');
   };
 
   const handleDisconnect = async (account: SocialAccount) => {
@@ -374,6 +376,7 @@ export function ConnectedAccountsPage() {
 
       {/* Connection Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        {console.log('Dialog rendering, open state:', dialogOpen)}
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle className="text-gold-gradient">
