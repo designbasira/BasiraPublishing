@@ -165,9 +165,14 @@ export function ConnectedAccountsPage() {
 
   const openConnectDialog = (account: SocialAccount) => {
     console.log('Opening dialog for:', account.platform);
+    console.log('Current dialogOpen state:', dialogOpen);
     setSelectedAccount(account);
     setDialogOpen(true);
-    console.log('Dialog state updated, dialogOpen should be true');
+    console.log('Dialog state updated, dialogOpen should now be true');
+    // Force a re-render after state update
+    setTimeout(() => {
+      console.log('After timeout, dialogOpen should be:', true);
+    }, 0);
   };
 
   const handleDisconnect = async (account: SocialAccount) => {
@@ -375,17 +380,17 @@ export function ConnectedAccountsPage() {
       </motion.div>
 
       {/* Connection Dialog */}
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        {console.log('Dialog rendering, open state:', dialogOpen)}
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle className="text-gold-gradient">
-              Connecter {selectedAccount?.platform}
-            </DialogTitle>
-            <DialogDescription>
-              Entrez votre nom d'utilisateur pour {selectedAccount?.platform}
-            </DialogDescription>
-          </DialogHeader>
+      {dialogOpen && selectedAccount && (
+        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle className="text-gold-gradient">
+                Connecter {selectedAccount.platform}
+              </DialogTitle>
+              <DialogDescription>
+                Entrez votre nom d'utilisateur pour {selectedAccount.platform}
+              </DialogDescription>
+            </DialogHeader>
           <div className="py-4 space-y-4">
             {selectedAccount && (
               <div className="flex items-center gap-3 p-4 rounded-lg bg-accent/10">
@@ -437,6 +442,7 @@ export function ConnectedAccountsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      )}
     </div>
   );
 }
