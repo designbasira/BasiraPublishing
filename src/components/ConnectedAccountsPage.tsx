@@ -36,6 +36,16 @@ export function ConnectedAccountsPage() {
 
   const loadConnections = async () => {
     try {
+      // Check if Supabase is configured
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      
+      if (!supabaseUrl || !supabaseKey) {
+        console.warn('Supabase not configured, using local state only');
+        setAccounts(socialAccounts);
+        return;
+      }
+
       const { data, error } = await supabase
         .from('social_connections')
         .select('*')
@@ -43,6 +53,8 @@ export function ConnectedAccountsPage() {
 
       if (error) {
         console.error('Error loading connections:', error);
+        // Fallback to template accounts if error
+        setAccounts(socialAccounts);
         return;
       }
 
@@ -64,6 +76,8 @@ export function ConnectedAccountsPage() {
       setAccounts(updatedAccounts);
     } catch (err) {
       console.error('Error in loadConnections:', err);
+      // Fallback to template accounts
+      setAccounts(socialAccounts);
     }
   };
 
@@ -71,6 +85,10 @@ export function ConnectedAccountsPage() {
     setLoading({ ...loading, [account.id]: true });
 
     try {
+      // Check if Supabase is configured
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      
       // Simulate OAuth flow - in production, redirect to OAuth provider
       const username = prompt(`Entrez votre nom d'utilisateur ${account.platform}:`);
       if (!username) {
@@ -78,28 +96,39 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      // Insert or update connection in Supabase
-      const { data, error } = await supabase
-        .from('social_connections')
-        .upsert({
-          platform: account.platform,
-          username: username,
-          connected: true,
-          followers_count: '0',
-          last_sync_at: new Date().toISOString(),
-        }, {
-          onConflict: 'platform',
-        })
-        .select()
-        .single();
+      // If Supabase is configured, save to database
+      if (supabaseUrl && supabaseKey) {
+        const { data, error } = await supabase
+          .from('social_connections')
+          .upsert({
+            platform: account.platform,
+            username: username,
+            connected: true,
+            followers_count: '0',
+            last_sync_at: new Date().toISOString(),
+          }, {
+            onConflict: 'platform',
+          })
+          .select()
+          .single();
 
-      if (error) {
-        console.error('Error connecting account:', error);
-        alert('Erreur lors de la connexion. Veuillez réessayer.');
+        if (error) {
+          console.error('Error connecting account:', error);
+          alert('Erreur lors de la connexion. Veuillez réessayer.');
+        } else {
+          // Update local state
+          await loadConnections();
+          alert(`${account.platform} connecté avec succès !`);
+        }
       } else {
-        // Update local state
-        await loadConnections();
-        alert(`${account.platform} connecté avec succès !`);
+        // Local state only (demo mode)
+        const updatedAccounts = accounts.map(acc => 
+          acc.id === account.id 
+            ? { ...acc, connected: true, username: username }
+            : acc
+        );
+        setAccounts(updatedAccounts);
+        alert(`${account.platform} connecté avec succès ! (Mode démo)`);
       }
     } catch (err) {
       console.error('Error in handleConnect:', err);
@@ -117,17 +146,32 @@ export function ConnectedAccountsPage() {
     setLoading({ ...loading, [account.id]: true });
 
     try {
-      const { error } = await supabase
-        .from('social_connections')
-        .delete()
-        .eq('platform', account.platform);
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-      if (error) {
-        console.error('Error disconnecting account:', error);
-        alert('Erreur lors de la déconnexion.');
+      // If Supabase is configured, delete from database
+      if (supabaseUrl && supabaseKey) {
+        const { error } = await supabase
+          .from('social_connections')
+          .delete()
+          .eq('platform', account.platform);
+
+        if (error) {
+          console.error('Error disconnecting account:', error);
+          alert('Erreur lors de la déconnexion.');
+        } else {
+          await loadConnections();
+          alert(`${account.platform} déconnecté avec succès !`);
+        }
       } else {
-        await loadConnections();
-        alert(`${account.platform} déconnecté avec succès !`);
+        // Local state only (demo mode)
+        const updatedAccounts = accounts.map(acc => 
+          acc.id === account.id 
+            ? { ...acc, connected: false, username: '' }
+            : acc
+        );
+        setAccounts(updatedAccounts);
+        alert(`${account.platform} déconnecté avec succès ! (Mode démo)`);
       }
     } catch (err) {
       console.error('Error in handleDisconnect:', err);
