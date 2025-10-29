@@ -1,18 +1,164 @@
 import { motion } from "motion/react";
+import { useState, useEffect } from "react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
-const connectedAccounts = [
-  { id: 1, platform: "Instagram", username: "@mycompany", icon: Instagram, connected: true, followers: "125K", color: "#d4af37" },
-  { id: 2, platform: "TikTok", username: "@mycompany_official", icon: MessageCircle, connected: true, followers: "89K", color: "#ffd700" },
-  { id: 3, platform: "YouTube", username: "My Company Channel", icon: Youtube, connected: true, followers: "45K", color: "#b8860b" },
-  { id: 4, platform: "X (Twitter)", username: "@mycompany", icon: Twitter, connected: false, followers: "0", color: "#9d8044" },
-  { id: 5, platform: "Telegram", username: "@mycompany_news", icon: Send, connected: true, followers: "12K", color: "#f5e6c8" },
+interface SocialAccount {
+  id: number;
+  platform: string;
+  username: string;
+  icon: any;
+  connected: boolean;
+  followers: string;
+  color: string;
+  dbId?: string;
+}
+
+const socialAccounts: SocialAccount[] = [
+  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: "#d4af37" },
+  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: "#ffd700" },
+  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: "#b8860b" },
+  { id: 4, platform: "X (Twitter)", username: "", icon: Twitter, connected: false, followers: "0", color: "#9d8044" },
+  { id: 5, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: "#f5e6c8" },
 ];
 
 export function ConnectedAccountsPage() {
+  const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
+  const [loading, setLoading] = useState<Record<number, boolean>>({});
+
+  // Load connections from Supabase on mount
+  useEffect(() => {
+    loadConnections();
+  }, []);
+
+  const loadConnections = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('social_connections')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error loading connections:', error);
+        return;
+      }
+
+      // Merge Supabase data with template accounts
+      const updatedAccounts = socialAccounts.map(template => {
+        const connection = data?.find(c => c.platform === template.platform);
+        if (connection) {
+          return {
+            ...template,
+            connected: connection.connected,
+            username: connection.username || '',
+            followers: connection.followers_count || '0',
+            dbId: connection.id,
+          };
+        }
+        return template;
+      });
+
+      setAccounts(updatedAccounts);
+    } catch (err) {
+      console.error('Error in loadConnections:', err);
+    }
+  };
+
+  const handleConnect = async (account: SocialAccount) => {
+    setLoading({ ...loading, [account.id]: true });
+
+    try {
+      // Simulate OAuth flow - in production, redirect to OAuth provider
+      const username = prompt(`Entrez votre nom d'utilisateur ${account.platform}:`);
+      if (!username) {
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
+      // Insert or update connection in Supabase
+      const { data, error } = await supabase
+        .from('social_connections')
+        .upsert({
+          platform: account.platform,
+          username: username,
+          connected: true,
+          followers_count: '0',
+          last_sync_at: new Date().toISOString(),
+        }, {
+          onConflict: 'platform',
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Error connecting account:', error);
+        alert('Erreur lors de la connexion. Veuillez réessayer.');
+      } else {
+        // Update local state
+        await loadConnections();
+        alert(`${account.platform} connecté avec succès !`);
+      }
+    } catch (err) {
+      console.error('Error in handleConnect:', err);
+      alert('Une erreur est survenue.');
+    } finally {
+      setLoading({ ...loading, [account.id]: false });
+    }
+  };
+
+  const handleDisconnect = async (account: SocialAccount) => {
+    if (!confirm(`Êtes-vous sûr de vouloir déconnecter ${account.platform} ?`)) {
+      return;
+    }
+
+    setLoading({ ...loading, [account.id]: true });
+
+    try {
+      const { error } = await supabase
+        .from('social_connections')
+        .delete()
+        .eq('platform', account.platform);
+
+      if (error) {
+        console.error('Error disconnecting account:', error);
+        alert('Erreur lors de la déconnexion.');
+      } else {
+        await loadConnections();
+        alert(`${account.platform} déconnecté avec succès !`);
+      }
+    } catch (err) {
+      console.error('Error in handleDisconnect:', err);
+      alert('Une erreur est survenue.');
+    } finally {
+      setLoading({ ...loading, [account.id]: false });
+    }
+  };
+
+  const handleRefresh = async (account: SocialAccount) => {
+    setLoading({ ...loading, [account.id]: true });
+
+    try {
+      const { error } = await supabase
+        .from('social_connections')
+        .update({ last_sync_at: new Date().toISOString() })
+        .eq('platform', account.platform);
+
+      if (error) {
+        console.error('Error refreshing account:', error);
+        alert('Erreur lors de l\'actualisation.');
+      } else {
+        await loadConnections();
+      }
+    } catch (err) {
+      console.error('Error in handleRefresh:', err);
+    } finally {
+      setLoading({ ...loading, [account.id]: false });
+    }
+  };
+
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto pb-20 lg:pb-8">
       <motion.div
@@ -31,8 +177,9 @@ export function ConnectedAccountsPage() {
       </motion.div>
 
       <div className="space-y-4">
-        {connectedAccounts.map((account, index) => {
+        {accounts.map((account, index) => {
           const Icon = account.icon;
+          const isLoading = loading[account.id];
           return (
             <motion.div
               key={account.id}
@@ -73,17 +220,33 @@ export function ConnectedAccountsPage() {
                   <div className="flex items-center gap-3">
                     {account.connected ? (
                       <>
-                        <Button variant="outline" size="sm" className="border-gold/30 hover:bg-gold/10">
-                          <RefreshCw className="w-4 h-4 mr-2" />
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="border-gold/30 hover:bg-gold/10"
+                          onClick={() => handleRefresh(account)}
+                          disabled={isLoading}
+                        >
+                          <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
                           Actualiser
                         </Button>
-                        <Button variant="outline" size="sm" className="border-red-500/30 hover:bg-red-500/10 text-red-400">
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="border-red-500/30 hover:bg-red-500/10 text-red-400"
+                          onClick={() => handleDisconnect(account)}
+                          disabled={isLoading}
+                        >
                           Déconnecter
                         </Button>
                       </>
                     ) : (
-                      <Button className="gold-gradient hover:gold-glow">
-                        Connecter
+                      <Button 
+                        className="gold-gradient hover:gold-glow"
+                        onClick={() => handleConnect(account)}
+                        disabled={isLoading}
+                      >
+                        {isLoading ? 'Connexion...' : 'Connecter'}
                       </Button>
                     )}
                   </div>
