@@ -7,6 +7,7 @@ import { Input } from "./ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "./ui/dialog";
 import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
 import { supabase } from "../lib/supabase";
+import { oauthManager } from "../services/oauth/OAuthManager";
 
 interface SocialAccount {
   id: number;
