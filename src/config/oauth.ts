@@ -136,11 +136,10 @@ export const facebookConfig: OAuthConfig = {
   redirectUri: getRedirectUri('facebook'),
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
+  // Use only basic permissions that don't require app review
   scopes: [
     'public_profile',
-    'pages_manage_posts',
-    'pages_read_engagement',
-    'pages_show_list'
+    'email'
   ],
   responseType: 'code'
 };
