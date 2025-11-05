@@ -48,6 +48,26 @@ export function ConnectedAccountsPage() {
     loadConnections();
   }, []);
 
+  // Reload connections when page becomes visible (after OAuth redirect)
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        console.log('[ConnectedAccountsPage] Page became visible, reloading connections...');
+        loadConnections();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    // Also reload on focus (when user returns from OAuth)
+    window.addEventListener('focus', loadConnections);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', loadConnections);
+    };
+  }, []);
+
   const loadConnections = async () => {
     try {
       // Check if Supabase is configured
@@ -74,7 +94,10 @@ export function ConnectedAccountsPage() {
 
       // Merge Supabase data with template accounts
       const updatedAccounts = socialAccounts.map(template => {
-        const connection = data?.find(c => c.platform === template.platform);
+        // Normalize platform names for comparison (case-insensitive)
+        const connection = data?.find(c =>
+          c.platform.toLowerCase() === template.platform.toLowerCase()
+        );
         if (connection) {
           return {
             ...template,
