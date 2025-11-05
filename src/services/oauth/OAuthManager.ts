@@ -43,21 +43,45 @@ export class OAuthManager {
     tokens: OAuthTokens
   ): Promise<SocialAccount | null> {
     try {
-      const { data, error } = await supabase
+      // Check if account already exists
+      const { data: existing } = await supabase
         .from('social_connections')
-        .upsert({
-          platform: platform,
-          username: username,
-          access_token: tokens.access_token, // TODO: Chiffrer avant stockage
-          refresh_token: tokens.refresh_token,
-          expires_at: tokens.expires_at ? new Date(tokens.expires_at * 1000).toISOString() : null,
-          connected: true,
-          last_sync_at: new Date().toISOString(),
-        }, {
-          onConflict: 'platform',
-        })
-        .select()
-        .single();
+        .select('id')
+        .eq('platform', platform)
+        .maybeSingle();
+
+      const accountData = {
+        platform: platform,
+        username: username,
+        access_token: tokens.access_token, // TODO: Chiffrer avant stockage
+        refresh_token: tokens.refresh_token,
+        expires_at: tokens.expires_at ? new Date(tokens.expires_at * 1000).toISOString() : null,
+        connected: true,
+        last_sync_at: new Date().toISOString(),
+      };
+
+      let data, error;
+
+      if (existing) {
+        // Update existing account
+        const result = await supabase
+          .from('social_connections')
+          .update(accountData)
+          .eq('platform', platform)
+          .select()
+          .single();
+        data = result.data;
+        error = result.error;
+      } else {
+        // Insert new account
+        const result = await supabase
+          .from('social_connections')
+          .insert(accountData)
+          .select()
+          .single();
+        data = result.data;
+        error = result.error;
+      }
 
       if (error) {
         console.error('Error storing tokens:', error);
