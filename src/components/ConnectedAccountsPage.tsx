@@ -4,7 +4,7 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
-import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus, Facebook, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
+import { Instagram, Youtube, X, MessageCircle, Send, CheckCircle2, XCircle as XCircleIcon, RefreshCw, Plus, Facebook, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
 
@@ -19,24 +19,29 @@ interface SocialAccount {
   dbId?: string;
 }
 
+// Couleur gold uniforme pour tous les logos
+const GOLD_COLOR = "#D4AF37";
+
 const socialAccounts: SocialAccount[] = [
-  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: "#E1306C" },
-  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: "#000000" },
-  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: "#FF0000" },
-  { id: 4, platform: "X (Twitter)", username: "", icon: Twitter, connected: false, followers: "0", color: "#1DA1F2" },
-  { id: 5, platform: "Facebook", username: "", icon: Facebook, connected: false, followers: "0", color: "#1877F2" },
-  { id: 6, platform: "LinkedIn", username: "", icon: MessageSquare, connected: false, followers: "0", color: "#0A66C2" },
-  { id: 7, platform: "Pinterest", username: "", icon: Pin, connected: false, followers: "0", color: "#E60023" },
-  { id: 8, platform: "Snapchat", username: "", icon: Camera, connected: false, followers: "0", color: "#FFFC00" },
-  { id: 9, platform: "WhatsApp", username: "", icon: Phone, connected: false, followers: "0", color: "#25D366" },
-  { id: 10, platform: "Threads", username: "", icon: AtSign, connected: false, followers: "0", color: "#000000" },
-  { id: 11, platform: "Reddit", username: "", icon: MessageSquare, connected: false, followers: "0", color: "#FF4500" },
-  { id: 12, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: "#0088cc" },
+  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 4, platform: "X (Twitter)", username: "", icon: X, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 5, platform: "Facebook", username: "", icon: Facebook, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 6, platform: "LinkedIn", username: "", icon: MessageSquare, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 7, platform: "Pinterest", username: "", icon: Pin, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 8, platform: "Snapchat", username: "", icon: Camera, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 9, platform: "WhatsApp", username: "", icon: Phone, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 10, platform: "Threads", username: "", icon: AtSign, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 11, platform: "Reddit", username: "", icon: MessageSquare, connected: false, followers: "0", color: GOLD_COLOR },
+  { id: 12, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: GOLD_COLOR },
 ];
 
 export function ConnectedAccountsPage() {
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
+  const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
+  const [selectedPlatform, setSelectedPlatform] = useState<SocialAccount | null>(null);
 
   // Load connections from Supabase on mount
   useEffect(() => {
@@ -211,7 +216,10 @@ export function ConnectedAccountsPage() {
           <h1 className="text-gold-gradient mb-2">Comptes Connectés</h1>
           <p className="text-muted-foreground">Gérez vos connexions aux réseaux sociaux</p>
         </div>
-        <Button className="gold-gradient hover:gold-glow">
+        <Button
+          className="gold-gradient hover:gold-glow"
+          onClick={() => setShowAddAccountDialog(true)}
+        >
           <Plus className="w-4 h-4 mr-2" />
           Ajouter un compte
         </Button>
@@ -246,7 +254,7 @@ export function ConnectedAccountsPage() {
                         </Badge>
                       ) : (
                         <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
-                          <XCircle className="w-3 h-3 mr-1" />
+                          <XCircleIcon className="w-3 h-3 mr-1" />
                           Déconnecté
                         </Badge>
                       )}
@@ -339,6 +347,91 @@ export function ConnectedAccountsPage() {
           </Button>
         </Card>
       </motion.div>
+
+      {/* Add Account Dialog */}
+      {showAddAccountDialog && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setShowAddAccountDialog(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-background border border-gold/20 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-gold-gradient">Ajouter un compte</h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowAddAccountDialog(false)}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <XCircleIcon className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <p className="text-muted-foreground mb-6">
+              Sélectionnez le réseau social que vous souhaitez connecter
+            </p>
+
+            {/* Grid des plateformes disponibles */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {socialAccounts.map((account) => {
+                const Icon = account.icon;
+                const isAlreadyConnected = accounts.find(
+                  (a) => a.platform === account.platform && a.connected
+                );
+
+                return (
+                  <button
+                    key={account.id}
+                    onClick={() => {
+                      if (!isAlreadyConnected) {
+                        setSelectedPlatform(account);
+                        setShowAddAccountDialog(false);
+                        handleConnect(account);
+                      }
+                    }}
+                    disabled={!!isAlreadyConnected}
+                    className={`p-4 rounded-xl border transition-all duration-300 ${
+                      isAlreadyConnected
+                        ? "border-border bg-accent/5 opacity-50 cursor-not-allowed"
+                        : "border-gold/30 hover:border-gold hover:bg-gold/10 hover:shadow-lg hover:shadow-gold/20"
+                    }`}
+                  >
+                    <div className="flex flex-col items-center gap-3">
+                      <div
+                        className="p-3 rounded-lg bg-accent/10"
+                        style={{ boxShadow: `0 0 15px ${account.color}30` }}
+                      >
+                        <Icon className="w-6 h-6" style={{ color: account.color }} />
+                      </div>
+                      <div className="text-center">
+                        <p className="font-medium text-sm">{account.platform}</p>
+                        {isAlreadyConnected && (
+                          <p className="text-xs text-green-400 mt-1">Déjà connecté</p>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 p-4 bg-accent/5 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-gold">Note:</strong> Pour connecter un compte, vous
+                serez redirigé vers la page d'authentification de la plateforme. Assurez-vous
+                d'avoir les autorisations nécessaires sur le compte que vous souhaitez connecter.
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
 
     </div>
   );
