@@ -6,6 +6,7 @@ import { Button } from './ui/button';
 import { oauthManager } from '../services/oauth/OAuthManager';
 import { validateOAuthState } from '../config/oauth';
 import { SocialPlatform } from '../types/social';
+import { supabase } from '../lib/supabase';
 
 interface OAuthCallbackProps {
   onComplete?: () => void;
@@ -111,6 +112,14 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           username = `${profile.localizedFirstName || ''} ${profile.localizedLastName || ''}`.trim();
           profileData = profile;
           break;
+        case 'facebook':
+          username = profile.name || profile.id || '';
+          profileData = { id: profile.id, name: profile.name, picture: profile.picture };
+          break;
+        case 'whatsapp':
+          username = profile.name || profile.id || '';
+          profileData = { id: profile.id, name: profile.name };
+          break;
         default:
           username = 'Unknown';
       }
@@ -129,7 +138,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       }
 
       // Mettre à jour les informations supplémentaires
-      const { error: updateError } = await oauthManager['supabase']
+      const { error: updateError } = await supabase
         .from('social_connections')
         .update({
           followers_count: followersCount,
