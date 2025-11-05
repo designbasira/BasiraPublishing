@@ -14,8 +14,14 @@ export interface OAuthConfig {
   responseType: string;
 }
 
+// PRODUCTION ONLY - Force Vercel URL
+const PRODUCTION_URL = 'https://basira-publishing.vercel.app';
+
 const getRedirectUri = (platform: SocialPlatform): string => {
-  const baseUrl = import.meta.env.VITE_APP_URL || window.location.origin;
+  // Always use production URL for production build
+  const isProduction = window.location.hostname.includes('vercel.app') ||
+                       window.location.hostname === 'basira-publishing.vercel.app';
+  const baseUrl = isProduction ? PRODUCTION_URL : (import.meta.env.VITE_APP_URL || window.location.origin);
   return `${baseUrl}/auth/callback/${platform}`;
 };
 
@@ -116,12 +122,13 @@ export const telegramConfig: OAuthConfig = {
 };
 
 /**
- * Configuration Facebook
+ * Configuration Facebook - PRODUCTION
  * Documentation: https://developers.facebook.com/docs/facebook-login/web
  */
 export const facebookConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_FACEBOOK_APP_ID || '',
-  clientSecret: import.meta.env.VITE_FACEBOOK_APP_SECRET || '',
+  // Force production credentials
+  clientId: import.meta.env.VITE_FACEBOOK_APP_ID || '24854724030832799',
+  clientSecret: import.meta.env.VITE_FACEBOOK_APP_SECRET || '0d17cb689894977544aa6a81161774f6',
   redirectUri: getRedirectUri('facebook'),
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
