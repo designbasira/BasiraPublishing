@@ -76,3 +76,4 @@ Pour connecter des comptes sociaux (Instagram, TikTok, etc.), consultez :
 
 Voir [SETUP-GUIDE.md](docs/SETUP-GUIDE.md) pour le déploiement sur Vercel.
 # Force rebuild with env vars
+# Rebuild with all environment variables
