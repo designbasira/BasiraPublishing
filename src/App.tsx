@@ -20,6 +20,8 @@ import { AnalyticsPage } from "./components/AnalyticsPage";
 import { KeywordResearchPage } from "./components/KeywordResearchPage";
 import { SettingsPage } from "./components/SettingsPage";
 import { OAuthCallback } from "./components/OAuthCallback";
+import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
+import { DataDeletionPage } from "./components/DataDeletionPage";
 
 type Page =
   | "dashboard"
@@ -29,7 +31,9 @@ type Page =
   | "analytics"
   | "keywords"
   | "settings"
-  | "oauth-callback";
+  | "oauth-callback"
+  | "privacy-policy"
+  | "data-deletion";
 
 const navItems = [
   {
@@ -71,13 +75,18 @@ export default function App() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Check if we're on OAuth callback route
+  // Check if we're on OAuth callback route or public pages
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
 
-    // Check if URL contains OAuth callback parameters or path
-    if (path.includes('/auth/callback') || urlParams.has('code')) {
+    // Check for public pages (privacy policy, data deletion)
+    if (path.includes('/privacy-policy')) {
+      setCurrentPage("privacy-policy");
+    } else if (path.includes('/data-deletion')) {
+      setCurrentPage("data-deletion");
+    } else if (path.includes('/auth/callback') || urlParams.has('code')) {
+      // Check if URL contains OAuth callback parameters or path
       setCurrentPage("oauth-callback");
     }
 
@@ -106,6 +115,10 @@ export default function App() {
         return <SettingsPage />;
       case "oauth-callback":
         return <OAuthCallback onComplete={() => setCurrentPage("accounts")} />;
+      case "privacy-policy":
+        return <PrivacyPolicyPage />;
+      case "data-deletion":
+        return <DataDeletionPage />;
       default:
         return <DashboardPage />;
     }
@@ -118,8 +131,8 @@ export default function App() {
     }
   };
 
-  // Hide sidebar for OAuth callback page
-  const showSidebar = currentPage !== "oauth-callback";
+  // Hide sidebar for OAuth callback page and public pages
+  const showSidebar = !["oauth-callback", "privacy-policy", "data-deletion"].includes(currentPage);
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
