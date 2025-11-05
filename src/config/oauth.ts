@@ -136,10 +136,9 @@ export const facebookConfig: OAuthConfig = {
   redirectUri: getRedirectUri('facebook'),
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
-  // Use only basic permissions that don't require app review
+  // Use ONLY public_profile - the only permission that works in Development mode
   scopes: [
-    'public_profile',
-    'email'
+    'public_profile'
   ],
   responseType: 'code'
 };
