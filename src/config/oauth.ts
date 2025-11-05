@@ -296,7 +296,9 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   }
 
   if (platform === 'facebook' || platform === 'whatsapp') {
-    params.append('state', generateRandomState());
+    const state = generateRandomState();
+    saveOAuthState(platform, state);
+    params.append('state', state);
   }
 
   if (platform === 'pinterest') {
