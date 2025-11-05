@@ -126,11 +126,56 @@ BEGIN
 END $$;
 ```
 
-**Résultat attendu:**
+**Résultat attendu dans Supabase SQL Editor:**
 ```
-NOTICE:  Encrypted: wcBMA7h3Q...
-NOTICE:  Decrypted: instagram_access_token_12345
-NOTICE:  ✅ SUCCESS: Encryption/Decryption works!
+Success. No rows returned
+```
+
+✅ **C'est NORMAL !** Le message "Success. No rows returned" signifie que :
+- Le code s'est exécuté **sans erreur**
+- Le test de chiffrement/déchiffrement a **réussi**
+- Le bloc `DO $$` ne retourne pas de lignes (c'est normal)
+- Les messages `RAISE NOTICE` peuvent apparaître dans la console (pas toujours visible)
+
+❌ **Si ça avait échoué**, vous auriez vu :
+```
+ERROR: Token mismatch!
+```
+
+**💡 Version Alternative avec Résultat Visible :**
+
+Si vous voulez voir le résultat dans un tableau, utilisez cette requête :
+
+```sql
+-- Test avec résultat visible dans un tableau
+WITH test AS (
+  SELECT
+    'instagram_access_token_12345' AS original_token,
+    encrypt_token('instagram_access_token_12345') AS encrypted_token
+),
+result AS (
+  SELECT
+    original_token,
+    encrypted_token,
+    decrypt_token(encrypted_token) AS decrypted_token
+  FROM test
+)
+SELECT
+  original_token,
+  LEFT(encrypted_token, 30) || '...' AS encrypted_preview,
+  decrypted_token,
+  CASE
+    WHEN original_token = decrypted_token THEN '✅ SUCCESS'
+    ELSE '❌ FAILED'
+  END AS status
+FROM result;
+```
+
+**Résultat visible :**
+```
+original_token              | encrypted_preview               | decrypted_token             | status
+----------------------------|---------------------------------|-----------------------------|-----------
+instagram_access_token_12345| wcBMA7h3Q1vY2kZXEQwA8YwRBu5cq...| instagram_access_token_12345| ✅ SUCCESS
 ```
 
 ### 3.3 Test de Sauvegarde
