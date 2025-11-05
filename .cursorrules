@@ -1,0 +1,314 @@
+# BasiraPublishing - Cursor Rules
+# Version: 2.0
+# Ces règles DOIVENT être suivies pour tout code généré ou modifié
+
+## PRINCIPES GÉNÉRAUX
+
+# Objectif: code lisible, maintenable, sécurisé, évolutif
+
+1. Séparer UI, logique métier et API → 1 fichier = 1 responsabilité
+2. Noms explicites et compréhensibles → le nom dit ce que ça fait
+3. Une fonction = un seul rôle et < 30 lignes → facile à tester
+4. Toujours gérer les erreurs avec logs clairs → debug rapide
+5. 1 test unitaire pour chaque fonction publique → garantit stabilité
+6. Ne pas optimiser trop tôt → clarté > micro-performance
+7. Refactor régulièrement → code plus simple avec le temps
+8. Docstring sur chaque fonction → auto-documentation
+9. Mettre à jour /docs à chaque modification → docs synchronisées
+10. Secrets dans .env uniquement → jamais dans le code
+11. Toujours valider les données utilisateur → input = dangereux
+12. Utiliser le logger sécurisé → masque automatiquement les secrets
+
+## ARCHITECTURE DES DOSSIERS
+
+src/
+├── api/              # Appels API (Supabase, externes)
+├── components/       # UI React uniquement (pas de logique métier)
+├── services/         # Logique métier (OAuth, publication)
+├── hooks/            # Custom React hooks
+├── utils/            # Fonctions utilitaires
+├── validators/       # Validation entrées utilisateur
+├── types/            # Types TypeScript
+├── constants/        # Constantes et configurations
+└── config/           # Fichiers de configuration
+
+## SÉCURITÉ (CRITIQUE)
+
+### Ne JAMAIS faire:
+- Logger password, token, secret, api_key, access_token, refresh_token
+- Stocker des secrets en clair (localStorage, DB sans chiffrement)
+- Accepter input utilisateur sans validation
+- Mettre des secrets dans Git
+- Exposer version framework dans headers
+
+### TOUJOURS faire:
+- Utiliser `import { logger } from '@/utils/logger'` → masque auto les secrets
+- Valider avec `import { validate* } from '@/validators/inputValidator'`
+- Secrets dans .env et vérifier avec `import.meta.env.VITE_*`
+- Hasher mots de passe (jamais en clair)
+- HTTPS pour toutes les communications
+- Tokens avec expiration courte
+- Chiffrer données sensibles au repos (pgcrypto Supabase)
+- Rate-limit sur endpoints sensibles
+- Revalider côté serveur (ne jamais faire confiance au front)
+
+## STANDARDS DE CODE
+
+### Docstring obligatoire:
+```typescript
+/**
+ * Description de ce que fait la fonction
+ *
+ * @param {Type} paramName - Description du paramètre
+ * @returns {Type} Description du retour
+ * @throws {Error} Conditions d'erreur
+ *
+ * @example
+ * const result = myFunction('value');
+ */
+```
+
+### Gestion d'erreurs:
+```typescript
+// Toujours utiliser try/catch et logger
+try {
+  // code
+} catch (error) {
+  logger.error('Message clair', error as Error, { context });
+  return { success: false, error: 'Message user-friendly' };
+}
+```
+
+### Validation inputs:
+```typescript
+// TOUJOURS valider avant utilisation
+import { validateUsername } from '@/validators/inputValidator';
+const validation = validateUsername(input);
+if (!validation.isValid) {
+  return { success: false, error: validation.error };
+}
+// Utiliser validation.sanitizedValue (nettoyé)
+```
+
+### Séparation des responsabilités:
+```typescript
+// ❌ MAUVAIS - Tout mélangé
+function MyComponent() {
+  const [data, setData] = useState();
+  const fetchData = async () => {
+    const res = await fetch('/api');
+    setData(await res.json());
+  };
+  return <div>{data}</div>;
+}
+
+// ✅ BON - Séparé
+// api/dataApi.ts → Appels API
+// hooks/useData.ts → Logique métier
+// components/MyComponent.tsx → UI uniquement
+```
+
+### Nommage:
+- Variables: camelCase et explicite (currentUser, isLoading, errorMessage)
+- Fonctions: verbe + nom (getUserById, validateEmail, fetchData)
+- Constantes: UPPER_SNAKE_CASE (MAX_LENGTH, API_URL)
+- Types/Interfaces: PascalCase (UserProfile, ApiResult)
+- Fichiers: kebab-case pour utils, PascalCase pour components
+
+### Fonctions courtes:
+- Maximum 30 lignes par fonction
+- 1 fonction = 1 responsabilité
+- Si > 30 lignes → décomposer en sous-fonctions
+
+### Types stricts:
+- Toujours typer les paramètres et retours
+- Pas de `any` sauf cas exceptionnel documenté
+- Utiliser les types de types/social.ts
+
+## IMPORTS
+
+### Order:
+1. React / externes
+2. Types
+3. Utils / validators / logger
+4. Services / API
+5. Components
+6. Styles
+
+### Utiliser les alias:
+- `@/api/*` pour src/api
+- `@/components/*` pour src/components
+- `@/utils/*` pour src/utils
+- etc.
+
+## LOGGING
+
+### Toujours utiliser le logger:
+```typescript
+import { logger } from '@/utils/logger';
+// ou
+import { createModuleLogger } from '@/utils/logger';
+const log = createModuleLogger('MonModule');
+
+// Usage
+log.info('Message', { data }); // Masque auto les tokens
+log.error('Erreur', error, { context });
+log.warn('Attention', { data });
+log.debug('Debug', { data }); // Dev uniquement
+```
+
+### Ne JAMAIS utiliser:
+- `console.log()` → utiliser `logger.info()`
+- `console.error()` → utiliser `logger.error()`
+
+## TESTS
+
+### 1 test par fonction publique:
+```typescript
+// myFunction.test.ts
+import { describe, it, expect } from 'vitest';
+describe('myFunction', () => {
+  it('should work correctly', () => {
+    expect(myFunction('input')).toBe('expected');
+  });
+  it('should handle errors', () => {
+    expect(() => myFunction('')).toThrow();
+  });
+});
+```
+
+## API CALLS
+
+### Toujours retourner ApiResult:
+```typescript
+export interface ApiResult<T> {
+  success: boolean;
+  data?: T;
+  error?: string;
+}
+
+// Exemple
+async function getData(): Promise<ApiResult<Data>> {
+  try {
+    // ...
+    return { success: true, data };
+  } catch (error) {
+    logger.error('Failed', error as Error);
+    return { success: false, error: 'Message user-friendly' };
+  }
+}
+```
+
+## REACT COMPONENTS
+
+### Props typées:
+```typescript
+interface MyComponentProps {
+  /** Description de la prop */
+  title: string;
+  /** Description */
+  onSave?: () => void;
+}
+
+export function MyComponent({ title, onSave }: MyComponentProps) {
+  // UI uniquement, pas de logique métier
+}
+```
+
+### Hooks customs pour logique:
+- Créer hooks/ pour toute logique réutilisable
+- Composant = UI pure autant que possible
+
+## DOCUMENTATION
+
+### À chaque modification, mettre à jour:
+- docs/CODE-STANDARDS.md si standard change
+- docs/ARCHITECTURE.md si archi change
+- docs/API-REFERENCE.md si API change
+- docs/CHANGELOG.md toujours
+
+## CHECKLIST AVANT COMMIT
+
+- [ ] Code respecte les standards
+- [ ] Docstrings ajoutées
+- [ ] Validation des inputs
+- [ ] Gestion d'erreurs
+- [ ] Logger utilisé (pas console.log)
+- [ ] Tests écrits
+- [ ] Pas de secrets dans le code
+- [ ] Documentation mise à jour
+- [ ] Fonctions < 30 lignes
+- [ ] Noms explicites
+
+## EXEMPLES COMPLETS
+
+### Fonction API:
+```typescript
+/**
+ * Récupère un utilisateur par ID
+ *
+ * @param {string} userId - ID de l'utilisateur
+ * @returns {Promise<ApiResult<User>>} Utilisateur ou erreur
+ */
+export async function getUserById(userId: string): Promise<ApiResult<User>> {
+  try {
+    // Validation
+    if (!userId) {
+      return { success: false, error: 'ID requis' };
+    }
+
+    // Appel
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('id', userId)
+      .single();
+
+    if (error) {
+      logger.error('Failed to fetch user', error, { userId });
+      return { success: false, error: 'Utilisateur introuvable' };
+    }
+
+    return { success: true, data: data as User };
+  } catch (error) {
+    logger.error('Unexpected error', error as Error, { userId });
+    return { success: false, error: 'Erreur inattendue' };
+  }
+}
+```
+
+### Validateur:
+```typescript
+/**
+ * Valide un email
+ *
+ * @param {string} email - Email à valider
+ * @returns {ValidationResult} Résultat de validation
+ */
+export function validateEmail(email: string): ValidationResult {
+  const sanitized = sanitizeString(email).toLowerCase();
+
+  const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+  if (!emailRegex.test(sanitized)) {
+    return { isValid: false, error: 'Email invalide' };
+  }
+
+  return { isValid: true, sanitizedValue: sanitized };
+}
+```
+
+## RAPPELS IMPORTANTS
+
+1. UI ≠ Logique ≠ API → toujours séparé
+2. Input utilisateur = dangereux → toujours valider
+3. Secrets = .env uniquement → jamais dans code/Git
+4. Logger masque auto les secrets → toujours l'utiliser
+5. Fonction > 30 lignes → décomposer
+6. Docs à jour = code maintenable
+7. Tests = confiance dans le code
+8. Refactor = dette technique sous contrôle
+
+---
+
+**Ces règles sont obligatoires. Tout code généré ou modifié DOIT les respecter.**

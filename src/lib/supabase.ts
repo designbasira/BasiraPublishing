@@ -1,8 +1,22 @@
-import { createClient } from '@supabase/supabase-js';
+/**
+ * Client Supabase - Point d'entrée legacy
+ *
+ * @deprecated Ce fichier est maintenu pour compatibilité
+ * @recommendation Utiliser src/api/supabaseClient.ts pour nouveau code
+ */
 
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL!,
-  import.meta.env.VITE_SUPABASE_ANON_KEY!
-);
+import { getSupabaseClient, isSupabaseConfigured, supabase as newSupabase } from '../api/supabaseClient';
+
+/**
+ * Client Supabase exporté
+ * @deprecated Utiliser getSupabaseClient() de src/api/supabaseClient.ts
+ */
+export const supabase = newSupabase;
+
+/**
+ * Vérifie si Supabase est configuré
+ * @deprecated Utiliser isSupabaseConfigured() de src/api/supabaseClient.ts
+ */
+export { isSupabaseConfigured };
 
 

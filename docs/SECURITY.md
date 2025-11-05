@@ -1,0 +1,453 @@
+# Guide de Sécurité - BasiraPublishing
+
+**Version:** 1.0
+**Dernière mise à jour:** Novembre 2025
+**Criticité:** 🔴 CRITIQUE - Tous les développeurs DOIVENT lire ce document
+
+---
+
+## 🎯 Objectif
+
+Ce document définit toutes les mesures de sécurité obligatoires pour protéger :
+- Les comptes utilisateurs
+- Les tokens OAuth
+- Les clés API
+- Les données personnelles
+- L'intégrité de l'application
+
+---
+
+## 🚨 Règles de Sécurité CRITIQUES
+
+### ❌ NE JAMAIS FAIRE
+
+#### 1. Logger des Données Sensibles
+
+```typescript
+// ❌ DANGER - Token visible dans les logs
+console.log('User token:', accessToken);
+console.log('Login attempt:', { email, password }); // PASSWORD EXPOSÉ !
+
+// ✅ SÉCURISÉ - Logger masque automatiquement
+import { logger } from '@/utils/logger';
+logger.info('User authenticated', { userId, accessToken }); // token masqué auto
+```
+
+**Mots-clés sensibles masqués automatiquement par le logger :**
+- password
+- token
+- secret
+- key
+- api_key
+- access_token
+- refresh_token
+- client_secret
+- authorization
+- bearer
+- credential
+
+#### 2. Stocker des Secrets en Clair
+
+```typescript
+// ❌ DANGER - Token accessible à tout script JS
+localStorage.setItem('token', accessToken);
+
+// ❌ DANGER - Token en clair dans la base de données
+await supabase.from('users').insert({ token: accessToken });
+
+// ✅ SÉCURISÉ - Chiffrement côté serveur avec pgcrypto
+await supabase.rpc('save_encrypted_token', {
+  user_id: userId,
+  token: accessToken
+});
+```
+
+#### 3. Accepter des Inputs sans Validation
+
+```typescript
+// ❌ DANGER - XSS possible
+function displayUsername(username: string) {
+  document.innerHTML = `<h1>${username}</h1>`; // <script>alert('XSS')</script>
+}
+
+// ✅ SÉCURISÉ - Validation + nettoyage
+import { validateUsername } from '@/validators/inputValidator';
+
+function displayUsername(username: string) {
+  const validation = validateUsername(username);
+  if (!validation.isValid) {
+    throw new Error(validation.error);
+  }
+  // validation.sanitizedValue est nettoyé (pas de <script>, etc.)
+  document.textContent = validation.sanitizedValue;
+}
+```
+
+#### 4. Commiter des Secrets dans Git
+
+```typescript
+// ❌ DANGER - Secret dans le code (sera dans Git)
+const INSTAGRAM_CLIENT_SECRET = 'abc123def456';
+
+// ✅ SÉCURISÉ - Variable d'environnement
+const INSTAGRAM_CLIENT_SECRET = import.meta.env.VITE_INSTAGRAM_CLIENT_SECRET;
+if (!INSTAGRAM_CLIENT_SECRET) {
+  throw new Error('VITE_INSTAGRAM_CLIENT_SECRET not configured');
+}
+```
+
+**Vérifier que `.env` est dans `.gitignore` :**
+```bash
+# .gitignore
+.env
+.env.local
+.env.production
+```
+
+---
+
+## ✅ Mesures de Sécurité Obligatoires
+
+### 1. Validation des Entrées Utilisateur
+
+**Règle:** Tout input utilisateur est considéré comme dangereux jusqu'à validation.
+
+```typescript
+import {
+  validateUsername,
+  validateEmail,
+  validatePostContent,
+  validateUrl,
+  validatePlatform
+} from '@/validators/inputValidator';
+
+// Toujours valider avant utilisation
+const validation = validateUsername(userInput);
+if (!validation.isValid) {
+  return { success: false, error: validation.error };
+}
+
+// Utiliser la valeur nettoyée
+const safeValue = validation.sanitizedValue;
+```
+
+**Validateurs disponibles :**
+- `validateUsername()` - Noms d'utilisateur (3-30 chars, alphanumérique)
+- `validateEmail()` - Adresses email
+- `validatePostContent()` - Contenu de posts (limite par plateforme)
+- `validateUrl()` - URLs (vérifie http/https)
+- `validatePlatform()` - Noms de plateformes sociales
+
+### 2. Gestion Sécurisée des Tokens OAuth
+
+#### Stockage
+
+```typescript
+// ❌ MAUVAIS - Token en clair
+await supabase.from('social_connections').insert({
+  access_token: token,
+  refresh_token: refreshToken
+});
+
+// ✅ BON - Token chiffré (à implémenter avec pgcrypto)
+// TODO: Implémenter dans Supabase
+await supabase.rpc('save_encrypted_connection', {
+  platform: 'instagram',
+  access_token: token,
+  refresh_token: refreshToken
+});
+```
+
+#### Chiffrement avec pgcrypto (Supabase)
+
+**À implémenter dans Supabase :**
+
+```sql
+-- 1. Activer l'extension pgcrypto
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 2. Créer une clé de chiffrement (à stocker dans Vault)
+SELECT set_config('app.encryption_key', 'VOTRE_CLE_FORTE_32_CHARS_MIN', false);
+
+-- 3. Fonction pour chiffrer
+CREATE OR REPLACE FUNCTION encrypt_token(token TEXT)
+RETURNS TEXT AS $$
+  SELECT encode(
+    pgp_sym_encrypt(
+      token,
+      current_setting('app.encryption_key')
+    ),
+    'base64'
+  );
+$$ LANGUAGE SQL;
+
+-- 4. Fonction pour déchiffrer
+CREATE OR REPLACE FUNCTION decrypt_token(encrypted_token TEXT)
+RETURNS TEXT AS $$
+  SELECT pgp_sym_decrypt(
+    decode(encrypted_token, 'base64'),
+    current_setting('app.encryption_key')
+  );
+$$ LANGUAGE SQL;
+
+-- 5. Utilisation
+INSERT INTO social_connections (platform, access_token)
+VALUES ('instagram', encrypt_token('token_value'));
+
+SELECT platform, decrypt_token(access_token) as token
+FROM social_connections;
+```
+
+### 3. Expiration et Refresh des Tokens
+
+```typescript
+/**
+ * Vérifie si un token est expiré
+ */
+function isTokenExpired(expiresAt: Date | null): boolean {
+  if (!expiresAt) return false;
+  return new Date(expiresAt) < new Date();
+}
+
+/**
+ * Rafraîchit un token expiré
+ */
+async function refreshTokenIfNeeded(
+  account: SocialAccount
+): Promise<SocialAccount> {
+  if (!isTokenExpired(account.expires_at)) {
+    return account; // Token encore valide
+  }
+
+  logger.info('Token expired, refreshing', { platform: account.platform });
+
+  const newTokens = await oauthManager.refreshToken(
+    account.platform,
+    account.refresh_token!
+  );
+
+  if (!newTokens) {
+    throw new Error('Failed to refresh token');
+  }
+
+  // Sauvegarder nouveau token
+  await saveConnection(account.platform, account.username, newTokens);
+
+  return { ...account, ...newTokens };
+}
+```
+
+### 4. Protection CSRF
+
+**OAuth State Parameter :**
+
+```typescript
+import { generateRandomState, saveOAuthState, validateOAuthState } from '@/config/oauth';
+
+// Avant redirection OAuth
+const state = generateRandomState();
+saveOAuthState(platform, state); // Sauvegarde dans sessionStorage
+
+const authUrl = `${config.authorizationUrl}?state=${state}&...`;
+window.location.href = authUrl;
+
+// Au callback
+const urlParams = new URLSearchParams(window.location.search);
+const receivedState = urlParams.get('state');
+
+if (!validateOAuthState(platform, receivedState)) {
+  throw new Error('Invalid state - possible CSRF attack');
+}
+```
+
+### 5. HTTPS Obligatoire
+
+**En production, toujours forcer HTTPS :**
+
+```typescript
+// vite.config.ts
+export default defineConfig({
+  server: {
+    https: import.meta.env.PROD ? true : false
+  }
+});
+```
+
+**Headers de sécurité (à configurer sur Vercel) :**
+
+```json
+// vercel.json
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 6. Rate Limiting
+
+**À implémenter pour les endpoints sensibles :**
+
+```typescript
+// Exemple de rate limiter simple (côté client)
+const rateLimiter = new Map<string, number>();
+
+function checkRateLimit(key: string, maxAttempts: number = 5): boolean {
+  const now = Date.now();
+  const attempts = rateLimiter.get(key) || 0;
+
+  if (attempts >= maxAttempts) {
+    logger.warn('Rate limit exceeded', { key, attempts });
+    return false;
+  }
+
+  rateLimiter.set(key, attempts + 1);
+
+  // Reset après 1 minute
+  setTimeout(() => rateLimiter.delete(key), 60000);
+
+  return true;
+}
+
+// Usage
+async function connectAccount(platform: SocialPlatform) {
+  const rateLimitKey = `connect_${platform}`;
+
+  if (!checkRateLimit(rateLimitKey, 3)) {
+    return {
+      success: false,
+      error: 'Trop de tentatives. Réessayez dans 1 minute.'
+    };
+  }
+
+  // ... connexion
+}
+```
+
+### 7. Permissions et RBAC
+
+**Row Level Security (RLS) sur Supabase :**
+
+```sql
+-- Activer RLS sur la table
+ALTER TABLE social_connections ENABLE ROW LEVEL SECURITY;
+
+-- Politique: Un utilisateur ne voit que ses connexions
+CREATE POLICY "Users can only see their own connections"
+ON social_connections
+FOR SELECT
+USING (auth.uid() = user_id);
+
+-- Politique: Un utilisateur ne peut modifier que ses connexions
+CREATE POLICY "Users can only modify their own connections"
+ON social_connections
+FOR ALL
+USING (auth.uid() = user_id);
+```
+
+---
+
+## 🔍 Audit de Sécurité
+
+### Checklist de Sécurité
+
+Avant chaque déploiement, vérifier :
+
+- [ ] Aucun secret dans le code
+- [ ] `.env` dans `.gitignore`
+- [ ] Variables d'environnement configurées sur Vercel
+- [ ] Tous les inputs sont validés
+- [ ] Logger utilisé (pas `console.log`)
+- [ ] Tokens chiffrés dans Supabase (pgcrypto)
+- [ ] RLS activé sur toutes les tables sensibles
+- [ ] HTTPS forcé en production
+- [ ] Headers de sécurité configurés
+- [ ] Rate limiting implémenté
+- [ ] Tests de sécurité passés
+
+### Outils de Scan
+
+```bash
+# Scanner les secrets dans le code
+npm install -g gitleaks
+gitleaks detect --source . --verbose
+
+# Scanner les dépendances vulnérables
+npm audit
+
+# Fixer automatiquement
+npm audit fix
+```
+
+---
+
+## 🚨 Réponse aux Incidents
+
+### En cas de fuite de secret :
+
+1. **Révoquer immédiatement** le secret compromis
+2. **Générer un nouveau** secret
+3. **Mettre à jour** dans .env et Vercel
+4. **Redéployer** l'application
+5. **Documenter** l'incident dans CHANGELOG.md
+6. **Notifier** les utilisateurs si nécessaire (RGPD)
+
+### En cas de fuite de tokens utilisateur :
+
+1. **Invalider** tous les tokens compromis
+2. **Forcer reconnexion** des utilisateurs concernés
+3. **Notifier** les utilisateurs (email)
+4. **Documenter** l'incident
+5. **Améliorer** les mesures de sécurité
+
+---
+
+## 📚 Ressources
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [Supabase Security Best Practices](https://supabase.com/docs/guides/auth/row-level-security)
+- [OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-security-topics)
+- [GDPR Compliance](https://gdpr.eu/)
+
+---
+
+## ✅ Résumé des Points Critiques
+
+1. **Ne jamais logger de secrets** → Utiliser logger qui masque auto
+2. **Ne jamais stocker en clair** → Chiffrer avec pgcrypto
+3. **Toujours valider inputs** → Utiliser validators/
+4. **Secrets dans .env uniquement** → Jamais dans Git
+5. **HTTPS en production** → Toujours
+6. **RLS sur toutes les tables** → Protection côté DB
+7. **Rate limiting** → Prévenir brute-force
+8. **Tokens avec expiration** → Auto-refresh
+9. **Protection CSRF** → State parameter OAuth
+10. **Audit régulier** → npm audit + gitleaks
+
+---
+
+**La sécurité n'est pas optionnelle. Ces règles doivent être suivies sans exception.**
