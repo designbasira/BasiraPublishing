@@ -4,14 +4,22 @@ import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
 import { Input } from "./ui/input";
 import { useState } from "react";
-import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload } from "lucide-react";
+import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 const socialPlatforms = [
-  { id: "instagram", name: "Instagram", icon: Instagram, color: "#d4af37" },
-  { id: "tiktok", name: "TikTok", icon: Video, color: "#ffd700" },
-  { id: "youtube", name: "YouTube", icon: Youtube, color: "#b8860b" },
-  { id: "x", name: "X (Twitter)", icon: Twitter, color: "#9d8044" },
+  { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
+  { id: "tiktok", name: "TikTok", icon: MessageCircle, color: "#000000" },
+  { id: "youtube", name: "YouTube", icon: Youtube, color: "#FF0000" },
+  { id: "twitter", name: "X (Twitter)", icon: Twitter, color: "#1DA1F2" },
+  { id: "facebook", name: "Facebook", icon: Facebook, color: "#1877F2" },
+  { id: "linkedin", name: "LinkedIn", icon: MessageSquare, color: "#0A66C2" },
+  { id: "pinterest", name: "Pinterest", icon: Pin, color: "#E60023" },
+  { id: "snapchat", name: "Snapchat", icon: Camera, color: "#FFFC00" },
+  { id: "whatsapp", name: "WhatsApp", icon: Phone, color: "#25D366" },
+  { id: "threads", name: "Threads", icon: AtSign, color: "#000000" },
+  { id: "reddit", name: "Reddit", icon: MessageSquare, color: "#FF4500" },
+  { id: "telegram", name: "Telegram", icon: Send, color: "#0088cc" },
 ];
 
 export function CreatePostPage() {
@@ -82,7 +90,7 @@ export function CreatePostPage() {
           >
             <Card className="p-4 sm:p-6 card-luxury">
               <h3 className="mb-4 text-gold">Plateformes</h3>
-              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
                 {socialPlatforms.map((platform) => {
                   const Icon = platform.icon;
                   const isSelected = selectedPlatforms.includes(platform.id);

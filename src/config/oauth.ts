@@ -116,6 +116,114 @@ export const telegramConfig: OAuthConfig = {
 };
 
 /**
+ * Configuration Facebook
+ * Documentation: https://developers.facebook.com/docs/facebook-login/web
+ */
+export const facebookConfig: OAuthConfig = {
+  clientId: import.meta.env.VITE_FACEBOOK_APP_ID || '',
+  clientSecret: import.meta.env.VITE_FACEBOOK_APP_SECRET || '',
+  redirectUri: getRedirectUri('facebook'),
+  authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
+  tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
+  scopes: [
+    'public_profile',
+    'pages_manage_posts',
+    'pages_read_engagement',
+    'pages_show_list'
+  ],
+  responseType: 'code'
+};
+
+/**
+ * Configuration Pinterest
+ * Documentation: https://developers.pinterest.com/docs/getting-started/authentication/
+ */
+export const pinterestConfig: OAuthConfig = {
+  clientId: import.meta.env.VITE_PINTEREST_APP_ID || '',
+  clientSecret: import.meta.env.VITE_PINTEREST_APP_SECRET || '',
+  redirectUri: getRedirectUri('pinterest'),
+  authorizationUrl: 'https://www.pinterest.com/oauth/',
+  tokenUrl: 'https://api.pinterest.com/v5/oauth/token',
+  scopes: [
+    'boards:read',
+    'boards:write',
+    'pins:read',
+    'pins:write',
+    'user_accounts:read'
+  ],
+  responseType: 'code'
+};
+
+/**
+ * Configuration Snapchat
+ * Documentation: https://developers.snap.com/api/
+ */
+export const snapchatConfig: OAuthConfig = {
+  clientId: import.meta.env.VITE_SNAPCHAT_CLIENT_ID || '',
+  clientSecret: import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || '',
+  redirectUri: getRedirectUri('snapchat'),
+  authorizationUrl: 'https://accounts.snapchat.com/login/oauth2/authorize',
+  tokenUrl: 'https://accounts.snapchat.com/login/oauth2/access_token',
+  scopes: ['snapchat-marketing-api'],
+  responseType: 'code'
+};
+
+/**
+ * Configuration WhatsApp Business
+ * Documentation: https://developers.facebook.com/docs/whatsapp/business-management-api/
+ */
+export const whatsappConfig: OAuthConfig = {
+  clientId: import.meta.env.VITE_WHATSAPP_APP_ID || '',
+  clientSecret: import.meta.env.VITE_WHATSAPP_APP_SECRET || '',
+  redirectUri: getRedirectUri('whatsapp'),
+  authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
+  tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
+  scopes: [
+    'whatsapp_business_management',
+    'whatsapp_business_messaging'
+  ],
+  responseType: 'code'
+};
+
+/**
+ * Configuration Threads (Meta)
+ * Documentation: https://developers.facebook.com/docs/threads
+ */
+export const threadsConfig: OAuthConfig = {
+  clientId: import.meta.env.VITE_THREADS_APP_ID || '',
+  clientSecret: import.meta.env.VITE_THREADS_APP_SECRET || '',
+  redirectUri: getRedirectUri('threads'),
+  authorizationUrl: 'https://threads.net/oauth/authorize',
+  tokenUrl: 'https://graph.threads.net/oauth/access_token',
+  scopes: [
+    'threads_basic',
+    'threads_content_publish',
+    'threads_manage_insights',
+    'threads_manage_replies'
+  ],
+  responseType: 'code'
+};
+
+/**
+ * Configuration Reddit
+ * Documentation: https://github.com/reddit-archive/reddit/wiki/OAuth2
+ */
+export const redditConfig: OAuthConfig = {
+  clientId: import.meta.env.VITE_REDDIT_CLIENT_ID || '',
+  clientSecret: import.meta.env.VITE_REDDIT_CLIENT_SECRET || '',
+  redirectUri: getRedirectUri('reddit'),
+  authorizationUrl: 'https://www.reddit.com/api/v1/authorize',
+  tokenUrl: 'https://www.reddit.com/api/v1/access_token',
+  scopes: [
+    'identity',
+    'submit',
+    'read',
+    'mysubreddits'
+  ],
+  responseType: 'code'
+};
+
+/**
  * Récupère la configuration OAuth pour une plateforme
  */
 export const getOAuthConfig = (platform: SocialPlatform): OAuthConfig | null => {
@@ -125,7 +233,13 @@ export const getOAuthConfig = (platform: SocialPlatform): OAuthConfig | null => 
     youtube: youtubeConfig,
     twitter: twitterConfig,
     linkedin: linkedinConfig,
-    telegram: telegramConfig
+    telegram: telegramConfig,
+    facebook: facebookConfig,
+    pinterest: pinterestConfig,
+    snapchat: snapchatConfig,
+    whatsapp: whatsappConfig,
+    threads: threadsConfig,
+    reddit: redditConfig
   };
 
   return configs[platform] || null;
@@ -162,6 +276,27 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
 
   if (platform === 'tiktok') {
     params.append('state', generateRandomState());
+  }
+
+  if (platform === 'facebook' || platform === 'whatsapp') {
+    params.append('state', generateRandomState());
+  }
+
+  if (platform === 'pinterest') {
+    params.append('state', generateRandomState());
+  }
+
+  if (platform === 'snapchat') {
+    params.append('state', generateRandomState());
+  }
+
+  if (platform === 'threads') {
+    params.append('state', generateRandomState());
+  }
+
+  if (platform === 'reddit') {
+    params.append('state', generateRandomState());
+    params.append('duration', 'permanent');
   }
 
   return `${config.authorizationUrl}?${params.toString()}`;

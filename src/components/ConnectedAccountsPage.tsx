@@ -4,7 +4,7 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
-import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
+import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus, Facebook, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
 
@@ -20,18 +20,23 @@ interface SocialAccount {
 }
 
 const socialAccounts: SocialAccount[] = [
-  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: "#d4af37" },
-  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: "#ffd700" },
-  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: "#b8860b" },
-  { id: 4, platform: "X (Twitter)", username: "", icon: Twitter, connected: false, followers: "0", color: "#9d8044" },
-  { id: 5, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: "#f5e6c8" },
+  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: "#E1306C" },
+  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: "#000000" },
+  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: "#FF0000" },
+  { id: 4, platform: "X (Twitter)", username: "", icon: Twitter, connected: false, followers: "0", color: "#1DA1F2" },
+  { id: 5, platform: "Facebook", username: "", icon: Facebook, connected: false, followers: "0", color: "#1877F2" },
+  { id: 6, platform: "LinkedIn", username: "", icon: MessageSquare, connected: false, followers: "0", color: "#0A66C2" },
+  { id: 7, platform: "Pinterest", username: "", icon: Pin, connected: false, followers: "0", color: "#E60023" },
+  { id: 8, platform: "Snapchat", username: "", icon: Camera, connected: false, followers: "0", color: "#FFFC00" },
+  { id: 9, platform: "WhatsApp", username: "", icon: Phone, connected: false, followers: "0", color: "#25D366" },
+  { id: 10, platform: "Threads", username: "", icon: AtSign, connected: false, followers: "0", color: "#000000" },
+  { id: 11, platform: "Reddit", username: "", icon: MessageSquare, connected: false, followers: "0", color: "#FF4500" },
+  { id: 12, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: "#0088cc" },
 ];
 
 export function ConnectedAccountsPage() {
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
-  const [expandedAccount, setExpandedAccount] = useState<number | null>(null);
-  const [usernameInput, setUsernameInput] = useState<Record<number, string>>({});
 
   // Load connections from Supabase on mount
   useEffect(() => {
@@ -86,84 +91,48 @@ export function ConnectedAccountsPage() {
   };
 
   const handleConnect = async (account: SocialAccount) => {
-    const username = usernameInput[account.id]?.trim();
-    if (!username) {
-      alert('Veuillez entrer un nom d\'utilisateur');
-      return;
-    }
-
     setLoading({ ...loading, [account.id]: true });
 
     try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      // Map platform names to match SocialPlatform type
+      const platformMap: Record<string, string> = {
+        'Instagram': 'instagram',
+        'TikTok': 'tiktok',
+        'YouTube': 'youtube',
+        'X (Twitter)': 'twitter',
+        'Facebook': 'facebook',
+        'LinkedIn': 'linkedin',
+        'Pinterest': 'pinterest',
+        'Snapchat': 'snapchat',
+        'WhatsApp': 'whatsapp',
+        'Threads': 'threads',
+        'Reddit': 'reddit',
+        'Telegram': 'telegram'
+      };
 
-      if (supabaseUrl && supabaseKey) {
-        // Insert or update connection - check if exists first
-        const { data: existing } = await supabase
-          .from('social_connections')
-          .select('id')
-          .eq('platform', account.platform)
-          .single();
+      const platform = platformMap[account.platform] as any;
 
-        let error;
-        if (existing) {
-          // Update existing
-          const { error: updateError } = await supabase
-            .from('social_connections')
-            .update({
-              username: username,
-              connected: true,
-              followers_count: '0',
-              last_sync_at: new Date().toISOString(),
-            })
-            .eq('platform', account.platform);
-          error = updateError;
-        } else {
-          // Insert new
-          const { error: insertError } = await supabase
-            .from('social_connections')
-            .insert({
-              platform: account.platform,
-              username: username,
-              connected: true,
-              followers_count: '0',
-              last_sync_at: new Date().toISOString(),
-            });
-          error = insertError;
-        }
-
-        if (error) {
-          console.error('Error connecting account:', error);
-          alert('Erreur lors de la connexion. Veuillez réessayer.');
-        } else {
-          await loadConnections();
-          alert(`${account.platform} connecté avec succès !`);
-          setExpandedAccount(null);
-          setUsernameInput({ ...usernameInput, [account.id]: '' });
-        }
-      } else {
-        // Local state only (demo mode)
-        const updatedAccounts = accounts.map(acc => 
-          acc.id === account.id 
-            ? { ...acc, connected: true, username: username }
-            : acc
-        );
-        setAccounts(updatedAccounts);
-        alert(`${account.platform} connecté avec succès ! (Mode démo)`);
-        setExpandedAccount(null);
-        setUsernameInput({ ...usernameInput, [account.id]: '' });
+      if (!platform) {
+        throw new Error(`Plateforme non supportée: ${account.platform}`);
       }
-    } catch (err) {
+
+      console.log(`Initiating OAuth for ${platform}`);
+
+      // Initiate OAuth flow - this will redirect the user
+      await oauthManager.initiateOAuth(platform);
+
+    } catch (err: any) {
       console.error('Error in handleConnect:', err);
-      alert('Une erreur est survenue.');
-    } finally {
+
+      // Si les credentials OAuth ne sont pas configurés, on affiche un message
+      if (err.message?.includes('Configuration OAuth manquante')) {
+        alert(`${err.message}\n\nPour configurer les credentials OAuth:\n1. Visitez la documentation de la plateforme\n2. Créez une application OAuth\n3. Ajoutez les credentials dans votre fichier .env`);
+      } else {
+        alert(`Erreur lors de la connexion: ${err.message}`);
+      }
+
       setLoading({ ...loading, [account.id]: false });
     }
-  };
-
-  const toggleExpandAccount = (accountId: number) => {
-    setExpandedAccount(expandedAccount === accountId ? null : accountId);
   };
 
   const handleDisconnect = async (account: SocialAccount) => {
@@ -292,9 +261,9 @@ export function ConnectedAccountsPage() {
                   <div className="flex items-center gap-3">
                     {account.connected ? (
                       <>
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
+                        <Button
+                          variant="outline"
+                          size="sm"
                           className="border-gold/30 hover:bg-gold/10"
                           onClick={() => handleRefresh(account)}
                           disabled={isLoading}
@@ -302,9 +271,9 @@ export function ConnectedAccountsPage() {
                           <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
                           Actualiser
                         </Button>
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
+                        <Button
+                          variant="outline"
+                          size="sm"
                           className="border-red-500/30 hover:bg-red-500/10 text-red-400"
                           onClick={() => handleDisconnect(account)}
                           disabled={isLoading}
@@ -313,60 +282,16 @@ export function ConnectedAccountsPage() {
                         </Button>
                       </>
                     ) : (
-                      <Button 
+                      <Button
                         className="gold-gradient hover:gold-glow"
-                        onClick={() => toggleExpandAccount(account.id)}
+                        onClick={() => handleConnect(account)}
+                        disabled={isLoading}
                       >
-                        Connecter
+                        {isLoading ? 'Connexion...' : 'Connecter'}
                       </Button>
                     )}
                   </div>
                 </div>
-
-                {/* Connection Form (expands on click) */}
-                {!account.connected && expandedAccount === account.id && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-4 pt-4 border-t border-border"
-                  >
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium text-foreground">
-                          Nom d'utilisateur {account.platform}
-                        </label>
-                        <Input
-                          placeholder={`@votre_nom_${account.platform.toLowerCase()}`}
-                          value={usernameInput[account.id] || ''}
-                          onChange={(e) => setUsernameInput({ ...usernameInput, [account.id]: e.target.value })}
-                          className="focus:border-gold focus:ring-gold/50"
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              handleConnect(account);
-                            }
-                          }}
-                        />
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <Button
-                          onClick={() => handleConnect(account)}
-                          disabled={!usernameInput[account.id]?.trim() || isLoading}
-                          className="gold-gradient hover:gold-glow flex-1"
-                        >
-                          {isLoading ? 'Connexion...' : 'Confirmer'}
-                        </Button>
-                        <Button
-                          variant="outline"
-                          onClick={() => setExpandedAccount(null)}
-                          disabled={isLoading}
-                        >
-                          Annuler
-                        </Button>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
 
                 {/* Additional Info for Connected Accounts */}
                 {account.connected && (

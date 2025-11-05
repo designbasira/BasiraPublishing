@@ -4,29 +4,34 @@
 
 import { SocialPlatform, OAuthTokens, SocialAccount } from '../../types/social';
 import { supabase } from '../../lib/supabase';
+import { generateAuthUrl, generateRandomState, saveOAuthState, validateOAuthState, getOAuthConfig } from '../../config/oauth';
 
 export class OAuthManager {
   /**
    * Initie le flux OAuth pour une plateforme donnée
+   * Redirige l'utilisateur vers la page d'autorisation de la plateforme
    */
-  async initiateOAuth(platform: SocialPlatform): Promise<string> {
-    // TODO: Implémenter selon la plateforme
-    // Pour Instagram par exemple: redirect vers Instagram OAuth
-    // Pour l'instant, on retourne juste un message
+  async initiateOAuth(platform: SocialPlatform): Promise<void> {
     console.log(`Initiating OAuth for ${platform}`);
-    
-    // Les URLs OAuth varient selon la plateforme
-    const oauthUrls = {
-      instagram: 'https://api.instagram.com/oauth/authorize',
-      tiktok: 'https://www.tiktok.com/auth/authorize',
-      youtube: 'https://accounts.google.com/o/oauth2/auth',
-      twitter: 'https://twitter.com/i/oauth2/authorize',
-      linkedin: 'https://www.linkedin.com/oauth/v2/authorization',
-      telegram: 'https://oauth.telegram.org/auth'
-    };
 
-    // Retourner l'URL de redirection
-    return oauthUrls[platform];
+    // Générer l'URL d'autorisation
+    const authUrl = generateAuthUrl(platform);
+
+    if (!authUrl) {
+      throw new Error(`Configuration OAuth manquante pour ${platform}. Veuillez configurer les variables d'environnement.`);
+    }
+
+    // Générer et sauvegarder le state pour la sécurité CSRF
+    const state = generateRandomState();
+    saveOAuthState(platform, state);
+
+    // Sauvegarder la plateforme dans sessionStorage pour le callback
+    sessionStorage.setItem('oauth_platform', platform);
+
+    console.log(`Redirecting to: ${authUrl}`);
+
+    // Rediriger vers la page d'autorisation
+    window.location.href = authUrl;
   }
 
   /**
@@ -115,12 +120,170 @@ export class OAuthManager {
   }
 
   /**
-   * Rafraîchit un token expiré (à implémenter selon la plateforme)
+   * Échange le code d'autorisation contre des tokens d'accès
+   */
+  async exchangeCodeForTokens(
+    platform: SocialPlatform,
+    code: string
+  ): Promise<OAuthTokens | null> {
+    try {
+      const config = getOAuthConfig(platform);
+      if (!config) {
+        console.error(`No config found for ${platform}`);
+        return null;
+      }
+
+      // Préparer la requête pour échanger le code contre un token
+      const body = new URLSearchParams({
+        client_id: config.clientId,
+        client_secret: config.clientSecret || '',
+        code: code,
+        redirect_uri: config.redirectUri,
+        grant_type: 'authorization_code',
+      });
+
+      console.log(`Exchanging code for tokens on ${platform}`);
+
+      const response = await fetch(config.tokenUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: body.toString(),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Error exchanging code: ${errorText}`);
+        return null;
+      }
+
+      const data = await response.json();
+
+      return {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+        expires_at: data.expires_in ? Date.now() / 1000 + data.expires_in : undefined,
+        token_type: data.token_type,
+        scope: data.scope,
+      };
+    } catch (error) {
+      console.error(`Error in exchangeCodeForTokens for ${platform}:`, error);
+      return null;
+    }
+  }
+
+  /**
+   * Récupère les informations du profil utilisateur après authentification
+   */
+  async getUserProfile(platform: SocialPlatform, accessToken: string): Promise<any> {
+    try {
+      let profileUrl = '';
+      let headers: HeadersInit = {
+        'Authorization': `Bearer ${accessToken}`,
+      };
+
+      switch (platform) {
+        case 'instagram':
+          profileUrl = 'https://graph.instagram.com/me?fields=id,username,account_type,media_count';
+          break;
+        case 'tiktok':
+          profileUrl = 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,union_id,avatar_url,display_name,follower_count,following_count,likes_count,video_count';
+          break;
+        case 'youtube':
+          profileUrl = 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true';
+          break;
+        case 'twitter':
+          profileUrl = 'https://api.twitter.com/2/users/me?user.fields=profile_image_url,public_metrics';
+          break;
+        case 'linkedin':
+          profileUrl = 'https://api.linkedin.com/v2/me';
+          break;
+        case 'facebook':
+          profileUrl = 'https://graph.facebook.com/me?fields=id,name,picture';
+          break;
+        case 'pinterest':
+          profileUrl = 'https://api.pinterest.com/v5/user_account';
+          break;
+        case 'snapchat':
+          profileUrl = 'https://adsapi.snapchat.com/v1/me';
+          break;
+        case 'whatsapp':
+          profileUrl = 'https://graph.facebook.com/v18.0/me?fields=id,name';
+          break;
+        case 'threads':
+          profileUrl = 'https://graph.threads.net/me?fields=id,username,threads_profile_picture_url';
+          break;
+        case 'reddit':
+          profileUrl = 'https://oauth.reddit.com/api/v1/me';
+          headers = {
+            'Authorization': `Bearer ${accessToken}`,
+            'User-Agent': 'BasiraPublishing/1.0'
+          };
+          break;
+        case 'telegram':
+          // Telegram utilise un système différent (bot API)
+          return { success: true, username: 'telegram_user' };
+        default:
+          return null;
+      }
+
+      const response = await fetch(profileUrl, { headers });
+
+      if (!response.ok) {
+        console.error(`Error fetching profile for ${platform}`);
+        return null;
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error(`Error in getUserProfile for ${platform}:`, error);
+      return null;
+    }
+  }
+
+  /**
+   * Rafraîchit un token expiré
    */
   async refreshToken(platform: SocialPlatform, refreshToken: string): Promise<OAuthTokens | null> {
-    // TODO: Implémenter la logique de refresh selon chaque API
-    console.log(`Refreshing token for ${platform}`);
-    return null;
+    try {
+      const config = getOAuthConfig(platform);
+      if (!config || !config.tokenUrl) {
+        return null;
+      }
+
+      const body = new URLSearchParams({
+        client_id: config.clientId,
+        client_secret: config.clientSecret || '',
+        refresh_token: refreshToken,
+        grant_type: 'refresh_token',
+      });
+
+      const response = await fetch(config.tokenUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: body.toString(),
+      });
+
+      if (!response.ok) {
+        console.error(`Error refreshing token for ${platform}`);
+        return null;
+      }
+
+      const data = await response.json();
+
+      return {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || refreshToken,
+        expires_at: data.expires_in ? Date.now() / 1000 + data.expires_in : undefined,
+        token_type: data.token_type,
+      };
+    } catch (error) {
+      console.error(`Error in refreshToken for ${platform}:`, error);
+      return null;
+    }
   }
 }
 

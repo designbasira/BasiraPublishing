@@ -19,6 +19,7 @@ import { ConnectedAccountsPage } from "./components/ConnectedAccountsPage";
 import { AnalyticsPage } from "./components/AnalyticsPage";
 import { KeywordResearchPage } from "./components/KeywordResearchPage";
 import { SettingsPage } from "./components/SettingsPage";
+import { OAuthCallback } from "./components/OAuthCallback";
 
 type Page =
   | "dashboard"
@@ -27,7 +28,8 @@ type Page =
   | "accounts"
   | "analytics"
   | "keywords"
-  | "settings";
+  | "settings"
+  | "oauth-callback";
 
 const navItems = [
   {
@@ -63,10 +65,27 @@ export default function App() {
       setIsMobile(mobile);
       setSidebarOpen(!mobile);
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Check if we're on OAuth callback route
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const path = window.location.pathname;
+
+    // Check if URL contains OAuth callback parameters or path
+    if (path.includes('/auth/callback') || urlParams.has('code')) {
+      setCurrentPage("oauth-callback");
+    }
+
+    // Support for page query parameter
+    const page = urlParams.get('page');
+    if (page && page !== 'oauth-callback') {
+      setCurrentPage(page as Page);
+    }
   }, []);
 
   const renderPage = () => {
@@ -85,6 +104,8 @@ export default function App() {
         return <KeywordResearchPage />;
       case "settings":
         return <SettingsPage />;
+      case "oauth-callback":
+        return <OAuthCallback onComplete={() => setCurrentPage("accounts")} />;
       default:
         return <DashboardPage />;
     }
@@ -97,24 +118,30 @@ export default function App() {
     }
   };
 
+  // Hide sidebar for OAuth callback page
+  const showSidebar = currentPage !== "oauth-callback";
+
   return (
     <div className="flex h-screen bg-background overflow-hidden">
       {/* Mobile Backdrop */}
-      <AnimatePresence>
-        {isMobile && sidebarOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
-          />
-        )}
-      </AnimatePresence>
+      {showSidebar && (
+        <AnimatePresence>
+          {isMobile && sidebarOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSidebarOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+            />
+          )}
+        </AnimatePresence>
+      )}
 
       {/* Sidebar */}
-      <AnimatePresence mode="wait">
-        {sidebarOpen && (
+      {showSidebar && (
+        <AnimatePresence mode="wait">
+          {sidebarOpen && (
           <motion.aside
             initial={{ x: -280 }}
             animate={{ x: 0 }}
@@ -180,13 +207,15 @@ export default function App() {
               </div>
             </div>
           </motion.aside>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Bar */}
-        <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
+        {showSidebar && (
+          <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-2 hover:bg-secondary rounded-lg transition-colors"
@@ -212,7 +241,8 @@ export default function App() {
               <span className="hidden sm:inline">Nouvelle Publication</span>
             </motion.button>
           </div>
-        </header>
+          </header>
+        )}
 
         {/* Page Content */}
         <main className="flex-1 overflow-y-auto">

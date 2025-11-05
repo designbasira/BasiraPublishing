@@ -2,7 +2,19 @@
  * Types pour le système de publication multi-réseaux sociaux
  */
 
-export type SocialPlatform = 'instagram' | 'tiktok' | 'youtube' | 'twitter' | 'linkedin' | 'telegram';
+export type SocialPlatform =
+  | 'instagram'
+  | 'tiktok'
+  | 'youtube'
+  | 'twitter'
+  | 'linkedin'
+  | 'telegram'
+  | 'facebook'
+  | 'pinterest'
+  | 'snapchat'
+  | 'whatsapp'
+  | 'threads'
+  | 'reddit';
 
 export interface OAuthTokens {
   access_token: string;
