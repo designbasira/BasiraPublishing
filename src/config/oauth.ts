@@ -122,13 +122,17 @@ export const telegramConfig: OAuthConfig = {
 };
 
 /**
- * Configuration Facebook - PRODUCTION
+ * Configuration Facebook - PRODUCTION HARDCODED
  * Documentation: https://developers.facebook.com/docs/facebook-login/web
  */
+
+// FORCE PRODUCTION CREDENTIALS - Ne pas utiliser import.meta.env
+const FACEBOOK_APP_ID = '24854724030832799';
+const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
+
 export const facebookConfig: OAuthConfig = {
-  // Force production credentials
-  clientId: import.meta.env.VITE_FACEBOOK_APP_ID || '24854724030832799',
-  clientSecret: import.meta.env.VITE_FACEBOOK_APP_SECRET || '0d17cb689894977544aa6a81161774f6',
+  clientId: FACEBOOK_APP_ID,
+  clientSecret: FACEBOOK_APP_SECRET,
   redirectUri: getRedirectUri('facebook'),
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
@@ -257,8 +261,16 @@ export const getOAuthConfig = (platform: SocialPlatform): OAuthConfig | null => 
  */
 export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   const config = getOAuthConfig(platform);
+
+  // DEBUG LOG
+  console.log(`[generateAuthUrl] Platform: ${platform}`, config);
+
   if (!config || !config.clientId) {
-    console.error(`OAuth config not found or incomplete for ${platform}`);
+    console.error(`OAuth config not found or incomplete for ${platform}`, {
+      config,
+      clientId: config?.clientId,
+      hasConfig: !!config
+    });
     return null;
   }
 
