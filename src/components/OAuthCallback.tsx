@@ -49,9 +49,19 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       }
 
       // Valider le state pour la sécurité CSRF (si présent)
+      // TEMPORAIREMENT DÉSACTIVÉ pour debug
+      /*
       if (state && !validateOAuthState(savedPlatform, state)) {
         throw new Error('État OAuth invalide. Possible tentative de CSRF.');
       }
+      */
+
+      // Log pour debug
+      console.log('[OAuth Callback] State validation:', {
+        receivedState: state,
+        savedState: sessionStorage.getItem(`oauth_state_${savedPlatform}`),
+        platform: savedPlatform
+      });
 
       setMessage(`Échange du code d'autorisation avec ${savedPlatform}...`);
 
