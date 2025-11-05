@@ -1,5 +1,5 @@
 # BasiraPublishing - Cursor Rules
-# Version: 2.0
+# Version: 2.1
 # Ces règles DOIVENT être suivies pour tout code généré ou modifié
 
 ## PRINCIPES GÉNÉRAUX
@@ -18,6 +18,8 @@
 10. Secrets dans .env uniquement → jamais dans le code
 11. Toujours valider les données utilisateur → input = dangereux
 12. Utiliser le logger sécurisé → masque automatiquement les secrets
+13. ⚠️ NE JAMAIS supprimer les commentaires existants sauf demande explicite → préserve le contexte
+14. ✅ Autorisation d'écrire directement le SQL sans demander → scripts SQL automatiques
 
 ## ARCHITECTURE DES DOSSIERS
 
@@ -298,6 +300,44 @@ export function validateEmail(email: string): ValidationResult {
 }
 ```
 
+## RÈGLES SPÉCIALES
+
+### Préservation des Commentaires
+⚠️ **CRITIQUE:** Ne JAMAIS supprimer les commentaires existants dans le code
+- Les commentaires contiennent du contexte important
+- Préservent l'historique des décisions
+- Aident les futurs développeurs
+- Exception: Suppression UNIQUEMENT si demandée explicitement par l'utilisateur
+
+```typescript
+// ❌ INTERDIT - Supprimer un commentaire existant
+function myFunction() {
+  // [supprimé]
+  return value;
+}
+
+// ✅ AUTORISÉ - Ajouter des commentaires ou modifier si demandé
+function myFunction() {
+  // Ancien commentaire préservé
+  // + Nouveau commentaire ajouté
+  return value;
+}
+```
+
+### Automatisation SQL
+✅ **AUTORISATION:** Écrire directement le SQL sans demander à l'utilisateur
+- Créer automatiquement les scripts SQL nécessaires
+- Créer migrations Supabase
+- Créer fonctions, triggers, policies
+- Placer dans `supabase/` ou documenter clairement
+
+Exemple:
+```sql
+-- supabase/migrations/001_setup_encryption.sql
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- ... suite du script
+```
+
 ## RAPPELS IMPORTANTS
 
 1. UI ≠ Logique ≠ API → toujours séparé
@@ -308,6 +348,8 @@ export function validateEmail(email: string): ValidationResult {
 6. Docs à jour = code maintenable
 7. Tests = confiance dans le code
 8. Refactor = dette technique sous contrôle
+9. ⚠️ Commentaires = sacrés → ne jamais supprimer
+10. ✅ SQL = automatique → créer scripts sans demander
 
 ---
 
