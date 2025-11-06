@@ -426,18 +426,18 @@ export function MediaLibraryPage() {
                 </Button>
               </div>
 
-              <div className="mb-4 rounded-lg overflow-hidden bg-black">
+              <div className="mb-4 rounded-lg overflow-hidden bg-black flex items-center justify-center" style={{ maxHeight: '60vh' }}>
                 {selectedFile.type === 'video' ? (
                   <video
                     src={selectedFile.url}
                     controls
-                    className="w-full max-h-[70vh] mx-auto"
+                    className="max-w-full max-h-[60vh] object-contain"
                   />
                 ) : (
                   <img
                     src={selectedFile.url}
                     alt={selectedFile.name}
-                    className="w-full max-h-[70vh] object-contain mx-auto"
+                    className="max-w-full max-h-[60vh] object-contain"
                   />
                 )}
               </div>

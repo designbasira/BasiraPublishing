@@ -8,6 +8,8 @@ import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Spark
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
+import { MediaSelector } from "./MediaSelector";
+import { MediaFile } from "../services/MediaService";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -59,6 +61,9 @@ export function CreatePostPage() {
   // Draft
   const [draftName, setDraftName] = useState("");
   const [savingDraft, setSavingDraft] = useState(false);
+
+  // Media Selector
+  const [showMediaSelector, setShowMediaSelector] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -185,6 +190,32 @@ export function CreatePostPage() {
     } else {
       setImageFiles(newFiles);
       setImagePreviews(newPreviews);
+    }
+  };
+
+  // Handle media selection from library
+  const handleMediaFromLibrary = (media: MediaFile | MediaFile[]) => {
+    if (Array.isArray(media)) {
+      // Multiple images (carousel)
+      if (media.length < 2) {
+        alert('Minimum 2 images pour un carrousel');
+        return;
+      }
+      setMediaType('carousel');
+      setImagePreviews(media.map(m => m.url));
+      // Note: We're using URLs from library, not File objects
+      setImageFiles([]);
+    } else {
+      // Single media
+      if (media.type === 'image') {
+        setMediaType('image');
+        setImagePreviews([media.url]);
+        setImageFiles([]);
+      } else if (media.type === 'video') {
+        setMediaType('video');
+        setVideoPreview(media.url);
+        setVideoFile(null);
+      }
     }
   };
 
@@ -517,6 +548,16 @@ export function CreatePostPage() {
                 </Button>
                 <Button
                   variant="outline"
+                  className="border-gold/30 hover:bg-gold/10 text-sm gold-gradient"
+                  size="sm"
+                  onClick={() => setShowMediaSelector(true)}
+                  disabled={mediaType !== 'none'}
+                >
+                  <Upload className="w-4 h-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Bibliothèque</span>
+                </Button>
+                <Button
+                  variant="outline"
                   className="border-gold/30 hover:bg-gold/10 text-sm"
                   size="sm"
                   onClick={() => setShowAIDialog(true)}
@@ -824,6 +865,15 @@ export function CreatePostPage() {
             </Card>
           </motion.div>
         </motion.div>
+      )}
+
+      {/* Media Selector Modal */}
+      {showMediaSelector && (
+        <MediaSelector
+          onSelect={handleMediaFromLibrary}
+          onClose={() => setShowMediaSelector(false)}
+          multiSelect={true}
+        />
       )}
     </div>
   );
