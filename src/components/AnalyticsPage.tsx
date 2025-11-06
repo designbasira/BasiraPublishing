@@ -56,15 +56,8 @@ export function AnalyticsPage() {
   async function loadAnalyticsData() {
     setLoading(true);
     try {
-      // Get current user
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        console.log('[AnalyticsPage] No user logged in');
-        setLoading(false);
-        return;
-      }
-
       // Get connected accounts from social_connections table
+      // No user authentication check - load all connected accounts
       const { data: accounts, error } = await supabase
         .from('social_connections')
         .select('*')
