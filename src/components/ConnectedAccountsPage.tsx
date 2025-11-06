@@ -176,10 +176,13 @@ export function ConnectedAccountsPage() {
 
       // If Supabase is configured, delete from database
       if (supabaseUrl && supabaseKey) {
+        // Use lowercase platform name to match database
+        const platformName = account.platform.toLowerCase();
+
         const { error } = await supabase
           .from('social_connections')
           .delete()
-          .eq('platform', account.platform);
+          .eq('platform', platformName);
 
         if (error) {
           console.error('Error disconnecting account:', error);
@@ -210,10 +213,13 @@ export function ConnectedAccountsPage() {
     setLoading({ ...loading, [account.id]: true });
 
     try {
+      // Use lowercase platform name to match database
+      const platformName = account.platform.toLowerCase();
+
       const { error } = await supabase
         .from('social_connections')
         .update({ last_sync_at: new Date().toISOString() })
-        .eq('platform', account.platform);
+        .eq('platform', platformName);
 
       if (error) {
         console.error('Error refreshing account:', error);
