@@ -10,7 +10,10 @@
       "Bash(findstr:*)",
       "Bash(dir:*)",
       "Bash(mkdir:*)",
-      "Bash(netstat:*)"
+      "Bash(netstat:*)",
+      "Bash(vercel:*)",
+      "Bash(timeout:*)",
+      "Bash(curl:*)"
     ],
     "deny": [],
     "ask": []
