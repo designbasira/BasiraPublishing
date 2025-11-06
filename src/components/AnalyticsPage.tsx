@@ -36,9 +36,21 @@ interface PostMetric {
   timestamp: string;
 }
 
+interface AccountAnalytics {
+  platform: string;
+  username: string;
+  followers: number;
+  engagement: number;
+  reach: number;
+  impressions: number;
+  postsCount: number;
+  topPost?: PostMetric;
+}
+
 export function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
+  const [accountsAnalytics, setAccountsAnalytics] = useState<AccountAnalytics[]>([]);
   const [kpiData, setKpiData] = useState<KPIData>({
     followers: 0,
     engagement: 0,
@@ -91,9 +103,20 @@ export function AnalyticsPage() {
       const allPosts: PostMetric[] = [];
       const platformInsights: any[] = [];
       const dailyMetrics: { [date: string]: any } = {};
+      const accountsAnalyticsData: AccountAnalytics[] = [];
 
       for (const account of accounts) {
         console.log(`[AnalyticsPage] Fetching data for ${account.platform}: ${account.username}`);
+
+        const accountAnalytics: AccountAnalytics = {
+          platform: account.platform,
+          username: account.username,
+          followers: 0,
+          engagement: 0,
+          reach: 0,
+          impressions: 0,
+          postsCount: 0,
+        };
 
         if (account.platform === 'instagram') {
           // Instagram user ID is in profile_data or we can fetch it with 'me'
@@ -105,6 +128,11 @@ export function AnalyticsPage() {
           );
 
           if (insights) {
+            accountAnalytics.followers = insights.followerCount;
+            accountAnalytics.reach = insights.reach;
+            accountAnalytics.impressions = insights.impressions;
+            accountAnalytics.postsCount = insights.mediaCount;
+
             totalFollowers += insights.followerCount;
             totalReach += insights.reach;
             totalImpressions += insights.impressions;
@@ -125,8 +153,10 @@ export function AnalyticsPage() {
             10
           );
 
+          const accountPosts: PostMetric[] = [];
+
           media.forEach((m) => {
-            allPosts.push({
+            const postMetric: PostMetric = {
               id: m.id,
               title: m.caption.substring(0, 50) + (m.caption.length > 50 ? '...' : ''),
               platform: 'Instagram',
@@ -136,8 +166,21 @@ export function AnalyticsPage() {
               engagement: m.engagement,
               permalink: m.permalink,
               timestamp: m.timestamp,
-            });
+            };
+            allPosts.push(postMetric);
+            accountPosts.push(postMetric);
           });
+
+          // Find top post for this account
+          if (accountPosts.length > 0) {
+            accountAnalytics.topPost = accountPosts.reduce((top, post) =>
+              (post.likes + post.comments + post.shares) > (top.likes + top.comments + top.shares) ? post : top
+            );
+            const totalEngagement = accountPosts.reduce((sum, p) => sum + p.likes + p.comments + p.shares, 0);
+            accountAnalytics.engagement = accountAnalytics.followers > 0
+              ? (totalEngagement / accountPosts.length / accountAnalytics.followers) * 100
+              : 0;
+          }
 
           // Get daily insights for last 30 days
           const dailyInsights = await instagramAnalytics.getDailyInsights(
@@ -154,9 +197,16 @@ export function AnalyticsPage() {
           });
 
         } else if (account.platform === 'facebook') {
-          const insights = await facebookAnalytics.getPageInsights(account.access_token);
+          // Try to get page ID from profile_data
+          const pageId = account.profile_data?.id;
+
+          const insights = await facebookAnalytics.getPageInsights(account.access_token, pageId);
 
           if (insights) {
+            accountAnalytics.followers = insights.fanCount;
+            accountAnalytics.reach = insights.reach;
+            accountAnalytics.impressions = insights.impressions;
+
             totalFollowers += insights.fanCount;
             totalReach += insights.reach;
             totalImpressions += insights.impressions;
@@ -173,12 +223,14 @@ export function AnalyticsPage() {
           // Get recent posts
           const posts = await facebookAnalytics.getRecentPostMetrics(
             account.access_token,
-            undefined,
+            pageId,
             10
           );
 
+          const accountPosts: PostMetric[] = [];
+
           posts.forEach((p) => {
-            allPosts.push({
+            const postMetric: PostMetric = {
               id: p.id,
               title: p.message.substring(0, 50) + (p.message.length > 50 ? '...' : ''),
               platform: 'Facebook',
@@ -188,8 +240,23 @@ export function AnalyticsPage() {
               engagement: p.engagement,
               permalink: p.permalink,
               timestamp: p.createdTime,
-            });
+            };
+            allPosts.push(postMetric);
+            accountPosts.push(postMetric);
           });
+
+          accountAnalytics.postsCount = posts.length;
+
+          // Find top post for this account
+          if (accountPosts.length > 0) {
+            accountAnalytics.topPost = accountPosts.reduce((top, post) =>
+              (post.likes + post.comments + post.shares) > (top.likes + top.comments + top.shares) ? post : top
+            );
+            const totalEngagement = accountPosts.reduce((sum, p) => sum + p.likes + p.comments + p.shares, 0);
+            accountAnalytics.engagement = accountAnalytics.followers > 0
+              ? (totalEngagement / accountPosts.length / accountAnalytics.followers) * 100
+              : 0;
+          }
 
           // Get daily insights
           const dailyInsights = await facebookAnalytics.getDailyInsights(
@@ -205,6 +272,9 @@ export function AnalyticsPage() {
             dailyMetrics[day.date].facebook += day.impressions;
           });
         }
+
+        // Add account analytics to list
+        accountsAnalyticsData.push(accountAnalytics);
       }
 
       // Calculate average engagement
@@ -220,6 +290,7 @@ export function AnalyticsPage() {
       });
 
       setEngagementData(platformInsights);
+      setAccountsAnalytics(accountsAnalyticsData);
 
       // Sort and transform daily metrics
       const sortedDailyMetrics = Object.values(dailyMetrics)
@@ -372,6 +443,83 @@ export function AnalyticsPage() {
               </Card>
             </motion.div>
           </div>
+
+          {/* Individual Account Analytics */}
+          {accountsAnalytics.length > 0 && (
+            <div className="mb-6">
+              <h2 className="text-2xl text-gold mb-4">Statistiques par Compte</h2>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {accountsAnalytics.map((account, index) => (
+                  <motion.div
+                    key={`${account.platform}-${account.username}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 + index * 0.1 }}
+                  >
+                    <Card className="p-6 card-luxury">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h3 className="text-xl text-gold capitalize">{account.platform}</h3>
+                          <p className="text-muted-foreground text-sm">@{account.username}</p>
+                        </div>
+                        <div className={`px-4 py-2 rounded-full ${
+                          account.platform === 'instagram' ? 'bg-purple-500/20 text-purple-400' :
+                          account.platform === 'facebook' ? 'bg-blue-500/20 text-blue-400' :
+                          'bg-gold/20 text-gold'
+                        }`}>
+                          {account.platform === 'instagram' ? 'IG' :
+                           account.platform === 'facebook' ? 'FB' : account.platform.toUpperCase()}
+                        </div>
+                      </div>
+
+                      {/* Account KPIs */}
+                      <div className="grid grid-cols-2 gap-4 mb-4">
+                        <div className="bg-secondary/30 p-4 rounded-lg">
+                          <p className="text-xs text-muted-foreground mb-1">Abonnés</p>
+                          <p className="text-2xl font-bold text-gold">{account.followers.toLocaleString()}</p>
+                        </div>
+                        <div className="bg-secondary/30 p-4 rounded-lg">
+                          <p className="text-xs text-muted-foreground mb-1">Engagement</p>
+                          <p className="text-2xl font-bold text-gold">{account.engagement.toFixed(2)}%</p>
+                        </div>
+                        <div className="bg-secondary/30 p-4 rounded-lg">
+                          <p className="text-xs text-muted-foreground mb-1">Portée</p>
+                          <p className="text-2xl font-bold text-gold">{account.reach.toLocaleString()}</p>
+                        </div>
+                        <div className="bg-secondary/30 p-4 rounded-lg">
+                          <p className="text-xs text-muted-foreground mb-1">Publications</p>
+                          <p className="text-2xl font-bold text-gold">{account.postsCount.toLocaleString()}</p>
+                        </div>
+                      </div>
+
+                      {/* Top Post */}
+                      {account.topPost && (
+                        <div className="border-t border-border pt-4">
+                          <p className="text-sm text-muted-foreground mb-2">Meilleure Publication</p>
+                          <div className="bg-secondary/20 p-3 rounded-lg">
+                            <p className="text-sm mb-2 truncate">{account.topPost.title}</p>
+                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                              <span>❤️ {account.topPost.likes.toLocaleString()}</span>
+                              <span>💬 {account.topPost.comments.toLocaleString()}</span>
+                              <span>↗️ {account.topPost.shares.toLocaleString()}</span>
+                              <a
+                                href={account.topPost.permalink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="ml-auto text-gold hover:text-gold/80"
+                              >
+                                Voir →
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          )}
 
       {/* Performance Over Time */}
       {performanceData.length > 0 && (
