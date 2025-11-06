@@ -13,7 +13,8 @@
       "Bash(netstat:*)",
       "Bash(vercel:*)",
       "Bash(timeout:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Read(//e/c/projet/DesignBasira/BasiraPublish/**)"
     ],
     "deny": [],
     "ask": []
