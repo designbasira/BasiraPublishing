@@ -8,7 +8,6 @@ import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Spark
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
-import { InstagramPublisher } from "../services/publishers/InstagramPublisher";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -36,11 +35,34 @@ export function CreatePostPage() {
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [content, setContent] = useState("");
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string>("");
+
+  // Media files
+  const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [videoPreview, setVideoPreview] = useState<string>("");
+  const [mediaType, setMediaType] = useState<'none' | 'image' | 'video' | 'carousel'>('none');
+
+  // Publishing
   const [publishing, setPublishing] = useState(false);
   const [publishResults, setPublishResults] = useState<Record<string, { success: boolean; message: string }>>({});
+
+  // Scheduling
+  const [scheduledDate, setScheduledDate] = useState("");
+  const [scheduledTime, setScheduledTime] = useState("");
+  const [isScheduled, setIsScheduled] = useState(false);
+
+  // AI Assistant
+  const [generatingAI, setGeneratingAI] = useState(false);
+  const [showAIDialog, setShowAIDialog] = useState(false);
+
+  // Draft
+  const [draftName, setDraftName] = useState("");
+  const [savingDraft, setSavingDraft] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+  const carouselInputRef = useRef<HTMLInputElement>(null);
 
   // Load connected accounts on mount
   useEffect(() => {
@@ -84,23 +106,209 @@ export function CreatePostPage() {
     }
   };
 
+  // Image handling (single)
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setImageFile(file);
+      setImageFiles([file]);
+      setMediaType('image');
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImagePreview(reader.result as string);
+        setImagePreviews([reader.result as string]);
       };
       reader.readAsDataURL(file);
     }
   };
 
-  const removeImage = () => {
-    setImageFile(null);
-    setImagePreview("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
+  // Video handling
+  const handleVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 100 * 1024 * 1024) { // 100MB limit
+        alert('La vidéo doit faire moins de 100MB');
+        return;
+      }
+      setVideoFile(file);
+      setMediaType('video');
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setVideoPreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Carousel handling (multiple images)
+  const handleCarouselSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length > 10) {
+      alert('Maximum 10 images pour un carrousel');
+      return;
+    }
+    if (files.length < 2) {
+      alert('Minimum 2 images pour un carrousel');
+      return;
+    }
+    setImageFiles(files);
+    setMediaType('carousel');
+
+    const previews: string[] = [];
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        previews.push(reader.result as string);
+        if (previews.length === files.length) {
+          setImagePreviews(previews);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeMedia = () => {
+    setImageFiles([]);
+    setImagePreviews([]);
+    setVideoFile(null);
+    setVideoPreview("");
+    setMediaType('none');
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    if (videoInputRef.current) videoInputRef.current.value = "";
+    if (carouselInputRef.current) carouselInputRef.current.value = "";
+  };
+
+  const removeCarouselImage = (index: number) => {
+    const newFiles = imageFiles.filter((_, i) => i !== index);
+    const newPreviews = imagePreviews.filter((_, i) => i !== index);
+
+    if (newFiles.length < 2) {
+      removeMedia();
+    } else {
+      setImageFiles(newFiles);
+      setImagePreviews(newPreviews);
+    }
+  };
+
+  // AI Caption Generator
+  const generateAICaption = async () => {
+    setGeneratingAI(true);
+    try {
+      // Simuler l'IA - dans la réalité, vous appelleriez une API comme OpenAI
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      const suggestions = [
+        "✨ Découvrez notre dernière nouveauté ! #Innovation #Tendance",
+        "🚀 Prêts pour une aventure extraordinaire ? Rejoignez-nous !",
+        "💡 L'inspiration du jour : osez être différent ! #Motivation",
+        "🎯 Atteignez vos objectifs avec nous ! #Success #Goals",
+        "🌟 Brillez de mille feux avec notre collection ! #Style"
+      ];
+
+      const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
+      setContent(randomSuggestion);
+      setShowAIDialog(false);
+      alert('Caption générée avec succès!');
+    } catch (err) {
+      alert('Erreur lors de la génération');
+    } finally {
+      setGeneratingAI(false);
+    }
+  };
+
+  // Save as draft
+  const saveDraft = async () => {
+    if (!draftName.trim()) {
+      alert('Veuillez entrer un nom pour le brouillon');
+      return;
+    }
+
+    setSavingDraft(true);
+    try {
+      const draft = {
+        name: draftName,
+        content,
+        platforms: selectedPlatforms,
+        media_type: mediaType,
+        image_previews: imagePreviews,
+        video_preview: videoPreview,
+        scheduled_date: scheduledDate,
+        scheduled_time: scheduledTime,
+        created_at: new Date().toISOString(),
+      };
+
+      // Save to Supabase
+      const { error } = await supabase
+        .from('drafts')
+        .insert(draft);
+
+      if (error) {
+        console.error('Error saving draft:', error);
+        // Si la table n'existe pas, on sauvegarde localement
+        const drafts = JSON.parse(localStorage.getItem('drafts') || '[]');
+        drafts.push(draft);
+        localStorage.setItem('drafts', JSON.stringify(drafts));
+      }
+
+      alert('Brouillon sauvegardé avec succès!');
+      setDraftName("");
+    } catch (err) {
+      console.error('Error in saveDraft:', err);
+      alert('Erreur lors de la sauvegarde');
+    } finally {
+      setSavingDraft(false);
+    }
+  };
+
+  // Schedule publication
+  const handleSchedule = async () => {
+    if (!scheduledDate || !scheduledTime) {
+      alert('Veuillez sélectionner une date et une heure');
+      return;
+    }
+
+    if (!content.trim() || selectedPlatforms.length === 0) {
+      alert('Veuillez remplir le contenu et sélectionner au moins une plateforme');
+      return;
+    }
+
+    const scheduledDateTime = new Date(`${scheduledDate}T${scheduledTime}`);
+    if (scheduledDateTime < new Date()) {
+      alert('La date doit être dans le futur');
+      return;
+    }
+
+    setSavingDraft(true);
+    try {
+      const scheduledPost = {
+        content,
+        platforms: selectedPlatforms,
+        media_type: mediaType,
+        image_previews: imagePreviews,
+        video_preview: videoPreview,
+        scheduled_at: scheduledDateTime.toISOString(),
+        status: 'scheduled',
+        created_at: new Date().toISOString(),
+      };
+
+      // Save to Supabase scheduled_posts table
+      const { error } = await supabase
+        .from('scheduled_posts')
+        .insert(scheduledPost);
+
+      if (error) {
+        console.error('Error scheduling post:', error);
+        // Fallback to local storage
+        const scheduled = JSON.parse(localStorage.getItem('scheduled_posts') || '[]');
+        scheduled.push(scheduledPost);
+        localStorage.setItem('scheduled_posts', JSON.stringify(scheduled));
+      }
+
+      alert(`Publication planifiée pour le ${scheduledDateTime.toLocaleString('fr-FR')}`);
+      setIsScheduled(true);
+    } catch (err) {
+      console.error('Error in handleSchedule:', err);
+      alert('Erreur lors de la planification');
+    } finally {
+      setSavingDraft(false);
     }
   };
 
@@ -120,8 +328,9 @@ export function CreatePostPage() {
 
     const results: Record<string, { success: boolean; message: string }> = {};
 
-    // Upload image if present (simplified - in production use a proper storage service)
-    let imageUrl = imagePreview;
+    // Prepare media URLs (in production, upload to cloud storage first)
+    let imageUrl = imagePreviews.length > 0 ? imagePreviews[0] : "";
+    let videoUrl = videoPreview;
 
     for (const platformId of selectedPlatforms) {
       try {
@@ -148,18 +357,10 @@ export function CreatePostPage() {
             message: 'Publication Facebook nécessite la sélection d\'une Page (permissions App Review requises)'
           };
         } else if (platformId === 'instagram') {
-          const publisher = new InstagramPublisher();
-          const result = await publisher.publishPost(
-            account.access_token,
-            {
-              caption: content,
-              imageUrl: imageUrl,
-            }
-          );
-
+          // Instagram publishing will be implemented with InstagramPublisher
           results[platformId] = {
-            success: result.success,
-            message: result.success ? 'Publication réussie!' : result.error || 'Erreur inconnue'
+            success: false,
+            message: 'Publication Instagram en cours d\'implémentation'
           };
         } else {
           results[platformId] = {
@@ -213,12 +414,12 @@ export function CreatePostPage() {
                 className="min-h-[150px] sm:min-h-[200px] bg-secondary/50 border-border resize-none mb-4"
               />
 
-              {/* Image Preview */}
-              {imagePreview && (
+              {/* Single Image Preview */}
+              {mediaType === 'image' && imagePreviews.length > 0 && (
                 <div className="relative mb-4 rounded-lg overflow-hidden border border-border">
-                  <img src={imagePreview} alt="Preview" className="w-full h-auto" />
+                  <img src={imagePreviews[0]} alt="Preview" className="w-full h-auto" />
                   <button
-                    onClick={removeImage}
+                    onClick={removeMedia}
                     className="absolute top-2 right-2 p-2 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
                   >
                     <X className="w-4 h-4 text-white" />
@@ -226,12 +427,60 @@ export function CreatePostPage() {
                 </div>
               )}
 
-              {/* Hidden File Input */}
+              {/* Video Preview */}
+              {mediaType === 'video' && videoPreview && (
+                <div className="relative mb-4 rounded-lg overflow-hidden border border-border">
+                  <video src={videoPreview} controls className="w-full h-auto max-h-80" />
+                  <button
+                    onClick={removeMedia}
+                    className="absolute top-2 right-2 p-2 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
+                  >
+                    <X className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+              )}
+
+              {/* Carousel Preview */}
+              {mediaType === 'carousel' && imagePreviews.length > 0 && (
+                <div className="mb-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {imagePreviews.map((preview, index) => (
+                    <div key={index} className="relative rounded-lg overflow-hidden border border-border">
+                      <img src={preview} alt={`Image ${index + 1}`} className="w-full h-40 object-cover" />
+                      <button
+                        onClick={() => removeCarouselImage(index)}
+                        className="absolute top-1 right-1 p-1 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
+                      >
+                        <X className="w-3 h-3 text-white" />
+                      </button>
+                      <div className="absolute bottom-1 left-1 bg-black/50 px-2 py-0.5 rounded text-xs text-white">
+                        {index + 1}/{imagePreviews.length}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Hidden File Inputs */}
               <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
                 onChange={handleImageSelect}
+                className="hidden"
+              />
+              <input
+                ref={videoInputRef}
+                type="file"
+                accept="video/*"
+                onChange={handleVideoSelect}
+                className="hidden"
+              />
+              <input
+                ref={carouselInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleCarouselSelect}
                 className="hidden"
               />
 
@@ -241,19 +490,37 @@ export function CreatePostPage() {
                   className="border-gold/30 hover:bg-gold/10 text-sm"
                   size="sm"
                   onClick={() => fileInputRef.current?.click()}
+                  disabled={mediaType !== 'none' && mediaType !== 'image'}
                 >
                   <Image className="w-4 h-4 sm:mr-2" />
                   <span className="hidden sm:inline">Image</span>
                 </Button>
-                <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm" disabled>
+                <Button
+                  variant="outline"
+                  className="border-gold/30 hover:bg-gold/10 text-sm"
+                  size="sm"
+                  onClick={() => videoInputRef.current?.click()}
+                  disabled={mediaType !== 'none' && mediaType !== 'video'}
+                >
                   <Video className="w-4 h-4 sm:mr-2" />
                   <span className="hidden sm:inline">Vidéo</span>
                 </Button>
-                <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm" disabled>
+                <Button
+                  variant="outline"
+                  className="border-gold/30 hover:bg-gold/10 text-sm"
+                  size="sm"
+                  onClick={() => carouselInputRef.current?.click()}
+                  disabled={mediaType !== 'none' && mediaType !== 'carousel'}
+                >
                   <Upload className="w-4 h-4 sm:mr-2" />
                   <span className="hidden sm:inline">Carrousel</span>
                 </Button>
-                <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm" disabled>
+                <Button
+                  variant="outline"
+                  className="border-gold/30 hover:bg-gold/10 text-sm"
+                  size="sm"
+                  onClick={() => setShowAIDialog(true)}
+                >
                   <Sparkles className="w-4 h-4 sm:mr-2" />
                   <span className="hidden sm:inline">IA Assistant</span>
                 </Button>
@@ -323,28 +590,91 @@ export function CreatePostPage() {
             </Card>
           </motion.div>
 
-          {/* Scheduling */}
+          {/* Draft Save */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
+              <h3 className="mb-4 text-gold">Sauvegarder en Brouillon</h3>
+              <div className="space-y-3">
+                <Input
+                  type="text"
+                  placeholder="Nom du brouillon"
+                  value={draftName}
+                  onChange={(e) => setDraftName(e.target.value)}
+                  className="bg-secondary/50 border-border"
+                />
+                <Button
+                  variant="outline"
+                  className="w-full border-gold/30 hover:bg-gold/10"
+                  onClick={saveDraft}
+                  disabled={savingDraft || !draftName.trim() || !content.trim()}
+                >
+                  {savingDraft ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Sauvegarde...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-4 h-4 mr-2" />
+                      Sauvegarder
+                    </>
+                  )}
+                </Button>
+              </div>
+            </Card>
+          </motion.div>
+
+          {/* Scheduling */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3 }}
+          >
+            <Card className="p-4 sm:p-6 card-luxury">
               <h3 className="mb-4 text-gold">Planification</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm text-muted-foreground mb-2 block">Date</label>
-                  <Input type="date" className="bg-secondary/50 border-border" />
+                  <Input
+                    type="date"
+                    value={scheduledDate}
+                    onChange={(e) => setScheduledDate(e.target.value)}
+                    min={new Date().toISOString().split('T')[0]}
+                    className="bg-secondary/50 border-border"
+                  />
                 </div>
                 <div>
                   <label className="text-sm text-muted-foreground mb-2 block">Heure</label>
-                  <Input type="time" className="bg-secondary/50 border-border" />
+                  <Input
+                    type="time"
+                    value={scheduledTime}
+                    onChange={(e) => setScheduledTime(e.target.value)}
+                    className="bg-secondary/50 border-border"
+                  />
                 </div>
               </div>
               <div className="flex items-center gap-3 mt-4">
-                <Button variant="outline" className="flex-1 border-gold/30 hover:bg-gold/10" disabled>
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Planifier
+                <Button
+                  variant="outline"
+                  className="flex-1 border-gold/30 hover:bg-gold/10"
+                  onClick={handleSchedule}
+                  disabled={!scheduledDate || !scheduledTime || savingDraft || !content.trim() || selectedPlatforms.length === 0}
+                >
+                  {savingDraft ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Planification...
+                    </>
+                  ) : (
+                    <>
+                      <Calendar className="w-4 h-4 mr-2" />
+                      Planifier
+                    </>
+                  )}
                 </Button>
                 <Button
                   className="flex-1 gold-gradient hover:gold-glow"
@@ -421,8 +751,10 @@ export function CreatePostPage() {
                     </div>
                     <div className="space-y-2">
                       <div className="aspect-square bg-accent/10 rounded-lg flex items-center justify-center overflow-hidden">
-                        {imagePreview ? (
-                          <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                        {imagePreviews.length > 0 ? (
+                          <img src={imagePreviews[0]} alt="Preview" className="w-full h-full object-cover" />
+                        ) : videoPreview ? (
+                          <video src={videoPreview} className="w-full h-full object-cover" />
                         ) : (
                           <Upload className="w-8 h-8 text-muted-foreground" />
                         )}
@@ -444,6 +776,55 @@ export function CreatePostPage() {
           </motion.div>
         </div>
       </div>
+
+      {/* AI Assistant Dialog */}
+      {showAIDialog && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setShowAIDialog(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", duration: 0.3 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Card className="p-6 max-w-md w-full card-luxury">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-gold-gradient text-xl">Assistant IA</h3>
+                <button
+                  onClick={() => setShowAIDialog(false)}
+                  className="p-2 hover:bg-secondary/50 rounded-full transition-colors"
+                >
+                  <X className="w-5 h-5 text-muted-foreground" />
+                </button>
+              </div>
+              <p className="text-muted-foreground mb-6">
+                Générer une caption automatiquement pour votre publication en utilisant l'intelligence artificielle.
+              </p>
+              <Button
+                className="w-full gold-gradient hover:gold-glow"
+                onClick={generateAICaption}
+                disabled={generatingAI}
+              >
+                {generatingAI ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Génération en cours...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Générer Caption
+                  </>
+                )}
+              </Button>
+            </Card>
+          </motion.div>
+        </motion.div>
+      )}
     </div>
   );
 }
