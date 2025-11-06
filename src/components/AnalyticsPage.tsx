@@ -11,9 +11,10 @@ import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 interface ConnectedAccount {
   id: string;
   platform: string;
-  platform_user_id: string;
   username: string;
   access_token: string;
+  connected: boolean;
+  profile_data?: any;
 }
 
 interface KPIData {
@@ -63,11 +64,11 @@ export function AnalyticsPage() {
         return;
       }
 
-      // Get connected accounts
+      // Get connected accounts from social_connections table
       const { data: accounts, error } = await supabase
-        .from('connected_accounts')
+        .from('social_connections')
         .select('*')
-        .eq('user_id', user.id);
+        .eq('connected', true);
 
       if (error) {
         console.error('[AnalyticsPage] Error fetching accounts:', error);
@@ -81,6 +82,7 @@ export function AnalyticsPage() {
         return;
       }
 
+      console.log('[AnalyticsPage] Found accounts:', accounts);
       setConnectedAccounts(accounts);
 
       // Fetch analytics for each platform
@@ -101,9 +103,12 @@ export function AnalyticsPage() {
         console.log(`[AnalyticsPage] Fetching data for ${account.platform}: ${account.username}`);
 
         if (account.platform === 'instagram') {
+          // Instagram user ID is in profile_data or we can fetch it with 'me'
+          const igUserId = account.profile_data?.id || 'me';
+
           const insights = await instagramAnalytics.getAccountInsights(
             account.access_token,
-            account.platform_user_id
+            igUserId
           );
 
           if (insights) {
@@ -123,7 +128,7 @@ export function AnalyticsPage() {
           // Get recent posts
           const media = await instagramAnalytics.getRecentMediaMetrics(
             account.access_token,
-            account.platform_user_id,
+            igUserId,
             10
           );
 
@@ -144,7 +149,7 @@ export function AnalyticsPage() {
           // Get daily insights for last 30 days
           const dailyInsights = await instagramAnalytics.getDailyInsights(
             account.access_token,
-            account.platform_user_id,
+            igUserId,
             30
           );
 
