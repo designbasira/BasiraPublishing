@@ -64,6 +64,7 @@ export function CreatePostPage() {
 
   // Media Selector
   const [showMediaSelector, setShowMediaSelector] = useState(false);
+  const [mediaSelectorType, setMediaSelectorType] = useState<'single' | 'carousel'>('single');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -515,56 +516,79 @@ export function CreatePostPage() {
                 className="hidden"
               />
 
-              <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <Button
-                  variant="outline"
-                  className="border-gold/30 hover:bg-gold/10 text-sm"
-                  size="sm"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={mediaType !== 'none' && mediaType !== 'image'}
-                >
-                  <Image className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Image</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-gold/30 hover:bg-gold/10 text-sm"
-                  size="sm"
-                  onClick={() => videoInputRef.current?.click()}
-                  disabled={mediaType !== 'none' && mediaType !== 'video'}
-                >
-                  <Video className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Vidéo</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-gold/30 hover:bg-gold/10 text-sm"
-                  size="sm"
-                  onClick={() => carouselInputRef.current?.click()}
-                  disabled={mediaType !== 'none' && mediaType !== 'carousel'}
-                >
-                  <Upload className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Carrousel</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-gold/30 hover:bg-gold/10 text-sm gold-gradient"
-                  size="sm"
-                  onClick={() => setShowMediaSelector(true)}
-                  disabled={mediaType !== 'none'}
-                >
-                  <Upload className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Bibliothèque</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-gold/30 hover:bg-gold/10 text-sm"
-                  size="sm"
-                  onClick={() => setShowAIDialog(true)}
-                >
-                  <Sparkles className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">IA Assistant</span>
-                </Button>
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">Upload depuis votre ordinateur :</p>
+                <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+                  <Button
+                    variant="outline"
+                    className="border-gold/30 hover:bg-gold/10 text-sm"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={mediaType !== 'none' && mediaType !== 'image'}
+                  >
+                    <Image className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Image</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-gold/30 hover:bg-gold/10 text-sm"
+                    size="sm"
+                    onClick={() => videoInputRef.current?.click()}
+                    disabled={mediaType !== 'none' && mediaType !== 'video'}
+                  >
+                    <Video className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Vidéo</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-gold/30 hover:bg-gold/10 text-sm"
+                    size="sm"
+                    onClick={() => carouselInputRef.current?.click()}
+                    disabled={mediaType !== 'none' && mediaType !== 'carousel'}
+                  >
+                    <Upload className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Carrousel</span>
+                  </Button>
+                </div>
+
+                <p className="text-sm text-muted-foreground">Ou choisir depuis la bibliothèque :</p>
+                <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+                  <Button
+                    variant="outline"
+                    className="border-gold/30 hover:bg-gold/10 text-sm"
+                    size="sm"
+                    onClick={() => {
+                      setMediaSelectorType('single');
+                      setShowMediaSelector(true);
+                    }}
+                    disabled={mediaType !== 'none'}
+                  >
+                    <Image className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Image/Vidéo</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-gold/30 hover:bg-gold/10 text-sm"
+                    size="sm"
+                    onClick={() => {
+                      setMediaSelectorType('carousel');
+                      setShowMediaSelector(true);
+                    }}
+                    disabled={mediaType !== 'none'}
+                  >
+                    <Upload className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Carrousel</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="border-gold/30 hover:bg-gold/10 text-sm"
+                    size="sm"
+                    onClick={() => setShowAIDialog(true)}
+                  >
+                    <Sparkles className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">IA Assistant</span>
+                  </Button>
+                </div>
               </div>
             </Card>
           </motion.div>
@@ -872,7 +896,7 @@ export function CreatePostPage() {
         <MediaSelector
           onSelect={handleMediaFromLibrary}
           onClose={() => setShowMediaSelector(false)}
-          multiSelect={true}
+          multiSelect={mediaSelectorType === 'carousel'}
         />
       )}
     </div>
