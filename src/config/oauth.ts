@@ -25,6 +25,11 @@ const getRedirectUri = (platform: SocialPlatform): string => {
   return `${baseUrl}/auth/callback/${platform}`;
 };
 
+// FORCE PRODUCTION CREDENTIALS - Define before use
+// Facebook and Instagram share the same App ID
+const FACEBOOK_APP_ID = '24854724030832799';
+const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
+
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
  * Documentation: https://developers.facebook.com/docs/instagram-api/getting-started
@@ -128,11 +133,8 @@ export const telegramConfig: OAuthConfig = {
 /**
  * Configuration Facebook - PRODUCTION HARDCODED
  * Documentation: https://developers.facebook.com/docs/facebook-login/web
+ * NOTE: Uses same credentials as Instagram (defined at top of file)
  */
-
-// FORCE PRODUCTION CREDENTIALS - Ne pas utiliser import.meta.env
-const FACEBOOK_APP_ID = '24854724030832799';
-const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
 
 export const facebookConfig: OAuthConfig = {
   clientId: FACEBOOK_APP_ID,
