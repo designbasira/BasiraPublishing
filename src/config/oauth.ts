@@ -29,15 +29,13 @@ const getRedirectUri = (platform: SocialPlatform): string => {
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
  * Documentation: https://developers.facebook.com/docs/instagram-api/getting-started
  * NOTE: Instagram Graph API nécessite Facebook Login et une Page Facebook liée au compte Instagram Business
+ *
+ * IMPORTANT: Instagram utilise maintenant la même App ID que Facebook car ils partagent le même système OAuth
  */
 
-// FORCE PRODUCTION CREDENTIALS for Instagram
-const INSTAGRAM_APP_ID = '763455173374867';
-const INSTAGRAM_APP_SECRET = '279166255496269e03212235f31c25a';
-
 export const instagramConfig: OAuthConfig = {
-  clientId: INSTAGRAM_APP_ID,
-  clientSecret: INSTAGRAM_APP_SECRET,
+  clientId: FACEBOOK_APP_ID, // Utilise la même App ID que Facebook
+  clientSecret: FACEBOOK_APP_SECRET, // Utilise le même secret que Facebook
   redirectUri: getRedirectUri('instagram'),
   // Utiliser Facebook Login pour accéder à Instagram Graph API
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
@@ -48,7 +46,8 @@ export const instagramConfig: OAuthConfig = {
     'pages_show_list',
     'pages_read_engagement',
     'instagram_manage_comments',
-    'instagram_manage_insights'
+    'instagram_manage_insights',
+    'public_profile' // Ajout de public_profile qui fonctionne en Development mode
   ],
   responseType: 'code'
 };
