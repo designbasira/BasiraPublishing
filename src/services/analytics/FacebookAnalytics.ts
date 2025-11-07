@@ -73,21 +73,59 @@ export class FacebookAnalytics {
         return null;
       }
 
-      // Get page info
-      const pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,followers_count,fan_count&access_token=${accessToken}`;
+      // Get page info - first try with basic fields only
+      let pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,fan_count&access_token=${accessToken}`;
       console.log('[FacebookAnalytics] Fetching page info for:', targetPageId);
 
-      const pageResponse = await fetch(pageUrl);
+      let pageResponse = await fetch(pageUrl);
+      let pageData: any = null;
 
       if (!pageResponse.ok) {
         const error = await pageResponse.json();
         console.error('[FacebookAnalytics] Page fetch error:', error);
         console.error('[FacebookAnalytics] Status:', pageResponse.status, pageResponse.statusText);
-        return null;
-      }
 
-      const pageData = await pageResponse.json();
-      console.log('[FacebookAnalytics] Page data received:', pageData);
+        // If the pageId from profile_data doesn't work, it might be a user profile instead of a page
+        // Try to get pages from the accounts endpoint
+        if (pageResponse.status === 400) {
+          console.log('[FacebookAnalytics] PageId invalid, trying to fetch pages list...');
+          const pagesResponse = await fetch(
+            `${this.baseUrl}/me/accounts?access_token=${accessToken}`
+          );
+
+          if (pagesResponse.ok) {
+            const pagesData = await pagesResponse.json();
+            console.log('[FacebookAnalytics] Available pages:', pagesData);
+
+            if (pagesData.data && pagesData.data.length > 0) {
+              // Retry with first available page
+              targetPageId = pagesData.data[0].id;
+              console.log('[FacebookAnalytics] Retrying with page:', targetPageId);
+
+              pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,fan_count&access_token=${accessToken}`;
+              pageResponse = await fetch(pageUrl);
+
+              if (!pageResponse.ok) {
+                console.error('[FacebookAnalytics] Retry also failed');
+                return null;
+              }
+
+              pageData = await pageResponse.json();
+              console.log('[FacebookAnalytics] Retry success:', pageData);
+            } else {
+              console.error('[FacebookAnalytics] No pages available for this account');
+              return null;
+            }
+          } else {
+            return null;
+          }
+        } else {
+          return null;
+        }
+      } else {
+        pageData = await pageResponse.json();
+        console.log('[FacebookAnalytics] Page data received:', pageData);
+      }
 
       // Get page insights
       let insights = {
@@ -119,6 +157,11 @@ export class FacebookAnalytics {
         }
       } catch (err) {
         console.warn('[FacebookAnalytics] Insights not available:', err);
+      }
+
+      if (!pageData) {
+        console.error('[FacebookAnalytics] No page data available');
+        return null;
       }
 
       return {

@@ -7,6 +7,8 @@ import { Input } from "./ui/input";
 import { Instagram, Youtube, X, MessageCircle, Send, CheckCircle2, XCircle as XCircleIcon, RefreshCw, Plus, Facebook, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
+import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
+import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 
 interface SocialAccount {
   id: number;
@@ -17,6 +19,8 @@ interface SocialAccount {
   followers: string;
   color: string;
   dbId?: string;
+  postsCount?: number;
+  lastSync?: string;
 }
 
 // Couleur gold uniforme pour tous les logos
@@ -73,7 +77,7 @@ export function ConnectedAccountsPage() {
       // Check if Supabase is configured
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-      
+
       if (!supabaseUrl || !supabaseKey) {
         console.warn('Supabase not configured, using local state only');
         setAccounts(socialAccounts);
@@ -92,24 +96,64 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      // Merge Supabase data with template accounts
-      const updatedAccounts = socialAccounts.map(template => {
+      // Merge Supabase data with template accounts and fetch real analytics
+      const instagramAnalytics = new InstagramAnalytics();
+      const facebookAnalytics = new FacebookAnalytics();
+
+      const updatedAccountsPromises = socialAccounts.map(async (template) => {
         // Normalize platform names for comparison (case-insensitive)
         const connection = data?.find(c =>
           c.platform.toLowerCase() === template.platform.toLowerCase()
         );
+
         if (connection) {
+          let postsCount = 0;
+          let lastSync = connection.last_sync_at;
+
+          // Fetch real posts count for connected accounts
+          try {
+            if (connection.platform.toLowerCase() === 'instagram') {
+              const igUserId = connection.profile_data?.id || 'me';
+              const insights = await instagramAnalytics.getAccountInsights(
+                connection.access_token,
+                igUserId
+              );
+              if (insights) {
+                postsCount = insights.mediaCount;
+              }
+            } else if (connection.platform.toLowerCase() === 'facebook') {
+              const pageId = connection.profile_data?.id;
+              const insights = await facebookAnalytics.getPageInsights(
+                connection.access_token,
+                pageId
+              );
+              // Facebook posts count would need a separate API call
+              // For now, we'll fetch recent posts and estimate
+              const posts = await facebookAnalytics.getRecentPostMetrics(
+                connection.access_token,
+                pageId,
+                100
+              );
+              postsCount = posts.length;
+            }
+          } catch (err) {
+            console.error(`Error fetching posts count for ${connection.platform}:`, err);
+          }
+
           return {
             ...template,
             connected: connection.connected,
             username: connection.username || '',
             followers: connection.followers_count || '0',
             dbId: connection.id,
+            postsCount,
+            lastSync,
           };
         }
         return template;
       });
 
+      const updatedAccounts = await Promise.all(updatedAccountsPromises);
       setAccounts(updatedAccounts);
     } catch (err) {
       console.error('Error in loadConnections:', err);
@@ -340,11 +384,20 @@ export function ConnectedAccountsPage() {
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
                         <p className="text-muted-foreground mb-1">Dernière connexion</p>
-                        <p>Il y a 2 heures</p>
+                        <p>
+                          {account.lastSync
+                            ? new Date(account.lastSync).toLocaleDateString('fr-FR', {
+                                day: 'numeric',
+                                month: 'short',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })
+                            : 'Il y a 2 heures'}
+                        </p>
                       </div>
                       <div>
                         <p className="text-muted-foreground mb-1">Publications</p>
-                        <p>{Math.floor(Math.random() * 100 + 50)}</p>
+                        <p>{account.postsCount !== undefined ? account.postsCount : '...'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground mb-1">Statut API</p>
