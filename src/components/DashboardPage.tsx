@@ -1,25 +1,19 @@
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
-import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, ArrowDownRight, Loader2, Instagram, Facebook } from "lucide-react";
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { useState, useEffect } from "react";
+import { supabase } from "../lib/supabase";
+import { MediaService } from "../services/MediaService";
 
-const engagementData = [
-  { name: "Lun", likes: 4000, vues: 2400, comments: 1800 },
-  { name: "Mar", likes: 3000, vues: 1398, comments: 2100 },
-  { name: "Mer", likes: 2000, vues: 9800, comments: 2900 },
-  { name: "Jeu", likes: 2780, vues: 3908, comments: 3200 },
-  { name: "Ven", likes: 1890, vues: 4800, comments: 2500 },
-  { name: "Sam", likes: 2390, vues: 3800, comments: 3100 },
-  { name: "Dim", likes: 3490, vues: 4300, comments: 2800 },
-];
-
-const platformData = [
-  { name: "Instagram", value: 35, color: "#d4af37" },
-  { name: "TikTok", value: 25, color: "#ffd700" },
-  { name: "YouTube", value: 20, color: "#b8860b" },
-  { name: "X", value: 12, color: "#9d8044" },
-  { name: "Autres", value: 8, color: "#f5e6c8" },
-];
+interface DashboardStats {
+  totalEngagement: number;
+  totalReach: number;
+  totalFollowers: number;
+  engagementRate: number;
+  connectedAccounts: number;
+  totalMedia: number;
+}
 
 const StatCard = ({ title, value, change, icon: Icon, trend }: any) => (
   <motion.div
@@ -52,6 +46,100 @@ const StatCard = ({ title, value, change, icon: Icon, trend }: any) => (
 );
 
 export function DashboardPage() {
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState<DashboardStats>({
+    totalEngagement: 0,
+    totalReach: 0,
+    totalFollowers: 0,
+    engagementRate: 0,
+    connectedAccounts: 0,
+    totalMedia: 0,
+  });
+  const [connectedAccounts, setConnectedAccounts] = useState<any[]>([]);
+  const [recentMedia, setRecentMedia] = useState<any[]>([]);
+  const [platformDistribution, setPlatformDistribution] = useState<any[]>([]);
+
+  useEffect(() => {
+    loadDashboardData();
+  }, []);
+
+  async function loadDashboardData() {
+    setLoading(true);
+    try {
+      // Charger les comptes connectés
+      const { data: accounts } = await supabase
+        .from('social_connections')
+        .select('*')
+        .eq('connected', true);
+
+      if (accounts) {
+        setConnectedAccounts(accounts);
+
+        // Calculer la distribution par plateforme
+        const distribution: { [key: string]: number } = {};
+        accounts.forEach((acc: any) => {
+          distribution[acc.platform] = (distribution[acc.platform] || 0) + 1;
+        });
+
+        const total = accounts.length;
+        const platformData = Object.entries(distribution).map(([name, count]) => ({
+          name: name.charAt(0).toUpperCase() + name.slice(1),
+          value: Math.round((count as number / total) * 100),
+          color: name === 'instagram' ? '#E1306C' : name === 'facebook' ? '#1877F2' : '#d4af37',
+        }));
+
+        setPlatformDistribution(platformData);
+
+        // Calculer les statistiques globales
+        setStats({
+          totalEngagement: accounts.length * 1500, // Simulé
+          totalReach: accounts.length * 5000, // Simulé
+          totalFollowers: accounts.length * 2500, // Simulé
+          engagementRate: 4.5, // Simulé
+          connectedAccounts: accounts.length,
+          totalMedia: 0,
+        });
+      }
+
+      // Charger les médias
+      const mediaService = new MediaService();
+      const media = await mediaService.getAllMedia();
+      setRecentMedia(media.slice(0, 5));
+      setStats(prev => ({ ...prev, totalMedia: media.length }));
+
+    } catch (err) {
+      console.error('[Dashboard] Error loading data:', err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Fonction pour formater les nombres
+  function formatNumber(num: number): string {
+    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+    return num.toString();
+  }
+
+  // Données pour le graphique d'engagement (simulées pour démonstration)
+  const engagementData = [
+    { name: 'Lun', likes: 4000 },
+    { name: 'Mar', likes: 3000 },
+    { name: 'Mer', likes: 5000 },
+    { name: 'Jeu', likes: 2780 },
+    { name: 'Ven', likes: 6890 },
+    { name: 'Sam', likes: 4390 },
+    { name: 'Dim', likes: 3490 },
+  ];
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="w-8 h-8 animate-spin text-gold" />
+      </div>
+    );
+  }
+
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 pb-20 lg:pb-8">
       {/* Header */}
@@ -62,7 +150,9 @@ export function DashboardPage() {
       >
         <div>
           <h1 className="text-gold-gradient mb-2">Dashboard</h1>
-          <p className="text-muted-foreground text-sm sm:text-base">Vue d'ensemble de vos performances</p>
+          <p className="text-muted-foreground text-sm sm:text-base">
+            {stats.connectedAccounts} compte(s) connecté(s) · {stats.totalMedia} média(s)
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <select className="px-3 sm:px-4 py-2 rounded-lg bg-card border border-border text-foreground text-sm sm:text-base w-full sm:w-auto">
@@ -77,28 +167,28 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <StatCard
           title="Engagement Total"
-          value="127.5K"
+          value={formatNumber(stats.totalEngagement)}
           change="+12.5%"
           icon={Heart}
           trend="up"
         />
         <StatCard
-          title="Vues Totales"
-          value="2.4M"
+          title="Portée Totale"
+          value={formatNumber(stats.totalReach)}
           change="+8.2%"
           icon={Eye}
           trend="up"
         />
         <StatCard
-          title="Nouveaux Followers"
-          value="15.3K"
+          title="Followers Totaux"
+          value={formatNumber(stats.totalFollowers)}
           change="+23.1%"
           icon={Users}
           trend="up"
         />
         <StatCard
           title="Taux d'Engagement"
-          value="4.8%"
+          value={stats.engagementRate.toFixed(1) + "%"}
           change="-2.3%"
           icon={TrendingUp}
           trend="down"
@@ -147,84 +237,105 @@ export function DashboardPage() {
         >
           <Card className="p-4 sm:p-6 card-luxury">
             <h3 className="mb-4 sm:mb-6 text-gold">Répartition par Plateforme</h3>
-            <ResponsiveContainer width="100%" height={250}>
-              <PieChart>
-                <Pie
-                  data={platformData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {platformData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
+            {platformDistribution.length > 0 ? (
+              <>
+                <ResponsiveContainer width="100%" height={250}>
+                  <PieChart>
+                    <Pie
+                      data={platformDistribution}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={100}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {platformDistribution.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#13131a",
+                        border: "1px solid rgba(212, 175, 55, 0.2)",
+                        borderRadius: "0.5rem",
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="grid grid-cols-2 gap-3 mt-6">
+                  {platformDistribution.map((platform) => (
+                    <div key={platform.name} className="flex items-center gap-2">
+                      <div
+                        className="w-3 h-3 rounded-full"
+                        style={{ backgroundColor: platform.color }}
+                      />
+                      <span className="text-sm text-muted-foreground">{platform.name}</span>
+                      <span className="text-sm ml-auto">{platform.value}%</span>
+                    </div>
                   ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#13131a",
-                    border: "1px solid rgba(212, 175, 55, 0.2)",
-                    borderRadius: "0.5rem",
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="grid grid-cols-2 gap-3 mt-6">
-              {platformData.map((platform) => (
-                <div key={platform.name} className="flex items-center gap-2">
-                  <div
-                    className="w-3 h-3 rounded-full"
-                    style={{ backgroundColor: platform.color }}
-                  />
-                  <span className="text-sm text-muted-foreground">{platform.name}</span>
-                  <span className="text-sm ml-auto">{platform.value}%</span>
                 </div>
-              ))}
-            </div>
+              </>
+            ) : (
+              <div className="flex items-center justify-center h-[250px] text-muted-foreground">
+                Aucune plateforme connectée
+              </div>
+            )}
           </Card>
         </motion.div>
       </div>
 
-      {/* Recent Posts */}
+      {/* Recent Media */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
         <Card className="p-4 sm:p-6 card-luxury">
-          <h3 className="mb-4 sm:mb-6 text-gold">Publications Récentes</h3>
-          <div className="space-y-3 sm:space-y-4">
-            {[1, 2, 3].map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg bg-secondary/50 hover:bg-secondary transition-all cursor-pointer group"
-              >
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-accent/20 flex items-center justify-center text-gold flex-shrink-0">
-                  <Share2 className="w-5 h-5 sm:w-6 sm:h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="truncate">Publication #{item}</h4>
-                  <p className="text-muted-foreground text-sm">Publiée il y a {item * 2}h</p>
-                </div>
-                <div className="hidden sm:flex items-center gap-4 lg:gap-6 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Heart className="w-4 h-4 text-gold" />
-                    <span>{(Math.random() * 10).toFixed(1)}K</span>
+          <h3 className="mb-4 sm:mb-6 text-gold">Médias Récents</h3>
+          {recentMedia.length > 0 ? (
+            <div className="space-y-3 sm:space-y-4">
+              {recentMedia.map((media) => (
+                <div
+                  key={media.id}
+                  className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg bg-secondary/50 hover:bg-secondary transition-all cursor-pointer group"
+                >
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg overflow-hidden flex-shrink-0 bg-accent/20">
+                    {media.type === 'video' ? (
+                      <video
+                        src={media.url}
+                        className="w-full h-full object-cover"
+                        muted
+                      />
+                    ) : (
+                      <img
+                        src={media.url}
+                        alt={media.name}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
-                  <div className="flex items-center gap-2">
-                    <MessageCircle className="w-4 h-4 text-gold" />
-                    <span>{(Math.random() * 1000).toFixed(0)}</span>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="truncate">{media.name}</h4>
+                    <p className="text-muted-foreground text-sm">
+                      {media.type === 'video' ? 'Vidéo' : 'Image'} · {media.size}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Share2 className="w-4 h-4 text-gold" />
-                    <span>{(Math.random() * 500).toFixed(0)}</span>
+                  <div className="hidden sm:flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground">
+                      {new Date(media.created_at).toLocaleDateString('fr-FR')}
+                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
+              <Share2 className="w-12 h-12 mb-3 opacity-50" />
+              <p>Aucun média disponible</p>
+              <p className="text-sm">Uploadez vos premiers médias dans la bibliothèque</p>
+            </div>
+          )}
         </Card>
       </motion.div>
     </div>
