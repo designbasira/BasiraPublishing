@@ -5,6 +5,8 @@ import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, Cartesia
 import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import { MediaService } from "../services/MediaService";
+import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
+import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 
 interface DashboardStats {
   totalEngagement: number;
@@ -66,46 +68,119 @@ export function DashboardPage() {
   async function loadDashboardData() {
     setLoading(true);
     try {
+      console.log('[Dashboard] Loading real data from connected accounts...');
+
       // Charger les comptes connectés
       const { data: accounts } = await supabase
         .from('social_connections')
         .select('*')
         .eq('connected', true);
 
-      if (accounts) {
-        setConnectedAccounts(accounts);
-
-        // Calculer la distribution par plateforme
-        const distribution: { [key: string]: number } = {};
-        accounts.forEach((acc: any) => {
-          distribution[acc.platform] = (distribution[acc.platform] || 0) + 1;
-        });
-
-        const total = accounts.length;
-        const platformData = Object.entries(distribution).map(([name, count]) => ({
-          name: name.charAt(0).toUpperCase() + name.slice(1),
-          value: Math.round((count as number / total) * 100),
-          color: name === 'instagram' ? '#E1306C' : name === 'facebook' ? '#1877F2' : '#d4af37',
-        }));
-
-        setPlatformDistribution(platformData);
-
-        // Calculer les statistiques globales
-        setStats({
-          totalEngagement: accounts.length * 1500, // Simulé
-          totalReach: accounts.length * 5000, // Simulé
-          totalFollowers: accounts.length * 2500, // Simulé
-          engagementRate: 4.5, // Simulé
-          connectedAccounts: accounts.length,
-          totalMedia: 0,
-        });
+      if (!accounts || accounts.length === 0) {
+        console.log('[Dashboard] No connected accounts found');
+        setLoading(false);
+        return;
       }
+
+      console.log(`[Dashboard] Found ${accounts.length} connected account(s)`);
+      setConnectedAccounts(accounts);
+
+      // Calculer la distribution par plateforme
+      const distribution: { [key: string]: number } = {};
+      accounts.forEach((acc: any) => {
+        distribution[acc.platform] = (distribution[acc.platform] || 0) + 1;
+      });
+
+      const total = accounts.length;
+      const platformData = Object.entries(distribution).map(([name, count]) => ({
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        value: Math.round((count as number / total) * 100),
+        color: name === 'instagram' ? '#E1306C' : name === 'facebook' ? '#1877F2' : '#d4af37',
+      }));
+
+      setPlatformDistribution(platformData);
+
+      // Fetch real analytics data
+      const instagramAnalytics = new InstagramAnalytics();
+      const facebookAnalytics = new FacebookAnalytics();
+
+      let totalFollowers = 0;
+      let totalReach = 0;
+      let totalImpressions = 0;
+      let totalEngagement = 0;
+      let accountsWithData = 0;
+
+      for (const account of accounts) {
+        console.log(`[Dashboard] Fetching analytics for ${account.platform}: ${account.username}`);
+
+        if (account.platform === 'instagram') {
+          const igUserId = account.profile_data?.id || 'me';
+          const insights = await instagramAnalytics.getAccountInsights(
+            account.access_token,
+            igUserId
+          );
+
+          if (insights) {
+            console.log(`[Dashboard] Instagram data:`, insights);
+            totalFollowers += insights.followerCount;
+            totalReach += insights.reach;
+            totalImpressions += insights.impressions;
+            accountsWithData++;
+
+            // Get media for engagement calculation
+            const media = await instagramAnalytics.getRecentMediaMetrics(
+              account.access_token,
+              igUserId,
+              10
+            );
+
+            const engagementCount = media.reduce((sum, m) =>
+              sum + m.likeCount + m.commentsCount + (m.savedCount || 0), 0
+            );
+            totalEngagement += engagementCount;
+          }
+        } else if (account.platform === 'facebook') {
+          const pageId = account.profile_data?.id;
+          const insights = await facebookAnalytics.getPageInsights(account.access_token, pageId);
+
+          if (insights) {
+            console.log(`[Dashboard] Facebook data:`, insights);
+            totalFollowers += insights.fanCount;
+            totalReach += insights.reach;
+            totalImpressions += insights.impressions;
+            totalEngagement += insights.postEngagements;
+            accountsWithData++;
+          }
+        }
+      }
+
+      // Calculate engagement rate
+      const engagementRate = totalFollowers > 0
+        ? (totalEngagement / totalFollowers) * 100
+        : 0;
+
+      console.log('[Dashboard] Total stats:', {
+        totalFollowers,
+        totalReach,
+        totalImpressions,
+        totalEngagement,
+        engagementRate
+      });
 
       // Charger les médias
       const mediaService = new MediaService();
       const media = await mediaService.getAllMedia();
       setRecentMedia(media.slice(0, 5));
-      setStats(prev => ({ ...prev, totalMedia: media.length }));
+
+      // Set real statistics
+      setStats({
+        totalEngagement,
+        totalReach,
+        totalFollowers,
+        engagementRate: parseFloat(engagementRate.toFixed(2)),
+        connectedAccounts: accounts.length,
+        totalMedia: media.length,
+      });
 
     } catch (err) {
       console.error('[Dashboard] Error loading data:', err);

@@ -45,21 +45,26 @@ export class FacebookAnalytics {
    */
   async getPageInsights(accessToken: string, pageId?: string): Promise<FacebookPageInsights | null> {
     try {
-      console.log('[FacebookAnalytics] Fetching page insights');
+      console.log('[FacebookAnalytics] Fetching page insights, pageId:', pageId);
 
       // Si pas de pageId fourni, récupérer les pages de l'utilisateur
       let targetPageId = pageId;
       if (!targetPageId) {
-        const pagesResponse = await fetch(
-          `${this.baseUrl}/me/accounts?access_token=${accessToken}`
-        );
+        const pagesUrl = `${this.baseUrl}/me/accounts?access_token=${accessToken}`;
+        console.log('[FacebookAnalytics] Fetching pages list');
+
+        const pagesResponse = await fetch(pagesUrl);
 
         if (pagesResponse.ok) {
           const pagesData = await pagesResponse.json();
+          console.log('[FacebookAnalytics] Pages data:', pagesData);
           if (pagesData.data && pagesData.data.length > 0) {
             targetPageId = pagesData.data[0].id;
             console.log('[FacebookAnalytics] Using first page:', targetPageId);
           }
+        } else {
+          const error = await pagesResponse.json();
+          console.error('[FacebookAnalytics] Error fetching pages:', error);
         }
       }
 
@@ -69,17 +74,20 @@ export class FacebookAnalytics {
       }
 
       // Get page info
-      const pageResponse = await fetch(
-        `${this.baseUrl}/${targetPageId}?fields=id,name,followers_count,fan_count&access_token=${accessToken}`
-      );
+      const pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,followers_count,fan_count&access_token=${accessToken}`;
+      console.log('[FacebookAnalytics] Fetching page info for:', targetPageId);
+
+      const pageResponse = await fetch(pageUrl);
 
       if (!pageResponse.ok) {
         const error = await pageResponse.json();
         console.error('[FacebookAnalytics] Page fetch error:', error);
+        console.error('[FacebookAnalytics] Status:', pageResponse.status, pageResponse.statusText);
         return null;
       }
 
       const pageData = await pageResponse.json();
+      console.log('[FacebookAnalytics] Page data received:', pageData);
 
       // Get page insights
       let insights = {

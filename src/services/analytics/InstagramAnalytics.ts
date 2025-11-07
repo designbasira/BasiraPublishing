@@ -48,17 +48,20 @@ export class InstagramAnalytics {
       console.log('[InstagramAnalytics] Fetching account insights for user:', igUserId);
 
       // Get profile info
-      const profileResponse = await fetch(
-        `${this.baseUrl}/${igUserId}?fields=username,followers_count,follows_count,media_count&access_token=${accessToken}`
-      );
+      const profileUrl = `${this.baseUrl}/${igUserId}?fields=username,followers_count,follows_count,media_count&access_token=${accessToken}`;
+      console.log('[InstagramAnalytics] Fetching profile from:', profileUrl.replace(accessToken, 'TOKEN_HIDDEN'));
+
+      const profileResponse = await fetch(profileUrl);
 
       if (!profileResponse.ok) {
         const error = await profileResponse.json();
         console.error('[InstagramAnalytics] Profile fetch error:', error);
+        console.error('[InstagramAnalytics] Status:', profileResponse.status, profileResponse.statusText);
         return null;
       }
 
       const profileData = await profileResponse.json();
+      console.log('[InstagramAnalytics] Profile data received:', profileData);
 
       // Get insights (requires Instagram Business account)
       let insights: any = {
