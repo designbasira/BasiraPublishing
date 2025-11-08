@@ -50,14 +50,11 @@ export const instagramConfig: OAuthConfig = {
   // Utiliser Facebook Login pour accéder à Instagram Graph API
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
+  // DEVELOPMENT MODE: Use ONLY public_profile
+  // Instagram permissions require App Review and Business Verification
+  // For now, we connect via Facebook to prepare for future Instagram integration
   scopes: [
-    'instagram_basic',
-    'instagram_content_publish',
-    'pages_show_list',
-    'pages_read_engagement',
-    'instagram_manage_comments',
-    'instagram_manage_insights',
-    'public_profile' // Ajout de public_profile qui fonctionne en Development mode
+    'public_profile' // Only permission that works in Development mode
   ],
   responseType: 'code'
 };
@@ -306,7 +303,7 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
     params.append('state', generateRandomState());
   }
 
-  if (platform === 'facebook' || platform === 'whatsapp') {
+  if (platform === 'facebook' || platform === 'instagram' || platform === 'whatsapp') {
     const state = generateRandomState();
     saveOAuthState(platform, state);
     params.append('state', state);
