@@ -22,7 +22,12 @@ const getRedirectUri = (platform: SocialPlatform): string => {
   const isProduction = window.location.hostname.includes('vercel.app') ||
                        window.location.hostname === 'basira-publishing.vercel.app';
   const baseUrl = isProduction ? PRODUCTION_URL : (import.meta.env.VITE_APP_URL || window.location.origin);
-  return `${baseUrl}/auth/callback/${platform}`;
+
+  // Instagram uses Facebook Login, so use facebook callback
+  // This avoids needing to configure a separate redirect URI for Instagram
+  const callbackPlatform = platform === 'instagram' ? 'facebook' : platform;
+
+  return `${baseUrl}/auth/callback/${callbackPlatform}`;
 };
 
 // FORCE PRODUCTION CREDENTIALS - Define before use
