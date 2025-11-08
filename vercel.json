@@ -1,6 +1,6 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "outputDirectory": "build",
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/index.html" },
     { "source": "/data-deletion", "destination": "/index.html" },
