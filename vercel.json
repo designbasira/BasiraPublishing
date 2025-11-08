@@ -1,6 +1,8 @@
 {
+  "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "build",
+  "installCommand": "npm install",
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/index.html" },
     { "source": "/data-deletion", "destination": "/index.html" },
