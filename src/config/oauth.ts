@@ -35,6 +35,10 @@ const getRedirectUri = (platform: SocialPlatform): string => {
 const FACEBOOK_APP_ID = '24854724030832799';
 const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
 
+// TikTok credentials (Sandbox mode)
+const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'sbawqvnuvx6vhtm63v';
+const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'Kz9s2LtusPLTo4pyPPdEfaB1jGANHrJy';
+
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
  * Documentation: https://developers.facebook.com/docs/instagram-api/getting-started
@@ -62,14 +66,20 @@ export const instagramConfig: OAuthConfig = {
 /**
  * Configuration TikTok
  * Documentation: https://developers.tiktok.com/doc/login-kit-web
+ * SANDBOX MODE: Using sandbox credentials for testing
  */
 export const tiktokConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_TIKTOK_CLIENT_KEY || '',
-  clientSecret: import.meta.env.VITE_TIKTOK_CLIENT_SECRET || '',
+  clientId: TIKTOK_CLIENT_KEY,
+  clientSecret: TIKTOK_CLIENT_SECRET,
   redirectUri: getRedirectUri('tiktok'),
   authorizationUrl: 'https://www.tiktok.com/v2/auth/authorize/',
   tokenUrl: 'https://open.tiktokapis.com/v2/oauth/token/',
-  scopes: ['user.info.basic', 'video.upload', 'video.publish'],
+  // Sandbox scopes: user info, video upload and publish
+  scopes: [
+    'user.info.basic',
+    'video.upload',
+    'video.publish'
+  ],
   responseType: 'code'
 };
 
