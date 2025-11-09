@@ -21,6 +21,7 @@ import { KeywordResearchPage } from "./components/KeywordResearchPage";
 import { SettingsPage } from "./components/SettingsPage";
 import { OAuthCallback } from "./components/OAuthCallback";
 import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
+import { TermsOfServicePage } from "./components/TermsOfServicePage";
 import { DataDeletionPage } from "./components/DataDeletionPage";
 
 type Page =
@@ -33,6 +34,7 @@ type Page =
   | "settings"
   | "oauth-callback"
   | "privacy-policy"
+  | "terms-of-service"
   | "data-deletion";
 
 const navItems = [
@@ -80,9 +82,11 @@ export default function App() {
     const urlParams = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
 
-    // Check for public pages (privacy policy, data deletion)
-    if (path.includes('/privacy-policy')) {
+    // Check for public pages (privacy policy, terms of service, data deletion)
+    if (path.includes('/privacy') || path.includes('/privacy-policy')) {
       setCurrentPage("privacy-policy");
+    } else if (path.includes('/terms') || path.includes('/terms-of-service')) {
+      setCurrentPage("terms-of-service");
     } else if (path.includes('/data-deletion')) {
       setCurrentPage("data-deletion");
     } else if (path.includes('/auth/callback') || urlParams.has('code')) {
@@ -117,6 +121,8 @@ export default function App() {
         return <OAuthCallback onComplete={() => setCurrentPage("accounts")} />;
       case "privacy-policy":
         return <PrivacyPolicyPage />;
+      case "terms-of-service":
+        return <TermsOfServicePage />;
       case "data-deletion":
         return <DataDeletionPage />;
       default:
@@ -132,7 +138,7 @@ export default function App() {
   };
 
   // Hide sidebar for OAuth callback page and public pages
-  const showSidebar = !["oauth-callback", "privacy-policy", "data-deletion"].includes(currentPage);
+  const showSidebar = !["oauth-callback", "privacy-policy", "terms-of-service", "data-deletion"].includes(currentPage);
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">

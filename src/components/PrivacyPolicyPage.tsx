@@ -23,10 +23,12 @@ export function PrivacyPolicyPage() {
             <h2 className="text-xl font-semibold text-foreground mb-3">2. Informations Collectées</h2>
             <p className="mb-2">Nous collectons les informations suivantes:</p>
             <ul className="list-disc list-inside space-y-1 ml-4">
-              <li>Informations de profil public (nom, photo de profil)</li>
-              <li>Informations des Pages Facebook que vous gérez</li>
+              <li>Informations de profil public (nom, photo de profil, nom d'utilisateur)</li>
+              <li>Informations des Pages Facebook et comptes Instagram que vous gérez</li>
+              <li>Informations de votre compte TikTok (nom d'utilisateur, avatar, display name)</li>
               <li>Tokens d'accès pour publier du contenu en votre nom</li>
-              <li>Statistiques de publication (likes, commentaires, partages)</li>
+              <li>Contenu vidéo et métadonnées (légendes, paramètres de confidentialité)</li>
+              <li>Statistiques de publication (likes, commentaires, partages, vues)</li>
               <li>Adresse email pour la gestion de votre compte</li>
             </ul>
           </section>
@@ -35,9 +37,11 @@ export function PrivacyPolicyPage() {
             <h2 className="text-xl font-semibold text-foreground mb-3">3. Utilisation des Données</h2>
             <p className="mb-2">Vos données sont utilisées pour:</p>
             <ul className="list-disc list-inside space-y-1 ml-4">
-              <li>Publier du contenu sur vos Pages Facebook connectées</li>
+              <li>Publier du contenu sur vos Pages Facebook, comptes Instagram et TikTok connectés</li>
+              <li>Uploader et publier des vidéos sur TikTok en votre nom</li>
               <li>Afficher les statistiques de vos publications</li>
               <li>Gérer vos comptes de réseaux sociaux connectés</li>
+              <li>Planifier et programmer vos publications</li>
               <li>Améliorer notre service et votre expérience utilisateur</li>
             </ul>
           </section>
@@ -47,7 +51,9 @@ export function PrivacyPolicyPage() {
             <p>
               Nous ne vendons jamais vos données personnelles. Vos informations sont uniquement
               partagées avec les plateformes de réseaux sociaux que vous avez explicitement connectées
-              (Facebook, Instagram, etc.) pour permettre la publication de contenu.
+              (Facebook, Instagram, TikTok, etc.) pour permettre la publication de contenu. Les vidéos
+              uploadées sont temporairement stockées sur nos serveurs sécurisés avant d'être transférées
+              aux plateformes de réseaux sociaux, puis supprimées.
             </p>
           </section>
 
