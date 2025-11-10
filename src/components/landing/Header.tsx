@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Globe, Menu, Moon, Sun, X, Sparkles } from "lucide-react";
+import { Menu, Moon, Sun, X, Sparkles } from "lucide-react";
 import { Button } from "../ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
+import { LanguageSelector } from "../LanguageSelector";
+import { useTranslation } from "react-i18next";
 
 interface HeaderProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
@@ -17,24 +13,12 @@ interface HeaderProps {
 
 export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [language, setLanguage] = useState("FR");
-
-  const languages = [
-    { code: "FR", name: "Français" },
-    { code: "EN", name: "English" },
-    { code: "ES", name: "Español" },
-    { code: "DE", name: "Deutsch" },
-    { code: "IT", name: "Italiano" },
-    { code: "PT", name: "Português" },
-    { code: "AR", name: "العربية" },
-  ];
+  const { t } = useTranslation();
 
   const navLinks = [
-    { label: "Accueil", href: "#home" },
-    { label: "Fonctionnalités", href: "#features" },
-    { label: "Tarifs", href: "#pricing" },
-    { label: "Blog", href: "#blog" },
-    { label: "Contact", href: "#contact" },
+    { label: t("landing.nav.features"), href: "#features" },
+    { label: t("landing.nav.pricing"), href: "#pricing" },
+    { label: t("landing.nav.faq"), href: "#faq" },
   ];
 
   return (
@@ -50,7 +34,7 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_20px_rgba(212,175,55,0.5)]">
               <Sparkles className="h-5 w-5 text-[#0A0A0F]" />
             </div>
-            <span className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent font-bold text-xl">
               BasiraPublishing
             </span>
           </div>
@@ -71,29 +55,7 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-4">
             {/* Language Selector */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="gap-2 border-[#d4af37]/20 hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
-                >
-                  <Globe className="h-4 w-4" />
-                  <span className="text-sm">{language}</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-[#13131A] border-[#d4af37]/20">
-                {languages.map((lang) => (
-                  <DropdownMenuItem
-                    key={lang.code}
-                    onClick={() => setLanguage(lang.code)}
-                    className="text-[#F5F5F7] hover:bg-[#d4af37]/10 hover:text-[#d4af37]"
-                  >
-                    {lang.name}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <LanguageSelector />
 
             {/* Theme Toggle */}
             <Button
@@ -115,13 +77,13 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
               onClick={() => onOpenAuthModal("login")}
               className="border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10"
             >
-              Se connecter
+              {t("landing.nav.login")}
             </Button>
             <Button
               onClick={() => onOpenAuthModal("signup")}
               className="bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] transition-shadow"
             >
-              Commencer gratuitement
+              {t("landing.nav.signup")}
             </Button>
           </div>
 
@@ -162,6 +124,9 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
                 </a>
               ))}
               <div className="pt-3 space-y-2">
+                <div className="pb-2">
+                  <LanguageSelector />
+                </div>
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -170,7 +135,7 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
                   }}
                   className="w-full border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10"
                 >
-                  Se connecter
+                  {t("landing.nav.login")}
                 </Button>
                 <Button
                   onClick={() => {
@@ -179,7 +144,7 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
                   }}
                   className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F]"
                 >
-                  Commencer gratuitement
+                  {t("landing.nav.signup")}
                 </Button>
               </div>
             </div>

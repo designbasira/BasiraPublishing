@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { Button } from "../ui/button";
+import { useTranslation } from "react-i18next";
 
 interface HeroSectionProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
@@ -22,6 +23,8 @@ const socialPlatforms = [
 ];
 
 export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
+  const { t } = useTranslation();
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       {/* Background Effects */}
@@ -61,10 +64,10 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
             >
               <h1 className="mb-6">
                 <span className="block mb-2 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
-                  Publiez sur 12 réseaux sociaux
+                  {t("landing.hero.title_line1")}
                 </span>
                 <span className="block bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
-                  en un seul clic
+                  {t("landing.hero.title_line2")}
                 </span>
               </h1>
             </motion.div>
@@ -75,7 +78,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-8 text-[#F5F5F7]/70 max-w-xl mx-auto lg:mx-0"
             >
-              Gérez tous vos comptes sociaux depuis une seule plateforme. Créez, planifiez et analysez vos publications en toute simplicité.
+              {t("landing.hero.subtitle")}
             </motion.p>
 
             <motion.div
@@ -89,7 +92,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
                 onClick={() => onOpenAuthModal("signup")}
                 className="bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)] transition-shadow"
               >
-                Essai gratuit 14 jours
+                {t("landing.hero.cta_trial")}
               </Button>
               <Button
                 size="lg"
@@ -97,7 +100,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
                 className="gap-2 border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10"
               >
                 <Play className="h-4 w-4" />
-                Voir la démo
+                {t("landing.hero.cta_demo")}
               </Button>
             </motion.div>
 
@@ -107,7 +110,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="mt-6 text-sm text-[#F5F5F7]/50"
             >
-              Sans carte bancaire • Annulation à tout moment
+              {t("landing.hero.no_credit_card")}
             </motion.p>
           </div>
 
@@ -125,7 +128,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>
                 <div className="absolute -bottom-8 whitespace-nowrap text-sm text-[#d4af37]">
-                  1 Publication
+                  {t("landing.hero.one_post")}
                 </div>
               </div>
             </motion.div>
@@ -207,7 +210,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
             >
               <div className="rounded-lg border border-[#d4af37]/20 bg-[#13131A]/80 px-6 py-3 backdrop-blur-sm">
                 <p className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
-                  1 publication = 12 plateformes
+                  {t("landing.hero.platform_tagline")}
                 </p>
               </div>
             </motion.div>

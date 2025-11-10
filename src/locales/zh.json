@@ -1,0 +1,173 @@
+{
+  "landing": {
+    "hero": {
+      "title": "一键发布到12个社交网络",
+      "subtitle": "在TikTok、Instagram、Facebook、LinkedIn、Twitter等平台上管理、安排和发布您的内容。节省时间并扩大影响力。",
+      "cta_trial": "14天免费试用",
+      "cta_demo": "查看演示",
+      "no_credit_card": "无需信用卡"
+    },
+    "features": {
+      "title": "管理社交媒体所需的一切",
+      "multi_platform": {
+        "title": "多平台发布",
+        "description": "同时发布到12个主要社交网络"
+      },
+      "scheduling": {
+        "title": "智能调度",
+        "description": "在最佳时间安排您的帖子以最大化参与度"
+      },
+      "analytics": {
+        "title": "高级分析",
+        "description": "跟踪您的表现并优化您的策略"
+      },
+      "media": {
+        "title": "媒体库",
+        "description": "轻松组织和重复使用您的内容"
+      }
+    },
+    "pricing": {
+      "title": "简单透明的定价",
+      "subtitle": "选择适合您需求的计划",
+      "monthly": "月付",
+      "yearly": "年付",
+      "save": "节省20%",
+      "free": {
+        "name": "免费",
+        "price": "¥0",
+        "period": "/月",
+        "description": "完美的开始",
+        "features": [
+          "3个社交账户",
+          "10个帖子/月",
+          "基本调度",
+          "基本分析"
+        ],
+        "cta": "免费开始"
+      },
+      "pro": {
+        "name": "专业版",
+        "price": "¥199",
+        "period": "/月",
+        "description": "适合专业人士",
+        "features": [
+          "10个社交账户",
+          "无限帖子",
+          "高级调度",
+          "详细分析",
+          "优先支持",
+          "10GB媒体库"
+        ],
+        "cta": "免费试用14天",
+        "popular": "最受欢迎"
+      },
+      "enterprise": {
+        "name": "企业版",
+        "price": "¥699",
+        "period": "/月",
+        "description": "适合大型团队",
+        "features": [
+          "无限账户",
+          "无限帖子",
+          "AI内容建议",
+          "自定义分析",
+          "24/7专属支持",
+          "无限媒体库",
+          "API访问",
+          "团队培训"
+        ],
+        "cta": "联系我们"
+      }
+    },
+    "testimonials": {
+      "title": "客户评价",
+      "items": [
+        {
+          "name": "李明",
+          "role": "社区经理",
+          "company": "TechStart",
+          "text": "BasiraPublishing彻底改变了我管理社交媒体的方式。我每周节省10小时！"
+        },
+        {
+          "name": "王芳",
+          "role": "企业家",
+          "company": "王氏咨询",
+          "text": "智能调度和详细分析帮助我将参与度提高了300%。"
+        },
+        {
+          "name": "张伟",
+          "role": "营销总监",
+          "company": "BeautyBrand",
+          "text": "任何营销团队必不可少的工具。投资回报率令人印象深刻！"
+        }
+      ]
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "question": "支持哪些社交网络？",
+          "answer": "我们支持TikTok、Instagram、Facebook、LinkedIn、Twitter、Pinterest、YouTube、Snapchat、Reddit、Tumblr、Medium和WhatsApp Business。"
+        },
+        {
+          "question": "我可以随时取消订阅吗？",
+          "answer": "是的，您可以随时取消订阅。没有任何承诺。"
+        },
+        {
+          "question": "试用期如何运作？",
+          "answer": "您将获得14天的免费试用，可访问所有专业版功能。无需信用卡。"
+        },
+        {
+          "question": "我的数据安全吗？",
+          "answer": "绝对安全。我们使用银行级加密，绝不存储您的密码。您的数据托管在欧洲（符合GDPR）。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "准备好转变您的社交媒体影响力了吗？",
+      "subtitle": "加入超过10,000名使用BasiraPublishing的专业人士",
+      "button": "免费开始"
+    },
+    "footer": {
+      "tagline": "管理社交媒体的一体化平台",
+      "product": "产品",
+      "features": "功能",
+      "pricing_link": "定价",
+      "changelog": "更新日志",
+      "company": "公司",
+      "about": "关于",
+      "blog": "博客",
+      "careers": "招聘",
+      "support": "支持",
+      "help": "帮助中心",
+      "contact": "联系",
+      "status": "状态",
+      "legal": "法律",
+      "privacy": "隐私",
+      "terms": "条款",
+      "security": "安全",
+      "copyright": "© 2024 BasiraPublishing. 保留所有权利。"
+    },
+    "nav": {
+      "features": "功能",
+      "pricing": "定价",
+      "faq": "常见问题",
+      "login": "登录",
+      "signup": "注册"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "仪表板",
+      "create": "创建",
+      "media": "媒体",
+      "accounts": "账户",
+      "analytics": "分析",
+      "keywords": "关键词",
+      "settings": "设置"
+    },
+    "welcome": "欢迎",
+    "new_post": "新帖子",
+    "loading": "加载中..."
+  }
+}

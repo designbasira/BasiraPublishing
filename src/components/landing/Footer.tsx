@@ -6,6 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
+import { useTranslation } from "react-i18next";
 
 interface FooterProps {
   theme: "light" | "dark";
@@ -13,31 +14,13 @@ interface FooterProps {
 }
 
 export function Footer({ theme, onToggleTheme }: FooterProps) {
+  const { t, i18n } = useTranslation();
+
   const footerLinks = {
-    product: [
-      { label: "Fonctionnalités", href: "#features" },
-      { label: "Tarifs", href: "#pricing" },
-      { label: "Roadmap", href: "#roadmap" },
-      { label: "Changelog", href: "#changelog" },
-    ],
-    resources: [
-      { label: "Blog", href: "#blog" },
-      { label: "Documentation", href: "#docs" },
-      { label: "Guides", href: "#guides" },
-      { label: "API", href: "#api" },
-    ],
-    company: [
-      { label: "À propos", href: "#about" },
-      { label: "Carrières", href: "#careers" },
-      { label: "Presse", href: "#press" },
-      { label: "Partenaires", href: "#partners" },
-    ],
-    legal: [
-      { label: "Confidentialité", href: "#privacy" },
-      { label: "CGU", href: "#terms" },
-      { label: "Cookies", href: "#cookies" },
-      { label: "Suppression de données", href: "#data-deletion" },
-    ],
+    product: t("landing.footer.product_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
+    resources: t("landing.footer.resources_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
+    company: t("landing.footer.company_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
+    legal: t("landing.footer.legal_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
   };
 
   const socialLinks = [
@@ -49,13 +32,13 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
   ];
 
   const languages = [
-    { code: "FR", name: "Français" },
-    { code: "EN", name: "English" },
-    { code: "ES", name: "Español" },
-    { code: "DE", name: "Deutsch" },
-    { code: "IT", name: "Italiano" },
-    { code: "PT", name: "Português" },
-    { code: "AR", name: "العربية" },
+    { code: "fr", name: "Français" },
+    { code: "en", name: "English" },
+    { code: "es", name: "Español" },
+    { code: "de", name: "Deutsch" },
+    { code: "it", name: "Italiano" },
+    { code: "pt", name: "Português" },
+    { code: "ar", name: "العربية" },
   ];
 
   return (
@@ -74,7 +57,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
               </span>
             </div>
             <p className="text-sm text-[#F5F5F7]/70 mb-6">
-              La plateforme tout-en-un pour gérer vos réseaux sociaux
+              {t("landing.footer.tagline")}
             </p>
             {/* Social Links */}
             <div className="flex gap-3">
@@ -98,7 +81,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Product */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">Produit</h4>
+            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.product")}</h4>
             <ul className="space-y-3">
               {footerLinks.product.map((link, index) => (
                 <li key={index}>
@@ -115,7 +98,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Resources */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">Ressources</h4>
+            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.resources")}</h4>
             <ul className="space-y-3">
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
@@ -132,7 +115,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Company */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">Entreprise</h4>
+            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.company")}</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
@@ -149,7 +132,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Legal */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">Légal</h4>
+            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.legal")}</h4>
             <ul className="space-y-3">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
@@ -168,7 +151,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
         {/* Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-[#d4af37]/10">
           <p className="text-sm text-[#F5F5F7]/50">
-            © 2025 BasiraPublishing. Tous droits réservés.
+            {t("landing.footer.copyright")}
           </p>
 
           <div className="flex items-center gap-4">
@@ -181,14 +164,15 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
                   className="gap-2 border-[#d4af37]/20 hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
                 >
                   <Globe className="h-4 w-4" />
-                  <span className="text-sm">FR</span>
+                  <span className="text-sm">{i18n.language.toUpperCase()}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-[#13131A] border-[#d4af37]/20">
                 {languages.map((lang) => (
                   <DropdownMenuItem
                     key={lang.code}
-                    className="text-[#F5F5F7] hover:bg-[#d4af37]/10 hover:text-[#d4af37]"
+                    onClick={() => i18n.changeLanguage(lang.code)}
+                    className="text-[#F5F5F7] hover:bg-[#d4af37]/10 hover:text-[#d4af37] cursor-pointer"
                   >
                     {lang.name}
                   </DropdownMenuItem>

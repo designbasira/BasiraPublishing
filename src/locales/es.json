@@ -1,0 +1,173 @@
+{
+  "landing": {
+    "hero": {
+      "title": "Publica en 12 redes sociales con un solo clic",
+      "subtitle": "Gestiona, programa y publica tu contenido en TikTok, Instagram, Facebook, LinkedIn, Twitter y más. Ahorra tiempo y aumenta tu alcance.",
+      "cta_trial": "Prueba gratuita de 14 días",
+      "cta_demo": "Ver demo",
+      "no_credit_card": "No se requiere tarjeta de crédito"
+    },
+    "features": {
+      "title": "Todo lo que necesitas para gestionar tus redes sociales",
+      "multi_platform": {
+        "title": "Publicación multiplataforma",
+        "description": "Publica simultáneamente en 12 redes sociales principales"
+      },
+      "scheduling": {
+        "title": "Programación inteligente",
+        "description": "Programa tus publicaciones en los mejores momentos para maximizar el engagement"
+      },
+      "analytics": {
+        "title": "Análisis avanzados",
+        "description": "Rastrea tu rendimiento y optimiza tu estrategia"
+      },
+      "media": {
+        "title": "Biblioteca multimedia",
+        "description": "Organiza y reutiliza tu contenido fácilmente"
+      }
+    },
+    "pricing": {
+      "title": "Precios simples y transparentes",
+      "subtitle": "Elige el plan que se adapte a tus necesidades",
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "save": "Ahorra 20%",
+      "free": {
+        "name": "Gratis",
+        "price": "0€",
+        "period": "/mes",
+        "description": "Perfecto para empezar",
+        "features": [
+          "3 cuentas sociales",
+          "10 publicaciones/mes",
+          "Programación básica",
+          "Análisis básico"
+        ],
+        "cta": "Comenzar gratis"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "29€",
+        "period": "/mes",
+        "description": "Para profesionales",
+        "features": [
+          "10 cuentas sociales",
+          "Publicaciones ilimitadas",
+          "Programación avanzada",
+          "Análisis detallados",
+          "Soporte prioritario",
+          "Biblioteca multimedia 10GB"
+        ],
+        "cta": "Probar 14 días gratis",
+        "popular": "Más popular"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "99€",
+        "period": "/mes",
+        "description": "Para grandes equipos",
+        "features": [
+          "Cuentas ilimitadas",
+          "Publicaciones ilimitadas",
+          "Sugerencias de contenido IA",
+          "Análisis personalizados",
+          "Soporte dedicado 24/7",
+          "Biblioteca multimedia ilimitada",
+          "Acceso API",
+          "Capacitación de equipo"
+        ],
+        "cta": "Contáctanos"
+      }
+    },
+    "testimonials": {
+      "title": "Lo que dicen nuestros clientes",
+      "items": [
+        {
+          "name": "María García",
+          "role": "Community Manager",
+          "company": "TechStart",
+          "text": "BasiraPublishing ha revolucionado mi forma de gestionar las redes sociales. ¡Ahorro 10 horas a la semana!"
+        },
+        {
+          "name": "Carlos Rodríguez",
+          "role": "Emprendedor",
+          "company": "Rodríguez Consultoría",
+          "text": "La programación inteligente y los análisis detallados me han permitido aumentar mi engagement en un 300%."
+        },
+        {
+          "name": "Laura Fernández",
+          "role": "Directora de Marketing",
+          "company": "BeautyBrand",
+          "text": "¡Una herramienta indispensable para cualquier equipo de marketing. El ROI es impresionante!"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "question": "¿Qué redes sociales son compatibles?",
+          "answer": "Soportamos TikTok, Instagram, Facebook, LinkedIn, Twitter, Pinterest, YouTube, Snapchat, Reddit, Tumblr, Medium y WhatsApp Business."
+        },
+        {
+          "question": "¿Puedo cancelar mi suscripción en cualquier momento?",
+          "answer": "Sí, puedes cancelar tu suscripción en cualquier momento. No hay compromiso."
+        },
+        {
+          "question": "¿Cómo funciona el período de prueba?",
+          "answer": "Obtienes 14 días de prueba gratuita con acceso a todas las funciones Pro. No se requiere tarjeta de crédito."
+        },
+        {
+          "question": "¿Mis datos están seguros?",
+          "answer": "Absolutamente. Usamos encriptación de nivel bancario y nunca almacenamos tus contraseñas. Tus datos están alojados en Europa (cumple con RGPD)."
+        }
+      ]
+    },
+    "cta": {
+      "title": "¿Listo para transformar tu presencia en redes sociales?",
+      "subtitle": "Únete a más de 10,000 profesionales que usan BasiraPublishing",
+      "button": "Comenzar gratis"
+    },
+    "footer": {
+      "tagline": "La plataforma todo-en-uno para gestionar tus redes sociales",
+      "product": "Producto",
+      "features": "Características",
+      "pricing_link": "Precios",
+      "changelog": "Novedades",
+      "company": "Empresa",
+      "about": "Acerca de",
+      "blog": "Blog",
+      "careers": "Carreras",
+      "support": "Soporte",
+      "help": "Centro de ayuda",
+      "contact": "Contacto",
+      "status": "Estado",
+      "legal": "Legal",
+      "privacy": "Privacidad",
+      "terms": "Términos",
+      "security": "Seguridad",
+      "copyright": "© 2024 BasiraPublishing. Todos los derechos reservados."
+    },
+    "nav": {
+      "features": "Características",
+      "pricing": "Precios",
+      "faq": "FAQ",
+      "login": "Iniciar sesión",
+      "signup": "Registrarse"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "create": "Crear",
+      "media": "Medios",
+      "accounts": "Cuentas",
+      "analytics": "Análisis",
+      "keywords": "Palabras clave",
+      "settings": "Configuración"
+    },
+    "welcome": "Bienvenido",
+    "new_post": "Nueva publicación",
+    "loading": "Cargando..."
+  }
+}

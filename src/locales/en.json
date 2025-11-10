@@ -1,0 +1,254 @@
+{
+  "landing": {
+    "hero": {
+      "title_line1": "Publish to 12 social networks",
+      "title_line2": "in one click",
+      "subtitle": "Manage all your social accounts from a single platform. Create, schedule and analyze your posts with ease.",
+      "cta_trial": "14-day free trial",
+      "cta_demo": "See demo",
+      "no_credit_card": "No credit card • Cancel anytime",
+      "one_post": "1 Post",
+      "platform_tagline": "1 post = 12 platforms"
+    },
+    "features": {
+      "section_title": "Everything you need to dominate social media",
+      "section_subtitle": "A complete platform to manage, publish and analyze your content across all your social networks",
+      "multi_platform": {
+        "title": "Publish everywhere in one click",
+        "description": "Create your content once and publish it simultaneously on Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn and 7 other platforms.",
+        "stat": "12 connected platforms"
+      },
+      "projects": {
+        "title": "Organize by projects",
+        "description": "Create themed projects (e.g. Perfumes, Sports, Fashion) and link your social accounts. Publish only to the networks of the selected project.",
+        "stat": "Unlimited projects"
+      },
+      "media": {
+        "title": "Manage all your media",
+        "description": "Upload, organize and reuse your images and videos. Automatic optimization for each platform.",
+        "stat": "Unlimited storage"
+      },
+      "analytics": {
+        "title": "Track your performance",
+        "description": "Real-time KPIs: engagement, reach, impressions, followers. Detailed charts by platform and project.",
+        "stat": "Advanced analytics"
+      },
+      "keywords": {
+        "title": "Find the right keywords",
+        "description": "Analyze trends and optimize your posts to maximize visibility.",
+        "stat": "Complete database"
+      },
+      "scheduling": {
+        "title": "Plan ahead",
+        "description": "Schedule your posts for the best time. Complete automation.",
+        "stat": "Smart calendar"
+      }
+    },
+    "pricing": {
+      "section_title": "Choose the plan that suits you",
+      "section_subtitle": "No credit card required • Cancel anytime",
+      "free": {
+        "name": "Free",
+        "price": "$0",
+        "period": "/month",
+        "description": "Perfect to get started",
+        "features": [
+          "1 project",
+          "3 social accounts",
+          "10 posts/month",
+          "Basic analytics"
+        ],
+        "cta": "Start for free"
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "$49",
+        "period": "/month",
+        "description": "Most popular",
+        "badge": "Most popular",
+        "features": [
+          "Unlimited projects",
+          "Unlimited social accounts",
+          "Unlimited posts",
+          "Advanced analytics",
+          "Post scheduling",
+          "Keyword research",
+          "Priority support",
+          "API access"
+        ],
+        "cta": "Try Premium",
+        "stat": "Save 20h/month"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "period": "",
+        "description": "For large teams",
+        "features": [
+          "Everything in Premium",
+          "Team management",
+          "White-label",
+          "Dedicated support",
+          "Custom integrations",
+          "Custom training"
+        ],
+        "cta": "Contact us"
+      },
+      "benefits_title": "Why choose BasiraPublishing Premium?",
+      "benefits": [
+        {
+          "title": "Save 20 hours per month",
+          "description": "Automate your posts and focus on creating"
+        },
+        {
+          "title": "Multiply your audience by 12",
+          "description": "Reach 12 platforms simultaneously with a single post"
+        },
+        {
+          "title": "Perfect organization",
+          "description": "Manage multiple projects without confusion with our project system"
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "What our customers say",
+      "items": [
+        {
+          "name": "Marie Dubois",
+          "role": "Community Manager",
+          "company": "TechStart",
+          "text": "BasiraPublishing has revolutionized the way I manage social media. I save 10 hours a week!"
+        },
+        {
+          "name": "Thomas Martin",
+          "role": "Entrepreneur",
+          "company": "Martin Conseil",
+          "text": "Smart scheduling and detailed analytics helped me increase engagement by 300%."
+        },
+        {
+          "name": "Sophie Laurent",
+          "role": "Marketing Director",
+          "company": "BeautyBrand",
+          "text": "An essential tool for any marketing team. The ROI is impressive!"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "Everything you need to know about BasiraPublishing",
+      "items": [
+        {
+          "question": "How does the 14-day free trial work?",
+          "answer": "You can try BasiraPublishing Premium for free for 14 days without providing a credit card. You'll have access to all Premium features without any limitations. At the end of the trial period, you can choose to continue with a paid subscription or return to the free plan."
+        },
+        {
+          "question": "Which social networks can I publish to?",
+          "answer": "BasiraPublishing allows you to publish to 12 different platforms: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, and Telegram. We regularly add new platforms."
+        },
+        {
+          "question": "How do themed projects work?",
+          "answer": "Projects allow you to organize your social accounts by theme. For example, you can create a 'Perfumes' project with your Instagram, TikTok, and YouTube accounts dedicated to perfumes, and a 'Sports' project with other accounts. When publishing, you choose the project and the content is published only to the associated accounts."
+        },
+        {
+          "question": "Can I cancel my subscription at any time?",
+          "answer": "Yes, absolutely. You can cancel your subscription at any time from your account settings. There is no commitment and no cancellation fees. Your access to Premium features will remain active until the end of the already paid period."
+        },
+        {
+          "question": "Are analytics real-time?",
+          "answer": "Yes, our analytics are updated in real-time for most metrics. You can track engagement, reach, impressions, and follower count live. Some platforms may have a slight synchronization delay depending on their APIs."
+        },
+        {
+          "question": "How many social accounts can I connect?",
+          "answer": "With the Free plan, you can connect up to 3 social accounts. The Premium plan allows you to connect an unlimited number of accounts across all supported platforms. You can have multiple accounts per platform."
+        },
+        {
+          "question": "Is my data secure?",
+          "answer": "Absolutely. We use bank-level encryption to protect your data. Your social media login credentials are stored securely and we never share your information with third parties. We are GDPR compliant."
+        },
+        {
+          "question": "Can I schedule posts in advance?",
+          "answer": "Yes, post scheduling is included in the Premium plan. You can schedule your posts for any future date and time. Our system will automatically publish your content at the chosen time across all selected platforms."
+        }
+      ],
+      "contact_prefix": "Have more questions?",
+      "contact_link": "Contact us"
+    },
+    "cta": {
+      "title": "Ready to revolutionize your social presence?",
+      "subtitle": "Join thousands of creators and businesses who trust BasiraPublishing",
+      "button": "Start now",
+      "features": [
+        "14-day free trial",
+        "No credit card",
+        "Cancel anytime"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "Active users"
+        },
+        {
+          "value": "500K+",
+          "label": "Posts created"
+        },
+        {
+          "value": "12",
+          "label": "Platforms"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "The all-in-one platform to manage your social media",
+      "product": "Product",
+      "product_links": [
+        { "label": "Features", "href": "#features" },
+        { "label": "Pricing", "href": "#pricing" },
+        { "label": "Roadmap", "href": "#roadmap" },
+        { "label": "Changelog", "href": "#changelog" }
+      ],
+      "resources": "Resources",
+      "resources_links": [
+        { "label": "Blog", "href": "#blog" },
+        { "label": "Documentation", "href": "#docs" },
+        { "label": "Guides", "href": "#guides" },
+        { "label": "API", "href": "#api" }
+      ],
+      "company": "Company",
+      "company_links": [
+        { "label": "About", "href": "#about" },
+        { "label": "Careers", "href": "#careers" },
+        { "label": "Press", "href": "#press" },
+        { "label": "Partners", "href": "#partners" }
+      ],
+      "legal": "Legal",
+      "legal_links": [
+        { "label": "Privacy", "href": "#privacy" },
+        { "label": "Terms", "href": "#terms" },
+        { "label": "Cookies", "href": "#cookies" },
+        { "label": "Data deletion", "href": "#data-deletion" }
+      ],
+      "copyright": "© 2025 BasiraPublishing. All rights reserved."
+    },
+    "nav": {
+      "features": "Features",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "login": "Login",
+      "signup": "Sign up"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "create": "Create",
+      "media": "Media",
+      "accounts": "Accounts",
+      "analytics": "Analytics",
+      "keywords": "Keywords",
+      "settings": "Settings"
+    },
+    "welcome": "Welcome",
+    "new_post": "New Post",
+    "loading": "Loading..."
+  }
+}

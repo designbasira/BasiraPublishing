@@ -1,37 +1,17 @@
 import { motion } from "motion/react";
 import { Quote, Star } from "lucide-react";
-
-const testimonials = [
-  {
-    name: "Marie Dupont",
-    role: "Directrice Marketing",
-    company: "Parfums Élégance",
-    image: "MD",
-    testimonial:
-      "BasiraPublishing a transformé notre façon de gérer les réseaux sociaux. Nous économisons 15 heures par semaine et notre engagement a augmenté de 45% !",
-    rating: 5,
-  },
-  {
-    name: "Thomas Martin",
-    role: "Content Creator",
-    company: "Fitness Pro",
-    image: "TM",
-    testimonial:
-      "L'organisation par projets est géniale. Je gère mes différentes marques facilement et je publie sur tous mes comptes en quelques clics. Un vrai gain de temps !",
-    rating: 5,
-  },
-  {
-    name: "Sophie Laurent",
-    role: "CEO",
-    company: "Mode & Style",
-    image: "SL",
-    testimonial:
-      "Les analytics sont incroyables. Je peux enfin voir quelles publications fonctionnent le mieux sur chaque plateforme et ajuster ma stratégie en conséquence.",
-    rating: 5,
-  },
-];
+import { useTranslation } from "react-i18next";
 
 export function TestimonialsSection() {
+  const { t } = useTranslation();
+
+  const testimonials = t("landing.testimonials.items", { returnObjects: true }) as Array<{
+    name: string;
+    role: string;
+    company: string;
+    text: string;
+  }>;
+
   return (
     <section className="relative py-24 overflow-hidden">
       {/* Background */}
@@ -59,10 +39,10 @@ export function TestimonialsSection() {
           className="text-center mb-16"
         >
           <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
-            Ils nous font confiance
+            {t("landing.testimonials.title")}
           </h2>
           <p className="text-[#F5F5F7]/70">
-            Découvrez ce que nos clients disent de BasiraPublishing
+            {t("landing.testimonials.subtitle", { defaultValue: "Découvrez ce que nos clients disent de BasiraPublishing" })}
           </p>
         </motion.div>
 
@@ -86,7 +66,7 @@ export function TestimonialsSection() {
 
                 {/* Rating */}
                 <div className="mb-4 flex gap-1">
-                  {[...Array(testimonial.rating)].map((_, i) => (
+                  {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
                       className="h-4 w-4 text-[#d4af37]"
@@ -97,14 +77,14 @@ export function TestimonialsSection() {
 
                 {/* Testimonial */}
                 <p className="mb-6 text-sm text-[#F5F5F7]/70 leading-relaxed">
-                  "{testimonial.testimonial}"
+                  "{testimonial.text}"
                 </p>
 
                 {/* Author */}
                 <div className="flex items-center gap-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_20px_rgba(212,175,55,0.3)]">
                     <span className="text-sm text-[#0A0A0F]">
-                      {testimonial.image}
+                      {testimonial.name.split(' ').map(n => n[0]).join('')}
                     </span>
                   </div>
                   <div>

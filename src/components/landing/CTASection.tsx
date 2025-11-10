@@ -1,12 +1,15 @@
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { Button } from "../ui/button";
+import { useTranslation } from "react-i18next";
 
 interface CTASectionProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
 }
 
 export function CTASection({ onOpenAuthModal }: CTASectionProps) {
+  const { t } = useTranslation();
+
   return (
     <section className="relative py-24 overflow-hidden">
       {/* Background Effects */}
@@ -52,7 +55,7 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             transition={{ delay: 0.2 }}
             className="mb-6 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent"
           >
-            Prêt à révolutionner votre présence sociale ?
+            {t("landing.cta.title")}
           </motion.h2>
 
           {/* Subtitle */}
@@ -63,7 +66,7 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             transition={{ delay: 0.3 }}
             className="mb-8 text-lg text-[#F5F5F7]/70"
           >
-            Rejoignez des milliers de créateurs et entreprises qui font confiance à BasiraPublishing
+            {t("landing.cta.subtitle")}
           </motion.p>
 
           {/* CTA Button */}
@@ -79,7 +82,7 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
               onClick={() => onOpenAuthModal("signup")}
               className="bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_60px_rgba(212,175,55,0.8)] transition-shadow px-12"
             >
-              Commencer maintenant
+              {t("landing.cta.button")}
             </Button>
           </motion.div>
 
@@ -91,18 +94,12 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             transition={{ delay: 0.5 }}
             className="flex flex-wrap items-center justify-center gap-4 text-sm text-[#F5F5F7]/50"
           >
-            <div className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
-              <span>Essai gratuit 14 jours</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
-              <span>Sans carte bancaire</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
-              <span>Annulation à tout moment</span>
-            </div>
+            {(t("landing.cta.features", { returnObjects: true }) as string[]).map((feature, index) => (
+              <div key={index} className="flex items-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
+                <span>{feature}</span>
+              </div>
+            ))}
           </motion.div>
 
           {/* Stats */}
@@ -113,11 +110,10 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             transition={{ delay: 0.6 }}
             className="mt-12 grid grid-cols-3 gap-8 pt-8 border-t border-[#d4af37]/20"
           >
-            {[
-              { value: "10K+", label: "Utilisateurs actifs" },
-              { value: "500K+", label: "Publications créées" },
-              { value: "12", label: "Plateformes" },
-            ].map((stat, index) => (
+            {(t("landing.cta.stats", { returnObjects: true }) as Array<{
+              value: string;
+              label: string;
+            }>).map((stat, index) => (
               <div key={index}>
                 <p className="mb-1 bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
                   {stat.value}
