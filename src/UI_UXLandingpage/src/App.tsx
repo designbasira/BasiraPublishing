@@ -12,17 +12,14 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { DashboardPage } from "./DashboardPage";
-import { CreatePostPage } from "./CreatePostPage";
-import { MediaLibraryPage } from "./MediaLibraryPage";
-import { ConnectedAccountsPage } from "./ConnectedAccountsPage";
-import { AnalyticsPage } from "./AnalyticsPage";
-import { KeywordResearchPage } from "./KeywordResearchPage";
-import { SettingsPage } from "./SettingsPage";
-import { OAuthCallback } from "./OAuthCallback";
-import { PrivacyPolicyPage } from "./PrivacyPolicyPage";
-import { TermsOfServicePage } from "./TermsOfServicePage";
-import { DataDeletionPage } from "./DataDeletionPage";
+import { DashboardPage } from "./components/DashboardPage";
+import { CreatePostPage } from "./components/CreatePostPage";
+import { MediaLibraryPage } from "./components/MediaLibraryPage";
+import { ConnectedAccountsPage } from "./components/ConnectedAccountsPage";
+import { AnalyticsPage } from "./components/AnalyticsPage";
+import { KeywordResearchPage } from "./components/KeywordResearchPage";
+import { SettingsPage } from "./components/SettingsPage";
+import { LandingPage } from "./pages/LandingPage";
 
 type Page =
   | "dashboard"
@@ -31,11 +28,9 @@ type Page =
   | "accounts"
   | "analytics"
   | "keywords"
-  | "settings"
-  | "oauth-callback"
-  | "privacy-policy"
-  | "terms-of-service"
-  | "data-deletion";
+  | "settings";
+
+type View = "landing" | "app";
 
 const navItems = [
   {
@@ -60,6 +55,7 @@ const navItems = [
 ];
 
 export default function App() {
+  const [view, setView] = useState<View>("landing");
   const [currentPage, setCurrentPage] =
     useState<Page>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -71,36 +67,18 @@ export default function App() {
       setIsMobile(mobile);
       setSidebarOpen(!mobile);
     };
-
+    
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Check if we're on OAuth callback route or public pages
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const path = window.location.pathname;
+  // If on landing page, render it
+  if (view === "landing") {
+    return <LandingPage onEnterApp={() => setView("app")} />;
+  }
 
-    // Check for public pages (privacy policy, terms of service, data deletion)
-    if (path.includes('/privacy') || path.includes('/privacy-policy')) {
-      setCurrentPage("privacy-policy");
-    } else if (path.includes('/terms') || path.includes('/terms-of-service')) {
-      setCurrentPage("terms-of-service");
-    } else if (path.includes('/data-deletion')) {
-      setCurrentPage("data-deletion");
-    } else if (path.includes('/auth/callback') || urlParams.has('code')) {
-      // Check if URL contains OAuth callback parameters or path
-      setCurrentPage("oauth-callback");
-    }
-
-    // Support for page query parameter
-    const page = urlParams.get('page');
-    if (page && page !== 'oauth-callback') {
-      setCurrentPage(page as Page);
-    }
-  }, []);
-
+  // Otherwise render the app
   const renderPage = () => {
     switch (currentPage) {
       case "dashboard":
@@ -117,14 +95,6 @@ export default function App() {
         return <KeywordResearchPage />;
       case "settings":
         return <SettingsPage />;
-      case "oauth-callback":
-        return <OAuthCallback onComplete={() => setCurrentPage("accounts")} />;
-      case "privacy-policy":
-        return <PrivacyPolicyPage />;
-      case "terms-of-service":
-        return <TermsOfServicePage />;
-      case "data-deletion":
-        return <DataDeletionPage />;
       default:
         return <DashboardPage />;
     }
@@ -137,30 +107,24 @@ export default function App() {
     }
   };
 
-  // Hide sidebar for OAuth callback page and public pages
-  const showSidebar = !["oauth-callback", "privacy-policy", "terms-of-service", "data-deletion"].includes(currentPage);
-
   return (
     <div className="flex h-screen bg-background overflow-hidden">
       {/* Mobile Backdrop */}
-      {showSidebar && (
-        <AnimatePresence>
-          {isMobile && sidebarOpen && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
-            />
-          )}
-        </AnimatePresence>
-      )}
+      <AnimatePresence>
+        {isMobile && sidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSidebarOpen(false)}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Sidebar */}
-      {showSidebar && (
-        <AnimatePresence mode="wait">
-          {sidebarOpen && (
+      <AnimatePresence mode="wait">
+        {sidebarOpen && (
           <motion.aside
             initial={{ x: -280 }}
             animate={{ x: 0 }}
@@ -178,7 +142,7 @@ export default function App() {
                 </div>
                 <div>
                   <h2 className="text-gold-gradient">
-                    BasiraPublishing
+                    SocialSync
                   </h2>
                   <p className="text-xs text-muted-foreground">
                     Pro Edition
@@ -224,17 +188,21 @@ export default function App() {
                   </p>
                 </div>
               </div>
+              <button
+                onClick={() => setView("landing")}
+                className="mt-2 w-full px-3 py-2 text-sm text-muted-foreground hover:text-gold hover:bg-secondary rounded-lg transition-colors"
+              >
+                Retour à l'accueil
+              </button>
             </div>
           </motion.aside>
-          )}
-        </AnimatePresence>
-      )}
+        )}
+      </AnimatePresence>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Bar */}
-        {showSidebar && (
-          <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
+        <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-2 hover:bg-secondary rounded-lg transition-colors"
@@ -260,8 +228,7 @@ export default function App() {
               <span className="hidden sm:inline">Nouvelle Publication</span>
             </motion.button>
           </div>
-          </header>
-        )}
+        </header>
 
         {/* Page Content */}
         <main className="flex-1 overflow-y-auto">

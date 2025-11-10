@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, Mail, Lock, User, Eye, EyeOff, Loader2 } from "lucide-react";
+import { X, Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Checkbox } from "../ui/checkbox";
-import { supabase } from "../../lib/supabase";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -16,8 +15,6 @@ interface AuthModalProps {
 
 export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: AuthModalProps) {
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -26,73 +23,22 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
     acceptTerms: false,
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
-    setLoading(true);
-
-    try {
-      if (mode === "signup") {
-        // Sign up
-        const { data, error } = await supabase.auth.signUp({
-          email: formData.email,
-          password: formData.password,
-          options: {
-            data: {
-              first_name: formData.firstName,
-              last_name: formData.lastName,
-            },
-          },
-        });
-
-        if (error) throw error;
-
-        if (data?.user) {
-          alert("Compte créé avec succès ! Vérifiez votre email pour confirmer votre compte.");
-          if (onSuccess) {
-            onSuccess();
-          }
-        }
-      } else {
-        // Sign in
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: formData.email,
-          password: formData.password,
-        });
-
-        if (error) throw error;
-
-        if (data?.user) {
-          if (onSuccess) {
-            onSuccess();
-          }
-        }
-      }
-    } catch (err: any) {
-      console.error("Auth error:", err);
-      setError(err.message || "Une erreur est survenue");
-    } finally {
-      setLoading(false);
+    // Handle authentication logic here
+    console.log("Form submitted:", formData);
+    // Simulate successful authentication
+    if (onSuccess) {
+      onSuccess();
     }
   };
 
-  const handleGoogleSignIn = async () => {
-    setError(null);
-    setLoading(true);
-
-    try {
-      const { data, error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + "/dashboard",
-        },
-      });
-
-      if (error) throw error;
-    } catch (err: any) {
-      console.error("Google sign-in error:", err);
-      setError(err.message || "Erreur lors de la connexion avec Google");
-      setLoading(false);
+  const handleGoogleSignIn = () => {
+    // Handle Google sign-in logic here
+    console.log("Google sign-in");
+    // Simulate successful authentication
+    if (onSuccess) {
+      onSuccess();
     }
   };
 
@@ -137,19 +83,11 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 </p>
               </div>
 
-              {/* Error Message */}
-              {error && (
-                <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
-                  {error}
-                </div>
-              )}
-
               {/* Google Sign-In */}
               <Button
                 onClick={handleGoogleSignIn}
-                disabled={loading}
                 variant="outline"
-                className="w-full mb-6 border-[#d4af37]/20 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50"
+                className="w-full mb-6 border-[#d4af37]/20 bg-white text-gray-900 hover:bg-gray-50"
               >
                 <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
                   <path
@@ -295,17 +233,9 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
                 <Button
                   type="submit"
-                  disabled={loading || (mode === "signup" && !formData.acceptTerms)}
-                  className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)]"
                 >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      {mode === "login" ? "Connexion..." : "Création..."}
-                    </>
-                  ) : (
-                    mode === "login" ? "Se connecter" : "Créer mon compte"
-                  )}
+                  {mode === "login" ? "Se connecter" : "Créer mon compte"}
                 </Button>
               </form>
 

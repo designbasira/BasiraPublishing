@@ -1,284 +1,18 @@
-import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Input } from "./ui/input";
-import { Instagram, Youtube, X, MessageCircle, Send, CheckCircle2, XCircle as XCircleIcon, RefreshCw, Plus, Facebook, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
-import { supabase } from "../lib/supabase";
-import { oauthManager } from "../services/oauth/OAuthManager";
-import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
-import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
-import { ProjectManager } from "./ProjectManager";
+import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
 
-interface SocialAccount {
-  id: number;
-  platform: string;
-  username: string;
-  icon: any;
-  connected: boolean;
-  followers: string;
-  color: string;
-  dbId?: string;
-  postsCount?: number;
-  lastSync?: string;
-}
-
-// Couleur gold uniforme pour tous les logos
-const GOLD_COLOR = "#D4AF37";
-
-const socialAccounts: SocialAccount[] = [
-  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 4, platform: "X (Twitter)", username: "", icon: X, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 5, platform: "Facebook", username: "", icon: Facebook, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 6, platform: "LinkedIn", username: "", icon: MessageSquare, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 7, platform: "Pinterest", username: "", icon: Pin, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 8, platform: "Snapchat", username: "", icon: Camera, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 9, platform: "WhatsApp", username: "", icon: Phone, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 10, platform: "Threads", username: "", icon: AtSign, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 11, platform: "Reddit", username: "", icon: MessageSquare, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 12, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: GOLD_COLOR },
+const connectedAccounts = [
+  { id: 1, platform: "Instagram", username: "@mycompany", icon: Instagram, connected: true, followers: "125K", color: "#d4af37" },
+  { id: 2, platform: "TikTok", username: "@mycompany_official", icon: MessageCircle, connected: true, followers: "89K", color: "#ffd700" },
+  { id: 3, platform: "YouTube", username: "My Company Channel", icon: Youtube, connected: true, followers: "45K", color: "#b8860b" },
+  { id: 4, platform: "X (Twitter)", username: "@mycompany", icon: Twitter, connected: false, followers: "0", color: "#9d8044" },
+  { id: 5, platform: "Telegram", username: "@mycompany_news", icon: Send, connected: true, followers: "12K", color: "#f5e6c8" },
 ];
 
 export function ConnectedAccountsPage() {
-  const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
-  const [loading, setLoading] = useState<Record<number, boolean>>({});
-  const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
-  const [selectedPlatform, setSelectedPlatform] = useState<SocialAccount | null>(null);
-
-  // Load connections from Supabase on mount
-  useEffect(() => {
-    loadConnections();
-  }, []);
-
-  // Reload connections when page becomes visible (after OAuth redirect)
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (!document.hidden) {
-        console.log('[ConnectedAccountsPage] Page became visible, reloading connections...');
-        loadConnections();
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    // Also reload on focus (when user returns from OAuth)
-    window.addEventListener('focus', loadConnections);
-
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('focus', loadConnections);
-    };
-  }, []);
-
-  const loadConnections = async () => {
-    try {
-      // Check if Supabase is configured
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-      if (!supabaseUrl || !supabaseKey) {
-        console.warn('Supabase not configured, using local state only');
-        setAccounts(socialAccounts);
-        return;
-      }
-
-      const { data, error } = await supabase
-        .from('social_connections')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        console.error('Error loading connections:', error);
-        // Fallback to template accounts if error
-        setAccounts(socialAccounts);
-        return;
-      }
-
-      // Merge Supabase data with template accounts and fetch real analytics
-      const instagramAnalytics = new InstagramAnalytics();
-      const facebookAnalytics = new FacebookAnalytics();
-
-      const updatedAccountsPromises = socialAccounts.map(async (template) => {
-        // Normalize platform names for comparison (case-insensitive)
-        const connection = data?.find(c =>
-          c.platform.toLowerCase() === template.platform.toLowerCase()
-        );
-
-        if (connection) {
-          let postsCount = 0;
-          let lastSync = connection.last_sync_at;
-
-          // Fetch real posts count for connected accounts
-          try {
-            if (connection.platform.toLowerCase() === 'instagram') {
-              const igUserId = connection.profile_data?.id || 'me';
-              const insights = await instagramAnalytics.getAccountInsights(
-                connection.access_token,
-                igUserId
-              );
-              if (insights) {
-                postsCount = insights.mediaCount;
-              }
-            } else if (connection.platform.toLowerCase() === 'facebook') {
-              const pageId = connection.profile_data?.id;
-              const insights = await facebookAnalytics.getPageInsights(
-                connection.access_token,
-                pageId
-              );
-              // Facebook posts count would need a separate API call
-              // For now, we'll fetch recent posts and estimate
-              const posts = await facebookAnalytics.getRecentPostMetrics(
-                connection.access_token,
-                pageId,
-                100
-              );
-              postsCount = posts.length;
-            }
-          } catch (err) {
-            console.error(`Error fetching posts count for ${connection.platform}:`, err);
-          }
-
-          return {
-            ...template,
-            connected: connection.connected,
-            username: connection.username || '',
-            followers: connection.followers_count || '0',
-            dbId: connection.id,
-            postsCount,
-            lastSync,
-          };
-        }
-        return template;
-      });
-
-      const updatedAccounts = await Promise.all(updatedAccountsPromises);
-      setAccounts(updatedAccounts);
-    } catch (err) {
-      console.error('Error in loadConnections:', err);
-      // Fallback to template accounts
-      setAccounts(socialAccounts);
-    }
-  };
-
-  const handleConnect = async (account: SocialAccount) => {
-    setLoading({ ...loading, [account.id]: true });
-
-    try {
-      // Map platform names to match SocialPlatform type
-      const platformMap: Record<string, string> = {
-        'Instagram': 'instagram',
-        'TikTok': 'tiktok',
-        'YouTube': 'youtube',
-        'X (Twitter)': 'twitter',
-        'Facebook': 'facebook',
-        'LinkedIn': 'linkedin',
-        'Pinterest': 'pinterest',
-        'Snapchat': 'snapchat',
-        'WhatsApp': 'whatsapp',
-        'Threads': 'threads',
-        'Reddit': 'reddit',
-        'Telegram': 'telegram'
-      };
-
-      const platform = platformMap[account.platform] as any;
-
-      if (!platform) {
-        throw new Error(`Plateforme non supportée: ${account.platform}`);
-      }
-
-      console.log(`Initiating OAuth for ${platform}`);
-
-      // Initiate OAuth flow - this will redirect the user
-      await oauthManager.initiateOAuth(platform);
-
-    } catch (err: any) {
-      console.error('Error in handleConnect:', err);
-
-      // Si les credentials OAuth ne sont pas configurés, on affiche un message
-      if (err.message?.includes('Configuration OAuth manquante')) {
-        alert(`${err.message}\n\nPour configurer les credentials OAuth:\n1. Visitez la documentation de la plateforme\n2. Créez une application OAuth\n3. Ajoutez les credentials dans votre fichier .env`);
-      } else {
-        alert(`Erreur lors de la connexion: ${err.message}`);
-      }
-
-      setLoading({ ...loading, [account.id]: false });
-    }
-  };
-
-  const handleDisconnect = async (account: SocialAccount) => {
-    if (!confirm(`Êtes-vous sûr de vouloir déconnecter ${account.platform} ?`)) {
-      return;
-    }
-
-    setLoading({ ...loading, [account.id]: true });
-
-    try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-      // If Supabase is configured, delete from database
-      if (supabaseUrl && supabaseKey) {
-        // Use lowercase platform name to match database
-        const platformName = account.platform.toLowerCase();
-
-        const { error } = await supabase
-          .from('social_connections')
-          .delete()
-          .eq('platform', platformName);
-
-        if (error) {
-          console.error('Error disconnecting account:', error);
-          alert('Erreur lors de la déconnexion.');
-        } else {
-          await loadConnections();
-          alert(`${account.platform} déconnecté avec succès !`);
-        }
-      } else {
-        // Local state only (demo mode)
-        const updatedAccounts = accounts.map(acc => 
-          acc.id === account.id 
-            ? { ...acc, connected: false, username: '' }
-            : acc
-        );
-        setAccounts(updatedAccounts);
-        alert(`${account.platform} déconnecté avec succès ! (Mode démo)`);
-      }
-    } catch (err) {
-      console.error('Error in handleDisconnect:', err);
-      alert('Une erreur est survenue.');
-    } finally {
-      setLoading({ ...loading, [account.id]: false });
-    }
-  };
-
-  const handleRefresh = async (account: SocialAccount) => {
-    setLoading({ ...loading, [account.id]: true });
-
-    try {
-      // Use lowercase platform name to match database
-      const platformName = account.platform.toLowerCase();
-
-      const { error } = await supabase
-        .from('social_connections')
-        .update({ last_sync_at: new Date().toISOString() })
-        .eq('platform', platformName);
-
-      if (error) {
-        console.error('Error refreshing account:', error);
-        alert('Erreur lors de l\'actualisation.');
-      } else {
-        await loadConnections();
-      }
-    } catch (err) {
-      console.error('Error in handleRefresh:', err);
-    } finally {
-      setLoading({ ...loading, [account.id]: false });
-    }
-  };
-
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto pb-20 lg:pb-8">
       <motion.div
@@ -290,34 +24,15 @@ export function ConnectedAccountsPage() {
           <h1 className="text-gold-gradient mb-2">Comptes Connectés</h1>
           <p className="text-muted-foreground">Gérez vos connexions aux réseaux sociaux</p>
         </div>
-        <Button
-          className="gold-gradient hover:gold-glow"
-          onClick={() => setShowAddAccountDialog(true)}
-        >
+        <Button className="gold-gradient hover:gold-glow">
           <Plus className="w-4 h-4 mr-2" />
           Ajouter un compte
         </Button>
       </motion.div>
 
-      {/* Project Manager Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="mb-8"
-      >
-        <ProjectManager />
-      </motion.div>
-
-      {/* Connected Accounts List */}
-      <div>
-        <h2 className="text-2xl font-semibold text-gold mb-4">Tous les comptes</h2>
-      </div>
-
       <div className="space-y-4">
-        {accounts.map((account, index) => {
+        {connectedAccounts.map((account, index) => {
           const Icon = account.icon;
-          const isLoading = loading[account.id];
           return (
             <motion.div
               key={account.id}
@@ -343,7 +58,7 @@ export function ConnectedAccountsPage() {
                         </Badge>
                       ) : (
                         <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
-                          <XCircleIcon className="w-3 h-3 mr-1" />
+                          <XCircle className="w-3 h-3 mr-1" />
                           Déconnecté
                         </Badge>
                       )}
@@ -358,33 +73,17 @@ export function ConnectedAccountsPage() {
                   <div className="flex items-center gap-3">
                     {account.connected ? (
                       <>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="border-gold/30 hover:bg-gold/10"
-                          onClick={() => handleRefresh(account)}
-                          disabled={isLoading}
-                        >
-                          <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
+                        <Button variant="outline" size="sm" className="border-gold/30 hover:bg-gold/10">
+                          <RefreshCw className="w-4 h-4 mr-2" />
                           Actualiser
                         </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="border-red-500/30 hover:bg-red-500/10 text-red-400"
-                          onClick={() => handleDisconnect(account)}
-                          disabled={isLoading}
-                        >
+                        <Button variant="outline" size="sm" className="border-red-500/30 hover:bg-red-500/10 text-red-400">
                           Déconnecter
                         </Button>
                       </>
                     ) : (
-                      <Button
-                        className="gold-gradient hover:gold-glow"
-                        onClick={() => handleConnect(account)}
-                        disabled={isLoading}
-                      >
-                        {isLoading ? 'Connexion...' : 'Connecter'}
+                      <Button className="gold-gradient hover:gold-glow">
+                        Connecter
                       </Button>
                     )}
                   </div>
@@ -400,20 +99,11 @@ export function ConnectedAccountsPage() {
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
                         <p className="text-muted-foreground mb-1">Dernière connexion</p>
-                        <p>
-                          {account.lastSync
-                            ? new Date(account.lastSync).toLocaleDateString('fr-FR', {
-                                day: 'numeric',
-                                month: 'short',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              })
-                            : 'Il y a 2 heures'}
-                        </p>
+                        <p>Il y a 2 heures</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground mb-1">Publications</p>
-                        <p>{account.postsCount !== undefined ? account.postsCount : '...'}</p>
+                        <p>{Math.floor(Math.random() * 100 + 50)}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground mb-1">Statut API</p>
@@ -445,92 +135,6 @@ export function ConnectedAccountsPage() {
           </Button>
         </Card>
       </motion.div>
-
-      {/* Add Account Dialog */}
-      {showAddAccountDialog && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-          onClick={() => setShowAddAccountDialog(false)}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            onClick={(e) => e.stopPropagation()}
-            className="bg-background border border-gold/20 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
-          >
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-gold-gradient">Ajouter un compte</h2>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowAddAccountDialog(false)}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <XCircleIcon className="w-5 h-5" />
-              </Button>
-            </div>
-
-            <p className="text-muted-foreground mb-6">
-              Sélectionnez le réseau social que vous souhaitez connecter
-            </p>
-
-            {/* Grid des plateformes disponibles */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {socialAccounts.map((account) => {
-                const Icon = account.icon;
-                const isAlreadyConnected = accounts.find(
-                  (a) => a.platform === account.platform && a.connected
-                );
-
-                return (
-                  <button
-                    key={account.id}
-                    onClick={() => {
-                      if (!isAlreadyConnected) {
-                        setSelectedPlatform(account);
-                        setShowAddAccountDialog(false);
-                        handleConnect(account);
-                      }
-                    }}
-                    disabled={!!isAlreadyConnected}
-                    className={`p-4 rounded-xl border transition-all duration-300 ${
-                      isAlreadyConnected
-                        ? "border-border bg-accent/5 opacity-50 cursor-not-allowed"
-                        : "border-gold/30 hover:border-gold hover:bg-gold/10 hover:shadow-lg hover:shadow-gold/20"
-                    }`}
-                  >
-                    <div className="flex flex-col items-center gap-3">
-                      <div
-                        className="p-3 rounded-lg bg-accent/10"
-                        style={{ boxShadow: `0 0 15px ${account.color}30` }}
-                      >
-                        <Icon className="w-6 h-6" style={{ color: account.color }} />
-                      </div>
-                      <div className="text-center">
-                        <p className="font-medium text-sm">{account.platform}</p>
-                        {isAlreadyConnected && (
-                          <p className="text-xs text-green-400 mt-1">Déjà connecté</p>
-                        )}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-6 p-4 bg-accent/5 rounded-lg border border-border">
-              <p className="text-sm text-muted-foreground">
-                <strong className="text-gold">Note:</strong> Pour connecter un compte, vous
-                serez redirigé vers la page d'authentification de la plateforme. Assurez-vous
-                d'avoir les autorisations nécessaires sur le compte que vous souhaitez connecter.
-              </p>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-
     </div>
   );
 }

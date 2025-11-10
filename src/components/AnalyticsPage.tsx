@@ -1,332 +1,33 @@
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
-import { TrendingUp, TrendingDown, Download, Filter, Users, Eye, Heart, BarChart3, Loader2 } from "lucide-react";
+import { TrendingUp, TrendingDown, Download, Filter } from "lucide-react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
-import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
-import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
-import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 
-interface ConnectedAccount {
-  id: string;
-  platform: string;
-  username: string;
-  access_token: string;
-  connected: boolean;
-  profile_data?: any;
-}
+const performanceData = [
+  { month: "Jan", instagram: 4000, tiktok: 2400, youtube: 2400, twitter: 1200 },
+  { month: "Fév", instagram: 3000, tiktok: 1398, youtube: 2210, twitter: 1800 },
+  { month: "Mar", instagram: 2000, tiktok: 9800, youtube: 2290, twitter: 2200 },
+  { month: "Avr", instagram: 2780, tiktok: 3908, youtube: 2000, twitter: 2500 },
+  { month: "Mai", instagram: 1890, tiktok: 4800, youtube: 2181, twitter: 2100 },
+  { month: "Juin", instagram: 2390, tiktok: 3800, youtube: 2500, twitter: 2800 },
+];
 
-interface KPIData {
-  followers: number;
-  engagement: number;
-  reach: number;
-  impressions: number;
-}
+const engagementData = [
+  { platform: "Instagram", engagement: 85, reach: 90, growth: 75 },
+  { platform: "TikTok", engagement: 92, reach: 88, growth: 95 },
+  { platform: "YouTube", engagement: 78, reach: 82, growth: 68 },
+  { platform: "Twitter", engagement: 65, reach: 70, growth: 60 },
+];
 
-interface PostMetric {
-  id: string;
-  title: string;
-  platform: string;
-  likes: number;
-  comments: number;
-  shares: number;
-  engagement: number;
-  permalink: string;
-  timestamp: string;
-}
-
-interface AccountAnalytics {
-  platform: string;
-  username: string;
-  followers: number;
-  engagement: number;
-  reach: number;
-  impressions: number;
-  postsCount: number;
-  topPost?: PostMetric;
-}
+const topPosts = [
+  { id: 1, title: "Summer Collection Launch", platform: "Instagram", likes: 15420, comments: 823, shares: 456, engagement: 4.2 },
+  { id: 2, title: "Behind The Scenes", platform: "TikTok", likes: 28950, comments: 1245, shares: 892, engagement: 6.8 },
+  { id: 3, title: "Product Tutorial", platform: "YouTube", likes: 8234, comments: 456, shares: 234, engagement: 3.5 },
+  { id: 4, title: "Company Announcement", platform: "Twitter", likes: 5123, comments: 289, shares: 178, engagement: 2.8 },
+];
 
 export function AnalyticsPage() {
-  const [loading, setLoading] = useState(true);
-  const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
-  const [accountsAnalytics, setAccountsAnalytics] = useState<AccountAnalytics[]>([]);
-  const [kpiData, setKpiData] = useState<KPIData>({
-    followers: 0,
-    engagement: 0,
-    reach: 0,
-    impressions: 0,
-  });
-  const [performanceData, setPerformanceData] = useState<any[]>([]);
-  const [topPosts, setTopPosts] = useState<PostMetric[]>([]);
-  const [engagementData, setEngagementData] = useState<any[]>([]);
-
-  useEffect(() => {
-    loadAnalyticsData();
-  }, []);
-
-  async function loadAnalyticsData() {
-    setLoading(true);
-    try {
-      // Get connected accounts from social_connections table
-      // No user authentication check - load all connected accounts
-      const { data: accounts, error } = await supabase
-        .from('social_connections')
-        .select('*')
-        .eq('connected', true);
-
-      if (error) {
-        console.error('[AnalyticsPage] Error fetching accounts:', error);
-        setLoading(false);
-        return;
-      }
-
-      if (!accounts || accounts.length === 0) {
-        console.log('[AnalyticsPage] No connected accounts');
-        setLoading(false);
-        return;
-      }
-
-      console.log('[AnalyticsPage] Found accounts:', accounts);
-      setConnectedAccounts(accounts);
-
-      // Fetch analytics for each platform
-      const instagramAnalytics = new InstagramAnalytics();
-      const facebookAnalytics = new FacebookAnalytics();
-
-      let totalFollowers = 0;
-      let totalReach = 0;
-      let totalImpressions = 0;
-      let totalEngagement = 0;
-      let platformCount = 0;
-
-      const allPosts: PostMetric[] = [];
-      const platformInsights: any[] = [];
-      const dailyMetrics: { [date: string]: any } = {};
-      const accountsAnalyticsData: AccountAnalytics[] = [];
-
-      for (const account of accounts) {
-        console.log(`[AnalyticsPage] Fetching data for ${account.platform}: ${account.username}`);
-
-        const accountAnalytics: AccountAnalytics = {
-          platform: account.platform,
-          username: account.username,
-          followers: 0,
-          engagement: 0,
-          reach: 0,
-          impressions: 0,
-          postsCount: 0,
-        };
-
-        if (account.platform === 'instagram') {
-          // Instagram user ID is in profile_data or we can fetch it with 'me'
-          const igUserId = account.profile_data?.id || 'me';
-
-          const insights = await instagramAnalytics.getAccountInsights(
-            account.access_token,
-            igUserId
-          );
-
-          if (insights) {
-            accountAnalytics.followers = insights.followerCount;
-            accountAnalytics.reach = insights.reach;
-            accountAnalytics.impressions = insights.impressions;
-            accountAnalytics.postsCount = insights.mediaCount;
-
-            totalFollowers += insights.followerCount;
-            totalReach += insights.reach;
-            totalImpressions += insights.impressions;
-            platformCount++;
-
-            platformInsights.push({
-              platform: 'Instagram',
-              engagement: insights.reach > 0 ? ((insights.impressions / insights.reach) * 100) : 0,
-              reach: insights.reach,
-              growth: insights.followerCount,
-            });
-          }
-
-          // Get recent posts
-          const media = await instagramAnalytics.getRecentMediaMetrics(
-            account.access_token,
-            igUserId,
-            10
-          );
-
-          const accountPosts: PostMetric[] = [];
-
-          media.forEach((m) => {
-            const postMetric: PostMetric = {
-              id: m.id,
-              title: m.caption.substring(0, 50) + (m.caption.length > 50 ? '...' : ''),
-              platform: 'Instagram',
-              likes: m.likeCount,
-              comments: m.commentsCount,
-              shares: m.savedCount || 0,
-              engagement: m.engagement,
-              permalink: m.permalink,
-              timestamp: m.timestamp,
-            };
-            allPosts.push(postMetric);
-            accountPosts.push(postMetric);
-          });
-
-          // Find top post for this account
-          if (accountPosts.length > 0) {
-            accountAnalytics.topPost = accountPosts.reduce((top, post) =>
-              (post.likes + post.comments + post.shares) > (top.likes + top.comments + top.shares) ? post : top
-            );
-            const totalEngagement = accountPosts.reduce((sum, p) => sum + p.likes + p.comments + p.shares, 0);
-            accountAnalytics.engagement = accountAnalytics.followers > 0
-              ? (totalEngagement / accountPosts.length / accountAnalytics.followers) * 100
-              : 0;
-          }
-
-          // Get daily insights for last 30 days
-          const dailyInsights = await instagramAnalytics.getDailyInsights(
-            account.access_token,
-            igUserId,
-            30
-          );
-
-          dailyInsights.forEach((day) => {
-            if (!dailyMetrics[day.date]) {
-              dailyMetrics[day.date] = { date: day.date, instagram: 0, facebook: 0 };
-            }
-            dailyMetrics[day.date].instagram += day.impressions;
-          });
-
-        } else if (account.platform === 'facebook') {
-          // Try to get page ID from profile_data
-          const pageId = account.profile_data?.id;
-
-          const insights = await facebookAnalytics.getPageInsights(account.access_token, pageId);
-
-          if (insights) {
-            accountAnalytics.followers = insights.fanCount;
-            accountAnalytics.reach = insights.reach;
-            accountAnalytics.impressions = insights.impressions;
-
-            totalFollowers += insights.fanCount;
-            totalReach += insights.reach;
-            totalImpressions += insights.impressions;
-            platformCount++;
-
-            platformInsights.push({
-              platform: 'Facebook',
-              engagement: insights.engagement,
-              reach: insights.reach,
-              growth: insights.fanCount,
-            });
-          }
-
-          // Get recent posts
-          const posts = await facebookAnalytics.getRecentPostMetrics(
-            account.access_token,
-            pageId,
-            10
-          );
-
-          const accountPosts: PostMetric[] = [];
-
-          posts.forEach((p) => {
-            const postMetric: PostMetric = {
-              id: p.id,
-              title: p.message.substring(0, 50) + (p.message.length > 50 ? '...' : ''),
-              platform: 'Facebook',
-              likes: p.reactions,
-              comments: p.comments,
-              shares: p.shares,
-              engagement: p.engagement,
-              permalink: p.permalink,
-              timestamp: p.createdTime,
-            };
-            allPosts.push(postMetric);
-            accountPosts.push(postMetric);
-          });
-
-          accountAnalytics.postsCount = posts.length;
-
-          // Find top post for this account
-          if (accountPosts.length > 0) {
-            accountAnalytics.topPost = accountPosts.reduce((top, post) =>
-              (post.likes + post.comments + post.shares) > (top.likes + top.comments + top.shares) ? post : top
-            );
-            const totalEngagement = accountPosts.reduce((sum, p) => sum + p.likes + p.comments + p.shares, 0);
-            accountAnalytics.engagement = accountAnalytics.followers > 0
-              ? (totalEngagement / accountPosts.length / accountAnalytics.followers) * 100
-              : 0;
-          }
-
-          // Get daily insights
-          const dailyInsights = await facebookAnalytics.getDailyInsights(
-            account.access_token,
-            undefined,
-            30
-          );
-
-          dailyInsights.forEach((day) => {
-            if (!dailyMetrics[day.date]) {
-              dailyMetrics[day.date] = { date: day.date, instagram: 0, facebook: 0 };
-            }
-            dailyMetrics[day.date].facebook += day.impressions;
-          });
-        }
-
-        // Add account analytics to list
-        accountsAnalyticsData.push(accountAnalytics);
-      }
-
-      // Calculate average engagement
-      const avgEngagement = platformCount > 0
-        ? (totalReach > 0 ? (totalImpressions / totalReach) * 100 : 0)
-        : 0;
-
-      setKpiData({
-        followers: totalFollowers,
-        engagement: parseFloat(avgEngagement.toFixed(2)),
-        reach: totalReach,
-        impressions: totalImpressions,
-      });
-
-      setEngagementData(platformInsights);
-      setAccountsAnalytics(accountsAnalyticsData);
-
-      // Sort and transform daily metrics
-      const sortedDailyMetrics = Object.values(dailyMetrics)
-        .sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime())
-        .slice(-30); // Last 30 days
-
-      // Transform to monthly data for the chart
-      const monthlyData: { [month: string]: any } = {};
-      sortedDailyMetrics.forEach((day: any) => {
-        const date = new Date(day.date);
-        const monthKey = date.toLocaleDateString('fr-FR', { month: 'short' });
-
-        if (!monthlyData[monthKey]) {
-          monthlyData[monthKey] = { month: monthKey, instagram: 0, facebook: 0 };
-        }
-
-        monthlyData[monthKey].instagram += day.instagram || 0;
-        monthlyData[monthKey].facebook += day.facebook || 0;
-      });
-
-      setPerformanceData(Object.values(monthlyData));
-
-      // Sort posts by engagement and take top 10
-      const sortedPosts = allPosts
-        .sort((a, b) => (b.likes + b.comments + b.shares) - (a.likes + a.comments + a.shares))
-        .slice(0, 10);
-
-      setTopPosts(sortedPosts);
-
-    } catch (err) {
-      console.error('[AnalyticsPage] Error loading analytics:', err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <div className="p-8">
       <motion.div
@@ -339,9 +40,9 @@ export function AnalyticsPage() {
           <p className="text-muted-foreground">Analyses détaillées de vos performances</p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="border-gold/30 hover:bg-gold/10" onClick={loadAnalyticsData}>
+          <Button variant="outline" className="border-gold/30 hover:bg-gold/10">
             <Filter className="w-4 h-4 mr-2" />
-            Rafraîchir
+            Filtres
           </Button>
           <Button className="gold-gradient hover:gold-glow">
             <Download className="w-4 h-4 mr-2" />
@@ -350,179 +51,7 @@ export function AnalyticsPage() {
         </div>
       </motion.div>
 
-      {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-gold" />
-        </div>
-      ) : connectedAccounts.length === 0 ? (
-        <Card className="p-12 card-luxury text-center">
-          <p className="text-muted-foreground mb-4">Aucun compte connecté</p>
-          <p className="text-sm text-muted-foreground">Connectez vos comptes réseaux sociaux pour voir vos analytics</p>
-        </Card>
-      ) : (
-        <>
-          {/* KPI Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-            >
-              <Card className="p-6 card-luxury">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Followers Total</p>
-                  <Users className="w-5 h-5 text-gold" />
-                </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
-                  {kpiData.followers.toLocaleString()}
-                </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+12.5%</span>
-                </div>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-            >
-              <Card className="p-6 card-luxury">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Taux d'Engagement</p>
-                  <Heart className="w-5 h-5 text-gold" />
-                </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
-                  {kpiData.engagement.toFixed(1)}%
-                </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+3.2%</span>
-                </div>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <Card className="p-6 card-luxury">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Portée Totale</p>
-                  <Eye className="w-5 h-5 text-gold" />
-                </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
-                  {kpiData.reach.toLocaleString()}
-                </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+8.7%</span>
-                </div>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
-            >
-              <Card className="p-6 card-luxury">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Impressions</p>
-                  <BarChart3 className="w-5 h-5 text-gold" />
-                </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
-                  {kpiData.impressions.toLocaleString()}
-                </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+15.3%</span>
-                </div>
-              </Card>
-            </motion.div>
-          </div>
-
-          {/* Individual Account Analytics */}
-          {accountsAnalytics.length > 0 && (
-            <div className="mb-6">
-              <h2 className="text-2xl text-gold mb-4">Statistiques par Compte</h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {accountsAnalytics.map((account, index) => (
-                  <motion.div
-                    key={`${account.platform}-${account.username}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                  >
-                    <Card className="p-6 card-luxury">
-                      <div className="flex items-center justify-between mb-4">
-                        <div>
-                          <h3 className="text-xl text-gold capitalize">{account.platform}</h3>
-                          <p className="text-muted-foreground text-sm">@{account.username}</p>
-                        </div>
-                        <div className={`px-4 py-2 rounded-full ${
-                          account.platform === 'instagram' ? 'bg-purple-500/20 text-purple-400' :
-                          account.platform === 'facebook' ? 'bg-blue-500/20 text-blue-400' :
-                          'bg-gold/20 text-gold'
-                        }`}>
-                          {account.platform === 'instagram' ? 'IG' :
-                           account.platform === 'facebook' ? 'FB' : account.platform.toUpperCase()}
-                        </div>
-                      </div>
-
-                      {/* Account KPIs */}
-                      <div className="grid grid-cols-2 gap-4 mb-4">
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Abonnés</p>
-                          <p className="text-2xl font-bold text-gold">{account.followers.toLocaleString()}</p>
-                        </div>
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Engagement</p>
-                          <p className="text-2xl font-bold text-gold">{account.engagement.toFixed(2)}%</p>
-                        </div>
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Portée</p>
-                          <p className="text-2xl font-bold text-gold">{account.reach.toLocaleString()}</p>
-                        </div>
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Publications</p>
-                          <p className="text-2xl font-bold text-gold">{account.postsCount.toLocaleString()}</p>
-                        </div>
-                      </div>
-
-                      {/* Top Post */}
-                      {account.topPost && (
-                        <div className="border-t border-border pt-4">
-                          <p className="text-sm text-muted-foreground mb-2">Meilleure Publication</p>
-                          <div className="bg-secondary/20 p-3 rounded-lg">
-                            <p className="text-sm mb-2 truncate">{account.topPost.title}</p>
-                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                              <span>❤️ {account.topPost.likes.toLocaleString()}</span>
-                              <span>💬 {account.topPost.comments.toLocaleString()}</span>
-                              <span>↗️ {account.topPost.shares.toLocaleString()}</span>
-                              <a
-                                href={account.topPost.permalink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="ml-auto text-gold hover:text-gold/80"
-                              >
-                                Voir →
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          )}
-
       {/* Performance Over Time */}
-      {performanceData.length > 0 && (
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -544,7 +73,9 @@ export function AnalyticsPage() {
                 }}
               />
               <Line type="monotone" dataKey="instagram" stroke="#d4af37" strokeWidth={2} />
-              <Line type="monotone" dataKey="facebook" stroke="#ffd700" strokeWidth={2} />
+              <Line type="monotone" dataKey="tiktok" stroke="#ffd700" strokeWidth={2} />
+              <Line type="monotone" dataKey="youtube" stroke="#b8860b" strokeWidth={2} />
+              <Line type="monotone" dataKey="twitter" stroke="#9d8044" strokeWidth={2} />
             </LineChart>
           </ResponsiveContainer>
           <div className="flex items-center gap-6 mt-4 justify-center">
@@ -554,15 +85,21 @@ export function AnalyticsPage() {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#ffd700" }} />
-              <span className="text-sm">Facebook</span>
+              <span className="text-sm">TikTok</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#b8860b" }} />
+              <span className="text-sm">YouTube</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#9d8044" }} />
+              <span className="text-sm">Twitter</span>
             </div>
           </div>
         </Card>
       </motion.div>
-      )}
 
       {/* Engagement Comparison */}
-      {engagementData.length > 0 && (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -584,7 +121,6 @@ export function AnalyticsPage() {
           </Card>
         </motion.div>
 
-        {performanceData.length > 0 && (
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -605,17 +141,14 @@ export function AnalyticsPage() {
                   }}
                 />
                 <Bar dataKey="instagram" fill="#d4af37" />
-                <Bar dataKey="facebook" fill="#ffd700" />
+                <Bar dataKey="tiktok" fill="#ffd700" />
               </BarChart>
             </ResponsiveContainer>
           </Card>
         </motion.div>
-        )}
       </div>
-      )}
 
       {/* Top Performing Posts */}
-      {topPosts.length > 0 && (
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -633,7 +166,6 @@ export function AnalyticsPage() {
                   <th className="text-right py-3 px-4 text-muted-foreground">Commentaires</th>
                   <th className="text-right py-3 px-4 text-muted-foreground">Partages</th>
                   <th className="text-right py-3 px-4 text-muted-foreground">Engagement</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground">Lien</th>
                 </tr>
               </thead>
               <tbody>
@@ -645,7 +177,7 @@ export function AnalyticsPage() {
                     transition={{ delay: 0.5 + index * 0.1 }}
                     className="border-b border-border/50 hover:bg-secondary/30 transition-colors"
                   >
-                    <td className="py-4 px-4 max-w-xs truncate">{post.title || 'Sans titre'}</td>
+                    <td className="py-4 px-4">{post.title}</td>
                     <td className="py-4 px-4">
                       <span className="px-3 py-1 rounded-full bg-gold/10 text-gold text-sm">
                         {post.platform}
@@ -656,25 +188,13 @@ export function AnalyticsPage() {
                     <td className="py-4 px-4 text-right">{post.shares.toLocaleString()}</td>
                     <td className="py-4 px-4 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <span>{post.engagement.toFixed(1)}%</span>
+                        <span>{post.engagement}%</span>
                         {post.engagement > 4 ? (
                           <TrendingUp className="w-4 h-4 text-green-400" />
                         ) : (
                           <TrendingDown className="w-4 h-4 text-red-400" />
                         )}
                       </div>
-                    </td>
-                    <td className="py-4 px-4 text-right">
-                      {post.permalink && (
-                        <a
-                          href={post.permalink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-gold hover:text-gold/80 text-sm"
-                        >
-                          Voir
-                        </a>
-                      )}
                     </td>
                   </motion.tr>
                 ))}
@@ -683,9 +203,6 @@ export function AnalyticsPage() {
           </div>
         </Card>
       </motion.div>
-      )}
-        </>
-      )}
     </div>
   );
 }

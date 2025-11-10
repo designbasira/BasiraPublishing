@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Header } from "../components/landing/Header";
 import { HeroSection } from "../components/landing/HeroSection";
 import { FeaturesSection } from "../components/landing/FeaturesSection";
@@ -13,11 +12,10 @@ import { Footer } from "../components/landing/Footer";
 import { AuthModal } from "../components/landing/AuthModal";
 
 interface LandingPageProps {
-  initialPage?: string;
+  onEnterApp?: () => void;
 }
 
-export function LandingPage({ initialPage }: LandingPageProps) {
-  const navigate = useNavigate();
+export function LandingPage({ onEnterApp }: LandingPageProps) {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [theme, setTheme] = useState<"light" | "dark">("dark");
@@ -34,8 +32,9 @@ export function LandingPage({ initialPage }: LandingPageProps) {
 
   const handleAuthSuccess = () => {
     setAuthModalOpen(false);
-    // Navigate to dashboard after successful authentication
-    navigate("/dashboard");
+    if (onEnterApp) {
+      onEnterApp();
+    }
   };
 
   return (

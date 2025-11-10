@@ -14,7 +14,21 @@
       "Bash(vercel:*)",
       "Bash(timeout:*)",
       "Bash(curl:*)",
-      "Read(//e/c/projet/DesignBasira/BasiraPublish/**)"
+      "Read(//e/c/projet/DesignBasira/BasiraPublish/**)",
+      "Bash(if exist public echo \"public exists\" else echo \"public not found\")",
+      "Bash(git rm:*)",
+      "Bash(del nul)",
+      "Bash(npm install:*)",
+      "Bash(git mv:*)",
+      "Bash(git reset:*)",
+      "Bash(cat:*)",
+      "Bash(if [ -d \"node_modules\" ])",
+      "Bash(then echo \"node_modules exists\")",
+      "Bash(else echo \"node_modules missing - need to install\")",
+      "Bash(fi)",
+      "Bash(npm run dev:*)",
+      "Bash(cp:*)",
+      "Bash(rm:*)"
     ],
     "deny": [],
     "ask": []

@@ -2,146 +2,27 @@ import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import { useState, useEffect, useRef } from "react";
-import { Image, Video, Grid3x3, List, Upload, Search, Filter, MoreVertical, Play, Trash2, Edit2, Loader2, X, Check } from "lucide-react";
-import { MediaService, MediaFile } from "../services/MediaService";
+import { useState } from "react";
+import { Image, Video, Grid3x3, List, Upload, Search, Filter, MoreVertical, Play } from "lucide-react";
+
+const mediaItems = [
+  { id: 1, type: "image", name: "Summer Campaign", date: "2025-10-15", size: "2.4 MB" },
+  { id: 2, type: "video", name: "Product Launch", date: "2025-10-14", size: "45.2 MB" },
+  { id: 3, type: "image", name: "Behind the Scenes", date: "2025-10-13", size: "3.1 MB" },
+  { id: 4, type: "image", name: "Team Event", date: "2025-10-12", size: "1.8 MB" },
+  { id: 5, type: "video", name: "Tutorial Video", date: "2025-10-11", size: "67.5 MB" },
+  { id: 6, type: "image", name: "Product Photos", date: "2025-10-10", size: "4.2 MB" },
+  { id: 7, type: "image", name: "Instagram Stories", date: "2025-10-09", size: "2.1 MB" },
+  { id: 8, type: "video", name: "Promo Video", date: "2025-10-08", size: "52.3 MB" },
+];
 
 export function MediaLibraryPage() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
-  const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
-  const [filteredItems, setFilteredItems] = useState<MediaFile[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [uploading, setUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
-  const [selectedFile, setSelectedFile] = useState<MediaFile | null>(null);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [newName, setNewName] = useState("");
-  const [totalSize, setTotalSize] = useState(0);
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const mediaService = new MediaService();
-
-  useEffect(() => {
-    loadMediaFiles();
-  }, []);
-
-  useEffect(() => {
-    filterAndSearchMedia();
-  }, [filter, searchQuery, mediaFiles]);
-
-  async function loadMediaFiles() {
-    setLoading(true);
-    try {
-      const files = await mediaService.getAllMedia();
-      setMediaFiles(files);
-      const size = await mediaService.getTotalSize();
-      setTotalSize(size);
-    } catch (err) {
-      console.error('Error loading media files:', err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  function filterAndSearchMedia() {
-    let filtered = mediaFiles;
-
-    // Filter by type
-    if (filter !== 'all') {
-      filtered = filtered.filter(item => item.type === filter);
-    }
-
-    // Search
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(item =>
-        item.name.toLowerCase().includes(query)
-      );
-    }
-
-    setFilteredItems(filtered);
-  }
-
-  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    setUploading(true);
-    setUploadProgress(0);
-
-    try {
-      for (const file of Array.from(files)) {
-        await mediaService.uploadFile(file, (progress) => {
-          setUploadProgress(progress.percentage);
-        });
-      }
-
-      await loadMediaFiles();
-      alert(`${files.length} fichier(s) uploadé(s) avec succès!`);
-    } catch (err) {
-      console.error('Error uploading files:', err);
-      alert('Erreur lors de l\'upload');
-    } finally {
-      setUploading(false);
-      setUploadProgress(0);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
-    }
-  }
-
-  async function handleDelete(id: string) {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer ce fichier ?')) {
-      return;
-    }
-
-    try {
-      const success = await mediaService.deleteFile(id);
-      if (success) {
-        await loadMediaFiles();
-        alert('Fichier supprimé avec succès');
-      } else {
-        alert('Erreur lors de la suppression');
-      }
-    } catch (err) {
-      console.error('Error deleting file:', err);
-      alert('Erreur lors de la suppression');
-    }
-  }
-
-  async function handleRename(id: string) {
-    if (!newName.trim()) {
-      alert('Veuillez entrer un nom');
-      return;
-    }
-
-    try {
-      const success = await mediaService.renameFile(id, newName.trim());
-      if (success) {
-        await loadMediaFiles();
-        setEditingId(null);
-        setNewName('');
-        alert('Fichier renommé avec succès');
-      } else {
-        alert('Erreur lors du renommage');
-      }
-    } catch (err) {
-      console.error('Error renaming file:', err);
-      alert('Erreur lors du renommage');
-    }
-  }
-
-  function startEdit(file: MediaFile) {
-    setEditingId(file.id);
-    setNewName(file.name.replace(/\.[^/.]+$/, '')); // Remove extension
-  }
-
-  function cancelEdit() {
-    setEditingId(null);
-    setNewName('');
-  }
+  const filteredItems = mediaItems.filter(item => 
+    filter === "all" ? true : item.type === filter
+  );
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 pb-20 lg:pb-8">
@@ -152,37 +33,12 @@ export function MediaLibraryPage() {
       >
         <div>
           <h1 className="text-gold-gradient mb-2">Bibliothèque Média</h1>
-          <p className="text-muted-foreground text-sm sm:text-base">
-            {mediaFiles.length} fichier(s) - {mediaService.formatSize(totalSize)}
-          </p>
+          <p className="text-muted-foreground text-sm sm:text-base">Gérez vos images et vidéos</p>
         </div>
-        <div className="flex items-center gap-3">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*,video/*"
-            multiple
-            onChange={handleFileUpload}
-            className="hidden"
-          />
-          <Button
-            className="gold-gradient hover:gold-glow w-full sm:w-auto"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={uploading}
-          >
-            {uploading ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                {uploadProgress}%
-              </>
-            ) : (
-              <>
-                <Upload className="w-4 h-4 mr-2" />
-                Uploader
-              </>
-            )}
-          </Button>
-        </div>
+        <Button className="gold-gradient hover:gold-glow w-full sm:w-auto">
+          <Upload className="w-4 h-4 mr-2" />
+          Uploader
+        </Button>
       </motion.div>
 
       {/* Toolbar */}
@@ -200,17 +56,7 @@ export function MediaLibraryPage() {
                 <Input
                   placeholder="Rechercher des médias..."
                   className="pl-10 bg-secondary/50 border-border"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2"
-                  >
-                    <X className="w-4 h-4 text-muted-foreground hover:text-white" />
-                  </button>
-                )}
               </div>
             </div>
             
@@ -266,19 +112,7 @@ export function MediaLibraryPage() {
       </motion.div>
 
       {/* Media Grid */}
-      {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-gold" />
-        </div>
-      ) : filteredItems.length === 0 ? (
-        <Card className="p-12 card-luxury text-center">
-          <Upload className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <p className="text-muted-foreground mb-2">Aucun média trouvé</p>
-          <p className="text-sm text-muted-foreground">
-            {searchQuery ? 'Essayez une autre recherche' : 'Uploadez vos premières images ou vidéos'}
-          </p>
-        </Card>
-      ) : viewMode === "grid" ? (
+      {viewMode === "grid" ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-6">
           {filteredItems.map((item, index) => (
             <motion.div
@@ -287,77 +121,29 @@ export function MediaLibraryPage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.05 }}
             >
-              <Card className="overflow-hidden card-luxury hover:gold-border-glow transition-all duration-300 group">
+              <Card className="overflow-hidden card-luxury hover:gold-border-glow transition-all duration-300 cursor-pointer group">
                 <div className="aspect-square bg-accent/10 relative overflow-hidden">
                   {item.type === "video" ? (
-                    <video
-                      src={item.url}
-                      className="w-full h-full object-cover"
-                      onClick={() => setSelectedFile(item)}
-                    />
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gold/20 to-transparent">
+                      <Play className="w-12 h-12 text-gold" />
+                    </div>
                   ) : (
-                    <img
-                      src={item.url}
-                      alt={item.name}
-                      className="w-full h-full object-cover cursor-pointer"
-                      onClick={() => setSelectedFile(item)}
-                    />
-                  )}
-                  {item.type === "video" && (
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <Play className="w-12 h-12 text-white/80" />
+                    <div className="w-full h-full bg-gradient-to-br from-gold/20 to-transparent flex items-center justify-center">
+                      <Image className="w-12 h-12 text-gold" />
                     </div>
                   )}
-                  <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="bg-black/50 hover:bg-black/70"
-                      onClick={() => startEdit(item)}
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="bg-black/50 hover:bg-red-500/70"
-                      onClick={() => handleDelete(item.id)}
-                    >
-                      <Trash2 className="w-4 h-4" />
+                  <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Button variant="ghost" size="sm" className="bg-black/50 hover:bg-black/70">
+                      <MoreVertical className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
                 <div className="p-3 sm:p-4">
-                  {editingId === item.id ? (
-                    <div className="flex items-center gap-2">
-                      <Input
-                        value={newName}
-                        onChange={(e) => setNewName(e.target.value)}
-                        className="h-8 text-sm"
-                        autoFocus
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') handleRename(item.id);
-                          if (e.key === 'Escape') cancelEdit();
-                        }}
-                      />
-                      <Button size="sm" onClick={() => handleRename(item.id)}>
-                        <Check className="w-3 h-3" />
-                      </Button>
-                      <Button size="sm" variant="ghost" onClick={cancelEdit}>
-                        <X className="w-3 h-3" />
-                      </Button>
-                    </div>
-                  ) : (
-                    <>
-                      <h4 className="mb-1 truncate text-sm sm:text-base">{item.name}</h4>
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs sm:text-sm text-muted-foreground gap-1">
-                        <span className="truncate">
-                          {new Date(item.created_at).toLocaleDateString('fr-FR')}
-                        </span>
-                        <span>{mediaService.formatSize(item.size)}</span>
-                      </div>
-                    </>
-                  )}
+                  <h4 className="mb-1 truncate text-sm sm:text-base">{item.name}</h4>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs sm:text-sm text-muted-foreground gap-1">
+                    <span className="truncate">{item.date}</span>
+                    <span>{item.size}</span>
+                  </div>
                 </div>
               </Card>
             </motion.div>
@@ -398,95 +184,6 @@ export function MediaLibraryPage() {
             ))}
           </div>
         </Card>
-      )}
-
-      {/* Preview Modal */}
-      {selectedFile && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-          onClick={() => setSelectedFile(null)}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="max-w-4xl w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Card className="p-6 card-luxury">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-gold text-xl">{selectedFile.name}</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setSelectedFile(null)}
-                >
-                  <X className="w-5 h-5" />
-                </Button>
-              </div>
-
-              <div className="mb-4 rounded-lg overflow-hidden bg-black flex items-center justify-center" style={{ height: '400px' }}>
-                {selectedFile.type === 'video' ? (
-                  <video
-                    src={selectedFile.url}
-                    controls
-                    className="max-w-full max-h-full object-contain"
-                    style={{ maxHeight: '400px' }}
-                  />
-                ) : (
-                  <img
-                    src={selectedFile.url}
-                    alt={selectedFile.name}
-                    className="max-w-full max-h-full object-contain"
-                    style={{ maxHeight: '400px' }}
-                  />
-                )}
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <p className="text-muted-foreground">Type</p>
-                  <p className="text-gold capitalize">{selectedFile.type}</p>
-                </div>
-                <div>
-                  <p className="text-muted-foreground">Taille</p>
-                  <p className="text-gold">{mediaService.formatSize(selectedFile.size)}</p>
-                </div>
-                <div>
-                  <p className="text-muted-foreground">Créé le</p>
-                  <p className="text-gold">
-                    {new Date(selectedFile.created_at).toLocaleString('fr-FR')}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-muted-foreground">Actions</p>
-                  <div className="flex gap-2 mt-1">
-                    <Button size="sm" variant="outline" onClick={() => {
-                      setSelectedFile(null);
-                      startEdit(selectedFile);
-                    }}>
-                      <Edit2 className="w-3 h-3 mr-1" />
-                      Renommer
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="border-red-500/30 hover:bg-red-500/10"
-                      onClick={() => {
-                        setSelectedFile(null);
-                        handleDelete(selectedFile.id);
-                      }}
-                    >
-                      <Trash2 className="w-3 h-3 mr-1" />
-                      Supprimer
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
-        </motion.div>
       )}
     </div>
   );
