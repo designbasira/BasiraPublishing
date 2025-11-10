@@ -14,13 +14,13 @@ export interface OAuthConfig {
   responseType: string;
 }
 
-// PRODUCTION ONLY - Force Vercel URL
-const PRODUCTION_URL = 'https://basira-publishing-seven.vercel.app';
+// PRODUCTION URL - BasiraPublishing.com
+const PRODUCTION_URL = 'https://basirapublishing.com';
 
 const getRedirectUri = (platform: SocialPlatform): string => {
   // Always use production URL for production build
   const isProduction = window.location.hostname.includes('vercel.app') ||
-                       window.location.hostname === 'basira-publishing-seven.vercel.app';
+                       window.location.hostname === 'basirapublishing.com';
   const baseUrl = isProduction ? PRODUCTION_URL : (import.meta.env.VITE_APP_URL || window.location.origin);
 
   // Instagram uses Facebook Login, so use facebook callback

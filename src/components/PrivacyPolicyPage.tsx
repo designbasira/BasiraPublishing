@@ -105,7 +105,7 @@ export function PrivacyPolicyPage() {
             <h2 className="text-xl font-semibold text-foreground mb-3">10. Contact</h2>
             <p>
               Pour toute question concernant cette politique de confidentialité ou pour exercer vos
-              droits, contactez-nous à: <strong>privacy@basirapublishing.com</strong>
+              droits, contactez-nous à: <strong>contact@basirapublishing.com</strong>
             </p>
           </section>
 

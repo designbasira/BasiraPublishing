@@ -139,7 +139,7 @@ export function TermsOfServicePage() {
             <h2 className="text-xl font-semibold text-foreground mb-3">12. Contact</h2>
             <p>
               Pour toute question concernant ces conditions d'utilisation, contactez-nous à:
-              <strong> support@basirapublishing.com</strong>
+              <strong> contact@basirapublishing.com</strong>
             </p>
           </section>
 
