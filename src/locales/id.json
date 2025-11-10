@@ -1,0 +1,254 @@
+{
+  "landing": {
+    "hero": {
+      "title_line1": "Publikasikan ke 12 jaringan sosial",
+      "title_line2": "dengan satu klik",
+      "subtitle": "Kelola semua akun sosial Anda dari satu platform. Buat, jadwalkan, dan analisis postingan Anda dengan mudah.",
+      "cta_trial": "Uji coba gratis 14 hari",
+      "cta_demo": "Lihat demo",
+      "no_credit_card": "Tanpa kartu kredit • Batalkan kapan saja",
+      "one_post": "1 Postingan",
+      "platform_tagline": "1 postingan = 12 platform"
+    },
+    "features": {
+      "section_title": "Semua yang Anda butuhkan untuk menguasai media sosial",
+      "section_subtitle": "Platform lengkap untuk mengelola, mempublikasikan, dan menganalisis konten Anda di semua jaringan sosial",
+      "multi_platform": {
+        "title": "Publikasikan di mana saja dengan satu klik",
+        "description": "Buat konten Anda sekali dan publikasikan secara bersamaan di Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn, dan 7 platform lainnya.",
+        "stat": "12 platform terhubung"
+      },
+      "projects": {
+        "title": "Organisir berdasarkan proyek",
+        "description": "Buat proyek tematik (mis: Parfum, Olahraga, Mode) dan kaitkan akun sosial Anda. Publikasikan hanya ke jaringan dari proyek yang dipilih.",
+        "stat": "Proyek tak terbatas"
+      },
+      "media": {
+        "title": "Kelola semua media Anda",
+        "description": "Unggah, organisir, dan gunakan kembali gambar dan video Anda. Optimasi otomatis untuk setiap platform.",
+        "stat": "Penyimpanan tak terbatas"
+      },
+      "analytics": {
+        "title": "Lacak kinerja Anda",
+        "description": "KPI real-time: keterlibatan, jangkauan, tayangan, pengikut. Grafik terperinci per platform dan per proyek.",
+        "stat": "Analitik lanjutan"
+      },
+      "keywords": {
+        "title": "Temukan kata kunci yang tepat",
+        "description": "Analisis tren dan optimalkan postingan Anda untuk memaksimalkan visibilitas.",
+        "stat": "Database lengkap"
+      },
+      "scheduling": {
+        "title": "Rencanakan sebelumnya",
+        "description": "Jadwalkan postingan Anda untuk waktu terbaik. Otomasi lengkap.",
+        "stat": "Kalender pintar"
+      }
+    },
+    "pricing": {
+      "section_title": "Pilih paket yang sesuai untuk Anda",
+      "section_subtitle": "Tanpa kartu kredit • Batalkan kapan saja",
+      "free": {
+        "name": "Gratis",
+        "price": "Rp0",
+        "period": "/bulan",
+        "description": "Sempurna untuk memulai",
+        "features": [
+          "1 proyek",
+          "3 akun sosial",
+          "10 postingan/bulan",
+          "Analitik dasar"
+        ],
+        "cta": "Mulai gratis"
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "Rp699.000",
+        "period": "/bulan",
+        "description": "Paling populer",
+        "badge": "Paling populer",
+        "features": [
+          "Proyek tak terbatas",
+          "Akun sosial tak terbatas",
+          "Postingan tak terbatas",
+          "Analitik lanjutan",
+          "Penjadwalan postingan",
+          "Riset kata kunci",
+          "Dukungan prioritas",
+          "Akses API"
+        ],
+        "cta": "Coba Premium",
+        "stat": "Hemat 20 jam/bulan"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Kustom",
+        "period": "",
+        "description": "Untuk tim besar",
+        "features": [
+          "Semua fitur Premium",
+          "Manajemen tim",
+          "White-label",
+          "Dukungan khusus",
+          "Integrasi kustom",
+          "Pelatihan kustom"
+        ],
+        "cta": "Hubungi kami"
+      },
+      "benefits_title": "Mengapa memilih BasiraPublishing Premium?",
+      "benefits": [
+        {
+          "title": "Hemat 20 jam per bulan",
+          "description": "Otomatiskan postingan Anda dan fokus pada kreasi"
+        },
+        {
+          "title": "Lipat gandakan audiens Anda hingga 12 kali",
+          "description": "Jangkau 12 platform secara bersamaan dengan satu postingan"
+        },
+        {
+          "title": "Organisasi sempurna",
+          "description": "Kelola beberapa proyek tanpa kebingungan dengan sistem proyek kami"
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "Apa kata pelanggan kami",
+      "items": [
+        {
+          "name": "Siti Nurhaliza",
+          "role": "Manajer Komunitas",
+          "company": "TechStart",
+          "text": "BasiraPublishing telah merevolusi cara saya mengelola media sosial. Saya menghemat 10 jam per minggu!"
+        },
+        {
+          "name": "Budi Santoso",
+          "role": "Pengusaha",
+          "company": "Santoso Consulting",
+          "text": "Penjadwalan pintar dan analitik terperinci memungkinkan saya meningkatkan keterlibatan sebesar 300%."
+        },
+        {
+          "name": "Dewi Lestari",
+          "role": "Direktur Pemasaran",
+          "company": "BeautyBrand",
+          "text": "Alat yang sangat diperlukan untuk setiap tim pemasaran. ROI-nya mengesankan!"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Pertanyaan yang sering diajukan",
+      "subtitle": "Semua yang perlu Anda ketahui tentang BasiraPublishing",
+      "items": [
+        {
+          "question": "Bagaimana cara kerja uji coba gratis 14 hari?",
+          "answer": "Anda dapat mencoba BasiraPublishing Premium secara gratis selama 14 hari tanpa memberikan kartu kredit. Anda akan memiliki akses ke semua fitur Premium tanpa batasan apa pun. Di akhir periode uji coba, Anda dapat memilih untuk melanjutkan dengan langganan berbayar atau kembali ke paket gratis."
+        },
+        {
+          "question": "Di jaringan sosial mana saya dapat mempublikasikan?",
+          "answer": "BasiraPublishing memungkinkan Anda mempublikasikan ke 12 platform berbeda: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, dan Telegram. Kami secara teratur menambahkan platform baru."
+        },
+        {
+          "question": "Bagaimana cara kerja proyek tematik?",
+          "answer": "Proyek memungkinkan Anda mengorganisir akun sosial berdasarkan tema. Misalnya, Anda dapat membuat proyek 'Parfum' dengan akun Instagram, TikTok, dan YouTube yang didedikasikan untuk parfum, dan proyek 'Olahraga' dengan akun lainnya. Saat mempublikasikan, Anda memilih proyek dan konten hanya dipublikasikan ke akun yang terkait."
+        },
+        {
+          "question": "Bisakah saya membatalkan langganan saya kapan saja?",
+          "answer": "Ya, tentu saja. Anda dapat membatalkan langganan Anda kapan saja dari pengaturan akun Anda. Tidak ada komitmen jangka waktu dan tidak ada biaya pembatalan. Akses Anda ke fitur Premium akan tetap aktif hingga akhir periode yang sudah dibayar."
+        },
+        {
+          "question": "Apakah analitik real-time?",
+          "answer": "Ya, analitik kami diperbarui secara real-time untuk sebagian besar metrik. Anda dapat melacak keterlibatan, jangkauan, tayangan, dan jumlah pengikut secara langsung. Beberapa platform mungkin memiliki sedikit penundaan sinkronisasi tergantung pada API mereka."
+        },
+        {
+          "question": "Berapa banyak akun sosial yang dapat saya hubungkan?",
+          "answer": "Dengan paket Gratis, Anda dapat menghubungkan hingga 3 akun sosial. Paket Premium memungkinkan Anda menghubungkan jumlah akun yang tidak terbatas di semua platform yang didukung. Anda dapat memiliki beberapa akun per platform."
+        },
+        {
+          "question": "Apakah data saya aman?",
+          "answer": "Tentu saja. Kami menggunakan enkripsi tingkat perbankan untuk melindungi data Anda. Kredensial login media sosial Anda disimpan dengan aman dan kami tidak pernah membagikan informasi Anda kepada pihak ketiga. Kami mematuhi GDPR."
+        },
+        {
+          "question": "Bisakah saya menjadwalkan postingan sebelumnya?",
+          "answer": "Ya, penjadwalan postingan termasuk dalam paket Premium. Anda dapat menjadwalkan postingan Anda untuk tanggal dan waktu apa pun di masa depan. Sistem kami akan secara otomatis mempublikasikan konten Anda pada waktu yang dipilih di semua platform yang dipilih."
+        }
+      ],
+      "contact_prefix": "Punya pertanyaan lain?",
+      "contact_link": "Hubungi kami"
+    },
+    "cta": {
+      "title": "Siap merevolusi kehadiran sosial Anda?",
+      "subtitle": "Bergabunglah dengan ribuan kreator dan bisnis yang mempercayai BasiraPublishing",
+      "button": "Mulai sekarang",
+      "features": [
+        "Uji coba gratis 14 hari",
+        "Tanpa kartu kredit",
+        "Batalkan kapan saja"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "Pengguna aktif"
+        },
+        {
+          "value": "500K+",
+          "label": "Postingan yang dibuat"
+        },
+        {
+          "value": "12",
+          "label": "Platform"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Platform all-in-one untuk mengelola jaringan sosial Anda",
+      "product": "Produk",
+      "product_links": [
+        { "label": "Fitur", "href": "#features" },
+        { "label": "Harga", "href": "#pricing" },
+        { "label": "Roadmap", "href": "#roadmap" },
+        { "label": "Changelog", "href": "#changelog" }
+      ],
+      "resources": "Sumber Daya",
+      "resources_links": [
+        { "label": "Blog", "href": "#blog" },
+        { "label": "Dokumentasi", "href": "#docs" },
+        { "label": "Panduan", "href": "#guides" },
+        { "label": "API", "href": "#api" }
+      ],
+      "company": "Perusahaan",
+      "company_links": [
+        { "label": "Tentang", "href": "#about" },
+        { "label": "Karir", "href": "#careers" },
+        { "label": "Pers", "href": "#press" },
+        { "label": "Mitra", "href": "#partners" }
+      ],
+      "legal": "Hukum",
+      "legal_links": [
+        { "label": "Privasi", "href": "#privacy" },
+        { "label": "Ketentuan", "href": "#terms" },
+        { "label": "Cookie", "href": "#cookies" },
+        { "label": "Penghapusan data", "href": "#data-deletion" }
+      ],
+      "copyright": "© 2025 BasiraPublishing. Semua hak dilindungi."
+    },
+    "nav": {
+      "features": "Fitur",
+      "pricing": "Harga",
+      "faq": "FAQ",
+      "login": "Masuk",
+      "signup": "Daftar"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Dasbor",
+      "create": "Buat",
+      "media": "Media",
+      "accounts": "Akun",
+      "analytics": "Analitik",
+      "keywords": "Kata Kunci",
+      "settings": "Pengaturan"
+    },
+    "welcome": "Selamat datang",
+    "new_post": "Postingan Baru",
+    "loading": "Memuat..."
+  }
+}

@@ -1,98 +1,129 @@
 {
   "landing": {
     "hero": {
-      "title": "클릭 한 번으로 12개 소셜 네트워크에 게시",
-      "subtitle": "TikTok, Instagram, Facebook, LinkedIn, Twitter 등에서 콘텐츠를 관리, 예약 및 게시하세요. 시간을 절약하고 도달 범위를 늘리세요.",
+      "title_line1": "12개의 소셜 네트워크에",
+      "title_line2": "클릭 한 번으로 게시",
+      "subtitle": "하나의 플랫폼에서 모든 소셜 계정을 관리하세요. 게시물을 쉽게 만들고, 예약하고, 분석하세요.",
       "cta_trial": "14일 무료 체험",
       "cta_demo": "데모 보기",
-      "no_credit_card": "신용카드 불필요"
+      "no_credit_card": "신용카드 불필요 • 언제든지 취소 가능",
+      "one_post": "1개의 게시물",
+      "platform_tagline": "1개의 게시물 = 12개의 플랫폼"
     },
     "features": {
-      "title": "소셜 미디어 관리에 필요한 모든 것",
+      "section_title": "소셜 미디어를 장악하는 데 필요한 모든 것",
+      "section_subtitle": "모든 소셜 네트워크에서 콘텐츠를 관리, 게시 및 분석하기 위한 완벽한 플랫폼",
       "multi_platform": {
-        "title": "다중 플랫폼 게시",
-        "description": "12개 주요 소셜 네트워크에 동시 게시"
+        "title": "클릭 한 번으로 모든 곳에 게시",
+        "description": "콘텐츠를 한 번 만들어 Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn 및 7개의 다른 플랫폼에 동시에 게시하세요.",
+        "stat": "12개 플랫폼 연결"
       },
-      "scheduling": {
-        "title": "스마트 예약",
-        "description": "참여도를 극대화하기 위해 최적의 시간에 게시물 예약"
-      },
-      "analytics": {
-        "title": "고급 분석",
-        "description": "성과를 추적하고 전략을 최적화"
+      "projects": {
+        "title": "프로젝트별 정리",
+        "description": "테마별 프로젝트(예: 향수, 스포츠, 패션)를 만들고 소셜 계정을 연결하세요. 선택한 프로젝트의 네트워크에만 게시합니다.",
+        "stat": "무제한 프로젝트"
       },
       "media": {
-        "title": "미디어 라이브러리",
-        "description": "콘텐츠를 쉽게 정리하고 재사용"
+        "title": "모든 미디어 관리",
+        "description": "이미지와 비디오를 업로드, 정리 및 재사용하세요. 각 플랫폼에 자동 최적화.",
+        "stat": "무제한 스토리지"
+      },
+      "analytics": {
+        "title": "성과 추적",
+        "description": "실시간 KPI: 참여도, 도달, 노출, 팔로워. 플랫폼 및 프로젝트별 상세 그래프.",
+        "stat": "고급 분석"
+      },
+      "keywords": {
+        "title": "적절한 키워드 찾기",
+        "description": "트렌드를 분석하고 게시물을 최적화하여 가시성을 극대화하세요.",
+        "stat": "완전한 데이터베이스"
+      },
+      "scheduling": {
+        "title": "미리 예약",
+        "description": "최적의 시간에 게시물을 예약하세요. 완전한 자동화.",
+        "stat": "스마트 캘린더"
       }
     },
     "pricing": {
-      "title": "간단하고 투명한 가격",
-      "subtitle": "필요에 맞는 플랜을 선택하세요",
-      "monthly": "월간",
-      "yearly": "연간",
-      "save": "20% 절약",
+      "section_title": "당신에게 맞는 플랜을 선택하세요",
+      "section_subtitle": "신용카드 불필요 • 언제든지 취소 가능",
       "free": {
         "name": "무료",
         "price": "₩0",
         "period": "/월",
         "description": "시작하기에 완벽",
         "features": [
-          "3개 소셜 계정",
+          "1개 프로젝트",
+          "3개의 소셜 계정",
           "월 10개 게시물",
-          "기본 예약",
           "기본 분석"
         ],
         "cta": "무료로 시작하기"
       },
-      "pro": {
-        "name": "프로",
-        "price": "₩35,000",
+      "premium": {
+        "name": "프리미엄",
+        "price": "₩68,000",
         "period": "/월",
-        "description": "전문가용",
+        "description": "가장 인기 있는",
+        "badge": "가장 인기 있는",
         "features": [
-          "10개 소셜 계정",
+          "무제한 프로젝트",
+          "무제한 소셜 계정",
           "무제한 게시물",
-          "고급 예약",
-          "상세 분석",
+          "고급 분석",
+          "게시물 예약",
+          "키워드 검색",
           "우선 지원",
-          "10GB 미디어 라이브러리"
+          "API 액세스"
         ],
-        "cta": "14일 무료 체험",
-        "popular": "가장 인기"
+        "cta": "프리미엄 체험하기",
+        "stat": "월 20시간 절약"
       },
       "enterprise": {
         "name": "엔터프라이즈",
-        "price": "₩120,000",
-        "period": "/월",
-        "description": "대규모 팀용",
+        "price": "맞춤형",
+        "period": "",
+        "description": "대규모 팀을 위한",
         "features": [
-          "무제한 계정",
-          "무제한 게시물",
-          "AI 콘텐츠 제안",
-          "맞춤 분석",
-          "24/7 전담 지원",
-          "무제한 미디어 라이브러리",
-          "API 액세스",
-          "팀 교육"
+          "프리미엄의 모든 것",
+          "팀 관리",
+          "화이트라벨",
+          "전담 지원",
+          "맞춤형 통합",
+          "맞춤형 교육"
         ],
         "cta": "문의하기"
-      }
+      },
+      "benefits_title": "BasiraPublishing 프리미엄을 선택하는 이유",
+      "benefits": [
+        {
+          "title": "월 20시간 절약",
+          "description": "게시물을 자동화하고 창작에 집중하세요"
+        },
+        {
+          "title": "오디언스를 12배로",
+          "description": "하나의 게시물로 12개 플랫폼에 동시에 도달"
+        },
+        {
+          "title": "완벽한 정리",
+          "description": "프로젝트 시스템으로 혼란 없이 여러 프로젝트 관리"
+        }
+      ]
     },
     "testimonials": {
-      "title": "고객 후기",
+      "title": "고객의 말",
       "items": [
         {
           "name": "김민지",
           "role": "커뮤니티 매니저",
           "company": "TechStart",
-          "text": "BasiraPublishing은 소셜 미디어 관리 방식을 혁신했습니다. 주당 10시간을 절약합니다!"
+          "text": "BasiraPublishing은 소셜 미디어 관리 방식을 혁신했습니다. 매주 10시간을 절약하고 있습니다!"
         },
         {
           "name": "이준호",
           "role": "기업가",
           "company": "이준호 컨설팅",
-          "text": "스마트 예약과 상세한 분석을 통해 참여도를 300% 증가시켰습니다."
+          "text": "스마트 예약과 상세한 분석으로 참여도가 300% 증가했습니다."
         },
         {
           "name": "박서연",
@@ -104,56 +135,106 @@
     },
     "faq": {
       "title": "자주 묻는 질문",
+      "subtitle": "BasiraPublishing에 대해 알아야 할 모든 것",
       "items": [
         {
-          "question": "어떤 소셜 네트워크가 지원되나요?",
-          "answer": "TikTok, Instagram, Facebook, LinkedIn, Twitter, Pinterest, YouTube, Snapchat, Reddit, Tumblr, Medium 및 WhatsApp Business를 지원합니다."
+          "question": "14일 무료 체험은 어떻게 작동하나요?",
+          "answer": "신용카드를 제공하지 않고도 14일 동안 BasiraPublishing 프리미엄을 무료로 사용해 볼 수 있습니다. 제한 없이 모든 프리미엄 기능에 액세스할 수 있습니다. 체험 기간이 끝나면 유료 구독을 계속하거나 무료 플랜으로 돌아갈 수 있습니다."
+        },
+        {
+          "question": "어떤 소셜 네트워크에 게시할 수 있나요?",
+          "answer": "BasiraPublishing을 사용하면 12개의 다른 플랫폼에 게시할 수 있습니다: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram. 정기적으로 새로운 플랫폼을 추가하고 있습니다."
+        },
+        {
+          "question": "테마별 프로젝트는 어떻게 작동하나요?",
+          "answer": "프로젝트를 사용하면 테마별로 소셜 계정을 정리할 수 있습니다. 예를 들어, 향수 전용 Instagram, TikTok, YouTube 계정으로 '향수' 프로젝트를 만들고, 다른 계정으로 '스포츠' 프로젝트를 만들 수 있습니다. 게시할 때 프로젝트를 선택하면 관련 계정에만 콘텐츠가 게시됩니다."
         },
         {
           "question": "언제든지 구독을 취소할 수 있나요?",
-          "answer": "네, 언제든지 구독을 취소할 수 있습니다. 약정이 없습니다."
+          "answer": "네, 물론입니다. 계정 설정에서 언제든지 구독을 취소할 수 있습니다. 기간 약정이나 취소 수수료가 없습니다. 이미 지불한 기간이 끝날 때까지 프리미엄 기능에 대한 액세스가 유지됩니다."
         },
         {
-          "question": "체험 기간은 어떻게 작동하나요?",
-          "answer": "모든 Pro 기능에 액세스할 수 있는 14일 무료 체험을 제공합니다. 신용카드가 필요하지 않습니다."
+          "question": "분석이 실시간인가요?",
+          "answer": "네, 대부분의 지표에 대해 실시간으로 업데이트됩니다. 참여도, 도달, 노출, 팔로워 수를 실시간으로 추적할 수 있습니다. 일부 플랫폼은 API에 따라 약간의 동기화 지연이 있을 수 있습니다."
+        },
+        {
+          "question": "몇 개의 소셜 계정을 연결할 수 있나요?",
+          "answer": "무료 플랜에서는 최대 3개의 소셜 계정을 연결할 수 있습니다. 프리미엄 플랜에서는 지원되는 모든 플랫폼에서 무제한의 계정을 연결할 수 있습니다. 플랫폼당 여러 계정을 가질 수 있습니다."
         },
         {
           "question": "내 데이터는 안전한가요?",
-          "answer": "물론입니다. 은행 수준의 암호화를 사용하며 비밀번호를 저장하지 않습니다. 데이터는 유럽에서 호스팅됩니다(GDPR 준수)."
+          "answer": "절대적으로 안전합니다. 데이터를 보호하기 위해 은행 수준의 암호화를 사용합니다. 소셜 네트워크 로그인 정보는 안전하게 저장되며 제3자와 정보를 공유하지 않습니다. GDPR을 준수합니다."
+        },
+        {
+          "question": "게시물을 미리 예약할 수 있나요?",
+          "answer": "네, 게시물 예약은 프리미엄 플랜에 포함되어 있습니다. 미래의 날짜와 시간으로 게시물을 예약할 수 있습니다. 시스템은 선택한 모든 플랫폼에서 선택한 시간에 콘텐츠를 자동으로 게시합니다."
+        }
+      ],
+      "contact_prefix": "다른 질문이 있으신가요?",
+      "contact_link": "문의하기"
+    },
+    "cta": {
+      "title": "소셜 존재감을 혁신할 준비가 되셨나요?",
+      "subtitle": "BasiraPublishing을 신뢰하는 수천 명의 크리에이터와 비즈니스에 합류하세요",
+      "button": "지금 시작하기",
+      "features": [
+        "14일 무료 체험",
+        "신용카드 불필요",
+        "언제든지 취소 가능"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "활성 사용자"
+        },
+        {
+          "value": "500K+",
+          "label": "생성된 게시물"
+        },
+        {
+          "value": "12",
+          "label": "플랫폼"
         }
       ]
     },
-    "cta": {
-      "title": "소셜 미디어 존재감을 변화시킬 준비가 되셨나요?",
-      "subtitle": "BasiraPublishing을 사용하는 10,000명 이상의 전문가와 함께하세요",
-      "button": "무료로 시작하기"
-    },
     "footer": {
-      "tagline": "소셜 미디어 관리를 위한 올인원 플랫폼",
+      "tagline": "소셜 네트워크를 관리하는 올인원 플랫폼",
       "product": "제품",
-      "features": "기능",
-      "pricing_link": "가격",
-      "changelog": "새로운 소식",
+      "product_links": [
+        { "label": "기능", "href": "#features" },
+        { "label": "가격", "href": "#pricing" },
+        { "label": "로드맵", "href": "#roadmap" },
+        { "label": "변경 로그", "href": "#changelog" }
+      ],
+      "resources": "리소스",
+      "resources_links": [
+        { "label": "블로그", "href": "#blog" },
+        { "label": "문서", "href": "#docs" },
+        { "label": "가이드", "href": "#guides" },
+        { "label": "API", "href": "#api" }
+      ],
       "company": "회사",
-      "about": "소개",
-      "blog": "블로그",
-      "careers": "채용",
-      "support": "지원",
-      "help": "도움말 센터",
-      "contact": "문의",
-      "status": "상태",
+      "company_links": [
+        { "label": "회사 소개", "href": "#about" },
+        { "label": "채용", "href": "#careers" },
+        { "label": "보도", "href": "#press" },
+        { "label": "파트너", "href": "#partners" }
+      ],
       "legal": "법률",
-      "privacy": "개인정보",
-      "terms": "이용약관",
-      "security": "보안",
-      "copyright": "© 2024 BasiraPublishing. All rights reserved."
+      "legal_links": [
+        { "label": "개인정보 보호", "href": "#privacy" },
+        { "label": "이용 약관", "href": "#terms" },
+        { "label": "쿠키", "href": "#cookies" },
+        { "label": "데이터 삭제", "href": "#data-deletion" }
+      ],
+      "copyright": "© 2025 BasiraPublishing. 모든 권리 보유."
     },
     "nav": {
       "features": "기능",
       "pricing": "가격",
-      "faq": "FAQ",
+      "faq": "자주 묻는 질문",
       "login": "로그인",
-      "signup": "가입하기"
+      "signup": "가입"
     }
   },
   "dashboard": {

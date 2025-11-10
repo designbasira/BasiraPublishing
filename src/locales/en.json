@@ -2,35 +2,35 @@
   "landing": {
     "hero": {
       "title_line1": "Publish to 12 social networks",
-      "title_line2": "in one click",
-      "subtitle": "Manage all your social accounts from a single platform. Create, schedule and analyze your posts with ease.",
+      "title_line2": "with a single click",
+      "subtitle": "Manage all your social accounts from one platform. Create, schedule, and analyze your posts with ease.",
       "cta_trial": "14-day free trial",
-      "cta_demo": "See demo",
-      "no_credit_card": "No credit card • Cancel anytime",
+      "cta_demo": "Watch demo",
+      "no_credit_card": "No credit card required • Cancel anytime",
       "one_post": "1 Post",
       "platform_tagline": "1 post = 12 platforms"
     },
     "features": {
       "section_title": "Everything you need to dominate social media",
-      "section_subtitle": "A complete platform to manage, publish and analyze your content across all your social networks",
+      "section_subtitle": "A complete platform to manage, publish, and analyze your content across all your social networks",
       "multi_platform": {
-        "title": "Publish everywhere in one click",
-        "description": "Create your content once and publish it simultaneously on Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn and 7 other platforms.",
-        "stat": "12 connected platforms"
+        "title": "Publish everywhere with one click",
+        "description": "Create your content once and publish it simultaneously on Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn, and 7 other platforms.",
+        "stat": "12 platforms connected"
       },
       "projects": {
         "title": "Organize by projects",
-        "description": "Create themed projects (e.g. Perfumes, Sports, Fashion) and link your social accounts. Publish only to the networks of the selected project.",
+        "description": "Create thematic projects (e.g., Perfumes, Sports, Fashion) and associate your social accounts. Publish only to the networks of the selected project.",
         "stat": "Unlimited projects"
       },
       "media": {
         "title": "Manage all your media",
-        "description": "Upload, organize and reuse your images and videos. Automatic optimization for each platform.",
+        "description": "Upload, organize, and reuse your images and videos. Automatic optimization for each platform.",
         "stat": "Unlimited storage"
       },
       "analytics": {
         "title": "Track your performance",
-        "description": "Real-time KPIs: engagement, reach, impressions, followers. Detailed charts by platform and project.",
+        "description": "Real-time KPIs: engagement, reach, impressions, followers. Detailed charts by platform and by project.",
         "stat": "Advanced analytics"
       },
       "keywords": {
@@ -39,7 +39,7 @@
         "stat": "Complete database"
       },
       "scheduling": {
-        "title": "Plan ahead",
+        "title": "Schedule in advance",
         "description": "Schedule your posts for the best time. Complete automation.",
         "stat": "Smart calendar"
       }
@@ -98,7 +98,7 @@
       "benefits": [
         {
           "title": "Save 20 hours per month",
-          "description": "Automate your posts and focus on creating"
+          "description": "Automate your posts and focus on creation"
         },
         {
           "title": "Multiply your audience by 12",
@@ -114,19 +114,19 @@
       "title": "What our customers say",
       "items": [
         {
-          "name": "Marie Dubois",
+          "name": "Sarah Johnson",
           "role": "Community Manager",
           "company": "TechStart",
-          "text": "BasiraPublishing has revolutionized the way I manage social media. I save 10 hours a week!"
+          "text": "BasiraPublishing has revolutionized the way I manage social media. I save 10 hours per week!"
         },
         {
-          "name": "Thomas Martin",
+          "name": "Michael Brown",
           "role": "Entrepreneur",
-          "company": "Martin Conseil",
-          "text": "Smart scheduling and detailed analytics helped me increase engagement by 300%."
+          "company": "Brown Consulting",
+          "text": "Smart scheduling and detailed analytics allowed me to increase my engagement by 300%."
         },
         {
-          "name": "Sophie Laurent",
+          "name": "Emily Davis",
           "role": "Marketing Director",
           "company": "BeautyBrand",
           "text": "An essential tool for any marketing team. The ROI is impressive!"
@@ -146,12 +146,12 @@
           "answer": "BasiraPublishing allows you to publish to 12 different platforms: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, and Telegram. We regularly add new platforms."
         },
         {
-          "question": "How do themed projects work?",
+          "question": "How do thematic projects work?",
           "answer": "Projects allow you to organize your social accounts by theme. For example, you can create a 'Perfumes' project with your Instagram, TikTok, and YouTube accounts dedicated to perfumes, and a 'Sports' project with other accounts. When publishing, you choose the project and the content is published only to the associated accounts."
         },
         {
           "question": "Can I cancel my subscription at any time?",
-          "answer": "Yes, absolutely. You can cancel your subscription at any time from your account settings. There is no commitment and no cancellation fees. Your access to Premium features will remain active until the end of the already paid period."
+          "answer": "Yes, absolutely. You can cancel your subscription at any time from your account settings. There is no commitment period and no cancellation fees. Your access to Premium features will remain active until the end of the already paid period."
         },
         {
           "question": "Are analytics real-time?",
@@ -162,12 +162,12 @@
           "answer": "With the Free plan, you can connect up to 3 social accounts. The Premium plan allows you to connect an unlimited number of accounts across all supported platforms. You can have multiple accounts per platform."
         },
         {
-          "question": "Is my data secure?",
-          "answer": "Absolutely. We use bank-level encryption to protect your data. Your social media login credentials are stored securely and we never share your information with third parties. We are GDPR compliant."
+          "question": "Are my data secure?",
+          "answer": "Absolutely. We use bank-level encryption to protect your data. Your social network login credentials are stored securely and we never share your information with third parties. We are GDPR compliant."
         },
         {
           "question": "Can I schedule posts in advance?",
-          "answer": "Yes, post scheduling is included in the Premium plan. You can schedule your posts for any future date and time. Our system will automatically publish your content at the chosen time across all selected platforms."
+          "answer": "Yes, post scheduling is included in the Premium plan. You can schedule your posts for any future date and time. Our system will automatically publish your content at the chosen time on all selected platforms."
         }
       ],
       "contact_prefix": "Have more questions?",
@@ -176,10 +176,10 @@
     "cta": {
       "title": "Ready to revolutionize your social presence?",
       "subtitle": "Join thousands of creators and businesses who trust BasiraPublishing",
-      "button": "Start now",
+      "button": "Get started now",
       "features": [
         "14-day free trial",
-        "No credit card",
+        "No credit card required",
         "Cancel anytime"
       ],
       "stats": [
@@ -198,7 +198,7 @@
       ]
     },
     "footer": {
-      "tagline": "The all-in-one platform to manage your social media",
+      "tagline": "The all-in-one platform to manage your social networks",
       "product": "Product",
       "product_links": [
         { "label": "Features", "href": "#features" },

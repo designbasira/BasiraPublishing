@@ -1,83 +1,114 @@
 {
   "landing": {
     "hero": {
-      "title": "Publica en 12 redes sociales con un solo clic",
-      "subtitle": "Gestiona, programa y publica tu contenido en TikTok, Instagram, Facebook, LinkedIn, Twitter y más. Ahorra tiempo y aumenta tu alcance.",
+      "title_line1": "Publica en 12 redes sociales",
+      "title_line2": "con un solo clic",
+      "subtitle": "Gestiona todas tus cuentas sociales desde una sola plataforma. Crea, programa y analiza tus publicaciones con facilidad.",
       "cta_trial": "Prueba gratuita de 14 días",
       "cta_demo": "Ver demo",
-      "no_credit_card": "No se requiere tarjeta de crédito"
+      "no_credit_card": "Sin tarjeta de crédito • Cancela en cualquier momento",
+      "one_post": "1 Publicación",
+      "platform_tagline": "1 publicación = 12 plataformas"
     },
     "features": {
-      "title": "Todo lo que necesitas para gestionar tus redes sociales",
+      "section_title": "Todo lo que necesitas para dominar las redes sociales",
+      "section_subtitle": "Una plataforma completa para gestionar, publicar y analizar tu contenido en todas tus redes sociales",
       "multi_platform": {
-        "title": "Publicación multiplataforma",
-        "description": "Publica simultáneamente en 12 redes sociales principales"
+        "title": "Publica en todas partes con un clic",
+        "description": "Crea tu contenido una vez y publícalo simultáneamente en Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn y 7 plataformas más.",
+        "stat": "12 plataformas conectadas"
       },
-      "scheduling": {
-        "title": "Programación inteligente",
-        "description": "Programa tus publicaciones en los mejores momentos para maximizar el engagement"
-      },
-      "analytics": {
-        "title": "Análisis avanzados",
-        "description": "Rastrea tu rendimiento y optimiza tu estrategia"
+      "projects": {
+        "title": "Organiza por proyectos",
+        "description": "Crea proyectos temáticos (ej: Perfumes, Deporte, Moda) y asocia tus cuentas sociales. Publica solo en las redes del proyecto seleccionado.",
+        "stat": "Proyectos ilimitados"
       },
       "media": {
-        "title": "Biblioteca multimedia",
-        "description": "Organiza y reutiliza tu contenido fácilmente"
+        "title": "Gestiona todos tus medios",
+        "description": "Sube, organiza y reutiliza tus imágenes y vídeos. Optimización automática para cada plataforma.",
+        "stat": "Almacenamiento ilimitado"
+      },
+      "analytics": {
+        "title": "Sigue tu rendimiento",
+        "description": "KPIs en tiempo real: engagement, alcance, impresiones, seguidores. Gráficos detallados por plataforma y proyecto.",
+        "stat": "Análisis avanzados"
+      },
+      "keywords": {
+        "title": "Encuentra las palabras clave correctas",
+        "description": "Analiza tendencias y optimiza tus publicaciones para maximizar la visibilidad.",
+        "stat": "Base de datos completa"
+      },
+      "scheduling": {
+        "title": "Planifica con antelación",
+        "description": "Programa tus publicaciones para el mejor momento. Automatización completa.",
+        "stat": "Calendario inteligente"
       }
     },
     "pricing": {
-      "title": "Precios simples y transparentes",
-      "subtitle": "Elige el plan que se adapte a tus necesidades",
-      "monthly": "Mensual",
-      "yearly": "Anual",
-      "save": "Ahorra 20%",
+      "section_title": "Elige el plan que te conviene",
+      "section_subtitle": "Sin tarjeta de crédito • Cancela en cualquier momento",
       "free": {
         "name": "Gratis",
         "price": "0€",
         "period": "/mes",
         "description": "Perfecto para empezar",
         "features": [
+          "1 proyecto",
           "3 cuentas sociales",
           "10 publicaciones/mes",
-          "Programación básica",
-          "Análisis básico"
+          "Análisis básicos"
         ],
         "cta": "Comenzar gratis"
       },
-      "pro": {
-        "name": "Pro",
-        "price": "29€",
+      "premium": {
+        "name": "Premium",
+        "price": "49€",
         "period": "/mes",
-        "description": "Para profesionales",
+        "description": "El más popular",
+        "badge": "El más popular",
         "features": [
-          "10 cuentas sociales",
+          "Proyectos ilimitados",
+          "Cuentas sociales ilimitadas",
           "Publicaciones ilimitadas",
-          "Programación avanzada",
-          "Análisis detallados",
+          "Análisis avanzados",
+          "Programación de posts",
+          "Búsqueda de palabras clave",
           "Soporte prioritario",
-          "Biblioteca multimedia 10GB"
+          "Acceso API"
         ],
-        "cta": "Probar 14 días gratis",
-        "popular": "Más popular"
+        "cta": "Probar Premium",
+        "stat": "Ahorra 20h/mes"
       },
       "enterprise": {
         "name": "Enterprise",
-        "price": "99€",
-        "period": "/mes",
+        "price": "Personalizado",
+        "period": "",
         "description": "Para grandes equipos",
         "features": [
-          "Cuentas ilimitadas",
-          "Publicaciones ilimitadas",
-          "Sugerencias de contenido IA",
-          "Análisis personalizados",
-          "Soporte dedicado 24/7",
-          "Biblioteca multimedia ilimitada",
-          "Acceso API",
-          "Capacitación de equipo"
+          "Todo de Premium",
+          "Gestión de equipo",
+          "Marca blanca",
+          "Soporte dedicado",
+          "Integraciones personalizadas",
+          "Formación personalizada"
         ],
         "cta": "Contáctanos"
-      }
+      },
+      "benefits_title": "¿Por qué elegir BasiraPublishing Premium?",
+      "benefits": [
+        {
+          "title": "Ahorra 20 horas al mes",
+          "description": "Automatiza tus publicaciones y concéntrate en la creación"
+        },
+        {
+          "title": "Multiplica tu audiencia por 12",
+          "description": "Alcanza 12 plataformas simultáneamente con una sola publicación"
+        },
+        {
+          "title": "Organización perfecta",
+          "description": "Gestiona varios proyectos sin confusión con nuestro sistema de proyectos"
+        }
+      ]
     },
     "testimonials": {
       "title": "Lo que dicen nuestros clientes",
@@ -104,49 +135,99 @@
     },
     "faq": {
       "title": "Preguntas frecuentes",
+      "subtitle": "Todo lo que necesitas saber sobre BasiraPublishing",
       "items": [
         {
-          "question": "¿Qué redes sociales son compatibles?",
-          "answer": "Soportamos TikTok, Instagram, Facebook, LinkedIn, Twitter, Pinterest, YouTube, Snapchat, Reddit, Tumblr, Medium y WhatsApp Business."
+          "question": "¿Cómo funciona la prueba gratuita de 14 días?",
+          "answer": "Puedes probar BasiraPublishing Premium gratis durante 14 días sin proporcionar tarjeta de crédito. Tendrás acceso a todas las funciones Premium sin ninguna limitación. Al final del período de prueba, puedes elegir continuar con una suscripción de pago o volver al plan gratuito."
+        },
+        {
+          "question": "¿En qué redes sociales puedo publicar?",
+          "answer": "BasiraPublishing te permite publicar en 12 plataformas diferentes: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit y Telegram. Añadimos nuevas plataformas regularmente."
+        },
+        {
+          "question": "¿Cómo funcionan los proyectos temáticos?",
+          "answer": "Los proyectos te permiten organizar tus cuentas sociales por temática. Por ejemplo, puedes crear un proyecto 'Perfumes' con tus cuentas de Instagram, TikTok y YouTube dedicadas a perfumes, y un proyecto 'Deporte' con otras cuentas. Al publicar, eliges el proyecto y el contenido se publica solo en las cuentas asociadas."
         },
         {
           "question": "¿Puedo cancelar mi suscripción en cualquier momento?",
-          "answer": "Sí, puedes cancelar tu suscripción en cualquier momento. No hay compromiso."
+          "answer": "Sí, absolutamente. Puedes cancelar tu suscripción en cualquier momento desde la configuración de tu cuenta. No hay compromiso de duración ni costes de cancelación. Tu acceso a las funciones Premium permanecerá activo hasta el final del período ya pagado."
         },
         {
-          "question": "¿Cómo funciona el período de prueba?",
-          "answer": "Obtienes 14 días de prueba gratuita con acceso a todas las funciones Pro. No se requiere tarjeta de crédito."
+          "question": "¿Los análisis son en tiempo real?",
+          "answer": "Sí, nuestros análisis se actualizan en tiempo real para la mayoría de las métricas. Puedes seguir el engagement, alcance, impresiones y número de seguidores en directo. Algunas plataformas pueden tener un ligero retraso de sincronización según sus APIs."
         },
         {
-          "question": "¿Mis datos están seguros?",
-          "answer": "Absolutamente. Usamos encriptación de nivel bancario y nunca almacenamos tus contraseñas. Tus datos están alojados en Europa (cumple con RGPD)."
+          "question": "¿Cuántas cuentas sociales puedo conectar?",
+          "answer": "Con el plan Gratis, puedes conectar hasta 3 cuentas sociales. El plan Premium te permite conectar un número ilimitado de cuentas en todas las plataformas soportadas. Puedes tener varias cuentas por plataforma."
+        },
+        {
+          "question": "¿Están seguros mis datos?",
+          "answer": "Absolutamente. Utilizamos cifrado de nivel bancario para proteger tus datos. Tus credenciales de inicio de sesión de redes sociales se almacenan de forma segura y nunca compartimos tu información con terceros. Cumplimos con el RGPD."
+        },
+        {
+          "question": "¿Puedo programar publicaciones con antelación?",
+          "answer": "Sí, la programación de posts está incluida en el plan Premium. Puedes programar tus publicaciones para cualquier fecha y hora futura. Nuestro sistema publicará automáticamente tu contenido en el momento elegido en todas las plataformas seleccionadas."
         }
-      ]
+      ],
+      "contact_prefix": "¿Tienes más preguntas?",
+      "contact_link": "Contáctanos"
     },
     "cta": {
-      "title": "¿Listo para transformar tu presencia en redes sociales?",
-      "subtitle": "Únete a más de 10,000 profesionales que usan BasiraPublishing",
-      "button": "Comenzar gratis"
+      "title": "¿Listo para revolucionar tu presencia social?",
+      "subtitle": "Únete a miles de creadores y empresas que confían en BasiraPublishing",
+      "button": "Comenzar ahora",
+      "features": [
+        "Prueba gratuita de 14 días",
+        "Sin tarjeta de crédito",
+        "Cancela en cualquier momento"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "Usuarios activos"
+        },
+        {
+          "value": "500K+",
+          "label": "Publicaciones creadas"
+        },
+        {
+          "value": "12",
+          "label": "Plataformas"
+        }
+      ]
     },
     "footer": {
       "tagline": "La plataforma todo-en-uno para gestionar tus redes sociales",
       "product": "Producto",
-      "features": "Características",
-      "pricing_link": "Precios",
-      "changelog": "Novedades",
+      "product_links": [
+        { "label": "Características", "href": "#features" },
+        { "label": "Precios", "href": "#pricing" },
+        { "label": "Hoja de ruta", "href": "#roadmap" },
+        { "label": "Registro de cambios", "href": "#changelog" }
+      ],
+      "resources": "Recursos",
+      "resources_links": [
+        { "label": "Blog", "href": "#blog" },
+        { "label": "Documentación", "href": "#docs" },
+        { "label": "Guías", "href": "#guides" },
+        { "label": "API", "href": "#api" }
+      ],
       "company": "Empresa",
-      "about": "Acerca de",
-      "blog": "Blog",
-      "careers": "Carreras",
-      "support": "Soporte",
-      "help": "Centro de ayuda",
-      "contact": "Contacto",
-      "status": "Estado",
+      "company_links": [
+        { "label": "Acerca de", "href": "#about" },
+        { "label": "Carreras", "href": "#careers" },
+        { "label": "Prensa", "href": "#press" },
+        { "label": "Socios", "href": "#partners" }
+      ],
       "legal": "Legal",
-      "privacy": "Privacidad",
-      "terms": "Términos",
-      "security": "Seguridad",
-      "copyright": "© 2024 BasiraPublishing. Todos los derechos reservados."
+      "legal_links": [
+        { "label": "Privacidad", "href": "#privacy" },
+        { "label": "Términos", "href": "#terms" },
+        { "label": "Cookies", "href": "#cookies" },
+        { "label": "Eliminación de datos", "href": "#data-deletion" }
+      ],
+      "copyright": "© 2025 BasiraPublishing. Todos los derechos reservados."
     },
     "nav": {
       "features": "Características",
