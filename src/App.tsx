@@ -1,285 +1,84 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import {
-  LayoutDashboard,
-  PenSquare,
-  Image,
-  Link2,
-  BarChart3,
-  Search,
-  Settings,
-  Sparkles,
-  Menu,
-  X,
-} from "lucide-react";
-import { DashboardPage } from "./components/DashboardPage";
-import { CreatePostPage } from "./components/CreatePostPage";
-import { MediaLibraryPage } from "./components/MediaLibraryPage";
-import { ConnectedAccountsPage } from "./components/ConnectedAccountsPage";
-import { AnalyticsPage } from "./components/AnalyticsPage";
-import { KeywordResearchPage } from "./components/KeywordResearchPage";
-import { SettingsPage } from "./components/SettingsPage";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { LandingPage } from "./pages/LandingPage";
+import DashboardLayout from "./components/DashboardLayout";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { supabase } from "./lib/supabase";
 
-type Page =
-  | "dashboard"
-  | "create"
-  | "media"
-  | "accounts"
-  | "analytics"
-  | "keywords"
-  | "settings";
-
-type View = "landing" | "app";
-
-const navItems = [
-  {
-    id: "dashboard" as Page,
-    label: "Dashboard",
-    icon: LayoutDashboard,
-  },
-  { id: "create" as Page, label: "Créer", icon: PenSquare },
-  { id: "media" as Page, label: "Média", icon: Image },
-  { id: "accounts" as Page, label: "Comptes", icon: Link2 },
-  {
-    id: "analytics" as Page,
-    label: "Analytics",
-    icon: BarChart3,
-  },
-  { id: "keywords" as Page, label: "Mots-Clés", icon: Search },
-  {
-    id: "settings" as Page,
-    label: "Paramètres",
-    icon: Settings,
-  },
-];
-
-export default function App() {
-  const [view, setView] = useState<View>("landing");
-  const [currentPage, setCurrentPage] =
-    useState<Page>("dashboard");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
+function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 1024;
-      setIsMobile(mobile);
-      setSidebarOpen(!mobile);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    // Check initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setIsAuthenticated(!!session);
+    });
+
+    // Listen for auth changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAuthenticated(!!session);
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
-  // If on landing page, render it
-  if (view === "landing") {
-    return <LandingPage onEnterApp={() => setView("app")} />;
+  // Show loading state while checking authentication
+  if (isAuthenticated === null) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Chargement...</p>
+        </div>
+      </div>
+    );
   }
 
-  // Otherwise render the app
-  const renderPage = () => {
-    switch (currentPage) {
-      case "dashboard":
-        return <DashboardPage />;
-      case "create":
-        return <CreatePostPage />;
-      case "media":
-        return <MediaLibraryPage />;
-      case "accounts":
-        return <ConnectedAccountsPage />;
-      case "analytics":
-        return <AnalyticsPage />;
-      case "keywords":
-        return <KeywordResearchPage />;
-      case "settings":
-        return <SettingsPage />;
-      default:
-        return <DashboardPage />;
-    }
-  };
-
-  const handleNavClick = (pageId: Page) => {
-    setCurrentPage(pageId);
-    if (isMobile) {
-      setSidebarOpen(false);
-    }
-  };
-
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
-      {/* Mobile Backdrop */}
-      <AnimatePresence>
-        {isMobile && sidebarOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
-          />
-        )}
-      </AnimatePresence>
+    <BrowserRouter>
+      <Routes>
+        {/* Landing Page - Public */}
+        <Route
+          path="/"
+          element={
+            isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />
+          }
+        />
 
-      {/* Sidebar */}
-      <AnimatePresence mode="wait">
-        {sidebarOpen && (
-          <motion.aside
-            initial={{ x: -280 }}
-            animate={{ x: 0 }}
-            exit={{ x: -280 }}
-            transition={{ type: "spring", damping: 20 }}
-            className={`w-[280px] bg-card border-r border-border flex flex-col ${
-              isMobile ? "fixed inset-y-0 left-0 z-50" : "relative"
-            }`}
-          >
-            {/* Logo */}
-            <div className="p-6 border-b border-border">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-background" />
-                </div>
-                <div>
-                  <h2 className="text-gold-gradient">
-                    SocialSync
-                  </h2>
-                  <p className="text-xs text-muted-foreground">
-                    Pro Edition
-                  </p>
-                </div>
-              </div>
-            </div>
+        {/* Dashboard - Protected */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
 
-            {/* Navigation */}
-            <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = currentPage === item.id;
-                return (
-                  <motion.button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                      isActive
-                        ? "bg-gold/10 text-gold border border-gold/30 gold-glow"
-                        : "hover:bg-secondary text-muted-foreground hover:text-foreground"
-                    }`}
-                    whileHover={{ x: 4 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <Icon className="w-5 h-5" />
-                    <span>{item.label}</span>
-                  </motion.button>
-                );
-              })}
-            </nav>
+        {/* Public Pages - accessible without authentication */}
+        <Route path="/privacy" element={<DashboardLayout />} />
+        <Route path="/privacy-policy" element={<DashboardLayout />} />
+        <Route path="/terms" element={<DashboardLayout />} />
+        <Route path="/terms-of-service" element={<DashboardLayout />} />
+        <Route path="/data-deletion" element={<DashboardLayout />} />
 
-            {/* User Profile */}
-            <div className="p-4 border-t border-border">
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 cursor-pointer hover:bg-secondary transition-colors">
-                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">
-                  JD
-                </div>
-                <div className="flex-1">
-                  <h4>John Doe</h4>
-                  <p className="text-xs text-muted-foreground">
-                    john@example.com
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setView("landing")}
-                className="mt-2 w-full px-3 py-2 text-sm text-muted-foreground hover:text-gold hover:bg-secondary rounded-lg transition-colors"
-              >
-                Retour à l'accueil
-              </button>
-            </div>
-          </motion.aside>
-        )}
-      </AnimatePresence>
+        {/* OAuth Callback - requires authentication to complete */}
+        <Route
+          path="/auth/callback"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top Bar */}
-        <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-2 hover:bg-secondary rounded-lg transition-colors"
-          >
-            {sidebarOpen && !isMobile ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
-
-          <div className="flex-1" />
-
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-3 sm:px-4 py-2 rounded-lg bg-gold/10 text-gold border border-gold/30 hover:gold-glow transition-all"
-              onClick={() => handleNavClick("create")}
-            >
-              <PenSquare className="w-4 h-4 sm:inline sm:mr-2" />
-              <span className="hidden sm:inline">Nouvelle Publication</span>
-            </motion.button>
-          </div>
-        </header>
-
-        {/* Page Content */}
-        <main className="flex-1 overflow-y-auto">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentPage}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="h-full"
-            >
-              {renderPage()}
-            </motion.div>
-          </AnimatePresence>
-        </main>
-      </div>
-
-      {/* Floating Gold Accent */}
-      <div className="fixed top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="fixed bottom-0 left-0 w-64 h-64 sm:w-96 sm:h-96 bg-gold/3 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Mobile Bottom Navigation */}
-      {isMobile && (
-        <motion.div
-          initial={{ y: 100 }}
-          animate={{ y: 0 }}
-          className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-30 lg:hidden"
-        >
-          <nav className="flex items-center justify-around p-2">
-            {navItems.slice(0, 5).map((item) => {
-              const Icon = item.icon;
-              const isActive = currentPage === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
-                  className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-all ${
-                    isActive
-                      ? "text-gold"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="text-xs">{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </motion.div>
-      )}
-    </div>
+        {/* Catch all - redirect to landing */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
+
+export default App;

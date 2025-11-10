@@ -1,0 +1,473 @@
+/**
+ * ProjectManager - Gestion complète des projets
+ *
+ * @description Composant pour créer, éditer, supprimer des projets et gérer leurs comptes
+ * Utilisé dans la page ConnectedAccountsPage
+ */
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Card } from './ui/card';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Badge } from './ui/badge';
+import {
+  FolderOpen,
+  Plus,
+  Trash2,
+  Edit,
+  Check,
+  X,
+  Layers,
+} from 'lucide-react';
+import {
+  getAllProjects,
+  getProjectWithAccounts,
+  createProject,
+  updateProject,
+  deleteProject,
+  addAccountToProject,
+  removeAccountFromProject,
+} from '../api/projectsApi';
+import { getAllConnectedAccounts } from '../api/socialConnectionsApi';
+import { ProjectWithStats, ProjectWithAccounts, PROJECT_COLORS } from '../types/project';
+import { SocialAccount } from '../types/social';
+
+export function ProjectManager() {
+  const [projects, setProjects] = useState<ProjectWithStats[]>([]);
+  const [allAccounts, setAllAccounts] = useState<SocialAccount[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [editingProject, setEditingProject] = useState<ProjectWithAccounts | null>(null);
+  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
+
+  // Form state
+  const [formName, setFormName] = useState('');
+  const [formDescription, setFormDescription] = useState('');
+  const [formColor, setFormColor] = useState('#D4AF37');
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    setLoading(true);
+    const [projectsResult, accountsResult] = await Promise.all([
+      getAllProjects(),
+      getAllConnectedAccounts(),
+    ]);
+
+    if (projectsResult.success && projectsResult.data) {
+      setProjects(projectsResult.data);
+    }
+
+    if (accountsResult.success && accountsResult.data) {
+      setAllAccounts(accountsResult.data);
+    }
+
+    setLoading(false);
+  };
+
+  const handleCreateProject = async () => {
+    if (!formName.trim()) {
+      alert('Le nom du projet est requis');
+      return;
+    }
+
+    const result = await createProject({
+      name: formName.trim(),
+      description: formDescription.trim() || undefined,
+      color: formColor,
+    });
+
+    if (result.success) {
+      await loadData();
+      setShowCreateDialog(false);
+      resetForm();
+    } else {
+      alert(result.error || 'Erreur lors de la création du projet');
+    }
+  };
+
+  const handleUpdateProject = async () => {
+    if (!editingProject) return;
+
+    const result = await updateProject(editingProject.id, {
+      name: formName.trim(),
+      description: formDescription.trim() || undefined,
+      color: formColor,
+    });
+
+    if (result.success) {
+      await loadData();
+      setEditingProject(null);
+      resetForm();
+    } else {
+      alert(result.error || 'Erreur lors de la mise à jour');
+    }
+  };
+
+  const handleDeleteProject = async (projectId: string, projectName: string) => {
+    if (!confirm(`Êtes-vous sûr de vouloir supprimer le projet "${projectName}" ?`)) {
+      return;
+    }
+
+    const result = await deleteProject(projectId);
+
+    if (result.success) {
+      await loadData();
+      if (expandedProjectId === projectId) {
+        setExpandedProjectId(null);
+      }
+    } else {
+      alert(result.error || 'Erreur lors de la suppression');
+    }
+  };
+
+  const handleToggleAccount = async (projectId: string, accountId: string, isCurrentlyInProject: boolean) => {
+    if (isCurrentlyInProject) {
+      const result = await removeAccountFromProject(projectId, accountId);
+      if (!result.success) {
+        alert(result.error || 'Erreur lors du retrait du compte');
+        return;
+      }
+    } else {
+      const result = await addAccountToProject(projectId, accountId);
+      if (!result.success) {
+        alert(result.error || 'Erreur lors de l\'ajout du compte');
+        return;
+      }
+    }
+
+    await loadProjectDetails(projectId);
+    await loadData();
+  };
+
+  const loadProjectDetails = async (projectId: string) => {
+    const result = await getProjectWithAccounts(projectId);
+    if (result.success && result.data) {
+      // Update the expanded project state
+      if (expandedProjectId === projectId) {
+        setExpandedProjectId(projectId);
+      }
+    }
+  };
+
+  const handleExpandProject = async (projectId: string) => {
+    if (expandedProjectId === projectId) {
+      setExpandedProjectId(null);
+    } else {
+      setExpandedProjectId(projectId);
+    }
+  };
+
+  const startEdit = (project: ProjectWithStats) => {
+    setFormName(project.name);
+    setFormDescription(project.description || '');
+    setFormColor(project.color);
+    // We need to load full project with accounts
+    loadProjectForEdit(project.id);
+  };
+
+  const loadProjectForEdit = async (projectId: string) => {
+    const result = await getProjectWithAccounts(projectId);
+    if (result.success && result.data) {
+      setEditingProject(result.data);
+    }
+  };
+
+  const resetForm = () => {
+    setFormName('');
+    setFormDescription('');
+    setFormColor('#D4AF37');
+  };
+
+  const cancelEdit = () => {
+    setEditingProject(null);
+    resetForm();
+  };
+
+  if (loading) {
+    return (
+      <Card className="p-6">
+        <div className="flex items-center justify-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold"></div>
+        </div>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Layers className="w-5 h-5 text-gold" />
+          <h2 className="text-xl font-semibold">Mes Projets</h2>
+        </div>
+        <Button
+          onClick={() => setShowCreateDialog(true)}
+          className="gold-gradient hover:gold-glow"
+        >
+          <Plus className="w-4 h-4 mr-2" />
+          Nouveau projet
+        </Button>
+      </div>
+
+      {/* Projects List */}
+      {projects.length === 0 ? (
+        <Card className="p-8 text-center">
+          <FolderOpen className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
+          <p className="text-muted-foreground mb-4">
+            Vous n'avez pas encore de projet. Créez-en un pour organiser vos comptes sociaux !
+          </p>
+          <Button
+            onClick={() => setShowCreateDialog(true)}
+            className="gold-gradient hover:gold-glow"
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            Créer mon premier projet
+          </Button>
+        </Card>
+      ) : (
+        <div className="space-y-3">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              allAccounts={allAccounts}
+              isExpanded={expandedProjectId === project.id}
+              onExpand={() => handleExpandProject(project.id)}
+              onEdit={() => startEdit(project)}
+              onDelete={() => handleDeleteProject(project.id, project.name)}
+              onToggleAccount={handleToggleAccount}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Create/Edit Dialog */}
+      <AnimatePresence>
+        {(showCreateDialog || editingProject) && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => {
+              setShowCreateDialog(false);
+              cancelEdit();
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-background border border-gold/20 rounded-xl p-6 max-w-md w-full"
+            >
+              <h3 className="text-xl font-semibold text-gold mb-4">
+                {editingProject ? 'Modifier le projet' : 'Nouveau projet'}
+              </h3>
+
+              <div className="space-y-4">
+                {/* Name */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">
+                    Nom du projet *
+                  </label>
+                  <Input
+                    value={formName}
+                    onChange={(e) => setFormName(e.target.value)}
+                    placeholder="Ex: Parfums, Sport, Mode..."
+                    className="border-gold/30"
+                  />
+                </div>
+
+                {/* Description */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">
+                    Description (optionnelle)
+                  </label>
+                  <Input
+                    value={formDescription}
+                    onChange={(e) => setFormDescription(e.target.value)}
+                    placeholder="Décrivez votre projet..."
+                    className="border-gold/30"
+                  />
+                </div>
+
+                {/* Color */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Couleur</label>
+                  <div className="flex gap-2 flex-wrap">
+                    {PROJECT_COLORS.map((colorOption) => (
+                      <button
+                        key={colorOption.value}
+                        onClick={() => setFormColor(colorOption.value)}
+                        className={`w-8 h-8 rounded-full transition-all ${
+                          formColor === colorOption.value
+                            ? 'ring-2 ring-offset-2 ring-gold scale-110'
+                            : 'hover:scale-105'
+                        }`}
+                        style={{ backgroundColor: colorOption.value }}
+                        title={colorOption.name}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex gap-3 pt-4">
+                  <Button
+                    onClick={editingProject ? handleUpdateProject : handleCreateProject}
+                    className="flex-1 gold-gradient hover:gold-glow"
+                  >
+                    <Check className="w-4 h-4 mr-2" />
+                    {editingProject ? 'Enregistrer' : 'Créer'}
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      setShowCreateDialog(false);
+                      cancelEdit();
+                    }}
+                    variant="outline"
+                    className="border-red-500/30 hover:bg-red-500/10 text-red-400"
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ProjectCard component
+interface ProjectCardProps {
+  project: ProjectWithStats;
+  allAccounts: SocialAccount[];
+  isExpanded: boolean;
+  onExpand: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  onToggleAccount: (projectId: string, accountId: string, isInProject: boolean) => void;
+}
+
+function ProjectCard({
+  project,
+  allAccounts,
+  isExpanded,
+  onExpand,
+  onEdit,
+  onDelete,
+  onToggleAccount,
+}: ProjectCardProps) {
+  const [projectAccounts, setProjectAccounts] = useState<SocialAccount[]>([]);
+  const [loadingAccounts, setLoadingAccounts] = useState(false);
+
+  useEffect(() => {
+    if (isExpanded) {
+      loadAccounts();
+    }
+  }, [isExpanded]);
+
+  const loadAccounts = async () => {
+    setLoadingAccounts(true);
+    const result = await getProjectWithAccounts(project.id);
+    if (result.success && result.data) {
+      setProjectAccounts(result.data.accounts);
+    }
+    setLoadingAccounts(false);
+  };
+
+  return (
+    <Card className="p-4 card-luxury hover:gold-border-glow transition-all">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3 flex-1" onClick={onExpand} role="button">
+          <div
+            className="w-4 h-4 rounded-full"
+            style={{ backgroundColor: project.color }}
+          />
+          <div>
+            <h3 className="font-semibold">{project.name}</h3>
+            {project.description && (
+              <p className="text-sm text-muted-foreground">{project.description}</p>
+            )}
+          </div>
+          <Badge className="bg-gold/20 text-gold border-gold/30">
+            {project.accounts_count} {project.accounts_count > 1 ? 'comptes' : 'compte'}
+          </Badge>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onEdit}
+            className="hover:bg-gold/10"
+          >
+            <Edit className="w-4 h-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onDelete}
+            className="hover:bg-red-500/10 text-red-400"
+          >
+            <Trash2 className="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Expanded content */}
+      {isExpanded && (
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          className="mt-4 pt-4 border-t border-border"
+        >
+          {loadingAccounts ? (
+            <div className="text-center py-4">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold mx-auto"></div>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <p className="text-sm font-medium mb-3">Comptes associés :</p>
+              {allAccounts.map((account) => {
+                const isInProject = projectAccounts.some((pa) => pa.id === account.id);
+                return (
+                  <div
+                    key={account.id}
+                    className="flex items-center justify-between p-2 rounded-lg hover:bg-accent/5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm">{account.platform}</span>
+                      <span className="text-xs text-muted-foreground">@{account.username}</span>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant={isInProject ? 'outline' : 'default'}
+                      className={
+                        isInProject
+                          ? 'border-red-500/30 hover:bg-red-500/10 text-red-400'
+                          : 'gold-gradient hover:gold-glow'
+                      }
+                      onClick={() => onToggleAccount(project.id, account.id, isInProject)}
+                    >
+                      {isInProject ? 'Retirer' : 'Ajouter'}
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </motion.div>
+      )}
+    </Card>
+  );
+}

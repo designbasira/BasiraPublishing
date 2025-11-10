@@ -1,0 +1,318 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  LayoutDashboard,
+  PenSquare,
+  Image,
+  Link2,
+  BarChart3,
+  Search,
+  Settings,
+  Sparkles,
+  Menu,
+  X,
+} from "lucide-react";
+import { DashboardPage } from "./DashboardPage";
+import { CreatePostPage } from "./CreatePostPage";
+import { MediaLibraryPage } from "./MediaLibraryPage";
+import { ConnectedAccountsPage } from "./ConnectedAccountsPage";
+import { AnalyticsPage } from "./AnalyticsPage";
+import { KeywordResearchPage } from "./KeywordResearchPage";
+import { SettingsPage } from "./SettingsPage";
+import { OAuthCallback } from "./OAuthCallback";
+import { PrivacyPolicyPage } from "./PrivacyPolicyPage";
+import { TermsOfServicePage } from "./TermsOfServicePage";
+import { DataDeletionPage } from "./DataDeletionPage";
+
+type Page =
+  | "dashboard"
+  | "create"
+  | "media"
+  | "accounts"
+  | "analytics"
+  | "keywords"
+  | "settings"
+  | "oauth-callback"
+  | "privacy-policy"
+  | "terms-of-service"
+  | "data-deletion";
+
+const navItems = [
+  {
+    id: "dashboard" as Page,
+    label: "Dashboard",
+    icon: LayoutDashboard,
+  },
+  { id: "create" as Page, label: "Créer", icon: PenSquare },
+  { id: "media" as Page, label: "Média", icon: Image },
+  { id: "accounts" as Page, label: "Comptes", icon: Link2 },
+  {
+    id: "analytics" as Page,
+    label: "Analytics",
+    icon: BarChart3,
+  },
+  { id: "keywords" as Page, label: "Mots-Clés", icon: Search },
+  {
+    id: "settings" as Page,
+    label: "Paramètres",
+    icon: Settings,
+  },
+];
+
+export default function App() {
+  const [currentPage, setCurrentPage] =
+    useState<Page>("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 1024;
+      setIsMobile(mobile);
+      setSidebarOpen(!mobile);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Check if we're on OAuth callback route or public pages
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const path = window.location.pathname;
+
+    // Check for public pages (privacy policy, terms of service, data deletion)
+    if (path.includes('/privacy') || path.includes('/privacy-policy')) {
+      setCurrentPage("privacy-policy");
+    } else if (path.includes('/terms') || path.includes('/terms-of-service')) {
+      setCurrentPage("terms-of-service");
+    } else if (path.includes('/data-deletion')) {
+      setCurrentPage("data-deletion");
+    } else if (path.includes('/auth/callback') || urlParams.has('code')) {
+      // Check if URL contains OAuth callback parameters or path
+      setCurrentPage("oauth-callback");
+    }
+
+    // Support for page query parameter
+    const page = urlParams.get('page');
+    if (page && page !== 'oauth-callback') {
+      setCurrentPage(page as Page);
+    }
+  }, []);
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case "dashboard":
+        return <DashboardPage />;
+      case "create":
+        return <CreatePostPage />;
+      case "media":
+        return <MediaLibraryPage />;
+      case "accounts":
+        return <ConnectedAccountsPage />;
+      case "analytics":
+        return <AnalyticsPage />;
+      case "keywords":
+        return <KeywordResearchPage />;
+      case "settings":
+        return <SettingsPage />;
+      case "oauth-callback":
+        return <OAuthCallback onComplete={() => setCurrentPage("accounts")} />;
+      case "privacy-policy":
+        return <PrivacyPolicyPage />;
+      case "terms-of-service":
+        return <TermsOfServicePage />;
+      case "data-deletion":
+        return <DataDeletionPage />;
+      default:
+        return <DashboardPage />;
+    }
+  };
+
+  const handleNavClick = (pageId: Page) => {
+    setCurrentPage(pageId);
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  };
+
+  // Hide sidebar for OAuth callback page and public pages
+  const showSidebar = !["oauth-callback", "privacy-policy", "terms-of-service", "data-deletion"].includes(currentPage);
+
+  return (
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Mobile Backdrop */}
+      {showSidebar && (
+        <AnimatePresence>
+          {isMobile && sidebarOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSidebarOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+            />
+          )}
+        </AnimatePresence>
+      )}
+
+      {/* Sidebar */}
+      {showSidebar && (
+        <AnimatePresence mode="wait">
+          {sidebarOpen && (
+          <motion.aside
+            initial={{ x: -280 }}
+            animate={{ x: 0 }}
+            exit={{ x: -280 }}
+            transition={{ type: "spring", damping: 20 }}
+            className={`w-[280px] bg-card border-r border-border flex flex-col ${
+              isMobile ? "fixed inset-y-0 left-0 z-50" : "relative"
+            }`}
+          >
+            {/* Logo */}
+            <div className="p-6 border-b border-border">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-background" />
+                </div>
+                <div>
+                  <h2 className="text-gold-gradient">
+                    BasiraPublishing
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    Pro Edition
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentPage === item.id;
+                return (
+                  <motion.button
+                    key={item.id}
+                    onClick={() => handleNavClick(item.id)}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                      isActive
+                        ? "bg-gold/10 text-gold border border-gold/30 gold-glow"
+                        : "hover:bg-secondary text-muted-foreground hover:text-foreground"
+                    }`}
+                    whileHover={{ x: 4 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </motion.button>
+                );
+              })}
+            </nav>
+
+            {/* User Profile */}
+            <div className="p-4 border-t border-border">
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 cursor-pointer hover:bg-secondary transition-colors">
+                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+                  JD
+                </div>
+                <div className="flex-1">
+                  <h4>John Doe</h4>
+                  <p className="text-xs text-muted-foreground">
+                    john@example.com
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.aside>
+          )}
+        </AnimatePresence>
+      )}
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top Bar */}
+        {showSidebar && (
+          <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
+          <button
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+          >
+            {sidebarOpen && !isMobile ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
+          </button>
+
+          <div className="flex-1" />
+
+          {/* Quick Actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-3 sm:px-4 py-2 rounded-lg bg-gold/10 text-gold border border-gold/30 hover:gold-glow transition-all"
+              onClick={() => handleNavClick("create")}
+            >
+              <PenSquare className="w-4 h-4 sm:inline sm:mr-2" />
+              <span className="hidden sm:inline">Nouvelle Publication</span>
+            </motion.button>
+          </div>
+          </header>
+        )}
+
+        {/* Page Content */}
+        <main className="flex-1 overflow-y-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentPage}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="h-full"
+            >
+              {renderPage()}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
+
+      {/* Floating Gold Accent */}
+      <div className="fixed top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed bottom-0 left-0 w-64 h-64 sm:w-96 sm:h-96 bg-gold/3 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Mobile Bottom Navigation */}
+      {isMobile && (
+        <motion.div
+          initial={{ y: 100 }}
+          animate={{ y: 0 }}
+          className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-30 lg:hidden"
+        >
+          <nav className="flex items-center justify-around p-2">
+            {navItems.slice(0, 5).map((item) => {
+              const Icon = item.icon;
+              const isActive = currentPage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-all ${
+                    isActive
+                      ? "text-gold"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="text-xs">{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </motion.div>
+      )}
+    </div>
+  );
+}
