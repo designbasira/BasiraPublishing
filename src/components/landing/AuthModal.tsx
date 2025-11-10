@@ -4,6 +4,7 @@ import { X, Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Checkbox } from "../ui/checkbox";
+import { useTranslation } from "react-i18next";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -14,6 +15,7 @@ interface AuthModalProps {
 }
 
 export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: AuthModalProps) {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -74,12 +76,10 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
               {/* Header */}
               <div className="mb-8">
                 <h2 className="mb-2 bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
-                  {mode === "login" ? "Connexion" : "Créer un compte"}
+                  {t(`landing.auth.${mode}.title`)}
                 </h2>
                 <p className="text-sm text-[#F5F5F7]/70">
-                  {mode === "login"
-                    ? "Bienvenue sur BasiraPublishing"
-                    : "Commencez gratuitement dès aujourd'hui"}
+                  {t(`landing.auth.${mode}.subtitle`)}
                 </p>
               </div>
 
@@ -107,7 +107,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                     d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                   />
                 </svg>
-                Continuer avec Google
+                {t("landing.auth.google_signin")}
               </Button>
 
               {/* Separator */}
@@ -116,7 +116,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                   <div className="w-full border-t border-[#d4af37]/20" />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="bg-[#13131A] px-4 text-[#F5F5F7]/50">ou</span>
+                  <span className="bg-[#13131A] px-4 text-[#F5F5F7]/50">{t("landing.auth.separator")}</span>
                 </div>
               </div>
 
@@ -125,12 +125,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 {mode === "signup" && (
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-sm text-[#F5F5F7]/70">Prénom</label>
+                      <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.first_name")}</label>
                       <div className="relative">
                         <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
                         <Input
                           type="text"
-                          placeholder="Jean"
+                          placeholder={t("landing.auth.fields.first_name_placeholder")}
                           value={formData.firstName}
                           onChange={(e) =>
                             setFormData({ ...formData, firstName: e.target.value })
@@ -140,12 +140,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm text-[#F5F5F7]/70">Nom</label>
+                      <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.last_name")}</label>
                       <div className="relative">
                         <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
                         <Input
                           type="text"
-                          placeholder="Dupont"
+                          placeholder={t("landing.auth.fields.last_name_placeholder")}
                           value={formData.lastName}
                           onChange={(e) =>
                             setFormData({ ...formData, lastName: e.target.value })
@@ -158,12 +158,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 )}
 
                 <div className="space-y-2">
-                  <label className="text-sm text-[#F5F5F7]/70">Email</label>
+                  <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.email")}</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
                     <Input
                       type="email"
-                      placeholder="vous@exemple.com"
+                      placeholder={t("landing.auth.fields.email_placeholder")}
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -174,12 +174,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm text-[#F5F5F7]/70">Mot de passe</label>
+                  <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.password")}</label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
                     <Input
                       type={showPassword ? "text" : "password"}
-                      placeholder="••••••••"
+                      placeholder={t("landing.auth.fields.password_placeholder")}
                       value={formData.password}
                       onChange={(e) =>
                         setFormData({ ...formData, password: e.target.value })
@@ -203,7 +203,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 {mode === "login" && (
                   <div className="flex justify-end">
                     <a href="#" className="text-sm text-[#d4af37] hover:underline">
-                      Mot de passe oublié ?
+                      {t("landing.auth.forgot_password")}
                     </a>
                   </div>
                 )}
@@ -219,13 +219,13 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                       className="border-[#d4af37]/40 data-[state=checked]:bg-[#d4af37] data-[state=checked]:border-[#d4af37] mt-1"
                     />
                     <label htmlFor="terms" className="text-sm text-[#F5F5F7]/70">
-                      J'accepte les{" "}
+                      {t("landing.auth.accept_terms")}{" "}
                       <a href="#" className="text-[#d4af37] hover:underline">
-                        CGU
+                        {t("landing.auth.terms")}
                       </a>{" "}
-                      et la{" "}
+                      {t("landing.auth.and")}{" "}
                       <a href="#" className="text-[#d4af37] hover:underline">
-                        politique de confidentialité
+                        {t("landing.auth.privacy")}
                       </a>
                     </label>
                   </div>
@@ -235,7 +235,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                   type="submit"
                   className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)]"
                 >
-                  {mode === "login" ? "Se connecter" : "Créer mon compte"}
+                  {t(`landing.auth.${mode}_button`)}
                 </Button>
               </form>
 
@@ -243,22 +243,22 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
               <div className="mt-6 text-center text-sm text-[#F5F5F7]/70">
                 {mode === "login" ? (
                   <>
-                    Pas encore de compte ?{" "}
+                    {t("landing.auth.no_account")}{" "}
                     <button
                       onClick={() => onSwitchMode("signup")}
                       className="text-[#d4af37] hover:underline"
                     >
-                      S'inscrire
+                      {t("landing.auth.signup_link")}
                     </button>
                   </>
                 ) : (
                   <>
-                    Vous avez déjà un compte ?{" "}
+                    {t("landing.auth.have_account")}{" "}
                     <button
                       onClick={() => onSwitchMode("login")}
                       className="text-[#d4af37] hover:underline"
                     >
-                      Se connecter
+                      {t("landing.auth.login_link")}
                     </button>
                   </>
                 )}

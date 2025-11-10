@@ -278,6 +278,39 @@
       "faq": "FAQ",
       "login": "Iniciar sesión",
       "signup": "Registrarse"
+    },
+    "auth": {
+      "login": {
+        "title": "Iniciar sesión",
+        "subtitle": "Bienvenido a BasiraPublishing"
+      },
+      "signup": {
+        "title": "Crear una cuenta",
+        "subtitle": "Comienza gratis hoy"
+      },
+      "google_signin": "Continuar con Google",
+      "separator": "o",
+      "fields": {
+        "first_name": "Nombre",
+        "last_name": "Apellido",
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "first_name_placeholder": "Juan",
+        "last_name_placeholder": "García",
+        "email_placeholder": "tu@ejemplo.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "accept_terms": "Acepto los",
+      "terms": "Términos de servicio",
+      "and": "y la",
+      "privacy": "Política de privacidad",
+      "login_button": "Iniciar sesión",
+      "signup_button": "Crear mi cuenta",
+      "no_account": "¿No tienes cuenta?",
+      "signup_link": "Regístrate",
+      "have_account": "¿Ya tienes cuenta?",
+      "login_link": "Iniciar sesión"
     }
   },
   "dashboard": {

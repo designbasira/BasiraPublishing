@@ -278,6 +278,39 @@
       "faq": "常见问题",
       "login": "登录",
       "signup": "注册"
+    },
+    "auth": {
+      "login": {
+        "title": "登录",
+        "subtitle": "欢迎来到BasiraPublishing"
+      },
+      "signup": {
+        "title": "创建账户",
+        "subtitle": "今天免费开始"
+      },
+      "google_signin": "使用Google继续",
+      "separator": "或",
+      "fields": {
+        "first_name": "名字",
+        "last_name": "姓氏",
+        "email": "电子邮件",
+        "password": "密码",
+        "first_name_placeholder": "小明",
+        "last_name_placeholder": "王",
+        "email_placeholder": "你@示例.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "忘记密码?",
+      "accept_terms": "我接受",
+      "terms": "服务条款",
+      "and": "和",
+      "privacy": "隐私政策",
+      "login_button": "登录",
+      "signup_button": "创建我的账户",
+      "no_account": "还没有账户?",
+      "signup_link": "注册",
+      "have_account": "已有账户?",
+      "login_link": "登录"
     }
   },
   "dashboard": {

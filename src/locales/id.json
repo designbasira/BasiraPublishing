@@ -278,6 +278,39 @@
       "faq": "FAQ",
       "login": "Masuk",
       "signup": "Daftar"
+    },
+    "auth": {
+      "login": {
+        "title": "Masuk",
+        "subtitle": "Selamat datang di BasiraPublishing"
+      },
+      "signup": {
+        "title": "Buat akun",
+        "subtitle": "Mulai gratis hari ini"
+      },
+      "google_signin": "Lanjutkan dengan Google",
+      "separator": "atau",
+      "fields": {
+        "first_name": "Nama depan",
+        "last_name": "Nama belakang",
+        "email": "Email",
+        "password": "Kata sandi",
+        "first_name_placeholder": "Budi",
+        "last_name_placeholder": "Santoso",
+        "email_placeholder": "anda@contoh.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "Lupa kata sandi?",
+      "accept_terms": "Saya menerima",
+      "terms": "Ketentuan Layanan",
+      "and": "dan",
+      "privacy": "Kebijakan Privasi",
+      "login_button": "Masuk",
+      "signup_button": "Buat akun saya",
+      "no_account": "Belum punya akun?",
+      "signup_link": "Daftar",
+      "have_account": "Sudah punya akun?",
+      "login_link": "Masuk"
     }
   },
   "dashboard": {

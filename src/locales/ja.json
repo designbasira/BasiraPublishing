@@ -278,6 +278,39 @@
       "faq": "よくある質問",
       "login": "ログイン",
       "signup": "登録"
+    },
+    "auth": {
+      "login": {
+        "title": "ログイン",
+        "subtitle": "BasiraPublishingへようこそ"
+      },
+      "signup": {
+        "title": "アカウントを作成",
+        "subtitle": "今日から無料で始めましょう"
+      },
+      "google_signin": "Googleで続ける",
+      "separator": "または",
+      "fields": {
+        "first_name": "名",
+        "last_name": "姓",
+        "email": "メールアドレス",
+        "password": "パスワード",
+        "first_name_placeholder": "太郎",
+        "last_name_placeholder": "田中",
+        "email_placeholder": "you@example.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "パスワードをお忘れですか?",
+      "accept_terms": "に同意します",
+      "terms": "利用規約",
+      "and": "と",
+      "privacy": "プライバシーポリシー",
+      "login_button": "ログイン",
+      "signup_button": "アカウントを作成",
+      "no_account": "アカウントをお持ちでないですか?",
+      "signup_link": "新規登録",
+      "have_account": "既にアカウントをお持ちですか?",
+      "login_link": "ログイン"
     }
   },
   "dashboard": {
