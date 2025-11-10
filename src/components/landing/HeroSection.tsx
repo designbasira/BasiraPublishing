@@ -1,3 +1,4 @@
+import React from "react";
 import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { Button } from "../ui/button";
@@ -133,85 +134,86 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               </div>
             </motion.div>
 
-            {/* Platform Icons in Circle */}
+            {/* Platform Icons at Branch Ends */}
             {socialPlatforms.map((platform, index) => {
               const angle = (index * 360) / socialPlatforms.length;
-              const radius = 240;
-              const x = Math.cos((angle - 90) * (Math.PI / 180)) * radius;
-              const y = Math.sin((angle - 90) * (Math.PI / 180)) * radius;
+              const branchLength = 250; // Longueur des branches
+              const x = Math.cos((angle - 90) * (Math.PI / 180)) * branchLength;
+              const y = Math.sin((angle - 90) * (Math.PI / 180)) * branchLength;
 
               return (
-                <motion.div
-                  key={platform.name}
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 1 + index * 0.1 }}
-                  className="absolute left-1/2 top-1/2"
-                  style={{
-                    transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
-                  }}
-                >
-                  {/* Platform Name at End of Branch */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div
-                      className="flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-lg"
-                      style={{
-                        backgroundColor: platform.color === "#000000" ? "#1A1A24" : platform.color,
-                        borderColor: platform.color,
-                        boxShadow: `0 0 20px ${platform.color}40`,
-                      }}
-                    >
-                      <span className="text-xs font-bold text-white">
-                        {platform.name.slice(0, 2)}
-                      </span>
-                    </div>
-                    {/* Platform Name Label */}
-                    <span
-                      className="text-xs font-medium whitespace-nowrap px-2 py-1 rounded"
-                      style={{
-                        color: platform.color === "#000000" || platform.color === "#FFFC00"
-                          ? "#FFD700"
-                          : platform.color,
-                      }}
-                    >
-                      {platform.name}
-                    </span>
-                  </div>
-
-                  {/* Connection Line */}
+                <React.Fragment key={platform.name}>
+                  {/* Branch Line from Center to Platform */}
                   <motion.div
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.8, delay: 1.5 + index * 0.05 }}
-                    className="absolute left-1/2 top-1/2 -z-10"
+                    transition={{ duration: 0.8, delay: 1.2 + index * 0.05 }}
+                    className="absolute left-1/2 top-1/2 -z-10 pointer-events-none"
                     style={{
-                      transform: `translate(-50%, -50%)`,
+                      width: Math.abs(x) + 10,
+                      height: Math.abs(y) + 10,
+                      transform: `translate(${x > 0 ? 0 : x}px, ${y > 0 ? 0 : y}px)`,
                     }}
                   >
                     <svg
-                      width={Math.abs(x) * 2 + 50}
-                      height={Math.abs(y) * 2 + 50}
-                      className="absolute"
-                      style={{
-                        left: x > 0 ? -Math.abs(x) - 25 : 0,
-                        top: y > 0 ? -Math.abs(y) - 25 : 0,
-                      }}
+                      width={Math.abs(x) + 10}
+                      height={Math.abs(y) + 10}
+                      className="absolute top-0 left-0"
                     >
                       <motion.line
-                        x1={x > 0 ? 0 : Math.abs(x) * 2 + 50}
-                        y1={y > 0 ? 0 : Math.abs(y) * 2 + 50}
-                        x2={x > 0 ? Math.abs(x) * 2 + 50 : 0}
-                        y2={y > 0 ? Math.abs(y) * 2 + 50 : 0}
+                        x1={x > 0 ? 0 : Math.abs(x)}
+                        y1={y > 0 ? 0 : Math.abs(y)}
+                        x2={x > 0 ? Math.abs(x) : 0}
+                        y2={y > 0 ? Math.abs(y) : 0}
                         stroke="#d4af37"
                         strokeWidth="2"
                         strokeDasharray="5,5"
                         initial={{ pathLength: 0, opacity: 0 }}
                         animate={{ pathLength: 1, opacity: 0.6 }}
-                        transition={{ duration: 0.8, delay: 1.5 }}
+                        transition={{ duration: 0.8, delay: 1.2 + index * 0.05 }}
                       />
                     </svg>
                   </motion.div>
-                </motion.div>
+
+                  {/* Platform Icon at End of Branch */}
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 1.5 + index * 0.1 }}
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                    style={{
+                      transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                    }}
+                  >
+                    <div className="flex flex-col items-center gap-2">
+                      {/* Platform Icon */}
+                      <div
+                        className="flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-lg"
+                        style={{
+                          backgroundColor: platform.color === "#000000" ? "#1A1A24" : platform.color,
+                          borderColor: platform.color,
+                          boxShadow: `0 0 25px ${platform.color}60`,
+                        }}
+                      >
+                        <span className="text-sm font-bold text-white">
+                          {platform.name.slice(0, 2)}
+                        </span>
+                      </div>
+                      {/* Platform Name */}
+                      <span
+                        className="text-xs font-semibold whitespace-nowrap px-2 py-1 rounded-md"
+                        style={{
+                          color: platform.color === "#000000" || platform.color === "#FFFC00"
+                            ? "#FFD700"
+                            : platform.color,
+                          textShadow: `0 0 10px ${platform.color}40`,
+                        }}
+                      >
+                        {platform.name}
+                      </span>
+                    </div>
+                  </motion.div>
+                </React.Fragment>
               );
             })}
 
