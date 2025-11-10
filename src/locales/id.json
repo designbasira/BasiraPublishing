@@ -44,6 +44,49 @@
         "stat": "Kalender pintar"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "Satu publikasi, dua belas tujuan",
+        "subtitle": "Hemat waktu dan maksimalkan jangkauan Anda",
+        "time_saved": "Waktu yang dihemat",
+        "time_saved_value": "95%",
+        "reach_multiplied": "Jangkauan dilipat gandakan",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "Jangkau 12 kali lebih banyak audiens dengan upaya yang sama"
+      },
+      "dashboard": {
+        "title": "Visualisasikan semua kinerja Anda di satu tempat",
+        "subtitle": "Analitik real-time untuk semua jaringan sosial Anda",
+        "header_title": "Dashboard Analitik",
+        "header_subtitle": "Tinjauan kinerja Anda",
+        "all_projects": "Semua proyek",
+        "projects": {
+          "perfumes": "Parfum",
+          "sport": "Olahraga",
+          "fashion": "Mode"
+        },
+        "kpis": {
+          "total_engagement": "Keterlibatan total",
+          "total_reach": "Jangkauan total",
+          "total_followers": "Pengikut total",
+          "engagement_rate": "Tingkat keterlibatan"
+        },
+        "charts": {
+          "engagement_evolution": "Evolusi keterlibatan",
+          "platform_performance": "Kinerja per platform",
+          "accounts_distribution": "Distribusi akun per proyek",
+          "global_performance": "Kinerja global"
+        },
+        "metrics": {
+          "engagement": "Keterlibatan",
+          "reach": "Jangkauan",
+          "followers": "Pengikut",
+          "impressions": "Tayangan",
+          "shares": "Berbagi"
+        }
+      }
+    },
+    "testimonials_intro": "Temukan apa yang pelanggan kami katakan tentang BasiraPublishing",
     "pricing": {
       "section_title": "Pilih paket yang sesuai untuk Anda",
       "section_subtitle": "Tanpa kartu kredit • Batalkan kapan saja",

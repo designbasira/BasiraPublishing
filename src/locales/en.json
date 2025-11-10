@@ -44,6 +44,49 @@
         "stat": "Smart calendar"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "One publication, twelve destinations",
+        "subtitle": "Save time and maximize your reach",
+        "time_saved": "Time saved",
+        "time_saved_value": "95%",
+        "reach_multiplied": "Reach multiplied",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "Reach 12 times more audience with the same effort"
+      },
+      "dashboard": {
+        "title": "Visualize all your performance in one place",
+        "subtitle": "Real-time analytics for all your social networks",
+        "header_title": "Analytics Dashboard",
+        "header_subtitle": "Overview of your performance",
+        "all_projects": "All projects",
+        "projects": {
+          "perfumes": "Perfumes",
+          "sport": "Sport",
+          "fashion": "Fashion"
+        },
+        "kpis": {
+          "total_engagement": "Total engagement",
+          "total_reach": "Total reach",
+          "total_followers": "Total followers",
+          "engagement_rate": "Engagement rate"
+        },
+        "charts": {
+          "engagement_evolution": "Engagement evolution",
+          "platform_performance": "Platform performance",
+          "accounts_distribution": "Account distribution by project",
+          "global_performance": "Global performance"
+        },
+        "metrics": {
+          "engagement": "Engagement",
+          "reach": "Reach",
+          "followers": "Followers",
+          "impressions": "Impressions",
+          "shares": "Shares"
+        }
+      }
+    },
+    "testimonials_intro": "Discover what our customers say about BasiraPublishing",
     "pricing": {
       "section_title": "Choose the plan that suits you",
       "section_subtitle": "No credit card required • Cancel anytime",

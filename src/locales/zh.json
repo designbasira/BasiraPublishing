@@ -44,6 +44,49 @@
         "stat": "智能日历"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "一次发布，十二个目的地",
+        "subtitle": "节省时间，最大化您的覆盖范围",
+        "time_saved": "节省时间",
+        "time_saved_value": "95%",
+        "reach_multiplied": "覆盖范围倍增",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "以相同的努力覆盖12倍的受众"
+      },
+      "dashboard": {
+        "title": "在一个地方可视化所有性能",
+        "subtitle": "所有社交网络的实时分析",
+        "header_title": "分析仪表板",
+        "header_subtitle": "您的性能概览",
+        "all_projects": "所有项目",
+        "projects": {
+          "perfumes": "香水",
+          "sport": "运动",
+          "fashion": "时尚"
+        },
+        "kpis": {
+          "total_engagement": "总参与度",
+          "total_reach": "总覆盖范围",
+          "total_followers": "总粉丝数",
+          "engagement_rate": "参与率"
+        },
+        "charts": {
+          "engagement_evolution": "参与度演变",
+          "platform_performance": "平台性能",
+          "accounts_distribution": "按项目的账户分布",
+          "global_performance": "全球性能"
+        },
+        "metrics": {
+          "engagement": "参与度",
+          "reach": "覆盖范围",
+          "followers": "粉丝",
+          "impressions": "展示次数",
+          "shares": "分享"
+        }
+      }
+    },
+    "testimonials_intro": "了解我们的客户对BasiraPublishing的评价",
     "pricing": {
       "section_title": "选择适合您的计划",
       "section_subtitle": "无需信用卡 • 随时取消",

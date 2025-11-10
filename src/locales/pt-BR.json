@@ -44,6 +44,49 @@
         "stat": "Calendário inteligente"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "Uma publicação, doze destinos",
+        "subtitle": "Economize tempo e maximize seu alcance",
+        "time_saved": "Tempo economizado",
+        "time_saved_value": "95%",
+        "reach_multiplied": "Alcance multiplicado",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "Alcance 12 vezes mais público com o mesmo esforço"
+      },
+      "dashboard": {
+        "title": "Visualize todo o seu desempenho em um único lugar",
+        "subtitle": "Analytics em tempo real para todas as suas redes sociais",
+        "header_title": "Dashboard Analytics",
+        "header_subtitle": "Visão geral do seu desempenho",
+        "all_projects": "Todos os projetos",
+        "projects": {
+          "perfumes": "Perfumes",
+          "sport": "Esporte",
+          "fashion": "Moda"
+        },
+        "kpis": {
+          "total_engagement": "Engajamento total",
+          "total_reach": "Alcance total",
+          "total_followers": "Seguidores totais",
+          "engagement_rate": "Taxa de engajamento"
+        },
+        "charts": {
+          "engagement_evolution": "Evolução do engajamento",
+          "platform_performance": "Desempenho por plataforma",
+          "accounts_distribution": "Distribuição de contas por projeto",
+          "global_performance": "Desempenho global"
+        },
+        "metrics": {
+          "engagement": "Engajamento",
+          "reach": "Alcance",
+          "followers": "Seguidores",
+          "impressions": "Impressões",
+          "shares": "Compartilhamentos"
+        }
+      }
+    },
+    "testimonials_intro": "Descubra o que nossos clientes dizem sobre BasiraPublishing",
     "pricing": {
       "section_title": "Escolha o plano ideal para você",
       "section_subtitle": "Nenhum cartão de crédito necessário • Cancele a qualquer momento",

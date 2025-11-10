@@ -44,6 +44,49 @@
         "stat": "スマートカレンダー"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "1つの投稿、12の目的地",
+        "subtitle": "時間を節約し、リーチを最大化",
+        "time_saved": "節約時間",
+        "time_saved_value": "95%",
+        "reach_multiplied": "リーチの倍増",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "同じ労力で12倍のオーディエンスにリーチ"
+      },
+      "dashboard": {
+        "title": "すべてのパフォーマンスを一箇所で可視化",
+        "subtitle": "すべてのソーシャルネットワークのリアルタイム分析",
+        "header_title": "分析ダッシュボード",
+        "header_subtitle": "パフォーマンスの概要",
+        "all_projects": "すべてのプロジェクト",
+        "projects": {
+          "perfumes": "香水",
+          "sport": "スポーツ",
+          "fashion": "ファッション"
+        },
+        "kpis": {
+          "total_engagement": "総エンゲージメント",
+          "total_reach": "総リーチ",
+          "total_followers": "総フォロワー数",
+          "engagement_rate": "エンゲージメント率"
+        },
+        "charts": {
+          "engagement_evolution": "エンゲージメントの推移",
+          "platform_performance": "プラットフォームのパフォーマンス",
+          "accounts_distribution": "プロジェクト別アカウント分布",
+          "global_performance": "グローバルパフォーマンス"
+        },
+        "metrics": {
+          "engagement": "エンゲージメント",
+          "reach": "リーチ",
+          "followers": "フォロワー",
+          "impressions": "インプレッション",
+          "shares": "シェア"
+        }
+      }
+    },
+    "testimonials_intro": "BasiraPublishingに対するお客様の声をご覧ください",
     "pricing": {
       "section_title": "あなたに合ったプランを選択",
       "section_subtitle": "クレジットカード不要 • いつでもキャンセル可能",

@@ -10,6 +10,7 @@ import ptBR from '../locales/pt-BR.json';
 import zh from '../locales/zh.json';
 import ja from '../locales/ja.json';
 import ko from '../locales/ko.json';
+import id from '../locales/id.json';
 
 i18n
   .use(LanguageDetector)
@@ -24,6 +25,7 @@ i18n
       zh: { translation: zh },
       ja: { translation: ja },
       ko: { translation: ko },
+      id: { translation: id },
     },
     fallbackLng: 'fr',
     detection: {

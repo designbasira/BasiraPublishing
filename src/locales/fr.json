@@ -44,6 +44,49 @@
         "stat": "Calendrier intelligent"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "Une publication, douze destinations",
+        "subtitle": "Gagnez du temps et maximisez votre portée",
+        "time_saved": "Gain de temps",
+        "time_saved_value": "95%",
+        "reach_multiplied": "Portée multipliée",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "Atteignez 12 fois plus d'audience avec le même effort"
+      },
+      "dashboard": {
+        "title": "Visualisez toutes vos performances en un seul endroit",
+        "subtitle": "Analytics en temps réel pour tous vos réseaux sociaux",
+        "header_title": "Dashboard Analytics",
+        "header_subtitle": "Vue d'ensemble de vos performances",
+        "all_projects": "Tous les projets",
+        "projects": {
+          "perfumes": "Parfums",
+          "sport": "Sport",
+          "fashion": "Mode"
+        },
+        "kpis": {
+          "total_engagement": "Engagement total",
+          "total_reach": "Portée totale",
+          "total_followers": "Followers totaux",
+          "engagement_rate": "Taux d'engagement"
+        },
+        "charts": {
+          "engagement_evolution": "Évolution de l'engagement",
+          "platform_performance": "Performance par plateforme",
+          "accounts_distribution": "Distribution des comptes par projet",
+          "global_performance": "Performance globale"
+        },
+        "metrics": {
+          "engagement": "Engagement",
+          "reach": "Portée",
+          "followers": "Followers",
+          "impressions": "Impressions",
+          "shares": "Partages"
+        }
+      }
+    },
+    "testimonials_intro": "Découvrez ce que nos clients disent de BasiraPublishing",
     "pricing": {
       "section_title": "Choisissez le plan qui vous convient",
       "section_subtitle": "Aucune carte bancaire requise • Annulation à tout moment",

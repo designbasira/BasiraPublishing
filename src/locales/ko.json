@@ -44,6 +44,49 @@
         "stat": "스마트 캘린더"
       }
     },
+    "visuals": {
+      "multi_platform": {
+        "title": "하나의 게시물, 열두 개의 목적지",
+        "subtitle": "시간을 절약하고 도달 범위를 극대화",
+        "time_saved": "절약된 시간",
+        "time_saved_value": "95%",
+        "reach_multiplied": "도달 범위 배가",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "같은 노력으로 12배 더 많은 청중에게 도달"
+      },
+      "dashboard": {
+        "title": "모든 성과를 한 곳에서 시각화",
+        "subtitle": "모든 소셜 네트워크의 실시간 분석",
+        "header_title": "분석 대시보드",
+        "header_subtitle": "성과 개요",
+        "all_projects": "모든 프로젝트",
+        "projects": {
+          "perfumes": "향수",
+          "sport": "스포츠",
+          "fashion": "패션"
+        },
+        "kpis": {
+          "total_engagement": "총 참여도",
+          "total_reach": "총 도달 범위",
+          "total_followers": "총 팔로워",
+          "engagement_rate": "참여율"
+        },
+        "charts": {
+          "engagement_evolution": "참여도 추이",
+          "platform_performance": "플랫폼 성과",
+          "accounts_distribution": "프로젝트별 계정 분포",
+          "global_performance": "글로벌 성과"
+        },
+        "metrics": {
+          "engagement": "참여도",
+          "reach": "도달 범위",
+          "followers": "팔로워",
+          "impressions": "노출",
+          "shares": "공유"
+        }
+      }
+    },
+    "testimonials_intro": "BasiraPublishing에 대한 고객의 말을 확인하세요",
     "pricing": {
       "section_title": "당신에게 맞는 플랜을 선택하세요",
       "section_subtitle": "신용카드 불필요 • 언제든지 취소 가능",
