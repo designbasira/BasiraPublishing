@@ -9,6 +9,7 @@ import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
+import { ProjectManager } from "./ProjectManager";
 
 interface SocialAccount {
   id: number;
@@ -297,6 +298,21 @@ export function ConnectedAccountsPage() {
           Ajouter un compte
         </Button>
       </motion.div>
+
+      {/* Project Manager Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="mb-8"
+      >
+        <ProjectManager />
+      </motion.div>
+
+      {/* Connected Accounts List */}
+      <div>
+        <h2 className="text-2xl font-semibold text-gold mb-4">Tous les comptes</h2>
+      </div>
 
       <div className="space-y-4">
         {accounts.map((account, index) => {

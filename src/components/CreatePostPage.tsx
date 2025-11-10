@@ -10,6 +10,8 @@ import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
 import { MediaSelector } from "./MediaSelector";
 import { MediaFile } from "../services/MediaService";
+import { ProjectSelector } from "./ProjectSelector";
+import { getProjectWithAccounts } from "../api/projectsApi";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -34,9 +36,11 @@ interface ConnectedAccount {
 }
 
 export function CreatePostPage() {
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [content, setContent] = useState("");
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
+  const [projectAccounts, setProjectAccounts] = useState<ConnectedAccount[]>([]);
 
   // Media files
   const [imageFiles, setImageFiles] = useState<File[]>([]);
@@ -75,6 +79,15 @@ export function CreatePostPage() {
     loadConnectedAccounts();
   }, []);
 
+  // Load project accounts when project is selected
+  useEffect(() => {
+    if (selectedProjectId) {
+      loadProjectAccounts();
+    } else {
+      setProjectAccounts([]);
+    }
+  }, [selectedProjectId]);
+
   const loadConnectedAccounts = async () => {
     try {
       const { data, error } = await supabase
@@ -94,14 +107,41 @@ export function CreatePostPage() {
     }
   };
 
+  const loadProjectAccounts = async () => {
+    if (!selectedProjectId) return;
+
+    try {
+      const result = await getProjectWithAccounts(selectedProjectId);
+      if (result.success && result.data) {
+        // Map to ConnectedAccount format
+        const accounts: ConnectedAccount[] = result.data.accounts.map(acc => ({
+          platform: acc.platform,
+          username: acc.username,
+          access_token: '', // We don't need token for UI, only for publishing
+          connected: acc.connected,
+        }));
+        setProjectAccounts(accounts);
+        console.log('[CreatePostPage] Loaded project accounts:', accounts);
+      }
+    } catch (err) {
+      console.error('Error loading project accounts:', err);
+    }
+  };
+
   const togglePlatform = (id: string) => {
-    // Check if platform is connected
-    const isConnected = connectedAccounts.some(
+    // Use project accounts if project selected, otherwise use all connected accounts
+    const accountsToCheck = selectedProjectId ? projectAccounts : connectedAccounts;
+
+    const isConnected = accountsToCheck.some(
       acc => acc.platform.toLowerCase() === id.toLowerCase() && acc.connected
     );
 
     if (!isConnected) {
-      alert(`Veuillez d'abord connecter ${id} dans la page Comptes.`);
+      if (selectedProjectId) {
+        alert(`Ce compte n'est pas dans le projet sélectionné. Ajoutez-le d'abord dans la gestion des projets.`);
+      } else {
+        alert(`Veuillez d'abord connecter ${id} dans la page Comptes.`);
+      }
       return;
     }
 
@@ -429,6 +469,37 @@ export function CreatePostPage() {
         <p className="text-muted-foreground text-sm sm:text-base">Publiez sur tous vos réseaux en un clic</p>
       </motion.div>
 
+      {/* Project Selector */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="mb-6"
+      >
+        <Card className="p-4 card-luxury">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-gold">Publier sur un projet</h3>
+            <p className="text-xs text-muted-foreground">
+              {selectedProjectId ? 'Publication ciblée' : 'Tous les comptes'}
+            </p>
+          </div>
+          <ProjectSelector
+            selectedProjectId={selectedProjectId}
+            onSelectProject={(projectId) => {
+              setSelectedProjectId(projectId);
+              setSelectedPlatforms([]); // Reset selection when project changes
+            }}
+            showAllOption={true}
+            allOptionLabel="Tous mes comptes"
+          />
+          {selectedProjectId && (
+            <p className="text-xs text-muted-foreground mt-2">
+              Seuls les comptes de ce projet sont disponibles pour la publication
+            </p>
+          )}
+        </Card>
+      </motion.div>
+
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
         {/* Main Editor */}
         <div className="xl:col-span-2 space-y-4 sm:space-y-6">
@@ -608,10 +679,13 @@ export function CreatePostPage() {
                 {socialPlatforms.map((platform) => {
                   const Icon = platform.icon;
                   const isSelected = selectedPlatforms.includes(platform.id);
-                  const isConnected = connectedAccounts.some(
+
+                  // Use project accounts if project selected, otherwise use all connected accounts
+                  const accountsToCheck = selectedProjectId ? projectAccounts : connectedAccounts;
+                  const isConnected = accountsToCheck.some(
                     acc => acc.platform.toLowerCase() === platform.id.toLowerCase()
                   );
-                  const account = connectedAccounts.find(
+                  const account = accountsToCheck.find(
                     acc => acc.platform.toLowerCase() === platform.id.toLowerCase()
                   );
 
