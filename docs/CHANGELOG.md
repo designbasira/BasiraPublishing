@@ -1,6 +1,124 @@
 # Changelog - BasiraPublishing
 
-## [Non publié] - 2025-01-30
+## [Version 2.0] - 2025-11-10
+
+### 🎨 Landing Page et Authentification
+
+#### Ajouté
+- **Landing Page complète** avec toutes les sections marketing
+  - Header avec navigation
+  - Hero section "1 publication = 12 plateformes"
+  - Section Features
+  - Visualisation multi-plateformes
+  - Mockup du dashboard
+  - Section Pricing (Gratuit, Premium, Entreprise)
+  - Section Témoignages
+  - Section FAQ
+  - Section CTA finale
+  - Footer avec liens légaux
+- **Système d'authentification Supabase**
+  - Modal AuthModal avec inscription/connexion
+  - Intégration complète Supabase Auth
+  - Gestion des erreurs en français
+  - États de chargement
+- **React Router Dom** pour le routing
+  - Route `/` pour la landing page (publique)
+  - Route `/dashboard` pour le dashboard (protégée)
+  - Routes publiques : `/privacy`, `/terms`, `/data-deletion`
+  - Route OAuth callback : `/auth/callback`
+- **Composant ProtectedRoute** pour sécuriser les routes
+  - Vérification de session Supabase
+  - Redirection automatique si non authentifié
+  - Écoute en temps réel des changements d'auth
+- **DashboardLayout** séparé (ancien App.tsx)
+  - Branding mis à jour : "SocialSync" → "BasiraPublishing"
+  - Structure de navigation maintenue
+  - Sidebar, topbar, navigation mobile
+
+#### Modifié
+- Structure de l'application avec routing
+- Flux d'authentification complet
+- Accès au dashboard uniquement pour utilisateurs authentifiés
+
+#### Corrigé
+- **Erreur RLS "Impossible de créer le projet"**
+  - Cause: `auth.uid()` retournait NULL
+  - Solution: Authentification obligatoire avant accès dashboard
+  - Les projets sont maintenant créés avec un user_id valide ✅
+
+#### Documentation
+- `LANDING-PAGE-INTEGRATION.md`: Documentation complète de l'intégration
+- Flux d'authentification détaillé
+- Architecture de routing
+- Tests à effectuer
+
+### 🗂️ Système de Gestion des Projets
+
+#### Ajouté
+- **Tables Supabase**
+  - Table `projects`: Organisation des comptes par thématiques
+  - Table `project_social_accounts`: Liaison many-to-many
+  - Indexes pour performance
+  - RLS pour sécurité
+  - Triggers pour mise à jour automatique
+  - Vue `project_stats` pour statistiques
+- **API TypeScript** (`src/api/projectsApi.ts`)
+  - `getAllProjects()`: Récupérer tous les projets avec stats
+  - `getProjectWithAccounts()`: Projet avec ses comptes
+  - `createProject()`: Créer un projet
+  - `updateProject()`: Modifier un projet
+  - `deleteProject()`: Supprimer un projet
+  - `addAccountToProject()`: Ajouter un compte à un projet
+  - `removeAccountFromProject()`: Retirer un compte d'un projet
+  - `getProjectsForAccount()`: Projets d'un compte
+- **Composants UI**
+  - `ProjectSelector`: Dropdown de sélection de projet
+  - `ProjectManager`: Interface CRUD complète des projets
+- **Types TypeScript** (`src/types/project.ts`)
+  - `Project`: Type de base
+  - `ProjectWithStats`: Avec nombre de comptes
+  - `ProjectWithAccounts`: Avec liste des comptes
+
+#### Intégration
+- **Page "Comptes Connectés"**: ProjectManager intégré
+- **Page "Créer une Publication"**: ProjectSelector pour publication ciblée
+- Filtrage des comptes selon le projet sélectionné
+
+#### Cas d'Usage
+- Gestionnaire multi-entreprises
+- Marque multi-thématiques (Parfums, Sport, Mode)
+- Organisation par clients
+- Publication ciblée par thématique
+
+#### Documentation
+- `PROJECTS-SYSTEM.md`: Documentation technique complète
+- Architecture base de données détaillée
+- API documentation
+- Exemples d'utilisation
+- Tests et benchmarks
+
+### 🔧 Migration Base de Données
+
+#### Ajouté
+- **Migration 002 en 6 étapes**
+  - `002_step1_tables.sql`: Création des tables
+  - `002_step2_indexes.sql`: Indexes
+  - `002_step3_rls.sql`: Politiques RLS
+  - `002_step4_triggers.sql`: Triggers
+  - `002_step5_views.sql`: Vues
+  - `002_step6_functions.sql`: Fonctions helper
+
+#### Corrigé
+- Erreur "Failed to fetch" lors de l'exécution de migrations trop volumineuses
+- Solution: Division en fichiers plus petits
+- Résultat: ✅ Toutes les migrations exécutées avec succès
+
+### 📦 Dépendances
+
+#### Ajouté
+- `react-router-dom@^7.1.3`: Routing client-side
+
+## [Version 1.0] - 2025-01-30
 
 ### Ajouté
 - Système de connexion aux comptes sociaux avec Supabase
