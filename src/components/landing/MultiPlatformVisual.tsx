@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { TrendingUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const platforms = [
   { name: "Instagram", color: "#E1306C" },
@@ -17,6 +18,8 @@ const platforms = [
 ];
 
 export function MultiPlatformVisual() {
+  const { t } = useTranslation();
+
   return (
     <section className="relative py-24 overflow-hidden">
       {/* Background */}
@@ -45,10 +48,10 @@ export function MultiPlatformVisual() {
           className="text-center mb-16"
         >
           <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
-            Une publication, douze destinations
+            {t('landing.visuals.multi_platform.title')}
           </h2>
           <p className="text-[#F5F5F7]/70">
-            Gagnez du temps et maximisez votre portée
+            {t('landing.visuals.multi_platform.subtitle')}
           </p>
         </motion.div>
 
@@ -159,9 +162,9 @@ export function MultiPlatformVisual() {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#F5F5F7]/70 mb-2">Gain de temps</p>
+                  <p className="text-sm text-[#F5F5F7]/70 mb-2">{t('landing.visuals.multi_platform.time_saved')}</p>
                   <p className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
-                    95%
+                    {t('landing.visuals.multi_platform.time_saved_value')}
                   </p>
                 </div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#d4af37]/20">
@@ -190,9 +193,9 @@ export function MultiPlatformVisual() {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#F5F5F7]/70 mb-2">Portée multipliée</p>
+                  <p className="text-sm text-[#F5F5F7]/70 mb-2">{t('landing.visuals.multi_platform.reach_multiplied')}</p>
                   <p className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
-                    × 12
+                    {t('landing.visuals.multi_platform.reach_multiplied_value')}
                   </p>
                 </div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#d4af37]/20">
@@ -200,7 +203,7 @@ export function MultiPlatformVisual() {
                 </div>
               </div>
               <p className="mt-2 text-xs text-[#F5F5F7]/50">
-                Atteignez 12 fois plus d'audience avec le même effort
+                {t('landing.visuals.multi_platform.reach_description')}
               </p>
             </motion.div>
           </div>

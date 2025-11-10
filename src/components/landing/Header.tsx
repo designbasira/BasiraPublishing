@@ -18,6 +18,7 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
   const navLinks = [
     { label: t("landing.nav.features"), href: "#features" },
     { label: t("landing.nav.pricing"), href: "#pricing" },
+    { label: "Blog", href: "#blog" },
     { label: t("landing.nav.faq"), href: "#faq" },
   ];
 

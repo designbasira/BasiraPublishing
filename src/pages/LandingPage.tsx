@@ -10,6 +10,7 @@ import { FAQSection } from "../components/landing/FAQSection";
 import { CTASection } from "../components/landing/CTASection";
 import { Footer } from "../components/landing/Footer";
 import { AuthModal } from "../components/landing/AuthModal";
+import { ScrollToTop } from "../components/ScrollToTop";
 
 interface LandingPageProps {
   onEnterApp?: () => void;
@@ -52,7 +53,9 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
         <DashboardMockup />
         <PricingSection onOpenAuthModal={handleOpenAuthModal} />
         <TestimonialsSection />
-        <FAQSection />
+        <div id="faq">
+          <FAQSection />
+        </div>
         <CTASection onOpenAuthModal={handleOpenAuthModal} />
       </main>
 
@@ -65,6 +68,8 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
         onSwitchMode={setAuthMode}
         onSuccess={handleAuthSuccess}
       />
+
+      <ScrollToTop />
     </div>
   );
 }

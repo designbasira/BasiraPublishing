@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { TrendingUp, TrendingDown, Users, Eye, Heart, Share2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   LineChart,
   Line,
@@ -37,45 +38,47 @@ const platformData = [
   { name: "Twitter", value: 12000, color: "#1DA1F2" },
 ];
 
-const projectData = [
-  { name: "Parfums", value: 45, color: "#d4af37" },
-  { name: "Sport", value: 30, color: "#FFD700" },
-  { name: "Mode", value: 25, color: "#B8860B" },
-];
-
-const radarData = [
-  { metric: "Engagement", value: 85 },
-  { metric: "Portée", value: 75 },
-  { metric: "Followers", value: 90 },
-  { metric: "Impressions", value: 80 },
-  { metric: "Partages", value: 70 },
-];
-
 export function DashboardMockup() {
+  const { t } = useTranslation();
+
+  const projectData = [
+    { name: t('landing.visuals.dashboard.projects.perfumes'), value: 45, color: "#d4af37" },
+    { name: t('landing.visuals.dashboard.projects.sport'), value: 30, color: "#FFD700" },
+    { name: t('landing.visuals.dashboard.projects.fashion'), value: 25, color: "#B8860B" },
+  ];
+
+  const radarData = [
+    { metric: t('landing.visuals.dashboard.metrics.engagement'), value: 85 },
+    { metric: t('landing.visuals.dashboard.metrics.reach'), value: 75 },
+    { metric: t('landing.visuals.dashboard.metrics.followers'), value: 90 },
+    { metric: t('landing.visuals.dashboard.metrics.impressions'), value: 80 },
+    { metric: t('landing.visuals.dashboard.metrics.shares'), value: 70 },
+  ];
+
   const kpis = [
     {
-      label: "Engagement total",
+      label: t('landing.visuals.dashboard.kpis.total_engagement'),
       value: "125,432",
       change: "+15%",
       trend: "up",
       icon: Heart,
     },
     {
-      label: "Portée totale",
+      label: t('landing.visuals.dashboard.kpis.total_reach'),
       value: "2.5M",
       change: "+8%",
       trend: "up",
       icon: Eye,
     },
     {
-      label: "Followers totaux",
+      label: t('landing.visuals.dashboard.kpis.total_followers'),
       value: "85,234",
       change: "+12%",
       trend: "up",
       icon: Users,
     },
     {
-      label: "Taux d'engagement",
+      label: t('landing.visuals.dashboard.kpis.engagement_rate'),
       value: "4.2%",
       change: "+0.5%",
       trend: "up",
@@ -94,10 +97,10 @@ export function DashboardMockup() {
           className="text-center mb-16"
         >
           <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
-            Visualisez toutes vos performances en un seul endroit
+            {t('landing.visuals.dashboard.title')}
           </h2>
           <p className="text-[#F5F5F7]/70">
-            Analytics en temps réel pour tous vos réseaux sociaux
+            {t('landing.visuals.dashboard.subtitle')}
           </p>
         </motion.div>
 
@@ -112,14 +115,14 @@ export function DashboardMockup() {
           {/* Dashboard Header */}
           <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h3 className="mb-1 text-[#F5F5F7]">Dashboard Analytics</h3>
-              <p className="text-sm text-[#F5F5F7]/50">Vue d'ensemble de vos performances</p>
+              <h3 className="mb-1 text-[#F5F5F7]">{t('landing.visuals.dashboard.header_title')}</h3>
+              <p className="text-sm text-[#F5F5F7]/50">{t('landing.visuals.dashboard.header_subtitle')}</p>
             </div>
             <select className="rounded-lg border border-[#d4af37]/20 bg-[#1A1A24] px-4 py-2 text-sm text-[#F5F5F7] outline-none focus:border-[#d4af37]/40">
-              <option>Tous les projets</option>
-              <option>Parfums</option>
-              <option>Sport</option>
-              <option>Mode</option>
+              <option>{t('landing.visuals.dashboard.all_projects')}</option>
+              <option>{t('landing.visuals.dashboard.projects.perfumes')}</option>
+              <option>{t('landing.visuals.dashboard.projects.sport')}</option>
+              <option>{t('landing.visuals.dashboard.projects.fashion')}</option>
             </select>
           </div>
 
@@ -172,7 +175,7 @@ export function DashboardMockup() {
               viewport={{ once: true }}
               className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">Évolution de l'engagement</h4>
+              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.engagement_evolution')}</h4>
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={engagementData}>
                   <XAxis
@@ -213,7 +216,7 @@ export function DashboardMockup() {
               viewport={{ once: true }}
               className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">Performance par plateforme</h4>
+              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.platform_performance')}</h4>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={platformData}>
                   <XAxis
@@ -254,7 +257,7 @@ export function DashboardMockup() {
               viewport={{ once: true }}
               className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">Distribution des comptes par projet</h4>
+              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.accounts_distribution')}</h4>
               <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie
@@ -300,7 +303,7 @@ export function DashboardMockup() {
               viewport={{ once: true }}
               className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">Performance globale</h4>
+              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.global_performance')}</h4>
               <ResponsiveContainer width="100%" height={200}>
                 <RadarChart data={radarData}>
                   <PolarGrid stroke="#d4af37" opacity={0.2} />
