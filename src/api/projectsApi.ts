@@ -1,0 +1,536 @@
+/**
+ * API pour gérer les projets thématiques
+ *
+ * @description Toutes les opérations CRUD sur les projets et leurs associations
+ * @responsibility Séparation de la logique API et UI
+ * @security Validation des données + gestion d'erreurs robuste
+ */
+
+import { getSupabaseClient, isSupabaseConfigured } from './supabaseClient';
+import {
+  Project,
+  ProjectWithStats,
+  ProjectWithAccounts,
+  CreateProjectInput,
+  UpdateProjectInput,
+  ProjectFilter,
+} from '../types/project';
+import { SocialAccount } from '../types/social';
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('ProjectsAPI');
+
+/**
+ * Résultat d'une opération API
+ */
+export interface ApiResult<T> {
+  success: boolean;
+  data?: T;
+  error?: string;
+}
+
+/**
+ * Récupère tous les projets de l'utilisateur
+ *
+ * @param filter - Filtres optionnels
+ * @returns Liste des projets avec statistiques
+ */
+export async function getAllProjects(
+  filter?: ProjectFilter
+): Promise<ApiResult<ProjectWithStats[]>> {
+  try {
+    log.info('Fetching all projects', { filter });
+
+    if (!isSupabaseConfigured()) {
+      log.warn('Supabase not configured, returning empty array');
+      return { success: true, data: [] };
+    }
+
+    const supabase = getSupabaseClient();
+    let query = supabase.from('projects_with_stats').select('*');
+
+    // Appliquer les filtres
+    if (filter?.search) {
+      query = query.ilike('name', `%${filter.search}%`);
+    }
+
+    // Tri
+    const sortBy = filter?.sort_by || 'created_at';
+    const order = filter?.order || 'desc';
+    query = query.order(sortBy, { ascending: order === 'asc' });
+
+    // Limite
+    if (filter?.limit) {
+      query = query.limit(filter.limit);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      log.error('Failed to fetch projects', error);
+      return {
+        success: false,
+        error: 'Impossible de récupérer les projets',
+      };
+    }
+
+    log.info('Projects fetched', { count: data?.length || 0 });
+
+    return {
+      success: true,
+      data: (data as ProjectWithStats[]) || [],
+    };
+  } catch (error) {
+    log.error('Unexpected error fetching projects', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Récupère un projet par son ID avec ses comptes
+ *
+ * @param projectId - ID du projet
+ * @returns Projet avec la liste de ses comptes
+ */
+export async function getProjectWithAccounts(
+  projectId: string
+): Promise<ApiResult<ProjectWithAccounts>> {
+  try {
+    log.info('Fetching project with accounts', { projectId });
+
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Récupérer le projet
+    const { data: project, error: projectError } = await supabase
+      .from('projects')
+      .select('*')
+      .eq('id', projectId)
+      .single();
+
+    if (projectError) {
+      log.error('Failed to fetch project', projectError);
+      return {
+        success: false,
+        error: 'Projet non trouvé',
+      };
+    }
+
+    // Récupérer les comptes via la fonction helper
+    const { data: accounts, error: accountsError } = await supabase.rpc(
+      'get_project_accounts',
+      { p_project_id: projectId }
+    );
+
+    if (accountsError) {
+      log.error('Failed to fetch project accounts', accountsError);
+      return {
+        success: false,
+        error: 'Impossible de récupérer les comptes du projet',
+      };
+    }
+
+    const projectWithAccounts: ProjectWithAccounts = {
+      ...(project as Project),
+      accounts: (accounts as SocialAccount[]) || [],
+    };
+
+    log.info('Project with accounts fetched', {
+      projectId,
+      accountsCount: accounts?.length || 0,
+    });
+
+    return {
+      success: true,
+      data: projectWithAccounts,
+    };
+  } catch (error) {
+    log.error('Unexpected error fetching project', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Crée un nouveau projet
+ *
+ * @param input - Données du projet à créer
+ * @returns Projet créé
+ */
+export async function createProject(
+  input: CreateProjectInput
+): Promise<ApiResult<Project>> {
+  try {
+    log.info('Creating new project', { name: input.name });
+
+    // Validation
+    if (!input.name || input.name.trim().length < 2) {
+      return {
+        success: false,
+        error: 'Le nom du projet doit contenir au moins 2 caractères',
+      };
+    }
+
+    if (input.name.length > 100) {
+      return {
+        success: false,
+        error: 'Le nom du projet ne peut pas dépasser 100 caractères',
+      };
+    }
+
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Créer le projet
+    const { data: project, error: projectError } = await supabase
+      .from('projects')
+      .insert({
+        name: input.name.trim(),
+        description: input.description?.trim() || null,
+        color: input.color || '#D4AF37',
+      })
+      .select()
+      .single();
+
+    if (projectError) {
+      log.error('Failed to create project', projectError);
+
+      // Gestion des erreurs spécifiques
+      if (projectError.code === '23505') {
+        // Violation de contrainte unique
+        return {
+          success: false,
+          error: 'Un projet avec ce nom existe déjà',
+        };
+      }
+
+      return {
+        success: false,
+        error: 'Impossible de créer le projet',
+      };
+    }
+
+    // Si des comptes sont fournis, les ajouter au projet
+    if (input.account_ids && input.account_ids.length > 0) {
+      const accountsToAdd = input.account_ids.map((accountId) => ({
+        project_id: project.id,
+        social_connection_id: accountId,
+      }));
+
+      const { error: accountsError } = await supabase
+        .from('project_social_accounts')
+        .insert(accountsToAdd);
+
+      if (accountsError) {
+        log.warn('Failed to add some accounts to project', accountsError);
+        // On continue quand même, le projet est créé
+      }
+    }
+
+    log.info('Project created successfully', { projectId: project.id });
+
+    return {
+      success: true,
+      data: project as Project,
+    };
+  } catch (error) {
+    log.error('Unexpected error creating project', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Met à jour un projet
+ *
+ * @param projectId - ID du projet
+ * @param input - Données à mettre à jour
+ * @returns Projet mis à jour
+ */
+export async function updateProject(
+  projectId: string,
+  input: UpdateProjectInput
+): Promise<ApiResult<Project>> {
+  try {
+    log.info('Updating project', { projectId, input });
+
+    // Validation
+    if (input.name !== undefined && input.name.trim().length < 2) {
+      return {
+        success: false,
+        error: 'Le nom du projet doit contenir au moins 2 caractères',
+      };
+    }
+
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Préparer les données à mettre à jour
+    const updates: any = {};
+    if (input.name !== undefined) updates.name = input.name.trim();
+    if (input.description !== undefined) updates.description = input.description.trim() || null;
+    if (input.color !== undefined) updates.color = input.color;
+
+    const { data: project, error } = await supabase
+      .from('projects')
+      .update(updates)
+      .eq('id', projectId)
+      .select()
+      .single();
+
+    if (error) {
+      log.error('Failed to update project', error);
+
+      if (error.code === '23505') {
+        return {
+          success: false,
+          error: 'Un projet avec ce nom existe déjà',
+        };
+      }
+
+      return {
+        success: false,
+        error: 'Impossible de mettre à jour le projet',
+      };
+    }
+
+    log.info('Project updated successfully', { projectId });
+
+    return {
+      success: true,
+      data: project as Project,
+    };
+  } catch (error) {
+    log.error('Unexpected error updating project', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Supprime un projet
+ *
+ * @param projectId - ID du projet à supprimer
+ * @returns Succès de l'opération
+ */
+export async function deleteProject(projectId: string): Promise<ApiResult<boolean>> {
+  try {
+    log.info('Deleting project', { projectId });
+
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Les liaisons project_social_accounts seront supprimées automatiquement (CASCADE)
+    const { error } = await supabase
+      .from('projects')
+      .delete()
+      .eq('id', projectId);
+
+    if (error) {
+      log.error('Failed to delete project', error);
+      return {
+        success: false,
+        error: 'Impossible de supprimer le projet',
+      };
+    }
+
+    log.info('Project deleted successfully', { projectId });
+
+    return {
+      success: true,
+      data: true,
+    };
+  } catch (error) {
+    log.error('Unexpected error deleting project', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Ajoute un compte social à un projet
+ *
+ * @param projectId - ID du projet
+ * @param socialConnectionId - ID du compte social
+ * @returns Succès de l'opération
+ */
+export async function addAccountToProject(
+  projectId: string,
+  socialConnectionId: string
+): Promise<ApiResult<boolean>> {
+  try {
+    log.info('Adding account to project', { projectId, socialConnectionId });
+
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Utiliser la fonction helper SQL
+    const { data, error } = await supabase.rpc('add_account_to_project', {
+      p_project_id: projectId,
+      p_social_connection_id: socialConnectionId,
+    });
+
+    if (error) {
+      log.error('Failed to add account to project', error);
+      return {
+        success: false,
+        error: 'Impossible d\'ajouter le compte au projet',
+      };
+    }
+
+    log.info('Account added to project successfully');
+
+    return {
+      success: true,
+      data: true,
+    };
+  } catch (error) {
+    log.error('Unexpected error adding account to project', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Retire un compte social d'un projet
+ *
+ * @param projectId - ID du projet
+ * @param socialConnectionId - ID du compte social
+ * @returns Succès de l'opération
+ */
+export async function removeAccountFromProject(
+  projectId: string,
+  socialConnectionId: string
+): Promise<ApiResult<boolean>> {
+  try {
+    log.info('Removing account from project', { projectId, socialConnectionId });
+
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Utiliser la fonction helper SQL
+    const { data, error } = await supabase.rpc('remove_account_from_project', {
+      p_project_id: projectId,
+      p_social_connection_id: socialConnectionId,
+    });
+
+    if (error) {
+      log.error('Failed to remove account from project', error);
+      return {
+        success: false,
+        error: 'Impossible de retirer le compte du projet',
+      };
+    }
+
+    log.info('Account removed from project successfully');
+
+    return {
+      success: true,
+      data: true,
+    };
+  } catch (error) {
+    log.error('Unexpected error removing account from project', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
+ * Récupère tous les projets contenant un compte social spécifique
+ *
+ * @param socialConnectionId - ID du compte social
+ * @returns Liste des projets
+ */
+export async function getProjectsForAccount(
+  socialConnectionId: string
+): Promise<ApiResult<Project[]>> {
+  try {
+    log.info('Fetching projects for account', { socialConnectionId });
+
+    if (!isSupabaseConfigured()) {
+      return { success: true, data: [] };
+    }
+
+    const supabase = getSupabaseClient();
+
+    const { data, error } = await supabase
+      .from('project_social_accounts')
+      .select('projects (*)')
+      .eq('social_connection_id', socialConnectionId);
+
+    if (error) {
+      log.error('Failed to fetch projects for account', error);
+      return {
+        success: false,
+        error: 'Impossible de récupérer les projets',
+      };
+    }
+
+    // Extraire les projets de la réponse
+    const projects = data?.map((item: any) => item.projects).filter(Boolean) || [];
+
+    log.info('Projects for account fetched', { count: projects.length });
+
+    return {
+      success: true,
+      data: projects as Project[],
+    };
+  } catch (error) {
+    log.error('Unexpected error fetching projects for account', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
