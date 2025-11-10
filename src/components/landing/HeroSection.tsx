@@ -136,7 +136,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
             {/* Platform Icons in Circle */}
             {socialPlatforms.map((platform, index) => {
               const angle = (index * 360) / socialPlatforms.length;
-              const radius = 200;
+              const radius = 240;
               const x = Math.cos((angle - 90) * (Math.PI / 180)) * radius;
               const y = Math.sin((angle - 90) * (Math.PI / 180)) * radius;
 
@@ -151,16 +151,30 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
                     transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
                   }}
                 >
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-lg"
-                    style={{
-                      backgroundColor: platform.color === "#000000" ? "#1A1A24" : platform.color,
-                      borderColor: platform.color,
-                      boxShadow: `0 0 20px ${platform.color}40`,
-                    }}
-                  >
-                    <span className="text-xs text-white">
-                      {platform.name.slice(0, 2)}
+                  {/* Platform Name at End of Branch */}
+                  <div className="flex flex-col items-center gap-2">
+                    <div
+                      className="flex h-12 w-12 items-center justify-center rounded-full border-2 shadow-lg"
+                      style={{
+                        backgroundColor: platform.color === "#000000" ? "#1A1A24" : platform.color,
+                        borderColor: platform.color,
+                        boxShadow: `0 0 20px ${platform.color}40`,
+                      }}
+                    >
+                      <span className="text-xs font-bold text-white">
+                        {platform.name.slice(0, 2)}
+                      </span>
+                    </div>
+                    {/* Platform Name Label */}
+                    <span
+                      className="text-xs font-medium whitespace-nowrap px-2 py-1 rounded"
+                      style={{
+                        color: platform.color === "#000000" || platform.color === "#FFFC00"
+                          ? "#FFD700"
+                          : platform.color,
+                      }}
+                    >
+                      {platform.name}
                     </span>
                   </div>
 
