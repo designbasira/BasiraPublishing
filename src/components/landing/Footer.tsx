@@ -32,13 +32,15 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
   ];
 
   const languages = [
-    { code: "fr", name: "Français" },
-    { code: "en", name: "English" },
-    { code: "es", name: "Español" },
-    { code: "de", name: "Deutsch" },
-    { code: "it", name: "Italiano" },
-    { code: "pt", name: "Português" },
-    { code: "ar", name: "العربية" },
+    { code: "fr", name: "Français", flag: "🇫🇷" },
+    { code: "en", name: "English", flag: "🇬🇧" },
+    { code: "es", name: "Español", flag: "🇪🇸" },
+    { code: "it", name: "Italiano", flag: "🇮🇹" },
+    { code: "pt-BR", name: "Português", flag: "🇧🇷" },
+    { code: "zh", name: "中文", flag: "🇨🇳" },
+    { code: "ja", name: "日本語", flag: "🇯🇵" },
+    { code: "ko", name: "한국어", flag: "🇰🇷" },
+    { code: "id", name: "Bahasa Indonesia", flag: "🇮🇩" },
   ];
 
   return (
@@ -164,7 +166,9 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
                   className="gap-2 border-[#d4af37]/20 hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
                 >
                   <Globe className="h-4 w-4" />
-                  <span className="text-sm">{i18n.language.toUpperCase()}</span>
+                  <span className="text-sm">
+                    {languages.find(l => l.code === i18n.language)?.flag || languages[0].flag} {i18n.language.toUpperCase()}
+                  </span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-[#13131A] border-[#d4af37]/20">
@@ -172,9 +176,10 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
                   <DropdownMenuItem
                     key={lang.code}
                     onClick={() => i18n.changeLanguage(lang.code)}
-                    className="text-[#F5F5F7] hover:bg-[#d4af37]/10 hover:text-[#d4af37] cursor-pointer"
+                    className="text-[#F5F5F7] hover:bg-[#d4af37]/10 hover:text-[#d4af37] cursor-pointer flex items-center gap-2"
                   >
-                    {lang.name}
+                    <span className="text-lg">{lang.flag}</span>
+                    <span>{lang.name}</span>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>

@@ -42,7 +42,7 @@ export function TestimonialsSection() {
             {t("landing.testimonials.title")}
           </h2>
           <p className="text-[#F5F5F7]/70">
-            {t("landing.testimonials.subtitle", { defaultValue: "Découvrez ce que nos clients disent de BasiraPublishing" })}
+            {t("landing.testimonials_intro")}
           </p>
         </motion.div>
 
