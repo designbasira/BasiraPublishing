@@ -7,6 +7,7 @@ Bienvenue dans la documentation complète de **BasiraPublishing**, la plateforme
 ### 🚀 Mise en Route
 - **[SETUP.md](SETUP.md)** - Configuration initiale et architecture
 - **[SETUP-GUIDE.md](SETUP-GUIDE.md)** - Guide de configuration pas à pas
+- **[DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md)** - Guide de déploiement Supabase et Vercel
 
 ### 📖 Fonctionnalités
 - **[FEATURES.md](FEATURES.md)** - Vue d'ensemble des fonctionnalités
@@ -22,6 +23,7 @@ Bienvenue dans la documentation complète de **BasiraPublishing**, la plateforme
 ### 🛠️ Développement
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** - Architecture technique de l'application
 - **[CODE-STANDARDS.md](CODE-STANDARDS.md)** - Standards de code et bonnes pratiques
+- **[GUIDELINES.md](GUIDELINES.md)** - Guidelines du projet
 - **[FEATURE-INLINE-CONNECT.md](FEATURE-INLINE-CONNECT.md)** - Connexion inline des comptes
 
 ### 🔐 Sécurité
@@ -34,6 +36,9 @@ Bienvenue dans la documentation complète de **BasiraPublishing**, la plateforme
 
 ### 🐛 Résolution de Problèmes
 - **[VERCEL-FIX.md](VERCEL-FIX.md)** - Corrections liées à Vercel
+
+### 📜 Crédits
+- **[ATTRIBUTIONS.md](ATTRIBUTIONS.md)** - Crédits et attributions
 
 ## 🆕 Nouveautés Version 2.0 (2025-11-10)
 
