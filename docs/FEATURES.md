@@ -1,6 +1,98 @@
-# Fonctionnalités - Connexion Comptes Sociaux
+# Fonctionnalités - BasiraPublishing
 
 ## Vue d'ensemble
+BasiraPublishing est une plateforme de gestion multi-réseaux sociaux permettant de publier sur 12 plateformes en un seul clic, avec un système d'authentification multilingue et de gestion de projets.
+
+---
+
+## 🌍 Internationalisation (i18n)
+
+### Support Multilingue Complet
+BasiraPublishing supporte **9 langues** à travers toute l'interface :
+- 🇫🇷 **Français** (langue par défaut)
+- 🇬🇧 **Anglais**
+- 🇪🇸 **Espagnol**
+- 🇮🇹 **Italien**
+- 🇧🇷 **Portugais (Brésil)**
+- 🇨🇳 **Chinois**
+- 🇯🇵 **Japonais**
+- 🇰🇷 **Coréen**
+- 🇮🇩 **Indonésien**
+
+### Composants Traduits
+#### Landing Page
+- Header et navigation
+- Hero section (titre, CTA, etc.)
+- Section Features
+- Section Pricing
+- Témoignages
+- FAQ
+- Footer
+
+#### Authentification (AuthModal)
+- **Modal de connexion**
+  - Titre : "Connexion" / "Login" / "ログイン" etc.
+  - Sous-titre : "Bienvenue sur BasiraPublishing"
+  - Bouton Google : "Continuer avec Google"
+  - Labels des champs : Email, Mot de passe
+  - Lien "Mot de passe oublié"
+  - Bouton "Se connecter"
+
+- **Modal d'inscription**
+  - Titre : "Créer un compte"
+  - Sous-titre : "Commencez gratuitement dès aujourd'hui"
+  - Champs : Prénom, Nom, Email, Mot de passe
+  - Case à cocher CGU et Politique de confidentialité
+  - Bouton "Créer mon compte"
+
+- **Navigation entre modes**
+  - "Pas encore de compte ? S'inscrire"
+  - "Vous avez déjà un compte ? Se connecter"
+
+### Architecture i18n
+
+**Bibliothèque**: `react-i18next`
+
+**Fichiers de traduction**: `src/locales/[langue].json`
+```json
+{
+  "landing": {
+    "auth": {
+      "login": {
+        "title": "...",
+        "subtitle": "..."
+      },
+      "signup": {
+        "title": "...",
+        "subtitle": "..."
+      },
+      "fields": { ... },
+      "google_signin": "...",
+      ...
+    }
+  }
+}
+```
+
+**Hook d'utilisation**:
+```typescript
+import { useTranslation } from "react-i18next";
+
+const { t } = useTranslation();
+t("landing.auth.login.title"); // "Connexion" en français
+```
+
+**Changement de langue dynamique**:
+- Sélecteur de langue dans le Header
+- Sélecteur de langue dans le Footer
+- Changement instantané de toute l'interface
+- Persistance dans localStorage
+
+---
+
+## 🔐 Système d'Authentification
+
+### Connexion Comptes Sociaux
 Système de connexion aux réseaux sociaux permettant aux utilisateurs de lier leurs comptes Instagram, TikTok, YouTube, Twitter (X), et Telegram.
 
 ## Architecture de la Fonctionnalité

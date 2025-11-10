@@ -1,5 +1,55 @@
 # Changelog - BasiraPublishing
 
+## [Version 2.1] - 2025-11-11
+
+### 🌍 Internationalisation de l'Authentification
+
+#### Ajouté
+- **Support multilingue complet pour AuthModal** (9 langues)
+  - 🇫🇷 Français
+  - 🇬🇧 Anglais
+  - 🇪🇸 Espagnol
+  - 🇮🇹 Italien
+  - 🇧🇷 Portugais (Brésil)
+  - 🇨🇳 Chinois
+  - 🇯🇵 Japonais
+  - 🇰🇷 Coréen
+  - 🇮🇩 Indonésien
+
+#### Traductions Ajoutées
+- **Modal de connexion/inscription**
+  - Titres et sous-titres (Login/Signup)
+  - Bouton "Continuer avec Google"
+  - Labels des champs (Prénom, Nom, Email, Mot de passe)
+  - Placeholders des champs adaptés à chaque langue
+  - Lien "Mot de passe oublié"
+  - Texte d'acceptation CGU et politique de confidentialité
+  - Boutons d'action (Se connecter / Créer mon compte)
+  - Liens de navigation entre Login et Signup
+
+#### Fichiers Modifiés
+- `src/components/landing/AuthModal.tsx`: Intégration react-i18next
+- `src/locales/fr.json`: Section "auth" complète
+- `src/locales/en.json`: Traductions anglaises
+- `src/locales/es.json`: Traductions espagnoles
+- `src/locales/it.json`: Traductions italiennes
+- `src/locales/pt-BR.json`: Traductions portugaises (Brésil)
+- `src/locales/zh.json`: Traductions chinoises
+- `src/locales/ja.json`: Traductions japonaises
+- `src/locales/ko.json`: Traductions coréennes
+- `src/locales/id.json`: Traductions indonésiennes
+
+#### Fonctionnement
+- Le modal de connexion/inscription change automatiquement de langue
+- Synchronisation avec le sélecteur de langue du site
+- Aucun texte hardcodé, tout est traduit dynamiquement
+- Structure i18n cohérente avec le reste du site
+
+#### Impact Utilisateur
+- Les utilisateurs peuvent créer un compte dans leur langue maternelle
+- Expérience utilisateur cohérente sur tout le site
+- Meilleure accessibilité pour les marchés internationaux
+
 ## [Version 2.0] - 2025-11-10
 
 ### 🎨 Landing Page et Authentification
