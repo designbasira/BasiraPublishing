@@ -1,10 +1,11 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Checkbox } from "../ui/checkbox";
 import { useTranslation } from "react-i18next";
+import { getSupabaseClient } from "../../api/supabaseClient";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -17,6 +18,8 @@ interface AuthModalProps {
 export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: AuthModalProps) {
   const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -25,22 +28,87 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
     acceptTerms: false,
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle authentication logic here
-    console.log("Form submitted:", formData);
-    // Simulate successful authentication
-    if (onSuccess) {
-      onSuccess();
+    setLoading(true);
+    setError(null);
+
+    try {
+      const supabase = getSupabaseClient();
+
+      if (mode === "signup") {
+        // Inscription avec email/password
+        const { data, error: signUpError } = await supabase.auth.signUp({
+          email: formData.email,
+          password: formData.password,
+          options: {
+            data: {
+              first_name: formData.firstName,
+              last_name: formData.lastName,
+              full_name: `${formData.firstName} ${formData.lastName}`,
+            },
+          },
+        });
+
+        if (signUpError) throw signUpError;
+
+        console.log("Inscription réussie:", data);
+
+        // Afficher un message de confirmation
+        setError("Vérifiez votre email pour confirmer votre compte !");
+
+        // Attendre 2 secondes puis fermer
+        setTimeout(() => {
+          if (onSuccess) onSuccess();
+          onClose();
+        }, 2000);
+
+      } else {
+        // Connexion avec email/password
+        const { data, error: signInError } = await supabase.auth.signInWithPassword({
+          email: formData.email,
+          password: formData.password,
+        });
+
+        if (signInError) throw signInError;
+
+        console.log("Connexion réussie:", data);
+
+        if (onSuccess) onSuccess();
+        onClose();
+      }
+    } catch (err: any) {
+      console.error("Erreur d'authentification:", err);
+      setError(err.message || "Une erreur est survenue");
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleGoogleSignIn = () => {
-    // Handle Google sign-in logic here
-    console.log("Google sign-in");
-    // Simulate successful authentication
-    if (onSuccess) {
-      onSuccess();
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const supabase = getSupabaseClient();
+
+      const { data, error: googleError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+        },
+      });
+
+      if (googleError) throw googleError;
+
+      console.log("Redirection vers Google OAuth:", data);
+
+      // La redirection se fait automatiquement
+      // Supabase redirigera l'utilisateur vers Google, puis vers /dashboard
+    } catch (err: any) {
+      console.error("Erreur Google Sign-In:", err);
+      setError(err.message || "Erreur lors de la connexion avec Google");
+      setLoading(false);
     }
   };
 
@@ -83,11 +151,23 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 </p>
               </div>
 
+              {/* Error/Success Message */}
+              {error && (
+                <div className={`mb-6 rounded-lg p-4 ${
+                  error.includes("Vérifiez")
+                    ? "bg-green-500/10 border border-green-500/30 text-green-400"
+                    : "bg-red-500/10 border border-red-500/30 text-red-400"
+                }`}>
+                  <p className="text-sm">{error}</p>
+                </div>
+              )}
+
               {/* Google Sign-In */}
               <Button
                 onClick={handleGoogleSignIn}
+                disabled={loading}
                 variant="outline"
-                className="w-full mb-6 border-[#d4af37]/20 bg-white text-gray-900 hover:bg-gray-50"
+                className="w-full mb-6 border-[#d4af37]/20 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50"
               >
                 <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
                   <path
@@ -233,9 +313,10 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)]"
+                  disabled={loading}
+                  className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)] disabled:opacity-50"
                 >
-                  {t(`landing.auth.${mode}_button`)}
+                  {loading ? "Chargement..." : t(`landing.auth.${mode}_button`)}
                 </Button>
               </form>
 
