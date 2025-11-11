@@ -642,22 +642,43 @@
         }
       },
       "analytics": {
-        "title": "분석 & KPI",
-        "subtitle": "성과에 대한 상세 분석",
-        "filters": "필터",
-        "export": "내보내기",
-        "performance_chart_title": "플랫폼 성과 (6개월)",
-        "engagement_comparison": "참여도 비교",
-        "monthly_growth": "월간 성장",
-        "top_posts": "최고 성과 게시물",
-        "table_headers": {
+        "title": "Analytics & KPI",
+        "subtitle": "성과의 상세 분석",
+        "refresh_button": "새로고침",
+        "export_button": "내보내기",
+        "no_accounts_title": "연결된 계정 없음",
+        "no_accounts_message": "소셜 미디어 계정을 연결하여 분석을 확인하세요",
+        "kpis": {
+          "total_followers": "총 팔로워",
+          "engagement_rate": "참여율",
+          "total_reach": "총 도달률",
+          "impressions": "노출수"
+        },
+        "account_stats_title": "계정별 통계",
+        "account_kpis": {
+          "followers": "팔로워",
+          "engagement": "참여",
+          "reach": "도달률",
+          "posts": "게시물"
+        },
+        "top_post_label": "베스트 게시물",
+        "view_link": "보기",
+        "charts": {
+          "platform_performance": "플랫폼 성과 (6개월)",
+          "engagement_comparison": "참여 비교",
+          "monthly_growth": "월간 성장",
+          "top_posts": "인기 게시물"
+        },
+        "table": {
           "post": "게시물",
           "platform": "플랫폼",
           "likes": "좋아요",
           "comments": "댓글",
           "shares": "공유",
-          "engagement": "참여도"
-        }
+          "engagement": "참여",
+          "link": "링크"
+        },
+        "no_title": "제목 없음"
       },
       "keywords": {
         "title": "키워드 조사",
@@ -717,6 +738,37 @@
           "generic_error": "오류가 발생했습니다.",
           "refresh_error": "새로고침 중 오류가 발생했습니다."
         }
+      }
+    },
+    "project_manager": {
+      "title": "내 프로젝트",
+      "new_project_button": "새 프로젝트",
+      "no_projects_message": "아직 프로젝트가 없습니다. 소셜 계정을 정리하기 위해 하나 만드세요!",
+      "create_first_project": "첫 번째 프로젝트 만들기",
+      "accounts_count": "{{count}}개 계정",
+      "accounts_count_plural": "{{count}}개 계정",
+      "associated_accounts": "연결된 계정:",
+      "add_button": "추가",
+      "remove_button": "제거",
+      "dialog": {
+        "create_title": "새 프로젝트",
+        "edit_title": "프로젝트 편집",
+        "name_label": "프로젝트 이름 *",
+        "name_placeholder": "예: 향수, 스포츠, 패션...",
+        "description_label": "설명 (선택사항)",
+        "description_placeholder": "프로젝트를 설명하세요...",
+        "color_label": "색상",
+        "create_button": "만들기",
+        "save_button": "저장"
+      },
+      "alerts": {
+        "name_required": "프로젝트 이름은 필수입니다",
+        "create_error": "프로젝트 생성 중 오류 발생",
+        "update_error": "업데이트 중 오류 발생",
+        "delete_error": "삭제 중 오류 발생",
+        "confirm_delete": "프로젝트 \"{{name}}\"을(를) 삭제하시겠습니까?",
+        "add_account_error": "계정 추가 중 오류 발생",
+        "remove_account_error": "계정 제거 중 오류 발생"
       }
     }
   }

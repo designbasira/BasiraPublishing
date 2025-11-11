@@ -561,20 +561,41 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "Analyses détaillées de vos performances",
-        "filters": "Filtres",
-        "export": "Exporter",
-        "performance_chart_title": "Performance par Plateforme (6 mois)",
-        "engagement_comparison": "Comparaison d'Engagement",
-        "monthly_growth": "Croissance Mensuelle",
-        "top_posts": "Meilleures Publications",
-        "table_headers": {
+        "refresh_button": "Rafraîchir",
+        "export_button": "Exporter",
+        "no_accounts_title": "Aucun compte connecté",
+        "no_accounts_message": "Connectez vos comptes réseaux sociaux pour voir vos analytics",
+        "kpis": {
+          "total_followers": "Followers Total",
+          "engagement_rate": "Taux d'Engagement",
+          "total_reach": "Portée Totale",
+          "impressions": "Impressions"
+        },
+        "account_stats_title": "Statistiques par Compte",
+        "account_kpis": {
+          "followers": "Abonnés",
+          "engagement": "Engagement",
+          "reach": "Portée",
+          "posts": "Publications"
+        },
+        "top_post_label": "Meilleure Publication",
+        "view_link": "Voir",
+        "charts": {
+          "platform_performance": "Performance par Plateforme (6 mois)",
+          "engagement_comparison": "Comparaison d'Engagement",
+          "monthly_growth": "Croissance Mensuelle",
+          "top_posts": "Meilleures Publications"
+        },
+        "table": {
           "post": "Publication",
           "platform": "Plateforme",
           "likes": "Likes",
           "comments": "Commentaires",
           "shares": "Partages",
-          "engagement": "Engagement"
-        }
+          "engagement": "Engagement",
+          "link": "Lien"
+        },
+        "no_title": "Sans titre"
       },
       "keywords": {
         "title": "Recherche de Mots-Clés",
@@ -717,6 +738,37 @@
         "password_too_short": "Le mot de passe doit contenir au moins 6 caractères",
         "error_saving": "Erreur lors de la sauvegarde",
         "error_uploading": "Erreur lors de l'upload"
+      }
+    },
+    "project_manager": {
+      "title": "Mes Projets",
+      "new_project_button": "Nouveau projet",
+      "no_projects_message": "Vous n'avez pas encore de projet. Créez-en un pour organiser vos comptes sociaux !",
+      "create_first_project": "Créer mon premier projet",
+      "accounts_count": "{{count}} compte",
+      "accounts_count_plural": "{{count}} comptes",
+      "associated_accounts": "Comptes associés :",
+      "add_button": "Ajouter",
+      "remove_button": "Retirer",
+      "dialog": {
+        "create_title": "Nouveau projet",
+        "edit_title": "Modifier le projet",
+        "name_label": "Nom du projet *",
+        "name_placeholder": "Ex: Parfums, Sport, Mode...",
+        "description_label": "Description (optionnelle)",
+        "description_placeholder": "Décrivez votre projet...",
+        "color_label": "Couleur",
+        "create_button": "Créer",
+        "save_button": "Enregistrer"
+      },
+      "alerts": {
+        "name_required": "Le nom du projet est requis",
+        "create_error": "Erreur lors de la création du projet",
+        "update_error": "Erreur lors de la mise à jour",
+        "delete_error": "Erreur lors de la suppression",
+        "confirm_delete": "Êtes-vous sûr de vouloir supprimer le projet \"{{name}}\" ?",
+        "add_account_error": "Erreur lors de l'ajout du compte",
+        "remove_account_error": "Erreur lors du retrait du compte"
       }
     }
   }

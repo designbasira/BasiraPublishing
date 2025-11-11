@@ -642,22 +642,43 @@
         }
       },
       "analytics": {
-        "title": "分析 & KPI",
-        "subtitle": "详细的性能分析",
-        "filters": "筛选",
-        "export": "导出",
-        "performance_chart_title": "平台性能（6个月）",
-        "engagement_comparison": "互动比较",
-        "monthly_growth": "月度增长",
-        "top_posts": "最佳表现帖子",
-        "table_headers": {
+        "title": "Analytics & KPI",
+        "subtitle": "您的绩效详细分析",
+        "refresh_button": "刷新",
+        "export_button": "导出",
+        "no_accounts_title": "没有连接的账户",
+        "no_accounts_message": "连接您的社交媒体账户以查看分析",
+        "kpis": {
+          "total_followers": "总关注者",
+          "engagement_rate": "参与率",
+          "total_reach": "总覆盖",
+          "impressions": "展示次数"
+        },
+        "account_stats_title": "按账户统计",
+        "account_kpis": {
+          "followers": "关注者",
+          "engagement": "参与度",
+          "reach": "覆盖",
+          "posts": "帖子"
+        },
+        "top_post_label": "最佳帖子",
+        "view_link": "查看",
+        "charts": {
+          "platform_performance": "平台性能（6个月）",
+          "engagement_comparison": "参与度比较",
+          "monthly_growth": "月度增长",
+          "top_posts": "热门帖子"
+        },
+        "table": {
           "post": "帖子",
           "platform": "平台",
           "likes": "点赞",
           "comments": "评论",
           "shares": "分享",
-          "engagement": "互动"
-        }
+          "engagement": "参与度",
+          "link": "链接"
+        },
+        "no_title": "无标题"
       },
       "keywords": {
         "title": "关键词研究",
@@ -717,6 +738,37 @@
           "generic_error": "发生错误。",
           "refresh_error": "刷新时出错。"
         }
+      }
+    },
+    "project_manager": {
+      "title": "我的项目",
+      "new_project_button": "新项目",
+      "no_projects_message": "您还没有项目。创建一个来组织您的社交账户！",
+      "create_first_project": "创建我的第一个项目",
+      "accounts_count": "{{count}}个账户",
+      "accounts_count_plural": "{{count}}个账户",
+      "associated_accounts": "关联账户：",
+      "add_button": "添加",
+      "remove_button": "移除",
+      "dialog": {
+        "create_title": "新项目",
+        "edit_title": "编辑项目",
+        "name_label": "项目名称 *",
+        "name_placeholder": "例如：香水、运动、时尚...",
+        "description_label": "描述（可选）",
+        "description_placeholder": "描述您的项目...",
+        "color_label": "颜色",
+        "create_button": "创建",
+        "save_button": "保存"
+      },
+      "alerts": {
+        "name_required": "项目名称是必需的",
+        "create_error": "创建项目时出错",
+        "update_error": "更新时出错",
+        "delete_error": "删除时出错",
+        "confirm_delete": "您确定要删除项目 \"{{name}}\" 吗？",
+        "add_account_error": "添加账户时出错",
+        "remove_account_error": "移除账户时出错"
       }
     }
   }

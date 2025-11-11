@@ -32,8 +32,10 @@ import {
 import { getAllConnectedAccounts } from '../api/socialConnectionsApi';
 import { ProjectWithStats, ProjectWithAccounts, PROJECT_COLORS } from '../types/project';
 import { SocialAccount } from '../types/social';
+import { useTranslation } from 'react-i18next';
 
 export function ProjectManager() {
+  const { t } = useTranslation();
   const [projects, setProjects] = useState<ProjectWithStats[]>([]);
   const [allAccounts, setAllAccounts] = useState<SocialAccount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,7 +72,7 @@ export function ProjectManager() {
 
   const handleCreateProject = async () => {
     if (!formName.trim()) {
-      alert('Le nom du projet est requis');
+      alert(t('dashboard.project_manager.alerts.name_required'));
       return;
     }
 
@@ -85,7 +87,7 @@ export function ProjectManager() {
       setShowCreateDialog(false);
       resetForm();
     } else {
-      alert(result.error || 'Erreur lors de la création du projet');
+      alert(result.error || t('dashboard.project_manager.alerts.create_error'));
     }
   };
 
@@ -103,12 +105,12 @@ export function ProjectManager() {
       setEditingProject(null);
       resetForm();
     } else {
-      alert(result.error || 'Erreur lors de la mise à jour');
+      alert(result.error || t('dashboard.project_manager.alerts.update_error'));
     }
   };
 
   const handleDeleteProject = async (projectId: string, projectName: string) => {
-    if (!confirm(`Êtes-vous sûr de vouloir supprimer le projet "${projectName}" ?`)) {
+    if (!confirm(t('dashboard.project_manager.alerts.confirm_delete', { name: projectName }))) {
       return;
     }
 
@@ -120,7 +122,7 @@ export function ProjectManager() {
         setExpandedProjectId(null);
       }
     } else {
-      alert(result.error || 'Erreur lors de la suppression');
+      alert(result.error || t('dashboard.project_manager.alerts.delete_error'));
     }
   };
 
@@ -128,13 +130,13 @@ export function ProjectManager() {
     if (isCurrentlyInProject) {
       const result = await removeAccountFromProject(projectId, accountId);
       if (!result.success) {
-        alert(result.error || 'Erreur lors du retrait du compte');
+        alert(result.error || t('dashboard.project_manager.alerts.remove_account_error'));
         return;
       }
     } else {
       const result = await addAccountToProject(projectId, accountId);
       if (!result.success) {
-        alert(result.error || 'Erreur lors de l\'ajout du compte');
+        alert(result.error || t('dashboard.project_manager.alerts.add_account_error'));
         return;
       }
     }
@@ -203,14 +205,14 @@ export function ProjectManager() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Layers className="w-5 h-5 text-gold" />
-          <h2 className="text-xl font-semibold">Mes Projets</h2>
+          <h2 className="text-xl font-semibold">{t('dashboard.project_manager.title')}</h2>
         </div>
         <Button
           onClick={() => setShowCreateDialog(true)}
           className="gold-gradient hover:gold-glow"
         >
           <Plus className="w-4 h-4 mr-2" />
-          Nouveau projet
+          {t('dashboard.project_manager.new_project_button')}
         </Button>
       </div>
 
@@ -219,14 +221,14 @@ export function ProjectManager() {
         <Card className="p-8 text-center">
           <FolderOpen className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
           <p className="text-muted-foreground mb-4">
-            Vous n'avez pas encore de projet. Créez-en un pour organiser vos comptes sociaux !
+            {t('dashboard.project_manager.no_projects_message')}
           </p>
           <Button
             onClick={() => setShowCreateDialog(true)}
             className="gold-gradient hover:gold-glow"
           >
             <Plus className="w-4 h-4 mr-2" />
-            Créer mon premier projet
+            {t('dashboard.project_manager.create_first_project')}
           </Button>
         </Card>
       ) : (
@@ -267,19 +269,19 @@ export function ProjectManager() {
               className="bg-background border border-gold/20 rounded-xl p-6 max-w-md w-full"
             >
               <h3 className="text-xl font-semibold text-gold mb-4">
-                {editingProject ? 'Modifier le projet' : 'Nouveau projet'}
+                {editingProject ? t('dashboard.project_manager.dialog.edit_title') : t('dashboard.project_manager.dialog.create_title')}
               </h3>
 
               <div className="space-y-4">
                 {/* Name */}
                 <div>
                   <label className="text-sm font-medium mb-2 block">
-                    Nom du projet *
+                    {t('dashboard.project_manager.dialog.name_label')}
                   </label>
                   <Input
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    placeholder="Ex: Parfums, Sport, Mode..."
+                    placeholder={t('dashboard.project_manager.dialog.name_placeholder')}
                     className="border-gold/30"
                   />
                 </div>
@@ -287,19 +289,19 @@ export function ProjectManager() {
                 {/* Description */}
                 <div>
                   <label className="text-sm font-medium mb-2 block">
-                    Description (optionnelle)
+                    {t('dashboard.project_manager.dialog.description_label')}
                   </label>
                   <Input
                     value={formDescription}
                     onChange={(e) => setFormDescription(e.target.value)}
-                    placeholder="Décrivez votre projet..."
+                    placeholder={t('dashboard.project_manager.dialog.description_placeholder')}
                     className="border-gold/30"
                   />
                 </div>
 
                 {/* Color */}
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Couleur</label>
+                  <label className="text-sm font-medium mb-2 block">{t('dashboard.project_manager.dialog.color_label')}</label>
                   <div className="flex gap-2 flex-wrap">
                     {PROJECT_COLORS.map((colorOption) => (
                       <button
@@ -324,7 +326,7 @@ export function ProjectManager() {
                     className="flex-1 gold-gradient hover:gold-glow"
                   >
                     <Check className="w-4 h-4 mr-2" />
-                    {editingProject ? 'Enregistrer' : 'Créer'}
+                    {editingProject ? t('dashboard.project_manager.dialog.save_button') : t('dashboard.project_manager.dialog.create_button')}
                   </Button>
                   <Button
                     onClick={() => {
@@ -366,6 +368,7 @@ function ProjectCard({
   onDelete,
   onToggleAccount,
 }: ProjectCardProps) {
+  const { t } = useTranslation();
   const [projectAccounts, setProjectAccounts] = useState<SocialAccount[]>([]);
   const [loadingAccounts, setLoadingAccounts] = useState(false);
 
@@ -399,7 +402,7 @@ function ProjectCard({
             )}
           </div>
           <Badge className="bg-gold/20 text-gold border-gold/30">
-            {project.accounts_count} {project.accounts_count > 1 ? 'comptes' : 'compte'}
+            {t('dashboard.project_manager.accounts_count', { count: project.accounts_count })}
           </Badge>
         </div>
 
@@ -437,7 +440,7 @@ function ProjectCard({
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-sm font-medium mb-3">Comptes associés :</p>
+              <p className="text-sm font-medium mb-3">{t('dashboard.project_manager.associated_accounts')}</p>
               {allAccounts.map((account) => {
                 const isInProject = projectAccounts.some((pa) => pa.id === account.id);
                 return (
@@ -459,7 +462,7 @@ function ProjectCard({
                       }
                       onClick={() => onToggleAccount(project.id, account.id, isInProject)}
                     >
-                      {isInProject ? 'Retirer' : 'Ajouter'}
+                      {isInProject ? t('dashboard.project_manager.remove_button') : t('dashboard.project_manager.add_button')}
                     </Button>
                   </div>
                 );

@@ -643,21 +643,42 @@
       },
       "analytics": {
         "title": "Analytics & KPI",
-        "subtitle": "Analisis terperinci kinerja Anda",
-        "filters": "Filter",
-        "export": "Ekspor",
-        "performance_chart_title": "Kinerja Platform (6 bulan)",
-        "engagement_comparison": "Perbandingan Engagement",
-        "monthly_growth": "Pertumbuhan Bulanan",
-        "top_posts": "Posting Terbaik",
-        "table_headers": {
-          "post": "Posting",
+        "subtitle": "Analisis terperinci tentang kinerja Anda",
+        "refresh_button": "Perbarui",
+        "export_button": "Ekspor",
+        "no_accounts_title": "Tidak ada akun terhubung",
+        "no_accounts_message": "Hubungkan akun media sosial Anda untuk melihat analitik",
+        "kpis": {
+          "total_followers": "Total Pengikut",
+          "engagement_rate": "Tingkat Engagement",
+          "total_reach": "Jangkauan Total",
+          "impressions": "Tayangan"
+        },
+        "account_stats_title": "Statistik per Akun",
+        "account_kpis": {
+          "followers": "Pengikut",
+          "engagement": "Engagement",
+          "reach": "Jangkauan",
+          "posts": "Postingan"
+        },
+        "top_post_label": "Postingan Terbaik",
+        "view_link": "Lihat",
+        "charts": {
+          "platform_performance": "Kinerja Platform (6 bulan)",
+          "engagement_comparison": "Perbandingan Engagement",
+          "monthly_growth": "Pertumbuhan Bulanan",
+          "top_posts": "Postingan Teratas"
+        },
+        "table": {
+          "post": "Postingan",
           "platform": "Platform",
           "likes": "Suka",
           "comments": "Komentar",
-          "shares": "Bagikan",
-          "engagement": "Engagement"
-        }
+          "shares": "Berbagi",
+          "engagement": "Engagement",
+          "link": "Tautan"
+        },
+        "no_title": "Tanpa judul"
       },
       "keywords": {
         "title": "Riset Kata Kunci",
@@ -717,6 +738,37 @@
           "generic_error": "Terjadi kesalahan.",
           "refresh_error": "Kesalahan saat memperbarui."
         }
+      }
+    },
+    "project_manager": {
+      "title": "Proyek Saya",
+      "new_project_button": "Proyek baru",
+      "no_projects_message": "Anda belum memiliki proyek. Buat satu untuk mengatur akun sosial Anda!",
+      "create_first_project": "Buat proyek pertama saya",
+      "accounts_count": "{{count}} akun",
+      "accounts_count_plural": "{{count}} akun",
+      "associated_accounts": "Akun terkait:",
+      "add_button": "Tambah",
+      "remove_button": "Hapus",
+      "dialog": {
+        "create_title": "Proyek baru",
+        "edit_title": "Edit proyek",
+        "name_label": "Nama proyek *",
+        "name_placeholder": "Contoh: Parfum, Olahraga, Mode...",
+        "description_label": "Deskripsi (opsional)",
+        "description_placeholder": "Jelaskan proyek Anda...",
+        "color_label": "Warna",
+        "create_button": "Buat",
+        "save_button": "Simpan"
+      },
+      "alerts": {
+        "name_required": "Nama proyek wajib diisi",
+        "create_error": "Kesalahan saat membuat proyek",
+        "update_error": "Kesalahan saat memperbarui",
+        "delete_error": "Kesalahan saat menghapus",
+        "confirm_delete": "Apakah Anda yakin ingin menghapus proyek \"{{name}}\"?",
+        "add_account_error": "Kesalahan saat menambah akun",
+        "remove_account_error": "Kesalahan saat menghapus akun"
       }
     }
   }

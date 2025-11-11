@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
+import { useTranslation } from "react-i18next";
 
 interface ConnectedAccount {
   id: string;
@@ -48,6 +49,7 @@ interface AccountAnalytics {
 }
 
 export function AnalyticsPage() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
   const [accountsAnalytics, setAccountsAnalytics] = useState<AccountAnalytics[]>([]);
@@ -335,17 +337,17 @@ export function AnalyticsPage() {
         className="flex items-center justify-between mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Analytics & KPI</h1>
-          <p className="text-muted-foreground">Analyses détaillées de vos performances</p>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.analytics.title')}</h1>
+          <p className="text-muted-foreground">{t('dashboard.pages.analytics.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" className="border-gold/30 hover:bg-gold/10" onClick={loadAnalyticsData}>
             <Filter className="w-4 h-4 mr-2" />
-            Rafraîchir
+            {t('dashboard.pages.analytics.refresh_button')}
           </Button>
           <Button className="gold-gradient hover:gold-glow">
             <Download className="w-4 h-4 mr-2" />
-            Exporter
+            {t('dashboard.pages.analytics.export_button')}
           </Button>
         </div>
       </motion.div>
@@ -356,8 +358,8 @@ export function AnalyticsPage() {
         </div>
       ) : connectedAccounts.length === 0 ? (
         <Card className="p-12 card-luxury text-center">
-          <p className="text-muted-foreground mb-4">Aucun compte connecté</p>
-          <p className="text-sm text-muted-foreground">Connectez vos comptes réseaux sociaux pour voir vos analytics</p>
+          <p className="text-muted-foreground mb-4">{t('dashboard.pages.analytics.no_accounts_title')}</p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.no_accounts_message')}</p>
         </Card>
       ) : (
         <>
@@ -370,7 +372,7 @@ export function AnalyticsPage() {
             >
               <Card className="p-6 card-luxury">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Followers Total</p>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.total_followers')}</p>
                   <Users className="w-5 h-5 text-gold" />
                 </div>
                 <p className="text-3xl font-bold text-gold-gradient mb-1">
@@ -390,7 +392,7 @@ export function AnalyticsPage() {
             >
               <Card className="p-6 card-luxury">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Taux d'Engagement</p>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.engagement_rate')}</p>
                   <Heart className="w-5 h-5 text-gold" />
                 </div>
                 <p className="text-3xl font-bold text-gold-gradient mb-1">
@@ -410,7 +412,7 @@ export function AnalyticsPage() {
             >
               <Card className="p-6 card-luxury">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Portée Totale</p>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.total_reach')}</p>
                   <Eye className="w-5 h-5 text-gold" />
                 </div>
                 <p className="text-3xl font-bold text-gold-gradient mb-1">
@@ -430,7 +432,7 @@ export function AnalyticsPage() {
             >
               <Card className="p-6 card-luxury">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">Impressions</p>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.impressions')}</p>
                   <BarChart3 className="w-5 h-5 text-gold" />
                 </div>
                 <p className="text-3xl font-bold text-gold-gradient mb-1">
@@ -447,7 +449,7 @@ export function AnalyticsPage() {
           {/* Individual Account Analytics */}
           {accountsAnalytics.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-2xl text-gold mb-4">Statistiques par Compte</h2>
+              <h2 className="text-2xl text-gold mb-4">{t('dashboard.pages.analytics.account_stats_title')}</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {accountsAnalytics.map((account, index) => (
                   <motion.div
@@ -475,19 +477,19 @@ export function AnalyticsPage() {
                       {/* Account KPIs */}
                       <div className="grid grid-cols-2 gap-4 mb-4">
                         <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Abonnés</p>
+                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.followers')}</p>
                           <p className="text-2xl font-bold text-gold">{account.followers.toLocaleString()}</p>
                         </div>
                         <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Engagement</p>
+                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.engagement')}</p>
                           <p className="text-2xl font-bold text-gold">{account.engagement.toFixed(2)}%</p>
                         </div>
                         <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Portée</p>
+                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.reach')}</p>
                           <p className="text-2xl font-bold text-gold">{account.reach.toLocaleString()}</p>
                         </div>
                         <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">Publications</p>
+                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.posts')}</p>
                           <p className="text-2xl font-bold text-gold">{account.postsCount.toLocaleString()}</p>
                         </div>
                       </div>
@@ -495,7 +497,7 @@ export function AnalyticsPage() {
                       {/* Top Post */}
                       {account.topPost && (
                         <div className="border-t border-border pt-4">
-                          <p className="text-sm text-muted-foreground mb-2">Meilleure Publication</p>
+                          <p className="text-sm text-muted-foreground mb-2">{t('dashboard.pages.analytics.top_post_label')}</p>
                           <div className="bg-secondary/20 p-3 rounded-lg">
                             <p className="text-sm mb-2 truncate">{account.topPost.title}</p>
                             <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -508,7 +510,7 @@ export function AnalyticsPage() {
                                 rel="noopener noreferrer"
                                 className="ml-auto text-gold hover:text-gold/80"
                               >
-                                Voir →
+                                {t('dashboard.pages.analytics.view_link')} →
                               </a>
                             </div>
                           </div>
@@ -530,7 +532,7 @@ export function AnalyticsPage() {
         className="mb-6"
       >
         <Card className="p-6 card-luxury">
-          <h3 className="mb-6 text-gold">Performance par Plateforme (6 mois)</h3>
+          <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.platform_performance')}</h3>
           <ResponsiveContainer width="100%" height={400}>
             <LineChart data={performanceData}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(212, 175, 55, 0.1)" />
@@ -570,7 +572,7 @@ export function AnalyticsPage() {
           transition={{ delay: 0.2 }}
         >
           <Card className="p-6 card-luxury">
-            <h3 className="mb-6 text-gold">Comparaison d'Engagement</h3>
+            <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.engagement_comparison')}</h3>
             <ResponsiveContainer width="100%" height={300}>
               <RadarChart data={engagementData}>
                 <PolarGrid stroke="rgba(212, 175, 55, 0.2)" />
@@ -591,7 +593,7 @@ export function AnalyticsPage() {
           transition={{ delay: 0.3 }}
         >
           <Card className="p-6 card-luxury">
-            <h3 className="mb-6 text-gold">Croissance Mensuelle</h3>
+            <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.monthly_growth')}</h3>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={performanceData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(212, 175, 55, 0.1)" />
@@ -622,18 +624,18 @@ export function AnalyticsPage() {
         transition={{ delay: 0.4 }}
       >
         <Card className="p-6 card-luxury">
-          <h3 className="mb-6 text-gold">Meilleures Publications</h3>
+          <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.top_posts')}</h3>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 text-muted-foreground">Publication</th>
-                  <th className="text-left py-3 px-4 text-muted-foreground">Plateforme</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground">Likes</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground">Commentaires</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground">Partages</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground">Engagement</th>
-                  <th className="text-right py-3 px-4 text-muted-foreground">Lien</th>
+                  <th className="text-left py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.post')}</th>
+                  <th className="text-left py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.platform')}</th>
+                  <th className="text-right py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.likes')}</th>
+                  <th className="text-right py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.comments')}</th>
+                  <th className="text-right py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.shares')}</th>
+                  <th className="text-right py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.engagement')}</th>
+                  <th className="text-right py-3 px-4 text-muted-foreground">{t('dashboard.pages.analytics.table.link')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -645,7 +647,7 @@ export function AnalyticsPage() {
                     transition={{ delay: 0.5 + index * 0.1 }}
                     className="border-b border-border/50 hover:bg-secondary/30 transition-colors"
                   >
-                    <td className="py-4 px-4 max-w-xs truncate">{post.title || 'Sans titre'}</td>
+                    <td className="py-4 px-4 max-w-xs truncate">{post.title || t('dashboard.pages.analytics.no_title')}</td>
                     <td className="py-4 px-4">
                       <span className="px-3 py-1 rounded-full bg-gold/10 text-gold text-sm">
                         {post.platform}
@@ -672,7 +674,7 @@ export function AnalyticsPage() {
                           rel="noopener noreferrer"
                           className="text-gold hover:text-gold/80 text-sm"
                         >
-                          Voir
+                          {t('dashboard.pages.analytics.view_link')}
                         </a>
                       )}
                     </td>

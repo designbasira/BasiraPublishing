@@ -644,20 +644,41 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "Detailed analysis of your performance",
-        "filters": "Filters",
-        "export": "Export",
-        "performance_chart_title": "Platform Performance (6 months)",
-        "engagement_comparison": "Engagement Comparison",
-        "monthly_growth": "Monthly Growth",
-        "top_posts": "Top Performing Posts",
-        "table_headers": {
+        "refresh_button": "Refresh",
+        "export_button": "Export",
+        "no_accounts_title": "No connected account",
+        "no_accounts_message": "Connect your social media accounts to see your analytics",
+        "kpis": {
+          "total_followers": "Total Followers",
+          "engagement_rate": "Engagement Rate",
+          "total_reach": "Total Reach",
+          "impressions": "Impressions"
+        },
+        "account_stats_title": "Statistics by Account",
+        "account_kpis": {
+          "followers": "Followers",
+          "engagement": "Engagement",
+          "reach": "Reach",
+          "posts": "Posts"
+        },
+        "top_post_label": "Best Post",
+        "view_link": "View",
+        "charts": {
+          "platform_performance": "Platform Performance (6 months)",
+          "engagement_comparison": "Engagement Comparison",
+          "monthly_growth": "Monthly Growth",
+          "top_posts": "Top Posts"
+        },
+        "table": {
           "post": "Post",
           "platform": "Platform",
           "likes": "Likes",
           "comments": "Comments",
           "shares": "Shares",
-          "engagement": "Engagement"
-        }
+          "engagement": "Engagement",
+          "link": "Link"
+        },
+        "no_title": "Untitled"
       },
       "keywords": {
         "title": "Keyword Research",
@@ -717,6 +738,37 @@
           "generic_error": "An error occurred.",
           "refresh_error": "Error during refresh."
         }
+      }
+    },
+    "project_manager": {
+      "title": "My Projects",
+      "new_project_button": "New project",
+      "no_projects_message": "You don't have a project yet. Create one to organize your social accounts!",
+      "create_first_project": "Create my first project",
+      "accounts_count": "{{count}} account",
+      "accounts_count_plural": "{{count}} accounts",
+      "associated_accounts": "Associated accounts:",
+      "add_button": "Add",
+      "remove_button": "Remove",
+      "dialog": {
+        "create_title": "New project",
+        "edit_title": "Edit project",
+        "name_label": "Project name *",
+        "name_placeholder": "Ex: Perfumes, Sport, Fashion...",
+        "description_label": "Description (optional)",
+        "description_placeholder": "Describe your project...",
+        "color_label": "Color",
+        "create_button": "Create",
+        "save_button": "Save"
+      },
+      "alerts": {
+        "name_required": "Project name is required",
+        "create_error": "Error creating project",
+        "update_error": "Error updating project",
+        "delete_error": "Error deleting project",
+        "confirm_delete": "Are you sure you want to delete the project \"{{name}}\"?",
+        "add_account_error": "Error adding account",
+        "remove_account_error": "Error removing account"
       }
     }
   }

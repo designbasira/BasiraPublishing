@@ -642,22 +642,43 @@
         }
       },
       "analytics": {
-        "title": "アナリティクス & KPI",
+        "title": "Analytics & KPI",
         "subtitle": "パフォーマンスの詳細分析",
-        "filters": "フィルター",
-        "export": "エクスポート",
-        "performance_chart_title": "プラットフォームパフォーマンス（6ヶ月）",
-        "engagement_comparison": "エンゲージメント比較",
-        "monthly_growth": "月次成長",
-        "top_posts": "トップパフォーマンス投稿",
-        "table_headers": {
+        "refresh_button": "更新",
+        "export_button": "エクスポート",
+        "no_accounts_title": "接続されたアカウントがありません",
+        "no_accounts_message": "ソーシャルメディアアカウントを接続して分析を表示",
+        "kpis": {
+          "total_followers": "総フォロワー数",
+          "engagement_rate": "エンゲージメント率",
+          "total_reach": "総リーチ",
+          "impressions": "インプレッション"
+        },
+        "account_stats_title": "アカウント別統計",
+        "account_kpis": {
+          "followers": "フォロワー",
+          "engagement": "エンゲージメント",
+          "reach": "リーチ",
+          "posts": "投稿"
+        },
+        "top_post_label": "ベスト投稿",
+        "view_link": "表示",
+        "charts": {
+          "platform_performance": "プラットフォームパフォーマンス（6ヶ月）",
+          "engagement_comparison": "エンゲージメント比較",
+          "monthly_growth": "月次成長",
+          "top_posts": "トップ投稿"
+        },
+        "table": {
           "post": "投稿",
           "platform": "プラットフォーム",
           "likes": "いいね",
           "comments": "コメント",
           "shares": "シェア",
-          "engagement": "エンゲージメント"
-        }
+          "engagement": "エンゲージメント",
+          "link": "リンク"
+        },
+        "no_title": "タイトルなし"
       },
       "keywords": {
         "title": "キーワード調査",
@@ -717,6 +738,37 @@
           "generic_error": "エラーが発生しました。",
           "refresh_error": "更新中にエラーが発生しました。"
         }
+      }
+    },
+    "project_manager": {
+      "title": "マイプロジェクト",
+      "new_project_button": "新規プロジェクト",
+      "no_projects_message": "まだプロジェクトがありません。ソーシャルアカウントを整理するために作成しましょう！",
+      "create_first_project": "最初のプロジェクトを作成",
+      "accounts_count": "{{count}}個のアカウント",
+      "accounts_count_plural": "{{count}}個のアカウント",
+      "associated_accounts": "関連アカウント：",
+      "add_button": "追加",
+      "remove_button": "削除",
+      "dialog": {
+        "create_title": "新規プロジェクト",
+        "edit_title": "プロジェクトを編集",
+        "name_label": "プロジェクト名 *",
+        "name_placeholder": "例：香水、スポーツ、ファッション...",
+        "description_label": "説明（オプション）",
+        "description_placeholder": "プロジェクトを説明...",
+        "color_label": "色",
+        "create_button": "作成",
+        "save_button": "保存"
+      },
+      "alerts": {
+        "name_required": "プロジェクト名は必須です",
+        "create_error": "プロジェクト作成中にエラーが発生しました",
+        "update_error": "更新中にエラーが発生しました",
+        "delete_error": "削除中にエラーが発生しました",
+        "confirm_delete": "プロジェクト \"{{name}}\" を削除してもよろしいですか？",
+        "add_account_error": "アカウント追加中にエラーが発生しました",
+        "remove_account_error": "アカウント削除中にエラーが発生しました"
       }
     }
   }

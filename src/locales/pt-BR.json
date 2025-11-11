@@ -643,21 +643,42 @@
       },
       "analytics": {
         "title": "Analytics & KPI",
-        "subtitle": "Análise detalhada de seu desempenho",
-        "filters": "Filtros",
-        "export": "Exportar",
-        "performance_chart_title": "Desempenho por Plataforma (6 meses)",
-        "engagement_comparison": "Comparação de Engajamento",
-        "monthly_growth": "Crescimento Mensal",
-        "top_posts": "Melhores Publicações",
-        "table_headers": {
+        "subtitle": "Análise detalhada do seu desempenho",
+        "refresh_button": "Atualizar",
+        "export_button": "Exportar",
+        "no_accounts_title": "Nenhuma conta conectada",
+        "no_accounts_message": "Conecte suas contas de redes sociais para ver suas análises",
+        "kpis": {
+          "total_followers": "Seguidores Totais",
+          "engagement_rate": "Taxa de Engajamento",
+          "total_reach": "Alcance Total",
+          "impressions": "Impressões"
+        },
+        "account_stats_title": "Estatísticas por Conta",
+        "account_kpis": {
+          "followers": "Seguidores",
+          "engagement": "Engajamento",
+          "reach": "Alcance",
+          "posts": "Publicações"
+        },
+        "top_post_label": "Melhor Publicação",
+        "view_link": "Ver",
+        "charts": {
+          "platform_performance": "Desempenho por Plataforma (6 meses)",
+          "engagement_comparison": "Comparação de Engajamento",
+          "monthly_growth": "Crescimento Mensal",
+          "top_posts": "Melhores Publicações"
+        },
+        "table": {
           "post": "Publicação",
           "platform": "Plataforma",
           "likes": "Curtidas",
           "comments": "Comentários",
           "shares": "Compartilhamentos",
-          "engagement": "Engajamento"
-        }
+          "engagement": "Engajamento",
+          "link": "Link"
+        },
+        "no_title": "Sem título"
       },
       "keywords": {
         "title": "Pesquisa de Palavras-Chave",
@@ -717,6 +738,37 @@
           "generic_error": "Ocorreu um erro.",
           "refresh_error": "Erro durante a atualização."
         }
+      }
+    },
+    "project_manager": {
+      "title": "Meus Projetos",
+      "new_project_button": "Novo projeto",
+      "no_projects_message": "Você ainda não tem um projeto. Crie um para organizar suas contas sociais!",
+      "create_first_project": "Criar meu primeiro projeto",
+      "accounts_count": "{{count}} conta",
+      "accounts_count_plural": "{{count}} contas",
+      "associated_accounts": "Contas associadas:",
+      "add_button": "Adicionar",
+      "remove_button": "Remover",
+      "dialog": {
+        "create_title": "Novo projeto",
+        "edit_title": "Editar projeto",
+        "name_label": "Nome do projeto *",
+        "name_placeholder": "Ex: Perfumes, Esporte, Moda...",
+        "description_label": "Descrição (opcional)",
+        "description_placeholder": "Descreva seu projeto...",
+        "color_label": "Cor",
+        "create_button": "Criar",
+        "save_button": "Salvar"
+      },
+      "alerts": {
+        "name_required": "O nome do projeto é obrigatório",
+        "create_error": "Erro ao criar projeto",
+        "update_error": "Erro ao atualizar",
+        "delete_error": "Erro ao excluir",
+        "confirm_delete": "Tem certeza de que deseja excluir o projeto \"{{name}}\"?",
+        "add_account_error": "Erro ao adicionar conta",
+        "remove_account_error": "Erro ao remover conta"
       }
     }
   }
