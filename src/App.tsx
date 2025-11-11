@@ -39,12 +39,10 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Landing Page - Public */}
+        {/* Landing Page - Always accessible */}
         <Route
           path="/"
-          element={
-            isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />
-          }
+          element={<LandingPage />}
         />
 
         {/* Dashboard - Protected */}

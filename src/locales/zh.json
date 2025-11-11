@@ -460,8 +460,8 @@
     "layout": {
       "pro_edition": "专业版",
       "user": "用户",
-      "no_email": "无电子邮件",
-      "logout": "退出登录"
+      "no_email": "无邮箱",
+      "logout": "退出"
     },
     "pages": {
       "dashboard": {

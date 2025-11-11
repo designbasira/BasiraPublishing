@@ -460,7 +460,7 @@
     "layout": {
       "pro_edition": "プロエディション",
       "user": "ユーザー",
-      "no_email": "メールなし",
+      "no_email": "メールアドレスなし",
       "logout": "ログアウト"
     },
     "pages": {
