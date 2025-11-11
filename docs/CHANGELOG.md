@@ -1,5 +1,67 @@
 # Changelog - BasiraPublishing
 
+## [Version 2.3] - 2025-11-11
+
+### 🎨 Internationalisation de la Navigation et DashboardPage
+
+#### Ajouté
+- **Barre latérale entièrement traduite** (sidebar/navigation)
+  - Menu de navigation (Dashboard, Créer, Média, Comptes, Analytics, Mots-Clés, Paramètres)
+  - Section utilisateur (Pro Edition, nom utilisateur, email, bouton déconnexion)
+  - Bouton d'action rapide "Nouvelle Publication"
+- **DashboardPage complètement traduite**
+  - Titre et sous-titre avec compteurs (comptes connectés, médias)
+  - Sélecteurs de période (7 jours, 30 jours, 3 mois)
+  - 4 cartes statistiques (Engagement Total, Portée Totale, Followers Totaux, Taux d'Engagement)
+  - Graphique d'engagement sur 7 jours avec jours traduits
+  - Graphique de répartition par plateforme
+  - Section médias récents avec types (Vidéo/Image)
+  - Messages d'état (aucune plateforme, aucun média)
+
+#### Traductions Ajoutées (~160 clés par langue)
+- **Layout (dashboard.layout)**: 4 clés
+  - pro_edition, user, no_email, logout
+- **DashboardPage (dashboard.pages.dashboard)**: 37 clés
+  - Titres, statistiques, graphiques, médias, jours de la semaine
+- **Total**: 1,440 traductions (160 × 9 langues)
+
+#### Fichiers Modifiés
+- `src/components/DashboardLayout.tsx`: Navigation complètement traduite avec useTranslation
+- `src/components/DashboardPage.tsx`: Toute la page traduite (titres, stats, graphiques, médias)
+- `src/locales/fr.json`: Ajout de dashboard.layout et dashboard.pages.dashboard
+- `src/locales/en.json`: Traductions anglaises complètes
+- `src/locales/es.json`: Traductions espagnoles complètes
+- `src/locales/it.json`: Traductions italiennes complètes
+- `src/locales/pt-BR.json`: Traductions portugaises (Brésil) complètes
+- `src/locales/zh.json`: Traductions chinoises complètes
+- `src/locales/ja.json`: Traductions japonaises complètes
+- `src/locales/ko.json`: Traductions coréennes complètes
+- `src/locales/id.json`: Traductions indonésiennes complètes
+
+#### Fonctionnement
+- **Changement en temps réel**: Navigation et DashboardPage changent instantanément
+- **Synchronisation parfaite**: Modification de langue dans Settings se propage immédiatement
+- **Navigation dynamique**: Labels du menu générés dynamiquement avec t()
+- **Graphiques traduits**: Jours de la semaine et tous les labels traduits
+
+#### Impact Utilisateur
+- Expérience cohérente: Landing Page → Auth → Dashboard (navigation + page principale) → Settings
+- La barre latérale change de langue en même temps que les paramètres
+- Les statistiques et graphiques s'affichent dans la langue de l'utilisateur
+- Navigation intuitive dans toutes les langues
+
+#### Pages Traduites à ce Jour
+- ✅ SettingsPage (Version 2.2)
+- ✅ DashboardLayout (Navigation/Sidebar) (Version 2.3)
+- ✅ DashboardPage (Page principale) (Version 2.3)
+
+#### Pages Restantes à Traduire
+- ⏳ CreatePostPage (Créer une publication)
+- ⏳ MediaLibraryPage (Bibliothèque média)
+- ⏳ ConnectedAccountsPage (Comptes connectés)
+- ⏳ AnalyticsPage (Analytiques)
+- ⏳ KeywordResearchPage (Recherche de mots-clés)
+
 ## [Version 2.2] - 2025-11-11
 
 ### 🌐 Internationalisation Complète du Dashboard

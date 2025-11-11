@@ -456,6 +456,49 @@
         "error_saving": "Error al guardar",
         "error_uploading": "Error al subir"
       }
+    },
+    "layout": {
+      "pro_edition": "Edición Pro",
+      "user": "Usuario",
+      "no_email": "Sin correo",
+      "logout": "Cerrar sesión"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "Dashboard",
+        "accounts_connected": "cuenta(s) conectada(s)",
+        "media_count": "medio(s)",
+        "period_7days": "Últimos 7 días",
+        "period_30days": "Últimos 30 días",
+        "period_3months": "Últimos 3 meses",
+        "stats": {
+          "total_engagement": "Engagement Total",
+          "total_reach": "Alcance Total",
+          "total_followers": "Seguidores Totales",
+          "engagement_rate": "Tasa de Engagement"
+        },
+        "charts": {
+          "engagement_7days": "Engagement en 7 días",
+          "platform_distribution": "Distribución por Plataforma",
+          "no_platform": "Ninguna plataforma conectada"
+        },
+        "recent_media": {
+          "title": "Medios Recientes",
+          "video": "Vídeo",
+          "image": "Imagen",
+          "no_media": "No hay medios disponibles",
+          "upload_first": "Sube tus primeros medios a la biblioteca"
+        },
+        "days": {
+          "mon": "Lun",
+          "tue": "Mar",
+          "wed": "Mié",
+          "thu": "Jue",
+          "fri": "Vie",
+          "sat": "Sáb",
+          "sun": "Dom"
+        }
+      }
     }
   }
 }

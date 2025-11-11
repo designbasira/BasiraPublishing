@@ -456,6 +456,49 @@
         "error_saving": "保存エラー",
         "error_uploading": "アップロードエラー"
       }
+    },
+    "layout": {
+      "pro_edition": "プロエディション",
+      "user": "ユーザー",
+      "no_email": "メールなし",
+      "logout": "ログアウト"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "ダッシュボード",
+        "accounts_connected": "個の接続済みアカウント",
+        "media_count": "個のメディア",
+        "period_7days": "過去7日間",
+        "period_30days": "過去30日間",
+        "period_3months": "過去3ヶ月",
+        "stats": {
+          "total_engagement": "総エンゲージメント",
+          "total_reach": "総リーチ",
+          "total_followers": "総フォロワー数",
+          "engagement_rate": "エンゲージメント率"
+        },
+        "charts": {
+          "engagement_7days": "7日間のエンゲージメント",
+          "platform_distribution": "プラットフォーム分布",
+          "no_platform": "接続されたプラットフォームなし"
+        },
+        "recent_media": {
+          "title": "最近のメディア",
+          "video": "動画",
+          "image": "画像",
+          "no_media": "メディアがありません",
+          "upload_first": "最初のメディアをライブラリにアップロード"
+        },
+        "days": {
+          "mon": "月",
+          "tue": "火",
+          "wed": "水",
+          "thu": "木",
+          "fri": "金",
+          "sat": "土",
+          "sun": "日"
+        }
+      }
     }
   }
 }

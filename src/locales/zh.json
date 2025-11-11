@@ -456,6 +456,49 @@
         "error_saving": "保存错误",
         "error_uploading": "上传错误"
       }
+    },
+    "layout": {
+      "pro_edition": "专业版",
+      "user": "用户",
+      "no_email": "无电子邮件",
+      "logout": "退出登录"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "仪表板",
+        "accounts_connected": "个已连接账户",
+        "media_count": "个媒体",
+        "period_7days": "最近7天",
+        "period_30days": "最近30天",
+        "period_3months": "最近3个月",
+        "stats": {
+          "total_engagement": "总互动量",
+          "total_reach": "总触达量",
+          "total_followers": "总粉丝数",
+          "engagement_rate": "互动率"
+        },
+        "charts": {
+          "engagement_7days": "7天互动量",
+          "platform_distribution": "平台分布",
+          "no_platform": "未连接平台"
+        },
+        "recent_media": {
+          "title": "最近媒体",
+          "video": "视频",
+          "image": "图片",
+          "no_media": "暂无媒体",
+          "upload_first": "上传您的第一个媒体到库中"
+        },
+        "days": {
+          "mon": "周一",
+          "tue": "周二",
+          "wed": "周三",
+          "thu": "周四",
+          "fri": "周五",
+          "sat": "周六",
+          "sun": "周日"
+        }
+      }
     }
   }
 }

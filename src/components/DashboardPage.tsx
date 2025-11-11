@@ -3,6 +3,7 @@ import { Card } from "./ui/card";
 import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, ArrowDownRight, Loader2, Instagram, Facebook } from "lucide-react";
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { supabase } from "../lib/supabase";
 import { MediaService } from "../services/MediaService";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
@@ -48,6 +49,7 @@ const StatCard = ({ title, value, change, icon: Icon, trend }: any) => (
 );
 
 export function DashboardPage() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DashboardStats>({
     totalEngagement: 0,
@@ -198,13 +200,13 @@ export function DashboardPage() {
 
   // Données pour le graphique d'engagement (simulées pour démonstration)
   const engagementData = [
-    { name: 'Lun', likes: 4000 },
-    { name: 'Mar', likes: 3000 },
-    { name: 'Mer', likes: 5000 },
-    { name: 'Jeu', likes: 2780 },
-    { name: 'Ven', likes: 6890 },
-    { name: 'Sam', likes: 4390 },
-    { name: 'Dim', likes: 3490 },
+    { name: t('dashboard.pages.dashboard.days.mon'), likes: 4000 },
+    { name: t('dashboard.pages.dashboard.days.tue'), likes: 3000 },
+    { name: t('dashboard.pages.dashboard.days.wed'), likes: 5000 },
+    { name: t('dashboard.pages.dashboard.days.thu'), likes: 2780 },
+    { name: t('dashboard.pages.dashboard.days.fri'), likes: 6890 },
+    { name: t('dashboard.pages.dashboard.days.sat'), likes: 4390 },
+    { name: t('dashboard.pages.dashboard.days.sun'), likes: 3490 },
   ];
 
   if (loading) {
@@ -224,16 +226,16 @@ export function DashboardPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Dashboard</h1>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.dashboard.title')}</h1>
           <p className="text-muted-foreground text-sm sm:text-base">
-            {stats.connectedAccounts} compte(s) connecté(s) · {stats.totalMedia} média(s)
+            {stats.connectedAccounts} {t('dashboard.pages.dashboard.accounts_connected')} · {stats.totalMedia} {t('dashboard.pages.dashboard.media_count')}
           </p>
         </div>
         <div className="flex items-center gap-3">
           <select className="px-3 sm:px-4 py-2 rounded-lg bg-card border border-border text-foreground text-sm sm:text-base w-full sm:w-auto">
-            <option>7 derniers jours</option>
-            <option>30 derniers jours</option>
-            <option>3 derniers mois</option>
+            <option>{t('dashboard.pages.dashboard.period_7days')}</option>
+            <option>{t('dashboard.pages.dashboard.period_30days')}</option>
+            <option>{t('dashboard.pages.dashboard.period_3months')}</option>
           </select>
         </div>
       </motion.div>
@@ -241,28 +243,28 @@ export function DashboardPage() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <StatCard
-          title="Engagement Total"
+          title={t('dashboard.pages.dashboard.stats.total_engagement')}
           value={formatNumber(stats.totalEngagement)}
           change="+12.5%"
           icon={Heart}
           trend="up"
         />
         <StatCard
-          title="Portée Totale"
+          title={t('dashboard.pages.dashboard.stats.total_reach')}
           value={formatNumber(stats.totalReach)}
           change="+8.2%"
           icon={Eye}
           trend="up"
         />
         <StatCard
-          title="Followers Totaux"
+          title={t('dashboard.pages.dashboard.stats.total_followers')}
           value={formatNumber(stats.totalFollowers)}
           change="+23.1%"
           icon={Users}
           trend="up"
         />
         <StatCard
-          title="Taux d'Engagement"
+          title={t('dashboard.pages.dashboard.stats.engagement_rate')}
           value={stats.engagementRate.toFixed(1) + "%"}
           change="-2.3%"
           icon={TrendingUp}
@@ -279,7 +281,7 @@ export function DashboardPage() {
           transition={{ delay: 0.2 }}
         >
           <Card className="p-4 sm:p-6 card-luxury">
-            <h3 className="mb-4 sm:mb-6 text-gold">Engagement sur 7 jours</h3>
+            <h3 className="mb-4 sm:mb-6 text-gold">{t('dashboard.pages.dashboard.charts.engagement_7days')}</h3>
             <ResponsiveContainer width="100%" height={250}>
               <AreaChart data={engagementData}>
                 <defs>
@@ -311,7 +313,7 @@ export function DashboardPage() {
           transition={{ delay: 0.3 }}
         >
           <Card className="p-4 sm:p-6 card-luxury">
-            <h3 className="mb-4 sm:mb-6 text-gold">Répartition par Plateforme</h3>
+            <h3 className="mb-4 sm:mb-6 text-gold">{t('dashboard.pages.dashboard.charts.platform_distribution')}</h3>
             {platformDistribution.length > 0 ? (
               <>
                 <ResponsiveContainer width="100%" height={250}>
@@ -353,7 +355,7 @@ export function DashboardPage() {
               </>
             ) : (
               <div className="flex items-center justify-center h-[250px] text-muted-foreground">
-                Aucune plateforme connectée
+                {t('dashboard.pages.dashboard.charts.no_platform')}
               </div>
             )}
           </Card>
@@ -367,7 +369,7 @@ export function DashboardPage() {
         transition={{ delay: 0.4 }}
       >
         <Card className="p-4 sm:p-6 card-luxury">
-          <h3 className="mb-4 sm:mb-6 text-gold">Médias Récents</h3>
+          <h3 className="mb-4 sm:mb-6 text-gold">{t('dashboard.pages.dashboard.recent_media.title')}</h3>
           {recentMedia.length > 0 ? (
             <div className="space-y-3 sm:space-y-4">
               {recentMedia.map((media) => (
@@ -393,7 +395,7 @@ export function DashboardPage() {
                   <div className="flex-1 min-w-0">
                     <h4 className="truncate">{media.name}</h4>
                     <p className="text-muted-foreground text-sm">
-                      {media.type === 'video' ? 'Vidéo' : 'Image'} · {media.size}
+                      {media.type === 'video' ? t('dashboard.pages.dashboard.recent_media.video') : t('dashboard.pages.dashboard.recent_media.image')} · {media.size}
                     </p>
                   </div>
                   <div className="hidden sm:flex items-center gap-2">
@@ -407,8 +409,8 @@ export function DashboardPage() {
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
               <Share2 className="w-12 h-12 mb-3 opacity-50" />
-              <p>Aucun média disponible</p>
-              <p className="text-sm">Uploadez vos premiers médias dans la bibliothèque</p>
+              <p>{t('dashboard.pages.dashboard.recent_media.no_media')}</p>
+              <p className="text-sm">{t('dashboard.pages.dashboard.recent_media.upload_first')}</p>
             </div>
           )}
         </Card>

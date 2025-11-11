@@ -13,6 +13,7 @@ import {
   X,
   LogOut,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { getSupabaseClient } from "../api/supabaseClient";
 import { DashboardPage } from "./DashboardPage";
 import { CreatePostPage } from "./CreatePostPage";
@@ -39,29 +40,31 @@ type Page =
   | "terms-of-service"
   | "data-deletion";
 
-const navItems = [
-  {
-    id: "dashboard" as Page,
-    label: "Dashboard",
-    icon: LayoutDashboard,
-  },
-  { id: "create" as Page, label: "Créer", icon: PenSquare },
-  { id: "media" as Page, label: "Média", icon: Image },
-  { id: "accounts" as Page, label: "Comptes", icon: Link2 },
-  {
-    id: "analytics" as Page,
-    label: "Analytics",
-    icon: BarChart3,
-  },
-  { id: "keywords" as Page, label: "Mots-Clés", icon: Search },
-  {
-    id: "settings" as Page,
-    label: "Paramètres",
-    icon: Settings,
-  },
-];
-
 export default function App() {
+  const { t } = useTranslation();
+
+  const navItems = [
+    {
+      id: "dashboard" as Page,
+      label: t('dashboard.nav.dashboard'),
+      icon: LayoutDashboard,
+    },
+    { id: "create" as Page, label: t('dashboard.nav.create'), icon: PenSquare },
+    { id: "media" as Page, label: t('dashboard.nav.media'), icon: Image },
+    { id: "accounts" as Page, label: t('dashboard.nav.accounts'), icon: Link2 },
+    {
+      id: "analytics" as Page,
+      label: t('dashboard.nav.analytics'),
+      icon: BarChart3,
+    },
+    { id: "keywords" as Page, label: t('dashboard.nav.keywords'), icon: Search },
+    {
+      id: "settings" as Page,
+      label: t('dashboard.nav.settings'),
+      icon: Settings,
+    },
+  ];
+
   const [currentPage, setCurrentPage] =
     useState<Page>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -199,7 +202,7 @@ export default function App() {
 
   // Fonction pour obtenir le nom complet
   const getUserFullName = () => {
-    if (!user) return "Utilisateur";
+    if (!user) return t('dashboard.layout.user');
 
     const firstName = user.user_metadata?.first_name || "";
     const lastName = user.user_metadata?.last_name || "";
@@ -211,7 +214,7 @@ export default function App() {
     if (firstName) return firstName;
     if (lastName) return lastName;
 
-    return user.email?.split('@')[0] || "Utilisateur";
+    return user.email?.split('@')[0] || t('dashboard.layout.user');
   };
 
   // Hide sidebar for OAuth callback page and public pages
@@ -258,7 +261,7 @@ export default function App() {
                     BasiraPublishing
                   </h2>
                   <p className="text-xs text-muted-foreground">
-                    Pro Edition
+                    {t('dashboard.layout.pro_edition')}
                   </p>
                 </div>
               </div>
@@ -303,7 +306,7 @@ export default function App() {
                     <div className="flex-1 min-w-0">
                       <h4 className="truncate">{getUserFullName()}</h4>
                       <p className="text-xs text-muted-foreground truncate">
-                        {user?.email || "Pas d'email"}
+                        {user?.email || t('dashboard.layout.no_email')}
                       </p>
                     </div>
                   </div>
@@ -314,7 +317,7 @@ export default function App() {
                     className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-500 border border-red-500/30 hover:bg-red-500/20 transition-all"
                   >
                     <LogOut className="w-4 h-4" />
-                    <span className="text-sm font-medium">Déconnexion</span>
+                    <span className="text-sm font-medium">{t('dashboard.layout.logout')}</span>
                   </motion.button>
                 </div>
               )}
@@ -351,7 +354,7 @@ export default function App() {
               onClick={() => handleNavClick("create")}
             >
               <PenSquare className="w-4 h-4 sm:inline sm:mr-2" />
-              <span className="hidden sm:inline">Nouvelle Publication</span>
+              <span className="hidden sm:inline">{t('dashboard.new_post')}</span>
             </motion.button>
           </div>
           </header>

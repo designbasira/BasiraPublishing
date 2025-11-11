@@ -326,6 +326,49 @@
     "welcome": "Bienvenue",
     "new_post": "Nouvelle Publication",
     "loading": "Chargement...",
+    "layout": {
+      "pro_edition": "Pro Edition",
+      "user": "Utilisateur",
+      "no_email": "Pas d'email",
+      "logout": "Déconnexion"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "Dashboard",
+        "accounts_connected": "compte(s) connecté(s)",
+        "media_count": "média(s)",
+        "period_7days": "7 derniers jours",
+        "period_30days": "30 derniers jours",
+        "period_3months": "3 derniers mois",
+        "stats": {
+          "total_engagement": "Engagement Total",
+          "total_reach": "Portée Totale",
+          "total_followers": "Followers Totaux",
+          "engagement_rate": "Taux d'Engagement"
+        },
+        "charts": {
+          "engagement_7days": "Engagement sur 7 jours",
+          "platform_distribution": "Répartition par Plateforme",
+          "no_platform": "Aucune plateforme connectée"
+        },
+        "recent_media": {
+          "title": "Médias Récents",
+          "video": "Vidéo",
+          "image": "Image",
+          "no_media": "Aucun média disponible",
+          "upload_first": "Uploadez vos premiers médias dans la bibliothèque"
+        },
+        "days": {
+          "mon": "Lun",
+          "tue": "Mar",
+          "wed": "Mer",
+          "thu": "Jeu",
+          "fri": "Ven",
+          "sat": "Sam",
+          "sun": "Dim"
+        }
+      }
+    },
     "settings": {
       "title": "Paramètres",
       "subtitle": "Gérez vos préférences et votre compte",

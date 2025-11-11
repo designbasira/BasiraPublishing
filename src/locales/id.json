@@ -456,6 +456,49 @@
         "error_saving": "Kesalahan saat menyimpan",
         "error_uploading": "Kesalahan saat mengunggah"
       }
+    },
+    "layout": {
+      "pro_edition": "Edisi Pro",
+      "user": "Pengguna",
+      "no_email": "Tidak ada email",
+      "logout": "Keluar"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "Dashboard",
+        "accounts_connected": "akun terhubung",
+        "media_count": "media",
+        "period_7days": "7 hari terakhir",
+        "period_30days": "30 hari terakhir",
+        "period_3months": "3 bulan terakhir",
+        "stats": {
+          "total_engagement": "Total Engagement",
+          "total_reach": "Total Jangkauan",
+          "total_followers": "Total Pengikut",
+          "engagement_rate": "Tingkat Engagement"
+        },
+        "charts": {
+          "engagement_7days": "Engagement 7 Hari",
+          "platform_distribution": "Distribusi Platform",
+          "no_platform": "Tidak ada platform terhubung"
+        },
+        "recent_media": {
+          "title": "Media Terbaru",
+          "video": "Video",
+          "image": "Gambar",
+          "no_media": "Tidak ada media tersedia",
+          "upload_first": "Unggah media pertama Anda ke perpustakaan"
+        },
+        "days": {
+          "mon": "Sen",
+          "tue": "Sel",
+          "wed": "Rab",
+          "thu": "Kam",
+          "fri": "Jum",
+          "sat": "Sab",
+          "sun": "Min"
+        }
+      }
     }
   }
 }

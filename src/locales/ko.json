@@ -456,6 +456,49 @@
         "error_saving": "저장 오류",
         "error_uploading": "업로드 오류"
       }
+    },
+    "layout": {
+      "pro_edition": "프로 에디션",
+      "user": "사용자",
+      "no_email": "이메일 없음",
+      "logout": "로그아웃"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "대시보드",
+        "accounts_connected": "개 연결된 계정",
+        "media_count": "개 미디어",
+        "period_7days": "최근 7일",
+        "period_30days": "최근 30일",
+        "period_3months": "최근 3개월",
+        "stats": {
+          "total_engagement": "총 참여도",
+          "total_reach": "총 도달률",
+          "total_followers": "총 팔로워",
+          "engagement_rate": "참여율"
+        },
+        "charts": {
+          "engagement_7days": "7일간 참여도",
+          "platform_distribution": "플랫폼 분포",
+          "no_platform": "연결된 플랫폼 없음"
+        },
+        "recent_media": {
+          "title": "최근 미디어",
+          "video": "비디오",
+          "image": "이미지",
+          "no_media": "미디어 없음",
+          "upload_first": "첫 미디어를 라이브러리에 업로드하세요"
+        },
+        "days": {
+          "mon": "월",
+          "tue": "화",
+          "wed": "수",
+          "thu": "목",
+          "fri": "금",
+          "sat": "토",
+          "sun": "일"
+        }
+      }
     }
   }
 }

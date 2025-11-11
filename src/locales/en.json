@@ -244,31 +244,79 @@
       "tagline": "The all-in-one platform to manage your social networks",
       "product": "Product",
       "product_links": [
-        { "label": "Features", "href": "#features" },
-        { "label": "Pricing", "href": "#pricing" },
-        { "label": "Roadmap", "href": "#roadmap" },
-        { "label": "Changelog", "href": "#changelog" }
+        {
+          "label": "Features",
+          "href": "#features"
+        },
+        {
+          "label": "Pricing",
+          "href": "#pricing"
+        },
+        {
+          "label": "Roadmap",
+          "href": "#roadmap"
+        },
+        {
+          "label": "Changelog",
+          "href": "#changelog"
+        }
       ],
       "resources": "Resources",
       "resources_links": [
-        { "label": "Blog", "href": "#blog" },
-        { "label": "Documentation", "href": "#docs" },
-        { "label": "Guides", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Documentation",
+          "href": "#docs"
+        },
+        {
+          "label": "Guides",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "Company",
       "company_links": [
-        { "label": "About", "href": "#about" },
-        { "label": "Careers", "href": "#careers" },
-        { "label": "Press", "href": "#press" },
-        { "label": "Partners", "href": "#partners" }
+        {
+          "label": "About",
+          "href": "#about"
+        },
+        {
+          "label": "Careers",
+          "href": "#careers"
+        },
+        {
+          "label": "Press",
+          "href": "#press"
+        },
+        {
+          "label": "Partners",
+          "href": "#partners"
+        }
       ],
       "legal": "Legal",
       "legal_links": [
-        { "label": "Privacy", "href": "#privacy" },
-        { "label": "Terms", "href": "#terms" },
-        { "label": "Cookies", "href": "#cookies" },
-        { "label": "Data deletion", "href": "#data-deletion" }
+        {
+          "label": "Privacy",
+          "href": "#privacy"
+        },
+        {
+          "label": "Terms",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookies",
+          "href": "#cookies"
+        },
+        {
+          "label": "Data deletion",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. All rights reserved."
     },
@@ -407,6 +455,49 @@
         "password_too_short": "Password must be at least 6 characters",
         "error_saving": "Error saving",
         "error_uploading": "Error uploading"
+      }
+    },
+    "layout": {
+      "pro_edition": "Pro Edition",
+      "user": "User",
+      "no_email": "No email",
+      "logout": "Logout"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "Dashboard",
+        "accounts_connected": "connected account(s)",
+        "media_count": "media",
+        "period_7days": "Last 7 days",
+        "period_30days": "Last 30 days",
+        "period_3months": "Last 3 months",
+        "stats": {
+          "total_engagement": "Total Engagement",
+          "total_reach": "Total Reach",
+          "total_followers": "Total Followers",
+          "engagement_rate": "Engagement Rate"
+        },
+        "charts": {
+          "engagement_7days": "7-Day Engagement",
+          "platform_distribution": "Platform Distribution",
+          "no_platform": "No connected platform"
+        },
+        "recent_media": {
+          "title": "Recent Media",
+          "video": "Video",
+          "image": "Image",
+          "no_media": "No media available",
+          "upload_first": "Upload your first media to the library"
+        },
+        "days": {
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri",
+          "sat": "Sat",
+          "sun": "Sun"
+        }
       }
     }
   }
