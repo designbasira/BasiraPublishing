@@ -503,27 +503,66 @@
         "title": "Buat Posting",
         "subtitle": "Publikasikan ke semua jaringan dengan satu klik",
         "content": {
-          "title": "Konten",
-          "placeholder": "Tulis pesan Anda di sini...",
-          "image": "Gambar",
-          "video": "Video",
-          "carousel": "Carousel",
-          "ai_assistant": "Asisten AI"
+          "upload_from_computer": "Unggah dari komputer Anda:",
+          "or_choose_from_library": "Atau pilih dari perpustakaan:",
+          "image_video": "Gambar/Video"
         },
         "platforms": {
-          "title": "Platform"
+          "only_connected": "Hanya akun yang terhubung yang dapat dipilih"
         },
         "scheduling": {
-          "title": "Penjadwalan",
-          "date_label": "Tanggal",
-          "time_label": "Waktu",
-          "schedule_button": "Jadwalkan",
-          "publish_now": "Publikasikan sekarang"
+          "scheduling": "Menjadwalkan...",
+          "publishing": "Mempublikasikan...",
+          "results": "Hasil:"
         },
         "preview": {
           "title": "Pratinjau",
           "content_placeholder": "Konten Anda akan muncul di sini...",
           "select_platform": "Pilih setidaknya satu platform"
+        },
+        "project": {
+          "title": "Publikasikan di proyek",
+          "targeted": "Publikasi tertarget",
+          "all_accounts": "Semua akun",
+          "all_my_accounts": "Semua akun saya",
+          "only_project_accounts": "Hanya akun dari proyek ini yang tersedia untuk publikasi"
+        },
+        "draft": {
+          "title": "Simpan sebagai Draft",
+          "name_placeholder": "Nama draft",
+          "saving": "Menyimpan...",
+          "save_button": "Simpan"
+        },
+        "ai": {
+          "title": "Asisten AI",
+          "description": "Hasilkan caption secara otomatis untuk postingan Anda menggunakan kecerdasan buatan.",
+          "generating": "Menghasilkan...",
+          "generate_button": "Hasilkan Caption"
+        },
+        "alerts": {
+          "account_not_in_project": "Akun ini tidak ada dalam proyek yang dipilih. Tambahkan terlebih dahulu di manajemen proyek.",
+          "connect_account_first": "Silakan hubungkan {{platform}} terlebih dahulu di halaman Akun.",
+          "video_size_limit": "Video harus kurang dari 100MB",
+          "carousel_max_images": "Maksimal 10 gambar untuk carousel",
+          "carousel_min_images": "Minimal 2 gambar untuk carousel",
+          "enter_draft_name": "Silakan masukkan nama untuk draft",
+          "draft_saved": "Draft berhasil disimpan!",
+          "save_error": "Kesalahan saat menyimpan",
+          "select_date_time": "Silakan pilih tanggal dan waktu",
+          "fill_content_and_platform": "Silakan isi konten dan pilih setidaknya satu platform",
+          "date_must_be_future": "Tanggal harus di masa depan",
+          "publish_scheduled": "Publikasi dijadwalkan untuk",
+          "schedule_error": "Kesalahan saat menjadwalkan",
+          "enter_content": "Silakan masukkan konten untuk postingan Anda.",
+          "select_platform": "Silakan pilih setidaknya satu platform.",
+          "account_not_found": "Akun tidak ditemukan atau tidak terhubung",
+          "facebook_needs_page": "Publikasi Facebook memerlukan pemilihan Halaman (izin App Review diperlukan)",
+          "instagram_coming_soon": "Publikasi Instagram dalam pengembangan",
+          "platform_not_implemented": "Platform belum diimplementasikan",
+          "publish_complete": "Publikasi selesai: {{successful}}/{{total}} berhasil",
+          "caption_generated": "Caption berhasil dibuat!",
+          "generation_error": "Kesalahan saat menghasilkan",
+          "general_error": "Terjadi kesalahan"
         }
       },
       "media_library": {

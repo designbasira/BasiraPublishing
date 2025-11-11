@@ -503,27 +503,66 @@
         "title": "投稿を作成",
         "subtitle": "ワンクリックですべてのネットワークに公開",
         "content": {
-          "title": "コンテンツ",
-          "placeholder": "メッセージをここに書いてください...",
-          "image": "画像",
-          "video": "動画",
-          "carousel": "カルーセル",
-          "ai_assistant": "AIアシスタント"
+          "upload_from_computer": "コンピュータからアップロード：",
+          "or_choose_from_library": "またはライブラリから選択：",
+          "image_video": "画像/動画"
         },
         "platforms": {
-          "title": "プラットフォーム"
+          "only_connected": "接続済みアカウントのみ選択できます"
         },
         "scheduling": {
-          "title": "スケジュール",
-          "date_label": "日付",
-          "time_label": "時間",
-          "schedule_button": "スケジュール",
-          "publish_now": "今すぐ公開"
+          "scheduling": "スケジュール中...",
+          "publishing": "投稿中...",
+          "results": "結果："
         },
         "preview": {
           "title": "プレビュー",
           "content_placeholder": "コンテンツがここに表示されます...",
           "select_platform": "少なくとも1つのプラットフォームを選択"
+        },
+        "project": {
+          "title": "プロジェクトに投稿",
+          "targeted": "ターゲット投稿",
+          "all_accounts": "すべてのアカウント",
+          "all_my_accounts": "すべてのマイアカウント",
+          "only_project_accounts": "このプロジェクトのアカウントのみが投稿に使用できます"
+        },
+        "draft": {
+          "title": "下書きとして保存",
+          "name_placeholder": "下書き名",
+          "saving": "保存中...",
+          "save_button": "保存"
+        },
+        "ai": {
+          "title": "AIアシスタント",
+          "description": "人工知能を使用して投稿のキャプションを自動生成します。",
+          "generating": "生成中...",
+          "generate_button": "キャプションを生成"
+        },
+        "alerts": {
+          "account_not_in_project": "このアカウントは選択されたプロジェクトにありません。まずプロジェクト管理で追加してください。",
+          "connect_account_first": "まず{{platform}}をアカウントページで接続してください。",
+          "video_size_limit": "動画は100MB未満である必要があります",
+          "carousel_max_images": "カルーセルの最大画像数は10枚です",
+          "carousel_min_images": "カルーセルの最小画像数は2枚です",
+          "enter_draft_name": "下書きの名前を入力してください",
+          "draft_saved": "下書きが正常に保存されました！",
+          "save_error": "保存中にエラーが発生しました",
+          "select_date_time": "日付と時刻を選択してください",
+          "fill_content_and_platform": "コンテンツを入力し、少なくとも1つのプラットフォームを選択してください",
+          "date_must_be_future": "日付は未来でなければなりません",
+          "publish_scheduled": "投稿予定：",
+          "schedule_error": "スケジュール中にエラーが発生しました",
+          "enter_content": "投稿のコンテンツを入力してください。",
+          "select_platform": "少なくとも1つのプラットフォームを選択してください。",
+          "account_not_found": "アカウントが見つからないか接続されていません",
+          "facebook_needs_page": "Facebook投稿にはページ選択が必要です（App Review権限が必要）",
+          "instagram_coming_soon": "Instagram投稿は開発中です",
+          "platform_not_implemented": "プラットフォームはまだ実装されていません",
+          "publish_complete": "投稿完了：{{successful}}/{{total}}件成功",
+          "caption_generated": "キャプションが正常に生成されました！",
+          "generation_error": "生成中にエラーが発生しました",
+          "general_error": "エラーが発生しました"
         }
       },
       "media_library": {

@@ -503,27 +503,66 @@
         "title": "Create a Post",
         "subtitle": "Publish to all your networks with one click",
         "content": {
-          "title": "Content",
-          "placeholder": "Write your message here...",
-          "image": "Image",
-          "video": "Video",
-          "carousel": "Carousel",
-          "ai_assistant": "AI Assistant"
+          "upload_from_computer": "Upload from your computer:",
+          "or_choose_from_library": "Or choose from library:",
+          "image_video": "Image/Video"
         },
         "platforms": {
-          "title": "Platforms"
+          "only_connected": "Only connected accounts can be selected"
         },
         "scheduling": {
-          "title": "Scheduling",
-          "date_label": "Date",
-          "time_label": "Time",
-          "schedule_button": "Schedule",
-          "publish_now": "Publish now"
+          "scheduling": "Scheduling...",
+          "publishing": "Publishing...",
+          "results": "Results:"
         },
         "preview": {
           "title": "Preview",
           "content_placeholder": "Your content will appear here...",
           "select_platform": "Select at least one platform"
+        },
+        "project": {
+          "title": "Publish on a project",
+          "targeted": "Targeted publication",
+          "all_accounts": "All accounts",
+          "all_my_accounts": "All my accounts",
+          "only_project_accounts": "Only accounts from this project are available for publication"
+        },
+        "draft": {
+          "title": "Save as Draft",
+          "name_placeholder": "Draft name",
+          "saving": "Saving...",
+          "save_button": "Save"
+        },
+        "ai": {
+          "title": "AI Assistant",
+          "description": "Automatically generate a caption for your post using artificial intelligence.",
+          "generating": "Generating...",
+          "generate_button": "Generate Caption"
+        },
+        "alerts": {
+          "account_not_in_project": "This account is not in the selected project. Add it first in project management.",
+          "connect_account_first": "Please connect {{platform}} first in the Accounts page.",
+          "video_size_limit": "Video must be less than 100MB",
+          "carousel_max_images": "Maximum 10 images for a carousel",
+          "carousel_min_images": "Minimum 2 images for a carousel",
+          "enter_draft_name": "Please enter a name for the draft",
+          "draft_saved": "Draft saved successfully!",
+          "save_error": "Error while saving",
+          "select_date_time": "Please select a date and time",
+          "fill_content_and_platform": "Please fill in the content and select at least one platform",
+          "date_must_be_future": "The date must be in the future",
+          "publish_scheduled": "Publication scheduled for",
+          "schedule_error": "Error while scheduling",
+          "enter_content": "Please enter content for your publication.",
+          "select_platform": "Please select at least one platform.",
+          "account_not_found": "Account not found or not connected",
+          "facebook_needs_page": "Facebook publishing requires Page selection (App Review permissions required)",
+          "instagram_coming_soon": "Instagram publishing in development",
+          "platform_not_implemented": "Platform not yet implemented",
+          "publish_complete": "Publishing complete: {{successful}}/{{total}} successful",
+          "caption_generated": "Caption generated successfully!",
+          "generation_error": "Error during generation",
+          "general_error": "An error occurred"
         }
       },
       "media_library": {

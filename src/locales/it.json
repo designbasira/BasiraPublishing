@@ -503,27 +503,66 @@
         "title": "Crea un Post",
         "subtitle": "Pubblica su tutti i tuoi network con un clic",
         "content": {
-          "title": "Contenuto",
-          "placeholder": "Scrivi il tuo messaggio qui...",
-          "image": "Immagine",
-          "video": "Video",
-          "carousel": "Carosello",
-          "ai_assistant": "Assistente IA"
+          "upload_from_computer": "Carica dal tuo computer:",
+          "or_choose_from_library": "O scegli dalla libreria:",
+          "image_video": "Immagine/Video"
         },
         "platforms": {
-          "title": "Piattaforme"
+          "only_connected": "Possono essere selezionati solo account connessi"
         },
         "scheduling": {
-          "title": "Programmazione",
-          "date_label": "Data",
-          "time_label": "Ora",
-          "schedule_button": "Programma",
-          "publish_now": "Pubblica ora"
+          "scheduling": "Pianificazione...",
+          "publishing": "Pubblicazione...",
+          "results": "Risultati:"
         },
         "preview": {
           "title": "Anteprima",
           "content_placeholder": "Il tuo contenuto apparirà qui...",
           "select_platform": "Seleziona almeno una piattaforma"
+        },
+        "project": {
+          "title": "Pubblica su un progetto",
+          "targeted": "Pubblicazione mirata",
+          "all_accounts": "Tutti gli account",
+          "all_my_accounts": "Tutti i miei account",
+          "only_project_accounts": "Solo gli account di questo progetto sono disponibili per la pubblicazione"
+        },
+        "draft": {
+          "title": "Salva come Bozza",
+          "name_placeholder": "Nome bozza",
+          "saving": "Salvataggio...",
+          "save_button": "Salva"
+        },
+        "ai": {
+          "title": "Assistente IA",
+          "description": "Genera automaticamente una didascalia per il tuo post utilizzando l'intelligenza artificiale.",
+          "generating": "Generazione...",
+          "generate_button": "Genera Didascalia"
+        },
+        "alerts": {
+          "account_not_in_project": "Questo account non è nel progetto selezionato. Aggiungilo prima nella gestione progetti.",
+          "connect_account_first": "Per favore connetti prima {{platform}} nella pagina Account.",
+          "video_size_limit": "Il video deve essere inferiore a 100MB",
+          "carousel_max_images": "Massimo 10 immagini per un carosello",
+          "carousel_min_images": "Minimo 2 immagini per un carosello",
+          "enter_draft_name": "Per favore inserisci un nome per la bozza",
+          "draft_saved": "Bozza salvata con successo!",
+          "save_error": "Errore durante il salvataggio",
+          "select_date_time": "Per favore seleziona una data e un'ora",
+          "fill_content_and_platform": "Per favore compila il contenuto e seleziona almeno una piattaforma",
+          "date_must_be_future": "La data deve essere nel futuro",
+          "publish_scheduled": "Pubblicazione programmata per",
+          "schedule_error": "Errore durante la pianificazione",
+          "enter_content": "Per favore inserisci il contenuto per la tua pubblicazione.",
+          "select_platform": "Per favore seleziona almeno una piattaforma.",
+          "account_not_found": "Account non trovato o non connesso",
+          "facebook_needs_page": "La pubblicazione su Facebook richiede la selezione della Pagina (permessi App Review richiesti)",
+          "instagram_coming_soon": "Pubblicazione su Instagram in sviluppo",
+          "platform_not_implemented": "Piattaforma non ancora implementata",
+          "publish_complete": "Pubblicazione completata: {{successful}}/{{total}} riuscite",
+          "caption_generated": "Didascalia generata con successo!",
+          "generation_error": "Errore durante la generazione",
+          "general_error": "Si è verificato un errore"
         }
       },
       "media_library": {

@@ -503,27 +503,66 @@
         "title": "Criar uma Publicação",
         "subtitle": "Publique em todas as suas redes com um clique",
         "content": {
-          "title": "Conteúdo",
-          "placeholder": "Escreva sua mensagem aqui...",
-          "image": "Imagem",
-          "video": "Vídeo",
-          "carousel": "Carrossel",
-          "ai_assistant": "Assistente IA"
+          "upload_from_computer": "Carregar do seu computador:",
+          "or_choose_from_library": "Ou escolher da biblioteca:",
+          "image_video": "Imagem/Vídeo"
         },
         "platforms": {
-          "title": "Plataformas"
+          "only_connected": "Apenas contas conectadas podem ser selecionadas"
         },
         "scheduling": {
-          "title": "Agendamento",
-          "date_label": "Data",
-          "time_label": "Hora",
-          "schedule_button": "Agendar",
-          "publish_now": "Publicar agora"
+          "scheduling": "Agendando...",
+          "publishing": "Publicando...",
+          "results": "Resultados:"
         },
         "preview": {
           "title": "Visualização",
           "content_placeholder": "Seu conteúdo aparecerá aqui...",
           "select_platform": "Selecione pelo menos uma plataforma"
+        },
+        "project": {
+          "title": "Publicar em um projeto",
+          "targeted": "Publicação direcionada",
+          "all_accounts": "Todas as contas",
+          "all_my_accounts": "Todas as minhas contas",
+          "only_project_accounts": "Apenas contas deste projeto estão disponíveis para publicação"
+        },
+        "draft": {
+          "title": "Salvar como Rascunho",
+          "name_placeholder": "Nome do rascunho",
+          "saving": "Salvando...",
+          "save_button": "Salvar"
+        },
+        "ai": {
+          "title": "Assistente IA",
+          "description": "Gere automaticamente uma legenda para sua publicação usando inteligência artificial.",
+          "generating": "Gerando...",
+          "generate_button": "Gerar Legenda"
+        },
+        "alerts": {
+          "account_not_in_project": "Esta conta não está no projeto selecionado. Adicione-a primeiro no gerenciamento de projetos.",
+          "connect_account_first": "Por favor, conecte {{platform}} primeiro na página de Contas.",
+          "video_size_limit": "O vídeo deve ter menos de 100MB",
+          "carousel_max_images": "Máximo de 10 imagens para um carrossel",
+          "carousel_min_images": "Mínimo de 2 imagens para um carrossel",
+          "enter_draft_name": "Por favor, insira um nome para o rascunho",
+          "draft_saved": "Rascunho salvo com sucesso!",
+          "save_error": "Erro ao salvar",
+          "select_date_time": "Por favor, selecione uma data e hora",
+          "fill_content_and_platform": "Por favor, preencha o conteúdo e selecione pelo menos uma plataforma",
+          "date_must_be_future": "A data deve ser no futuro",
+          "publish_scheduled": "Publicação agendada para",
+          "schedule_error": "Erro ao agendar",
+          "enter_content": "Por favor, insira o conteúdo para sua publicação.",
+          "select_platform": "Por favor, selecione pelo menos uma plataforma.",
+          "account_not_found": "Conta não encontrada ou não conectada",
+          "facebook_needs_page": "Publicação no Facebook requer seleção de Página (permissões App Review necessárias)",
+          "instagram_coming_soon": "Publicação no Instagram em desenvolvimento",
+          "platform_not_implemented": "Plataforma ainda não implementada",
+          "publish_complete": "Publicação concluída: {{successful}}/{{total}} bem-sucedidas",
+          "caption_generated": "Legenda gerada com sucesso!",
+          "generation_error": "Erro durante a geração",
+          "general_error": "Ocorreu um erro"
         }
       },
       "media_library": {

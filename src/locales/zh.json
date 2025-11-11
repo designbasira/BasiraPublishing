@@ -503,27 +503,66 @@
         "title": "创建帖子",
         "subtitle": "一键发布到所有网络",
         "content": {
-          "title": "内容",
-          "placeholder": "在此写下您的消息...",
-          "image": "图片",
-          "video": "视频",
-          "carousel": "轮播",
-          "ai_assistant": "AI助手"
+          "upload_from_computer": "从您的计算机上传：",
+          "or_choose_from_library": "或从库中选择：",
+          "image_video": "图片/视频"
         },
         "platforms": {
-          "title": "平台"
+          "only_connected": "只能选择已连接的账户"
         },
         "scheduling": {
-          "title": "日程安排",
-          "date_label": "日期",
-          "time_label": "时间",
-          "schedule_button": "安排",
-          "publish_now": "立即发布"
+          "scheduling": "计划中...",
+          "publishing": "发布中...",
+          "results": "结果："
         },
         "preview": {
           "title": "预览",
           "content_placeholder": "您的内容将在此显示...",
           "select_platform": "选择至少一个平台"
+        },
+        "project": {
+          "title": "在项目中发布",
+          "targeted": "定向发布",
+          "all_accounts": "所有账户",
+          "all_my_accounts": "我的所有账户",
+          "only_project_accounts": "只有此项目的账户可用于发布"
+        },
+        "draft": {
+          "title": "保存为草稿",
+          "name_placeholder": "草稿名称",
+          "saving": "保存中...",
+          "save_button": "保存"
+        },
+        "ai": {
+          "title": "AI助手",
+          "description": "使用人工智能自动生成您的帖子标题。",
+          "generating": "生成中...",
+          "generate_button": "生成标题"
+        },
+        "alerts": {
+          "account_not_in_project": "此账户不在所选项目中。请先在项目管理中添加。",
+          "connect_account_first": "请先在账户页面连接{{platform}}。",
+          "video_size_limit": "视频必须小于100MB",
+          "carousel_max_images": "轮播最多10张图片",
+          "carousel_min_images": "轮播最少2张图片",
+          "enter_draft_name": "请输入草稿名称",
+          "draft_saved": "草稿保存成功！",
+          "save_error": "保存时出错",
+          "select_date_time": "请选择日期和时间",
+          "fill_content_and_platform": "请填写内容并选择至少一个平台",
+          "date_must_be_future": "日期必须在未来",
+          "publish_scheduled": "计划发布时间：",
+          "schedule_error": "计划时出错",
+          "enter_content": "请输入您的发布内容。",
+          "select_platform": "请选择至少一个平台。",
+          "account_not_found": "找不到账户或未连接",
+          "facebook_needs_page": "Facebook发布需要选择页面（需要App Review权限）",
+          "instagram_coming_soon": "Instagram发布正在开发中",
+          "platform_not_implemented": "平台尚未实现",
+          "publish_complete": "发布完成：{{successful}}/{{total}}成功",
+          "caption_generated": "标题生成成功！",
+          "generation_error": "生成时出错",
+          "general_error": "发生错误"
         }
       },
       "media_library": {

@@ -420,27 +420,66 @@
         "title": "Créer une Publication",
         "subtitle": "Publiez sur tous vos réseaux en un clic",
         "content": {
-          "title": "Contenu",
-          "placeholder": "Écrivez votre message ici...",
-          "image": "Image",
-          "video": "Vidéo",
-          "carousel": "Carrousel",
-          "ai_assistant": "IA Assistant"
+          "upload_from_computer": "Upload depuis votre ordinateur :",
+          "or_choose_from_library": "Ou choisir depuis la bibliothèque :",
+          "image_video": "Image/Vidéo"
         },
         "platforms": {
-          "title": "Plateformes"
+          "only_connected": "Seuls les comptes connectés peuvent être sélectionnés"
         },
         "scheduling": {
-          "title": "Planification",
-          "date_label": "Date",
-          "time_label": "Heure",
-          "schedule_button": "Planifier",
-          "publish_now": "Publier maintenant"
+          "scheduling": "Planification...",
+          "publishing": "Publication...",
+          "results": "Résultats:"
         },
         "preview": {
           "title": "Aperçu",
           "content_placeholder": "Votre contenu apparaîtra ici...",
           "select_platform": "Sélectionnez au moins une plateforme"
+        },
+        "project": {
+          "title": "Publier sur un projet",
+          "targeted": "Publication ciblée",
+          "all_accounts": "Tous les comptes",
+          "all_my_accounts": "Tous mes comptes",
+          "only_project_accounts": "Seuls les comptes de ce projet sont disponibles pour la publication"
+        },
+        "draft": {
+          "title": "Sauvegarder en Brouillon",
+          "name_placeholder": "Nom du brouillon",
+          "saving": "Sauvegarde...",
+          "save_button": "Sauvegarder"
+        },
+        "ai": {
+          "title": "Assistant IA",
+          "description": "Générer une caption automatiquement pour votre publication en utilisant l'intelligence artificielle.",
+          "generating": "Génération en cours...",
+          "generate_button": "Générer Caption"
+        },
+        "alerts": {
+          "account_not_in_project": "Ce compte n'est pas dans le projet sélectionné. Ajoutez-le d'abord dans la gestion des projets.",
+          "connect_account_first": "Veuillez d'abord connecter {{platform}} dans la page Comptes.",
+          "video_size_limit": "La vidéo doit faire moins de 100MB",
+          "carousel_max_images": "Maximum 10 images pour un carrousel",
+          "carousel_min_images": "Minimum 2 images pour un carrousel",
+          "enter_draft_name": "Veuillez entrer un nom pour le brouillon",
+          "draft_saved": "Brouillon sauvegardé avec succès!",
+          "save_error": "Erreur lors de la sauvegarde",
+          "select_date_time": "Veuillez sélectionner une date et une heure",
+          "fill_content_and_platform": "Veuillez remplir le contenu et sélectionner au moins une plateforme",
+          "date_must_be_future": "La date doit être dans le futur",
+          "publish_scheduled": "Publication planifiée pour le",
+          "schedule_error": "Erreur lors de la planification",
+          "enter_content": "Veuillez entrer du contenu pour votre publication.",
+          "select_platform": "Veuillez sélectionner au moins une plateforme.",
+          "account_not_found": "Compte non trouvé ou non connecté",
+          "facebook_needs_page": "Publication Facebook nécessite la sélection d'une Page (permissions App Review requises)",
+          "instagram_coming_soon": "Publication Instagram en cours d'implémentation",
+          "platform_not_implemented": "Plateforme non encore implémentée",
+          "publish_complete": "Publication terminée: {{successful}}/{{total}} réussies",
+          "caption_generated": "Caption générée avec succès!",
+          "generation_error": "Erreur lors de la génération",
+          "general_error": "Une erreur est survenue"
         }
       },
       "media_library": {

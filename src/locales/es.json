@@ -503,27 +503,66 @@
         "title": "Crear una Publicación",
         "subtitle": "Publica en todas tus redes con un clic",
         "content": {
-          "title": "Contenido",
-          "placeholder": "Escribe tu mensaje aquí...",
-          "image": "Imagen",
-          "video": "Video",
-          "carousel": "Carrusel",
-          "ai_assistant": "Asistente IA"
+          "upload_from_computer": "Subir desde tu ordenador:",
+          "or_choose_from_library": "O elegir de la biblioteca:",
+          "image_video": "Imagen/Video"
         },
         "platforms": {
-          "title": "Plataformas"
+          "only_connected": "Solo se pueden seleccionar cuentas conectadas"
         },
         "scheduling": {
-          "title": "Programación",
-          "date_label": "Fecha",
-          "time_label": "Hora",
-          "schedule_button": "Programar",
-          "publish_now": "Publicar ahora"
+          "scheduling": "Programando...",
+          "publishing": "Publicando...",
+          "results": "Resultados:"
         },
         "preview": {
           "title": "Vista previa",
           "content_placeholder": "Tu contenido aparecerá aquí...",
           "select_platform": "Selecciona al menos una plataforma"
+        },
+        "project": {
+          "title": "Publicar en un proyecto",
+          "targeted": "Publicación dirigida",
+          "all_accounts": "Todas las cuentas",
+          "all_my_accounts": "Todas mis cuentas",
+          "only_project_accounts": "Solo las cuentas de este proyecto están disponibles para publicación"
+        },
+        "draft": {
+          "title": "Guardar como Borrador",
+          "name_placeholder": "Nombre del borrador",
+          "saving": "Guardando...",
+          "save_button": "Guardar"
+        },
+        "ai": {
+          "title": "Asistente IA",
+          "description": "Generar automáticamente un título para tu publicación usando inteligencia artificial.",
+          "generating": "Generando...",
+          "generate_button": "Generar Título"
+        },
+        "alerts": {
+          "account_not_in_project": "Esta cuenta no está en el proyecto seleccionado. Agrégala primero en la gestión de proyectos.",
+          "connect_account_first": "Por favor conecta {{platform}} primero en la página de Cuentas.",
+          "video_size_limit": "El video debe ser menor de 100MB",
+          "carousel_max_images": "Máximo 10 imágenes para un carrusel",
+          "carousel_min_images": "Mínimo 2 imágenes para un carrusel",
+          "enter_draft_name": "Por favor ingresa un nombre para el borrador",
+          "draft_saved": "¡Borrador guardado con éxito!",
+          "save_error": "Error al guardar",
+          "select_date_time": "Por favor selecciona una fecha y hora",
+          "fill_content_and_platform": "Por favor completa el contenido y selecciona al menos una plataforma",
+          "date_must_be_future": "La fecha debe estar en el futuro",
+          "publish_scheduled": "Publicación programada para",
+          "schedule_error": "Error al programar",
+          "enter_content": "Por favor ingresa contenido para tu publicación.",
+          "select_platform": "Por favor selecciona al menos una plataforma.",
+          "account_not_found": "Cuenta no encontrada o no conectada",
+          "facebook_needs_page": "Publicación en Facebook requiere selección de Página (permisos App Review requeridos)",
+          "instagram_coming_soon": "Publicación en Instagram en desarrollo",
+          "platform_not_implemented": "Plataforma aún no implementada",
+          "publish_complete": "Publicación completada: {{successful}}/{{total}} exitosas",
+          "caption_generated": "¡Título generado con éxito!",
+          "generation_error": "Error durante la generación",
+          "general_error": "Ocurrió un error"
         }
       },
       "media_library": {

@@ -12,6 +12,7 @@ import { MediaSelector } from "./MediaSelector";
 import { MediaFile } from "../services/MediaService";
 import { ProjectSelector } from "./ProjectSelector";
 import { getProjectWithAccounts } from "../api/projectsApi";
+import { useTranslation } from "react-i18next";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -36,6 +37,7 @@ interface ConnectedAccount {
 }
 
 export function CreatePostPage() {
+  const { t } = useTranslation();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [content, setContent] = useState("");
@@ -138,9 +140,9 @@ export function CreatePostPage() {
 
     if (!isConnected) {
       if (selectedProjectId) {
-        alert(`Ce compte n'est pas dans le projet sélectionné. Ajoutez-le d'abord dans la gestion des projets.`);
+        alert(t('dashboard.pages.create_post.alerts.account_not_in_project'));
       } else {
-        alert(`Veuillez d'abord connecter ${id} dans la page Comptes.`);
+        alert(t('dashboard.pages.create_post.alerts.connect_account_first', { platform: id }));
       }
       return;
     }
@@ -171,7 +173,7 @@ export function CreatePostPage() {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 100 * 1024 * 1024) { // 100MB limit
-        alert('La vidéo doit faire moins de 100MB');
+        alert(t('dashboard.pages.create_post.alerts.video_size_limit'));
         return;
       }
       setVideoFile(file);
@@ -188,11 +190,11 @@ export function CreatePostPage() {
   const handleCarouselSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     if (files.length > 10) {
-      alert('Maximum 10 images pour un carrousel');
+      alert(t('dashboard.pages.create_post.alerts.carousel_max_images'));
       return;
     }
     if (files.length < 2) {
-      alert('Minimum 2 images pour un carrousel');
+      alert(t('dashboard.pages.create_post.alerts.carousel_min_images'));
       return;
     }
     setImageFiles(files);
@@ -239,7 +241,7 @@ export function CreatePostPage() {
     if (Array.isArray(media)) {
       // Multiple images (carousel)
       if (media.length < 2) {
-        alert('Minimum 2 images pour un carrousel');
+        alert(t('dashboard.pages.create_post.alerts.carousel_min_images'));
         return;
       }
       setMediaType('carousel');
@@ -278,9 +280,9 @@ export function CreatePostPage() {
       const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
       setContent(randomSuggestion);
       setShowAIDialog(false);
-      alert('Caption générée avec succès!');
+      alert(t('dashboard.pages.create_post.alerts.caption_generated'));
     } catch (err) {
-      alert('Erreur lors de la génération');
+      alert(t('dashboard.pages.create_post.alerts.generation_error'));
     } finally {
       setGeneratingAI(false);
     }
@@ -289,7 +291,7 @@ export function CreatePostPage() {
   // Save as draft
   const saveDraft = async () => {
     if (!draftName.trim()) {
-      alert('Veuillez entrer un nom pour le brouillon');
+      alert(t('dashboard.pages.create_post.alerts.enter_draft_name'));
       return;
     }
 
@@ -320,11 +322,11 @@ export function CreatePostPage() {
         localStorage.setItem('drafts', JSON.stringify(drafts));
       }
 
-      alert('Brouillon sauvegardé avec succès!');
+      alert(t('dashboard.pages.create_post.alerts.draft_saved'));
       setDraftName("");
     } catch (err) {
       console.error('Error in saveDraft:', err);
-      alert('Erreur lors de la sauvegarde');
+      alert(t('dashboard.pages.create_post.alerts.save_error'));
     } finally {
       setSavingDraft(false);
     }
@@ -333,18 +335,18 @@ export function CreatePostPage() {
   // Schedule publication
   const handleSchedule = async () => {
     if (!scheduledDate || !scheduledTime) {
-      alert('Veuillez sélectionner une date et une heure');
+      alert(t('dashboard.pages.create_post.alerts.select_date_time'));
       return;
     }
 
     if (!content.trim() || selectedPlatforms.length === 0) {
-      alert('Veuillez remplir le contenu et sélectionner au moins une plateforme');
+      alert(t('dashboard.pages.create_post.alerts.fill_content_and_platform'));
       return;
     }
 
     const scheduledDateTime = new Date(`${scheduledDate}T${scheduledTime}`);
     if (scheduledDateTime < new Date()) {
-      alert('La date doit être dans le futur');
+      alert(t('dashboard.pages.create_post.alerts.date_must_be_future'));
       return;
     }
 
@@ -374,11 +376,11 @@ export function CreatePostPage() {
         localStorage.setItem('scheduled_posts', JSON.stringify(scheduled));
       }
 
-      alert(`Publication planifiée pour le ${scheduledDateTime.toLocaleString('fr-FR')}`);
+      alert(`${t('dashboard.pages.create_post.alerts.publish_scheduled')} ${scheduledDateTime.toLocaleString()}`);
       setIsScheduled(true);
     } catch (err) {
       console.error('Error in handleSchedule:', err);
-      alert('Erreur lors de la planification');
+      alert(t('dashboard.pages.create_post.alerts.schedule_error'));
     } finally {
       setSavingDraft(false);
     }
@@ -386,12 +388,12 @@ export function CreatePostPage() {
 
   const handlePublish = async () => {
     if (!content.trim()) {
-      alert('Veuillez entrer du contenu pour votre publication.');
+      alert(t('dashboard.pages.create_post.alerts.enter_content'));
       return;
     }
 
     if (selectedPlatforms.length === 0) {
-      alert('Veuillez sélectionner au moins une plateforme.');
+      alert(t('dashboard.pages.create_post.alerts.select_platform'));
       return;
     }
 
@@ -413,7 +415,7 @@ export function CreatePostPage() {
         if (!account) {
           results[platformId] = {
             success: false,
-            message: 'Compte non trouvé ou non connecté'
+            message: t('dashboard.pages.create_post.alerts.account_not_found')
           };
           continue;
         }
@@ -426,25 +428,25 @@ export function CreatePostPage() {
           // This is a simplified version - full implementation requires page selection
           results[platformId] = {
             success: false,
-            message: 'Publication Facebook nécessite la sélection d\'une Page (permissions App Review requises)'
+            message: t('dashboard.pages.create_post.alerts.facebook_needs_page')
           };
         } else if (platformId === 'instagram') {
           // Instagram publishing will be implemented with InstagramPublisher
           results[platformId] = {
             success: false,
-            message: 'Publication Instagram en cours d\'implémentation'
+            message: t('dashboard.pages.create_post.alerts.instagram_coming_soon')
           };
         } else {
           results[platformId] = {
             success: false,
-            message: 'Plateforme non encore implémentée'
+            message: t('dashboard.pages.create_post.alerts.platform_not_implemented')
           };
         }
       } catch (err: any) {
         console.error(`Error publishing to ${platformId}:`, err);
         results[platformId] = {
           success: false,
-          message: err.message || 'Une erreur est survenue'
+          message: err.message || t('dashboard.pages.create_post.alerts.general_error')
         };
       }
     }
@@ -455,7 +457,7 @@ export function CreatePostPage() {
     // Show summary
     const successful = Object.values(results).filter(r => r.success).length;
     const total = Object.keys(results).length;
-    alert(`Publication terminée: ${successful}/${total} réussies`);
+    alert(t('dashboard.pages.create_post.alerts.publish_complete', { successful, total }));
   };
 
   return (
@@ -465,8 +467,8 @@ export function CreatePostPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-6 sm:mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">Créer une Publication</h1>
-        <p className="text-muted-foreground text-sm sm:text-base">Publiez sur tous vos réseaux en un clic</p>
+        <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.create_post.title')}</h1>
+        <p className="text-muted-foreground text-sm sm:text-base">{t('dashboard.pages.create_post.subtitle')}</p>
       </motion.div>
 
       {/* Project Selector */}
@@ -478,9 +480,9 @@ export function CreatePostPage() {
       >
         <Card className="p-4 card-luxury">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-gold">Publier sur un projet</h3>
+            <h3 className="text-gold">{t('dashboard.pages.create_post.project.title')}</h3>
             <p className="text-xs text-muted-foreground">
-              {selectedProjectId ? 'Publication ciblée' : 'Tous les comptes'}
+              {selectedProjectId ? t('dashboard.pages.create_post.project.targeted') : t('dashboard.pages.create_post.project.all_accounts')}
             </p>
           </div>
           <ProjectSelector
@@ -490,11 +492,11 @@ export function CreatePostPage() {
               setSelectedPlatforms([]); // Reset selection when project changes
             }}
             showAllOption={true}
-            allOptionLabel="Tous mes comptes"
+            allOptionLabel={t('dashboard.pages.create_post.project.all_my_accounts')}
           />
           {selectedProjectId && (
             <p className="text-xs text-muted-foreground mt-2">
-              Seuls les comptes de ce projet sont disponibles pour la publication
+              {t('dashboard.pages.create_post.project.only_project_accounts')}
             </p>
           )}
         </Card>
@@ -509,9 +511,9 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Contenu</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.content.title')}</h3>
               <Textarea
-                placeholder="Écrivez votre message ici..."
+                placeholder={t('dashboard.pages.create_post.content.placeholder')}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 className="min-h-[150px] sm:min-h-[200px] bg-secondary/50 border-border resize-none mb-4"
@@ -588,7 +590,7 @@ export function CreatePostPage() {
               />
 
               <div className="space-y-3">
-                <p className="text-sm text-muted-foreground">Upload depuis votre ordinateur :</p>
+                <p className="text-sm text-muted-foreground">{t('dashboard.pages.create_post.content.upload_from_computer')}</p>
                 <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                   <Button
                     variant="outline"
@@ -598,7 +600,7 @@ export function CreatePostPage() {
                     disabled={mediaType !== 'none' && mediaType !== 'image'}
                   >
                     <Image className="w-4 h-4 sm:mr-2" />
-                    <span className="hidden sm:inline">Image</span>
+                    <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.image')}</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -608,7 +610,7 @@ export function CreatePostPage() {
                     disabled={mediaType !== 'none' && mediaType !== 'video'}
                   >
                     <Video className="w-4 h-4 sm:mr-2" />
-                    <span className="hidden sm:inline">Vidéo</span>
+                    <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.video')}</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -618,11 +620,11 @@ export function CreatePostPage() {
                     disabled={mediaType !== 'none' && mediaType !== 'carousel'}
                   >
                     <Upload className="w-4 h-4 sm:mr-2" />
-                    <span className="hidden sm:inline">Carrousel</span>
+                    <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.carousel')}</span>
                   </Button>
                 </div>
 
-                <p className="text-sm text-muted-foreground">Ou choisir depuis la bibliothèque :</p>
+                <p className="text-sm text-muted-foreground">{t('dashboard.pages.create_post.content.or_choose_from_library')}</p>
                 <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                   <Button
                     variant="outline"
@@ -635,7 +637,7 @@ export function CreatePostPage() {
                     disabled={mediaType !== 'none'}
                   >
                     <Image className="w-4 h-4 sm:mr-2" />
-                    <span className="hidden sm:inline">Image/Vidéo</span>
+                    <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.image_video')}</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -648,7 +650,7 @@ export function CreatePostPage() {
                     disabled={mediaType !== 'none'}
                   >
                     <Upload className="w-4 h-4 sm:mr-2" />
-                    <span className="hidden sm:inline">Carrousel</span>
+                    <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.carousel')}</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -657,7 +659,7 @@ export function CreatePostPage() {
                     onClick={() => setShowAIDialog(true)}
                   >
                     <Sparkles className="w-4 h-4 sm:mr-2" />
-                    <span className="hidden sm:inline">IA Assistant</span>
+                    <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.ai_assistant')}</span>
                   </Button>
                 </div>
               </div>
@@ -671,9 +673,9 @@ export function CreatePostPage() {
             transition={{ delay: 0.1 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Plateformes</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.platforms.title')}</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Seuls les comptes connectés peuvent être sélectionnés
+                {t('dashboard.pages.create_post.platforms.only_connected')}
               </p>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
                 {socialPlatforms.map((platform) => {
@@ -736,11 +738,11 @@ export function CreatePostPage() {
             transition={{ delay: 0.2 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Sauvegarder en Brouillon</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.draft.title')}</h3>
               <div className="space-y-3">
                 <Input
                   type="text"
-                  placeholder="Nom du brouillon"
+                  placeholder={t('dashboard.pages.create_post.draft.name_placeholder')}
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
                   className="bg-secondary/50 border-border"
@@ -754,12 +756,12 @@ export function CreatePostPage() {
                   {savingDraft ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Sauvegarde...
+                      {t('dashboard.pages.create_post.draft.saving')}
                     </>
                   ) : (
                     <>
                       <Upload className="w-4 h-4 mr-2" />
-                      Sauvegarder
+                      {t('dashboard.pages.create_post.draft.save_button')}
                     </>
                   )}
                 </Button>
@@ -774,10 +776,10 @@ export function CreatePostPage() {
             transition={{ delay: 0.3 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Planification</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.scheduling.title')}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block">Date</label>
+                  <label className="text-sm text-muted-foreground mb-2 block">{t('dashboard.pages.create_post.scheduling.date_label')}</label>
                   <Input
                     type="date"
                     value={scheduledDate}
@@ -787,7 +789,7 @@ export function CreatePostPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block">Heure</label>
+                  <label className="text-sm text-muted-foreground mb-2 block">{t('dashboard.pages.create_post.scheduling.time_label')}</label>
                   <Input
                     type="time"
                     value={scheduledTime}
@@ -806,12 +808,12 @@ export function CreatePostPage() {
                   {savingDraft ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Planification...
+                      {t('dashboard.pages.create_post.scheduling.scheduling')}
                     </>
                   ) : (
                     <>
                       <Calendar className="w-4 h-4 mr-2" />
-                      Planifier
+                      {t('dashboard.pages.create_post.scheduling.schedule_button')}
                     </>
                   )}
                 </Button>
@@ -823,12 +825,12 @@ export function CreatePostPage() {
                   {publishing ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Publication...
+                      {t('dashboard.pages.create_post.scheduling.publishing')}
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Publier maintenant
+                      {t('dashboard.pages.create_post.scheduling.publish_now')}
                     </>
                   )}
                 </Button>
@@ -837,7 +839,7 @@ export function CreatePostPage() {
               {/* Publish Results */}
               {Object.keys(publishResults).length > 0 && (
                 <div className="mt-4 space-y-2">
-                  <h4 className="text-sm text-gold">Résultats:</h4>
+                  <h4 className="text-sm text-gold">{t('dashboard.pages.create_post.scheduling.results')}</h4>
                   {Object.entries(publishResults).map(([platform, result]) => (
                     <div
                       key={platform}
@@ -869,8 +871,8 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
           >
             <Card className="p-4 sm:p-6 card-luxury xl:sticky xl:top-6">
-              <h3 className="mb-4 text-gold">Aperçu</h3>
-              
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.preview.title')}</h3>
+
               {selectedPlatforms.map((platformId, index) => {
                 const platform = socialPlatforms.find(p => p.id === platformId);
                 if (!platform) return null;
@@ -899,7 +901,7 @@ export function CreatePostPage() {
                         )}
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-3">
-                        {content || "Votre contenu apparaîtra ici..."}
+                        {content || t('dashboard.pages.create_post.preview.content_placeholder')}
                       </p>
                     </div>
                   </motion.div>
@@ -908,7 +910,7 @@ export function CreatePostPage() {
 
               {selectedPlatforms.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
-                  <p>Sélectionnez au moins une plateforme</p>
+                  <p>{t('dashboard.pages.create_post.preview.select_platform')}</p>
                 </div>
               )}
             </Card>
@@ -932,7 +934,7 @@ export function CreatePostPage() {
           >
             <Card className="p-6 max-w-md w-full card-luxury">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-gold-gradient text-xl">Assistant IA</h3>
+                <h3 className="text-gold-gradient text-xl">{t('dashboard.pages.create_post.ai.title')}</h3>
                 <button
                   onClick={() => setShowAIDialog(false)}
                   className="p-2 hover:bg-secondary/50 rounded-full transition-colors"
@@ -941,7 +943,7 @@ export function CreatePostPage() {
                 </button>
               </div>
               <p className="text-muted-foreground mb-6">
-                Générer une caption automatiquement pour votre publication en utilisant l'intelligence artificielle.
+                {t('dashboard.pages.create_post.ai.description')}
               </p>
               <Button
                 className="w-full gold-gradient hover:gold-glow"
@@ -951,12 +953,12 @@ export function CreatePostPage() {
                 {generatingAI ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Génération en cours...
+                    {t('dashboard.pages.create_post.ai.generating')}
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4 mr-2" />
-                    Générer Caption
+                    {t('dashboard.pages.create_post.ai.generate_button')}
                   </>
                 )}
               </Button>
