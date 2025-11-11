@@ -29,7 +29,17 @@
       "Bash(npm run dev:*)",
       "Bash(cp:*)",
       "Bash(rm:*)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "Bash(npx tsc:*)",
+      "Bash(git restore:*)",
+      "Bash(node:*)",
+      "Bash(del \"E:\\c\\projet\\DesignBasira\\BasiraPublish\\BasiraPublishing\\add-translations.js\")",
+      "Bash(if [ -d \"supabase\" ])",
+      "Bash(then echo \"supabase exists\")",
+      "Bash(else echo \"supabase missing - need to create\")",
+      "Bash(if [ -d \"docs\" ])",
+      "Bash(then echo \"docs exists\")",
+      "Bash(else echo \"docs missing - need to create\")"
     ],
     "deny": [],
     "ask": []

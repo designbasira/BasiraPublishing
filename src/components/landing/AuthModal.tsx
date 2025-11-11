@@ -76,6 +76,10 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
         if (onSuccess) onSuccess();
         onClose();
+
+        // Rediriger vers le dashboard en production
+        const productionUrl = import.meta.env.VITE_APP_URL || 'https://basirapublishing.com';
+        window.location.href = `${productionUrl}/dashboard`;
       }
     } catch (err: any) {
       console.error("Erreur d'authentification:", err);
@@ -92,10 +96,13 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
     try {
       const supabase = getSupabaseClient();
 
+      // Toujours utiliser l'URL de production pour les redirections OAuth
+      const productionUrl = import.meta.env.VITE_APP_URL || 'https://basirapublishing.com';
+
       const { data, error: googleError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/dashboard`,
+          redirectTo: `${productionUrl}/dashboard`,
         },
       });
 
@@ -104,7 +111,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
       console.log("Redirection vers Google OAuth:", data);
 
       // La redirection se fait automatiquement
-      // Supabase redirigera l'utilisateur vers Google, puis vers /dashboard
+      // Supabase redirigera l'utilisateur vers Google, puis vers le dashboard en production
     } catch (err: any) {
       console.error("Erreur Google Sign-In:", err);
       setError(err.message || "Erreur lors de la connexion avec Google");
