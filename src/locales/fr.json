@@ -587,6 +587,53 @@
         "difficulty": "Difficulté",
         "recommended_hashtags": "Hashtags Recommandés",
         "copy_all": "Copier tout"
+      },
+      "connected_accounts": {
+        "title": "Comptes Connectés",
+        "subtitle": "Gérez vos connexions aux réseaux sociaux",
+        "add_account_button": "Ajouter un compte",
+        "all_accounts": "Tous les comptes",
+        "status": {
+          "connected": "Connecté",
+          "disconnected": "Déconnecté"
+        },
+        "followers_count": "{{count}} abonnés",
+        "actions": {
+          "refresh": "Actualiser",
+          "disconnect": "Déconnecter",
+          "connecting": "Connexion...",
+          "connect": "Connecter"
+        },
+        "info": {
+          "last_connection": "Dernière connexion",
+          "hours_ago": "Il y a {{hours}} heures",
+          "posts": "Publications",
+          "api_status": "Statut API",
+          "active": "Active"
+        },
+        "help": {
+          "title": "💡 Besoin d'aide ?",
+          "description": "Pour connecter un nouveau compte, assurez-vous d'avoir les autorisations nécessaires et suivez les instructions d'authentification OAuth.",
+          "view_docs": "Voir la documentation"
+        },
+        "add_dialog": {
+          "title": "Ajouter un compte",
+          "description": "Sélectionnez le réseau social que vous souhaitez connecter",
+          "already_connected": "Déjà connecté",
+          "note_label": "Note:",
+          "note_text": "Pour connecter un compte, vous serez redirigé vers la page d'authentification de la plateforme. Assurez-vous d'avoir les autorisations nécessaires sur le compte que vous souhaitez connecter."
+        },
+        "alerts": {
+          "platform_not_supported": "Plateforme non supportée: {{platform}}",
+          "oauth_config_help": "Pour configurer les credentials OAuth:\n1. Visitez la documentation de la plateforme\n2. Créez une application OAuth\n3. Ajoutez les credentials dans votre fichier .env",
+          "connection_error": "Erreur lors de la connexion: {{error}}",
+          "confirm_disconnect": "Êtes-vous sûr de vouloir déconnecter {{platform}} ?",
+          "disconnect_error": "Erreur lors de la déconnexion.",
+          "disconnect_success": "{{platform}} déconnecté avec succès !",
+          "disconnect_success_demo": "{{platform}} déconnecté avec succès ! (Mode démo)",
+          "generic_error": "Une erreur est survenue.",
+          "refresh_error": "Erreur lors de l'actualisation."
+        }
       }
     },
     "settings": {

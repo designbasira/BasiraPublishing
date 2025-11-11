@@ -670,6 +670,53 @@
         "difficulty": "難易度",
         "recommended_hashtags": "おすすめハッシュタグ",
         "copy_all": "すべてコピー"
+      },
+      "connected_accounts": {
+        "title": "接続されたアカウント",
+        "subtitle": "ソーシャルネットワーク接続を管理",
+        "add_account_button": "アカウントを追加",
+        "all_accounts": "すべてのアカウント",
+        "status": {
+          "connected": "接続済み",
+          "disconnected": "切断済み"
+        },
+        "followers_count": "{{count}}人のフォロワー",
+        "actions": {
+          "refresh": "更新",
+          "disconnect": "切断",
+          "connecting": "接続中...",
+          "connect": "接続"
+        },
+        "info": {
+          "last_connection": "最終接続",
+          "hours_ago": "{{hours}}時間前",
+          "posts": "投稿",
+          "api_status": "APIステータス",
+          "active": "アクティブ"
+        },
+        "help": {
+          "title": "💡 ヘルプが必要ですか？",
+          "description": "新しいアカウントを接続するには、必要な権限があることを確認し、OAuth認証の手順に従ってください。",
+          "view_docs": "ドキュメントを表示"
+        },
+        "add_dialog": {
+          "title": "アカウントを追加",
+          "description": "接続したいソーシャルネットワークを選択してください",
+          "already_connected": "すでに接続済み",
+          "note_label": "注意:",
+          "note_text": "アカウントを接続するには、プラットフォームの認証ページにリダイレクトされます。接続したいアカウントに必要な権限があることを確認してください。"
+        },
+        "alerts": {
+          "platform_not_supported": "サポートされていないプラットフォーム: {{platform}}",
+          "oauth_config_help": "OAuth認証情報を設定するには:\n1. プラットフォームのドキュメントを参照\n2. OAuthアプリケーションを作成\n3. .envファイルに認証情報を追加",
+          "connection_error": "接続エラー: {{error}}",
+          "confirm_disconnect": "{{platform}}を切断してもよろしいですか？",
+          "disconnect_error": "切断中にエラーが発生しました。",
+          "disconnect_success": "{{platform}}が正常に切断されました！",
+          "disconnect_success_demo": "{{platform}}が正常に切断されました！（デモモード）",
+          "generic_error": "エラーが発生しました。",
+          "refresh_error": "更新中にエラーが発生しました。"
+        }
       }
     }
   }

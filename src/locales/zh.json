@@ -670,6 +670,53 @@
         "difficulty": "难度",
         "recommended_hashtags": "推荐标签",
         "copy_all": "全部复制"
+      },
+      "connected_accounts": {
+        "title": "已连接账户",
+        "subtitle": "管理您的社交网络连接",
+        "add_account_button": "添加账户",
+        "all_accounts": "所有账户",
+        "status": {
+          "connected": "已连接",
+          "disconnected": "已断开"
+        },
+        "followers_count": "{{count}}个关注者",
+        "actions": {
+          "refresh": "刷新",
+          "disconnect": "断开连接",
+          "connecting": "连接中...",
+          "connect": "连接"
+        },
+        "info": {
+          "last_connection": "最后连接",
+          "hours_ago": "{{hours}}小时前",
+          "posts": "帖子",
+          "api_status": "API状态",
+          "active": "活跃"
+        },
+        "help": {
+          "title": "💡 需要帮助？",
+          "description": "要连接新账户，请确保您拥有必要的权限并遵循OAuth认证说明。",
+          "view_docs": "查看文档"
+        },
+        "add_dialog": {
+          "title": "添加账户",
+          "description": "选择您要连接的社交网络",
+          "already_connected": "已连接",
+          "note_label": "注意：",
+          "note_text": "要连接账户，您将被重定向到平台的认证页面。请确保您在要连接的账户上拥有必要的权限。"
+        },
+        "alerts": {
+          "platform_not_supported": "不支持的平台：{{platform}}",
+          "oauth_config_help": "要配置OAuth凭据：\n1. 访问平台文档\n2. 创建OAuth应用程序\n3. 在.env文件中添加凭据",
+          "connection_error": "连接错误：{{error}}",
+          "confirm_disconnect": "您确定要断开{{platform}}的连接吗？",
+          "disconnect_error": "断开连接时出错。",
+          "disconnect_success": "{{platform}}已成功断开连接！",
+          "disconnect_success_demo": "{{platform}}已成功断开连接！（演示模式）",
+          "generic_error": "发生错误。",
+          "refresh_error": "刷新时出错。"
+        }
       }
     }
   }

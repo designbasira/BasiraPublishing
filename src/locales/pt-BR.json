@@ -670,6 +670,53 @@
         "difficulty": "Dificuldade",
         "recommended_hashtags": "Hashtags Recomendadas",
         "copy_all": "Copiar tudo"
+      },
+      "connected_accounts": {
+        "title": "Contas Conectadas",
+        "subtitle": "Gerencie suas conexões de redes sociais",
+        "add_account_button": "Adicionar uma conta",
+        "all_accounts": "Todas as contas",
+        "status": {
+          "connected": "Conectado",
+          "disconnected": "Desconectado"
+        },
+        "followers_count": "{{count}} seguidores",
+        "actions": {
+          "refresh": "Atualizar",
+          "disconnect": "Desconectar",
+          "connecting": "Conectando...",
+          "connect": "Conectar"
+        },
+        "info": {
+          "last_connection": "Última conexão",
+          "hours_ago": "{{hours}} horas atrás",
+          "posts": "Publicações",
+          "api_status": "Status da API",
+          "active": "Ativo"
+        },
+        "help": {
+          "title": "💡 Precisa de ajuda?",
+          "description": "Para conectar uma nova conta, certifique-se de ter as permissões necessárias e siga as instruções de autenticação OAuth.",
+          "view_docs": "Ver documentação"
+        },
+        "add_dialog": {
+          "title": "Adicionar uma conta",
+          "description": "Selecione a rede social que deseja conectar",
+          "already_connected": "Já conectado",
+          "note_label": "Nota:",
+          "note_text": "Para conectar uma conta, você será redirecionado para a página de autenticação da plataforma. Certifique-se de ter as permissões necessárias na conta que deseja conectar."
+        },
+        "alerts": {
+          "platform_not_supported": "Plataforma não suportada: {{platform}}",
+          "oauth_config_help": "Para configurar as credenciais OAuth:\n1. Visite a documentação da plataforma\n2. Crie um aplicativo OAuth\n3. Adicione as credenciais no seu arquivo .env",
+          "connection_error": "Erro de conexão: {{error}}",
+          "confirm_disconnect": "Tem certeza de que deseja desconectar {{platform}}?",
+          "disconnect_error": "Erro durante a desconexão.",
+          "disconnect_success": "{{platform}} desconectado com sucesso!",
+          "disconnect_success_demo": "{{platform}} desconectado com sucesso! (Modo demo)",
+          "generic_error": "Ocorreu um erro.",
+          "refresh_error": "Erro durante a atualização."
+        }
       }
     }
   }

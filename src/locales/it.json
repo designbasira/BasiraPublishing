@@ -670,6 +670,53 @@
         "difficulty": "Difficoltà",
         "recommended_hashtags": "Hashtag Raccomandati",
         "copy_all": "Copia tutto"
+      },
+      "connected_accounts": {
+        "title": "Account Collegati",
+        "subtitle": "Gestisci le tue connessioni ai social network",
+        "add_account_button": "Aggiungi un account",
+        "all_accounts": "Tutti gli account",
+        "status": {
+          "connected": "Connesso",
+          "disconnected": "Disconnesso"
+        },
+        "followers_count": "{{count}} follower",
+        "actions": {
+          "refresh": "Aggiorna",
+          "disconnect": "Disconnetti",
+          "connecting": "Connessione...",
+          "connect": "Connetti"
+        },
+        "info": {
+          "last_connection": "Ultima connessione",
+          "hours_ago": "{{hours}} ore fa",
+          "posts": "Pubblicazioni",
+          "api_status": "Stato API",
+          "active": "Attivo"
+        },
+        "help": {
+          "title": "💡 Hai bisogno di aiuto?",
+          "description": "Per collegare un nuovo account, assicurati di avere le autorizzazioni necessarie e segui le istruzioni di autenticazione OAuth.",
+          "view_docs": "Vedi documentazione"
+        },
+        "add_dialog": {
+          "title": "Aggiungi un account",
+          "description": "Seleziona il social network che vuoi collegare",
+          "already_connected": "Già collegato",
+          "note_label": "Nota:",
+          "note_text": "Per collegare un account, verrai reindirizzato alla pagina di autenticazione della piattaforma. Assicurati di avere le autorizzazioni necessarie sull'account che vuoi collegare."
+        },
+        "alerts": {
+          "platform_not_supported": "Piattaforma non supportata: {{platform}}",
+          "oauth_config_help": "Per configurare le credenziali OAuth:\n1. Visita la documentazione della piattaforma\n2. Crea un'applicazione OAuth\n3. Aggiungi le credenziali nel tuo file .env",
+          "connection_error": "Errore di connessione: {{error}}",
+          "confirm_disconnect": "Sei sicuro di voler disconnettere {{platform}}?",
+          "disconnect_error": "Errore durante la disconnessione.",
+          "disconnect_success": "{{platform}} disconnesso con successo!",
+          "disconnect_success_demo": "{{platform}} disconnesso con successo! (Modalità demo)",
+          "generic_error": "Si è verificato un errore.",
+          "refresh_error": "Errore durante l'aggiornamento."
+        }
       }
     }
   }

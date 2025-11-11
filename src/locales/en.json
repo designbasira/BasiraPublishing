@@ -670,6 +670,53 @@
         "difficulty": "Difficulty",
         "recommended_hashtags": "Recommended Hashtags",
         "copy_all": "Copy all"
+      },
+      "connected_accounts": {
+        "title": "Connected Accounts",
+        "subtitle": "Manage your social network connections",
+        "add_account_button": "Add an account",
+        "all_accounts": "All accounts",
+        "status": {
+          "connected": "Connected",
+          "disconnected": "Disconnected"
+        },
+        "followers_count": "{{count}} followers",
+        "actions": {
+          "refresh": "Refresh",
+          "disconnect": "Disconnect",
+          "connecting": "Connecting...",
+          "connect": "Connect"
+        },
+        "info": {
+          "last_connection": "Last connection",
+          "hours_ago": "{{hours}} hours ago",
+          "posts": "Posts",
+          "api_status": "API Status",
+          "active": "Active"
+        },
+        "help": {
+          "title": "💡 Need help?",
+          "description": "To connect a new account, make sure you have the necessary permissions and follow the OAuth authentication instructions.",
+          "view_docs": "View documentation"
+        },
+        "add_dialog": {
+          "title": "Add an account",
+          "description": "Select the social network you want to connect",
+          "already_connected": "Already connected",
+          "note_label": "Note:",
+          "note_text": "To connect an account, you will be redirected to the platform's authentication page. Make sure you have the necessary permissions on the account you want to connect."
+        },
+        "alerts": {
+          "platform_not_supported": "Unsupported platform: {{platform}}",
+          "oauth_config_help": "To configure OAuth credentials:\n1. Visit the platform documentation\n2. Create an OAuth application\n3. Add credentials to your .env file",
+          "connection_error": "Connection error: {{error}}",
+          "confirm_disconnect": "Are you sure you want to disconnect {{platform}}?",
+          "disconnect_error": "Error during disconnection.",
+          "disconnect_success": "{{platform}} disconnected successfully!",
+          "disconnect_success_demo": "{{platform}} disconnected successfully! (Demo mode)",
+          "generic_error": "An error occurred.",
+          "refresh_error": "Error during refresh."
+        }
       }
     }
   }

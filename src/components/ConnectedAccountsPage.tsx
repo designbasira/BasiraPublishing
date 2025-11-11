@@ -10,6 +10,7 @@ import { oauthManager } from "../services/oauth/OAuthManager";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 import { ProjectManager } from "./ProjectManager";
+import { useTranslation } from "react-i18next";
 
 interface SocialAccount {
   id: number;
@@ -43,6 +44,7 @@ const socialAccounts: SocialAccount[] = [
 ];
 
 export function ConnectedAccountsPage() {
+  const { t } = useTranslation();
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
@@ -186,7 +188,7 @@ export function ConnectedAccountsPage() {
       const platform = platformMap[account.platform] as any;
 
       if (!platform) {
-        throw new Error(`Plateforme non supportée: ${account.platform}`);
+        throw new Error(t('dashboard.pages.connected_accounts.alerts.platform_not_supported', { platform: account.platform }));
       }
 
       console.log(`Initiating OAuth for ${platform}`);
@@ -199,9 +201,9 @@ export function ConnectedAccountsPage() {
 
       // Si les credentials OAuth ne sont pas configurés, on affiche un message
       if (err.message?.includes('Configuration OAuth manquante')) {
-        alert(`${err.message}\n\nPour configurer les credentials OAuth:\n1. Visitez la documentation de la plateforme\n2. Créez une application OAuth\n3. Ajoutez les credentials dans votre fichier .env`);
+        alert(`${err.message}\n\n${t('dashboard.pages.connected_accounts.alerts.oauth_config_help')}`);
       } else {
-        alert(`Erreur lors de la connexion: ${err.message}`);
+        alert(t('dashboard.pages.connected_accounts.alerts.connection_error', { error: err.message }));
       }
 
       setLoading({ ...loading, [account.id]: false });
@@ -209,7 +211,7 @@ export function ConnectedAccountsPage() {
   };
 
   const handleDisconnect = async (account: SocialAccount) => {
-    if (!confirm(`Êtes-vous sûr de vouloir déconnecter ${account.platform} ?`)) {
+    if (!confirm(t('dashboard.pages.connected_accounts.alerts.confirm_disconnect', { platform: account.platform }))) {
       return;
     }
 
@@ -231,24 +233,24 @@ export function ConnectedAccountsPage() {
 
         if (error) {
           console.error('Error disconnecting account:', error);
-          alert('Erreur lors de la déconnexion.');
+          alert(t('dashboard.pages.connected_accounts.alerts.disconnect_error'));
         } else {
           await loadConnections();
-          alert(`${account.platform} déconnecté avec succès !`);
+          alert(t('dashboard.pages.connected_accounts.alerts.disconnect_success', { platform: account.platform }));
         }
       } else {
         // Local state only (demo mode)
-        const updatedAccounts = accounts.map(acc => 
-          acc.id === account.id 
+        const updatedAccounts = accounts.map(acc =>
+          acc.id === account.id
             ? { ...acc, connected: false, username: '' }
             : acc
         );
         setAccounts(updatedAccounts);
-        alert(`${account.platform} déconnecté avec succès ! (Mode démo)`);
+        alert(t('dashboard.pages.connected_accounts.alerts.disconnect_success_demo', { platform: account.platform }));
       }
     } catch (err) {
       console.error('Error in handleDisconnect:', err);
-      alert('Une erreur est survenue.');
+      alert(t('dashboard.pages.connected_accounts.alerts.generic_error'));
     } finally {
       setLoading({ ...loading, [account.id]: false });
     }
@@ -268,7 +270,7 @@ export function ConnectedAccountsPage() {
 
       if (error) {
         console.error('Error refreshing account:', error);
-        alert('Erreur lors de l\'actualisation.');
+        alert(t('dashboard.pages.connected_accounts.alerts.refresh_error'));
       } else {
         await loadConnections();
       }
@@ -287,15 +289,15 @@ export function ConnectedAccountsPage() {
         className="flex items-center justify-between mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Comptes Connectés</h1>
-          <p className="text-muted-foreground">Gérez vos connexions aux réseaux sociaux</p>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.connected_accounts.title')}</h1>
+          <p className="text-muted-foreground">{t('dashboard.pages.connected_accounts.subtitle')}</p>
         </div>
         <Button
           className="gold-gradient hover:gold-glow"
           onClick={() => setShowAddAccountDialog(true)}
         >
           <Plus className="w-4 h-4 mr-2" />
-          Ajouter un compte
+          {t('dashboard.pages.connected_accounts.add_account_button')}
         </Button>
       </motion.div>
 
@@ -311,7 +313,7 @@ export function ConnectedAccountsPage() {
 
       {/* Connected Accounts List */}
       <div>
-        <h2 className="text-2xl font-semibold text-gold mb-4">Tous les comptes</h2>
+        <h2 className="text-2xl font-semibold text-gold mb-4">{t('dashboard.pages.connected_accounts.all_accounts')}</h2>
       </div>
 
       <div className="space-y-4">
@@ -339,18 +341,18 @@ export function ConnectedAccountsPage() {
                       {account.connected ? (
                         <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
                           <CheckCircle2 className="w-3 h-3 mr-1" />
-                          Connecté
+                          {t('dashboard.pages.connected_accounts.status.connected')}
                         </Badge>
                       ) : (
                         <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
                           <XCircleIcon className="w-3 h-3 mr-1" />
-                          Déconnecté
+                          {t('dashboard.pages.connected_accounts.status.disconnected')}
                         </Badge>
                       )}
                     </div>
                     <p className="text-muted-foreground">{account.username}</p>
                     {account.connected && (
-                      <p className="text-sm text-gold mt-1">{account.followers} abonnés</p>
+                      <p className="text-sm text-gold mt-1">{t('dashboard.pages.connected_accounts.followers_count', { count: account.followers })}</p>
                     )}
                   </div>
 
@@ -366,7 +368,7 @@ export function ConnectedAccountsPage() {
                           disabled={isLoading}
                         >
                           <RefreshCw className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
-                          Actualiser
+                          {t('dashboard.pages.connected_accounts.actions.refresh')}
                         </Button>
                         <Button
                           variant="outline"
@@ -375,7 +377,7 @@ export function ConnectedAccountsPage() {
                           onClick={() => handleDisconnect(account)}
                           disabled={isLoading}
                         >
-                          Déconnecter
+                          {t('dashboard.pages.connected_accounts.actions.disconnect')}
                         </Button>
                       </>
                     ) : (
@@ -384,7 +386,7 @@ export function ConnectedAccountsPage() {
                         onClick={() => handleConnect(account)}
                         disabled={isLoading}
                       >
-                        {isLoading ? 'Connexion...' : 'Connecter'}
+                        {isLoading ? t('dashboard.pages.connected_accounts.actions.connecting') : t('dashboard.pages.connected_accounts.actions.connect')}
                       </Button>
                     )}
                   </div>
@@ -399,7 +401,7 @@ export function ConnectedAccountsPage() {
                   >
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
-                        <p className="text-muted-foreground mb-1">Dernière connexion</p>
+                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.connected_accounts.info.last_connection')}</p>
                         <p>
                           {account.lastSync
                             ? new Date(account.lastSync).toLocaleDateString('fr-FR', {
@@ -408,16 +410,16 @@ export function ConnectedAccountsPage() {
                                 hour: '2-digit',
                                 minute: '2-digit'
                               })
-                            : 'Il y a 2 heures'}
+                            : t('dashboard.pages.connected_accounts.info.hours_ago', { hours: 2 })}
                         </p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground mb-1">Publications</p>
+                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.connected_accounts.info.posts')}</p>
                         <p>{account.postsCount !== undefined ? account.postsCount : '...'}</p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground mb-1">Statut API</p>
-                        <p className="text-green-400">Active</p>
+                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.connected_accounts.info.api_status')}</p>
+                        <p className="text-green-400">{t('dashboard.pages.connected_accounts.info.active')}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -436,12 +438,12 @@ export function ConnectedAccountsPage() {
         className="mt-8"
       >
         <Card className="p-6 card-luxury border-gold/20">
-          <h3 className="text-gold mb-3">💡 Besoin d'aide ?</h3>
+          <h3 className="text-gold mb-3">{t('dashboard.pages.connected_accounts.help.title')}</h3>
           <p className="text-muted-foreground mb-4">
-            Pour connecter un nouveau compte, assurez-vous d'avoir les autorisations nécessaires et suivez les instructions d'authentification OAuth.
+            {t('dashboard.pages.connected_accounts.help.description')}
           </p>
           <Button variant="outline" className="border-gold/30 hover:bg-gold/10">
-            Voir la documentation
+            {t('dashboard.pages.connected_accounts.help.view_docs')}
           </Button>
         </Card>
       </motion.div>
@@ -461,7 +463,7 @@ export function ConnectedAccountsPage() {
             className="bg-background border border-gold/20 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-gold-gradient">Ajouter un compte</h2>
+              <h2 className="text-gold-gradient">{t('dashboard.pages.connected_accounts.add_dialog.title')}</h2>
               <Button
                 variant="ghost"
                 size="sm"
@@ -473,7 +475,7 @@ export function ConnectedAccountsPage() {
             </div>
 
             <p className="text-muted-foreground mb-6">
-              Sélectionnez le réseau social que vous souhaitez connecter
+              {t('dashboard.pages.connected_accounts.add_dialog.description')}
             </p>
 
             {/* Grid des plateformes disponibles */}
@@ -511,7 +513,7 @@ export function ConnectedAccountsPage() {
                       <div className="text-center">
                         <p className="font-medium text-sm">{account.platform}</p>
                         {isAlreadyConnected && (
-                          <p className="text-xs text-green-400 mt-1">Déjà connecté</p>
+                          <p className="text-xs text-green-400 mt-1">{t('dashboard.pages.connected_accounts.add_dialog.already_connected')}</p>
                         )}
                       </div>
                     </div>
@@ -522,9 +524,7 @@ export function ConnectedAccountsPage() {
 
             <div className="mt-6 p-4 bg-accent/5 rounded-lg border border-border">
               <p className="text-sm text-muted-foreground">
-                <strong className="text-gold">Note:</strong> Pour connecter un compte, vous
-                serez redirigé vers la page d'authentification de la plateforme. Assurez-vous
-                d'avoir les autorisations nécessaires sur le compte que vous souhaitez connecter.
+                <strong className="text-gold">{t('dashboard.pages.connected_accounts.add_dialog.note_label')}</strong> {t('dashboard.pages.connected_accounts.add_dialog.note_text')}
               </p>
             </div>
           </motion.div>

@@ -670,6 +670,53 @@
         "difficulty": "난이도",
         "recommended_hashtags": "추천 해시태그",
         "copy_all": "모두 복사"
+      },
+      "connected_accounts": {
+        "title": "연결된 계정",
+        "subtitle": "소셜 네트워크 연결 관리",
+        "add_account_button": "계정 추가",
+        "all_accounts": "모든 계정",
+        "status": {
+          "connected": "연결됨",
+          "disconnected": "연결 해제됨"
+        },
+        "followers_count": "{{count}}명의 팔로워",
+        "actions": {
+          "refresh": "새로고침",
+          "disconnect": "연결 해제",
+          "connecting": "연결 중...",
+          "connect": "연결"
+        },
+        "info": {
+          "last_connection": "마지막 연결",
+          "hours_ago": "{{hours}}시간 전",
+          "posts": "게시물",
+          "api_status": "API 상태",
+          "active": "활성"
+        },
+        "help": {
+          "title": "💡 도움이 필요하신가요?",
+          "description": "새 계정을 연결하려면 필요한 권한이 있는지 확인하고 OAuth 인증 지침을 따르세요.",
+          "view_docs": "문서 보기"
+        },
+        "add_dialog": {
+          "title": "계정 추가",
+          "description": "연결하려는 소셜 네트워크를 선택하세요",
+          "already_connected": "이미 연결됨",
+          "note_label": "참고:",
+          "note_text": "계정을 연결하려면 플랫폼의 인증 페이지로 리디렉션됩니다. 연결하려는 계정에 필요한 권한이 있는지 확인하세요."
+        },
+        "alerts": {
+          "platform_not_supported": "지원되지 않는 플랫폼: {{platform}}",
+          "oauth_config_help": "OAuth 자격 증명을 구성하려면:\n1. 플랫폼 문서 방문\n2. OAuth 애플리케이션 생성\n3. .env 파일에 자격 증명 추가",
+          "connection_error": "연결 오류: {{error}}",
+          "confirm_disconnect": "{{platform}}의 연결을 해제하시겠습니까?",
+          "disconnect_error": "연결 해제 중 오류가 발생했습니다.",
+          "disconnect_success": "{{platform}}의 연결이 성공적으로 해제되었습니다!",
+          "disconnect_success_demo": "{{platform}}의 연결이 성공적으로 해제되었습니다! (데모 모드)",
+          "generic_error": "오류가 발생했습니다.",
+          "refresh_error": "새로고침 중 오류가 발생했습니다."
+        }
       }
     }
   }

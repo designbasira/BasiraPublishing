@@ -670,6 +670,53 @@
         "difficulty": "Kesulitan",
         "recommended_hashtags": "Hashtag Direkomendasikan",
         "copy_all": "Salin semua"
+      },
+      "connected_accounts": {
+        "title": "Akun Terhubung",
+        "subtitle": "Kelola koneksi jejaring sosial Anda",
+        "add_account_button": "Tambah akun",
+        "all_accounts": "Semua akun",
+        "status": {
+          "connected": "Terhubung",
+          "disconnected": "Terputus"
+        },
+        "followers_count": "{{count}} pengikut",
+        "actions": {
+          "refresh": "Perbarui",
+          "disconnect": "Putuskan",
+          "connecting": "Menghubungkan...",
+          "connect": "Hubungkan"
+        },
+        "info": {
+          "last_connection": "Koneksi terakhir",
+          "hours_ago": "{{hours}} jam yang lalu",
+          "posts": "Postingan",
+          "api_status": "Status API",
+          "active": "Aktif"
+        },
+        "help": {
+          "title": "💡 Butuh bantuan?",
+          "description": "Untuk menghubungkan akun baru, pastikan Anda memiliki izin yang diperlukan dan ikuti instruksi autentikasi OAuth.",
+          "view_docs": "Lihat dokumentasi"
+        },
+        "add_dialog": {
+          "title": "Tambah akun",
+          "description": "Pilih jejaring sosial yang ingin Anda hubungkan",
+          "already_connected": "Sudah terhubung",
+          "note_label": "Catatan:",
+          "note_text": "Untuk menghubungkan akun, Anda akan diarahkan ke halaman autentikasi platform. Pastikan Anda memiliki izin yang diperlukan pada akun yang ingin Anda hubungkan."
+        },
+        "alerts": {
+          "platform_not_supported": "Platform tidak didukung: {{platform}}",
+          "oauth_config_help": "Untuk mengkonfigurasi kredensial OAuth:\n1. Kunjungi dokumentasi platform\n2. Buat aplikasi OAuth\n3. Tambahkan kredensial ke file .env Anda",
+          "connection_error": "Kesalahan koneksi: {{error}}",
+          "confirm_disconnect": "Apakah Anda yakin ingin memutuskan {{platform}}?",
+          "disconnect_error": "Kesalahan saat memutuskan.",
+          "disconnect_success": "{{platform}} berhasil diputuskan!",
+          "disconnect_success_demo": "{{platform}} berhasil diputuskan! (Mode demo)",
+          "generic_error": "Terjadi kesalahan.",
+          "refresh_error": "Kesalahan saat memperbarui."
+        }
       }
     }
   }
