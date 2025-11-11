@@ -7,6 +7,7 @@ import { supabase } from "./lib/supabase";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [shouldRedirectToDashboard, setShouldRedirectToDashboard] = useState(false);
 
   useEffect(() => {
     // Check initial session
@@ -17,8 +18,15 @@ function App() {
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setIsAuthenticated(!!session);
+
+      // Rediriger vers le dashboard uniquement lors d'une nouvelle connexion
+      if (event === 'SIGNED_IN' && session) {
+        setShouldRedirectToDashboard(true);
+      } else if (event === 'SIGNED_OUT') {
+        setShouldRedirectToDashboard(false);
+      }
     });
 
     return () => subscription.unsubscribe();
@@ -39,10 +47,12 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Landing Page - Always accessible */}
+        {/* Landing Page - Always accessible, but redirect to dashboard after login */}
         <Route
           path="/"
-          element={<LandingPage />}
+          element={
+            shouldRedirectToDashboard ? <Navigate to="/dashboard" replace /> : <LandingPage />
+          }
         />
 
         {/* Dashboard - Protected */}

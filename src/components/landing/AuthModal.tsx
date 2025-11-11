@@ -77,9 +77,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
         if (onSuccess) onSuccess();
         onClose();
 
-        // Rediriger vers le dashboard en production
-        const productionUrl = import.meta.env.VITE_APP_URL || 'https://basirapublishing.com';
-        window.location.href = `${productionUrl}/dashboard`;
+        // La redirection vers le dashboard est gérée automatiquement par App.tsx via onAuthStateChange
       }
     } catch (err: any) {
       console.error("Erreur d'authentification:", err);
