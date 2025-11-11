@@ -244,31 +244,79 @@
       "tagline": "Platform all-in-one untuk mengelola jaringan sosial Anda",
       "product": "Produk",
       "product_links": [
-        { "label": "Fitur", "href": "#features" },
-        { "label": "Harga", "href": "#pricing" },
-        { "label": "Roadmap", "href": "#roadmap" },
-        { "label": "Changelog", "href": "#changelog" }
+        {
+          "label": "Fitur",
+          "href": "#features"
+        },
+        {
+          "label": "Harga",
+          "href": "#pricing"
+        },
+        {
+          "label": "Roadmap",
+          "href": "#roadmap"
+        },
+        {
+          "label": "Changelog",
+          "href": "#changelog"
+        }
       ],
       "resources": "Sumber Daya",
       "resources_links": [
-        { "label": "Blog", "href": "#blog" },
-        { "label": "Dokumentasi", "href": "#docs" },
-        { "label": "Panduan", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Dokumentasi",
+          "href": "#docs"
+        },
+        {
+          "label": "Panduan",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "Perusahaan",
       "company_links": [
-        { "label": "Tentang", "href": "#about" },
-        { "label": "Karir", "href": "#careers" },
-        { "label": "Pers", "href": "#press" },
-        { "label": "Mitra", "href": "#partners" }
+        {
+          "label": "Tentang",
+          "href": "#about"
+        },
+        {
+          "label": "Karir",
+          "href": "#careers"
+        },
+        {
+          "label": "Pers",
+          "href": "#press"
+        },
+        {
+          "label": "Mitra",
+          "href": "#partners"
+        }
       ],
       "legal": "Hukum",
       "legal_links": [
-        { "label": "Privasi", "href": "#privacy" },
-        { "label": "Ketentuan", "href": "#terms" },
-        { "label": "Cookie", "href": "#cookies" },
-        { "label": "Penghapusan data", "href": "#data-deletion" }
+        {
+          "label": "Privasi",
+          "href": "#privacy"
+        },
+        {
+          "label": "Ketentuan",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookie",
+          "href": "#cookies"
+        },
+        {
+          "label": "Penghapusan data",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. Semua hak dilindungi."
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "Selamat datang",
     "new_post": "Postingan Baru",
-    "loading": "Memuat..."
+    "loading": "Memuat...",
+    "settings": {
+      "title": "Pengaturan",
+      "subtitle": "Kelola preferensi dan akun Anda",
+      "tabs": {
+        "profile": "Profil",
+        "notifications": "Notifikasi",
+        "security": "Keamanan",
+        "billing": "Langganan"
+      },
+      "profile": {
+        "title": "Informasi Profil",
+        "change_photo": "Ubah foto",
+        "photo_instructions": "JPG, PNG atau GIF. Maks 5MB.",
+        "first_name": "Nama depan",
+        "last_name": "Nama belakang",
+        "email": "Email",
+        "email_readonly": "Email tidak dapat diubah",
+        "company": "Perusahaan",
+        "cancel": "Batal",
+        "save": "Simpan",
+        "uploading": "Mengunggah...",
+        "saving": "Menyimpan..."
+      },
+      "preferences": {
+        "title": "Preferensi",
+        "dark_mode": "Mode gelap",
+        "dark_mode_desc": "Aktifkan tema gelap",
+        "language": "Bahasa antarmuka",
+        "language_desc": "Pilih bahasa aplikasi",
+        "save": "Simpan preferensi"
+      },
+      "notifications": {
+        "title": "Preferensi Notifikasi",
+        "email_title": "Notifikasi Email",
+        "push_title": "Notifikasi Push",
+        "scheduled_posts": "Postingan terjadwal",
+        "new_comments": "Komentar baru",
+        "social_mentions": "Sebutan sosial",
+        "weekly_reports": "Laporan mingguan",
+        "app_updates": "Pembaruan aplikasi",
+        "realtime_alerts": "Peringatan real-time",
+        "important_stats": "Statistik penting",
+        "publication_reminders": "Pengingat publikasi",
+        "save": "Simpan notifikasi"
+      },
+      "security": {
+        "password_title": "Ubah Kata Sandi",
+        "current_password": "Kata sandi saat ini",
+        "new_password": "Kata sandi baru",
+        "confirm_password": "Konfirmasi kata sandi",
+        "update_password": "Perbarui kata sandi",
+        "updating": "Memperbarui...",
+        "2fa_title": "Autentikasi Dua Faktor",
+        "enable_2fa": "Aktifkan 2FA",
+        "2fa_desc": "Tambahkan lapisan keamanan ekstra",
+        "coming_soon": "Fitur segera hadir",
+        "api_keys": "Kunci API",
+        "api_keys_desc": "Kelola kunci API Anda untuk integrasi",
+        "generate_key": "Buat kunci baru"
+      },
+      "billing": {
+        "plan": "Paket Premium",
+        "plan_desc": "Akses penuh ke semua fitur",
+        "price": "Rp 750.000/bulan",
+        "billing_period": "Tagihan bulanan",
+        "change_plan": "Ubah paket",
+        "manage_subscription": "Kelola langganan",
+        "history_title": "Riwayat Tagihan",
+        "paid": "Dibayar",
+        "download": "Unduh"
+      },
+      "messages": {
+        "profile_updated": "Profil berhasil diperbarui!",
+        "preferences_saved": "Preferensi disimpan!",
+        "password_updated": "Kata sandi berhasil diperbarui!",
+        "photo_updated": "Foto profil diperbarui!",
+        "image_too_large": "Gambar terlalu besar (maks 5MB)",
+        "passwords_mismatch": "Kata sandi tidak cocok",
+        "password_too_short": "Kata sandi harus minimal 6 karakter",
+        "error_saving": "Kesalahan saat menyimpan",
+        "error_uploading": "Kesalahan saat mengunggah"
+      }
+    }
   }
 }

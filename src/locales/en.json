@@ -325,6 +325,89 @@
     },
     "welcome": "Welcome",
     "new_post": "New Post",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Manage your preferences and account",
+      "tabs": {
+        "profile": "Profile",
+        "notifications": "Notifications",
+        "security": "Security",
+        "billing": "Subscription"
+      },
+      "profile": {
+        "title": "Profile Information",
+        "change_photo": "Change photo",
+        "photo_instructions": "JPG, PNG or GIF. Max 5MB.",
+        "first_name": "First name",
+        "last_name": "Last name",
+        "email": "Email",
+        "email_readonly": "Email cannot be changed",
+        "company": "Company",
+        "cancel": "Cancel",
+        "save": "Save",
+        "uploading": "Uploading...",
+        "saving": "Saving..."
+      },
+      "preferences": {
+        "title": "Preferences",
+        "dark_mode": "Dark mode",
+        "dark_mode_desc": "Enable dark theme",
+        "language": "Interface language",
+        "language_desc": "Choose app language",
+        "save": "Save preferences"
+      },
+      "notifications": {
+        "title": "Notification Preferences",
+        "email_title": "Email Notifications",
+        "push_title": "Push Notifications",
+        "scheduled_posts": "Scheduled posts",
+        "new_comments": "New comments",
+        "social_mentions": "Social mentions",
+        "weekly_reports": "Weekly reports",
+        "app_updates": "App updates",
+        "realtime_alerts": "Real-time alerts",
+        "important_stats": "Important statistics",
+        "publication_reminders": "Publication reminders",
+        "save": "Save notifications"
+      },
+      "security": {
+        "password_title": "Change Password",
+        "current_password": "Current password",
+        "new_password": "New password",
+        "confirm_password": "Confirm password",
+        "update_password": "Update password",
+        "updating": "Updating...",
+        "2fa_title": "Two-Factor Authentication",
+        "enable_2fa": "Enable 2FA",
+        "2fa_desc": "Add an extra layer of security",
+        "coming_soon": "Feature coming soon",
+        "api_keys": "API Keys",
+        "api_keys_desc": "Manage your API keys for integrations",
+        "generate_key": "Generate new key"
+      },
+      "billing": {
+        "plan": "Premium Plan",
+        "plan_desc": "Full access to all features",
+        "price": "€49/month",
+        "billing_period": "Monthly billing",
+        "change_plan": "Change plan",
+        "manage_subscription": "Manage subscription",
+        "history_title": "Billing History",
+        "paid": "Paid",
+        "download": "Download"
+      },
+      "messages": {
+        "profile_updated": "Profile updated successfully!",
+        "preferences_saved": "Preferences saved!",
+        "password_updated": "Password updated successfully!",
+        "photo_updated": "Profile photo updated!",
+        "image_too_large": "Image is too large (max 5MB)",
+        "passwords_mismatch": "Passwords do not match",
+        "password_too_short": "Password must be at least 6 characters",
+        "error_saving": "Error saving",
+        "error_uploading": "Error uploading"
+      }
+    }
   }
 }

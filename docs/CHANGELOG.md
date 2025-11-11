@@ -1,5 +1,88 @@
 # Changelog - BasiraPublishing
 
+## [Version 2.2] - 2025-11-11
+
+### 🌐 Internationalisation Complète du Dashboard
+
+#### Ajouté
+- **Page Paramètres entièrement traduite** dans les 9 langues
+  - 🇫🇷 Français
+  - 🇬🇧 Anglais
+  - 🇪🇸 Espagnol
+  - 🇮🇹 Italien
+  - 🇧🇷 Portugais (Brésil)
+  - 🇨🇳 Chinois
+  - 🇯🇵 Japonais
+  - 🇰🇷 Coréen
+  - 🇮🇩 Indonésien
+
+#### Traductions Ajoutées (112 clés par langue)
+- **Onglet Profil**
+  - Informations du profil (Prénom, Nom, Email, Entreprise)
+  - Upload de photo de profil
+  - Instructions et messages de validation
+- **Onglet Préférences**
+  - Mode sombre
+  - Sélecteur de langue avec les 9 langues
+  - Sauvegarde des préférences
+- **Onglet Notifications**
+  - Notifications par email (5 options)
+  - Notifications push (3 options)
+  - Labels et descriptions
+- **Onglet Sécurité**
+  - Changement de mot de passe
+  - Authentification à deux facteurs (2FA)
+  - Clés API
+- **Onglet Abonnement**
+  - Plan Premium
+  - Historique de facturation
+  - Gestion de l'abonnement
+- **Messages système**
+  - Succès (profil mis à jour, préférences sauvegardées, etc.)
+  - Erreurs (image trop grande, mots de passe non correspondants, etc.)
+
+#### Fichiers Modifiés
+- `src/components/SettingsPage.tsx`: Remplacement de TOUS les textes hardcodés par `t()`
+- `src/locales/fr.json`: Section `dashboard.settings` complète (112 clés)
+- `src/locales/en.json`: Traductions anglaises
+- `src/locales/es.json`: Traductions espagnoles
+- `src/locales/it.json`: Traductions italiennes
+- `src/locales/pt-BR.json`: Traductions portugaises (Brésil)
+- `src/locales/zh.json`: Traductions chinoises
+- `src/locales/ja.json`: Traductions japonaises
+- `src/locales/ko.json`: Traductions coréennes
+- `src/locales/id.json`: Traductions indonésiennes
+
+#### Corrigé
+- **Champ "Entreprise" ne sauvegardait pas**
+  - Ajout de `company` dans les métadonnées utilisateur Supabase
+  - Sauvegarde automatique dans localStorage comme backup
+  - Support optionnel de la table `user_profiles` si elle existe
+- **Langues incorrectes dans les paramètres**
+  - Avant: ar (Arabe), de (Allemand), ru (Russe), pt (Portugal)
+  - Après: ja (Japonais), ko (Coréen), id (Indonésien), pt-BR (Brésil)
+  - Synchronisation parfaite avec les langues de la landing page
+- **Dashboard restait en français malgré changement de langue**
+  - Application immédiate de `i18n.changeLanguage()`
+  - Toute l'interface se met à jour instantanément
+  - Persistance de la langue dans localStorage
+
+#### Fonctionnement
+- Changement de langue en temps réel (pas besoin de rafraîchir)
+- Synchronisation automatique entre tous les composants
+- Aucun texte hardcodé, tout est traduit dynamiquement
+- Fallback gracieux si une traduction manque
+
+#### Organisation
+- `supabase/setup.sql`: Script SQL déplacé du root vers dossier supabase
+- Structure des fichiers maintenue propre et organisée
+
+#### Impact Utilisateur
+- Les utilisateurs peuvent utiliser le dashboard dans leur langue maternelle
+- Expérience cohérente de bout en bout (landing → auth → dashboard)
+- Toutes les langues de la landing page sont disponibles dans le dashboard
+- Les préférences sont sauvegardées même sans configuration Supabase
+
 ## [Version 2.1] - 2025-11-11
 
 ### 🌍 Internationalisation de l'Authentification

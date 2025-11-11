@@ -244,31 +244,79 @@
       "tagline": "La piattaforma all-in-one per gestire i tuoi social network",
       "product": "Prodotto",
       "product_links": [
-        { "label": "Funzionalità", "href": "#features" },
-        { "label": "Prezzi", "href": "#pricing" },
-        { "label": "Roadmap", "href": "#roadmap" },
-        { "label": "Changelog", "href": "#changelog" }
+        {
+          "label": "Funzionalità",
+          "href": "#features"
+        },
+        {
+          "label": "Prezzi",
+          "href": "#pricing"
+        },
+        {
+          "label": "Roadmap",
+          "href": "#roadmap"
+        },
+        {
+          "label": "Changelog",
+          "href": "#changelog"
+        }
       ],
       "resources": "Risorse",
       "resources_links": [
-        { "label": "Blog", "href": "#blog" },
-        { "label": "Documentazione", "href": "#docs" },
-        { "label": "Guide", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Documentazione",
+          "href": "#docs"
+        },
+        {
+          "label": "Guide",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "Azienda",
       "company_links": [
-        { "label": "Chi siamo", "href": "#about" },
-        { "label": "Carriere", "href": "#careers" },
-        { "label": "Stampa", "href": "#press" },
-        { "label": "Partner", "href": "#partners" }
+        {
+          "label": "Chi siamo",
+          "href": "#about"
+        },
+        {
+          "label": "Carriere",
+          "href": "#careers"
+        },
+        {
+          "label": "Stampa",
+          "href": "#press"
+        },
+        {
+          "label": "Partner",
+          "href": "#partners"
+        }
       ],
       "legal": "Legale",
       "legal_links": [
-        { "label": "Privacy", "href": "#privacy" },
-        { "label": "Termini", "href": "#terms" },
-        { "label": "Cookie", "href": "#cookies" },
-        { "label": "Cancellazione dati", "href": "#data-deletion" }
+        {
+          "label": "Privacy",
+          "href": "#privacy"
+        },
+        {
+          "label": "Termini",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookie",
+          "href": "#cookies"
+        },
+        {
+          "label": "Cancellazione dati",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. Tutti i diritti riservati."
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "Benvenuto",
     "new_post": "Nuova Pubblicazione",
-    "loading": "Caricamento..."
+    "loading": "Caricamento...",
+    "settings": {
+      "title": "Impostazioni",
+      "subtitle": "Gestisci le tue preferenze e il tuo account",
+      "tabs": {
+        "profile": "Profilo",
+        "notifications": "Notifiche",
+        "security": "Sicurezza",
+        "billing": "Abbonamento"
+      },
+      "profile": {
+        "title": "Informazioni del Profilo",
+        "change_photo": "Cambia foto",
+        "photo_instructions": "JPG, PNG o GIF. Max 5MB.",
+        "first_name": "Nome",
+        "last_name": "Cognome",
+        "email": "Email",
+        "email_readonly": "L'email non può essere modificata",
+        "company": "Azienda",
+        "cancel": "Annulla",
+        "save": "Salva",
+        "uploading": "Caricamento...",
+        "saving": "Salvataggio..."
+      },
+      "preferences": {
+        "title": "Preferenze",
+        "dark_mode": "Modalità scura",
+        "dark_mode_desc": "Attiva tema scuro",
+        "language": "Lingua dell'interfaccia",
+        "language_desc": "Scegli la lingua dell'applicazione",
+        "save": "Salva preferenze"
+      },
+      "notifications": {
+        "title": "Preferenze di Notifica",
+        "email_title": "Notifiche Email",
+        "push_title": "Notifiche Push",
+        "scheduled_posts": "Post programmati",
+        "new_comments": "Nuovi commenti",
+        "social_mentions": "Menzioni social",
+        "weekly_reports": "Report settimanali",
+        "app_updates": "Aggiornamenti dell'app",
+        "realtime_alerts": "Avvisi in tempo reale",
+        "important_stats": "Statistiche importanti",
+        "publication_reminders": "Promemoria pubblicazione",
+        "save": "Salva notifiche"
+      },
+      "security": {
+        "password_title": "Cambia Password",
+        "current_password": "Password attuale",
+        "new_password": "Nuova password",
+        "confirm_password": "Conferma password",
+        "update_password": "Aggiorna password",
+        "updating": "Aggiornamento...",
+        "2fa_title": "Autenticazione a Due Fattori",
+        "enable_2fa": "Attiva 2FA",
+        "2fa_desc": "Aggiungi un ulteriore livello di sicurezza",
+        "coming_soon": "Funzionalità in arrivo",
+        "api_keys": "Chiavi API",
+        "api_keys_desc": "Gestisci le tue chiavi API per le integrazioni",
+        "generate_key": "Genera nuova chiave"
+      },
+      "billing": {
+        "plan": "Piano Premium",
+        "plan_desc": "Accesso completo a tutte le funzioni",
+        "price": "49€/mese",
+        "billing_period": "Fatturazione mensile",
+        "change_plan": "Cambia piano",
+        "manage_subscription": "Gestisci abbonamento",
+        "history_title": "Storico Fatturazione",
+        "paid": "Pagato",
+        "download": "Scarica"
+      },
+      "messages": {
+        "profile_updated": "Profilo aggiornato con successo!",
+        "preferences_saved": "Preferenze salvate!",
+        "password_updated": "Password aggiornata con successo!",
+        "photo_updated": "Foto profilo aggiornata!",
+        "image_too_large": "L'immagine è troppo grande (max 5MB)",
+        "passwords_mismatch": "Le password non corrispondono",
+        "password_too_short": "La password deve contenere almeno 6 caratteri",
+        "error_saving": "Errore nel salvataggio",
+        "error_uploading": "Errore nel caricamento"
+      }
+    }
   }
 }

@@ -11,7 +11,9 @@ import {
   Sparkles,
   Menu,
   X,
+  LogOut,
 } from "lucide-react";
+import { getSupabaseClient } from "../api/supabaseClient";
 import { DashboardPage } from "./DashboardPage";
 import { CreatePostPage } from "./CreatePostPage";
 import { MediaLibraryPage } from "./MediaLibraryPage";
@@ -64,6 +66,33 @@ export default function App() {
     useState<Page>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [user, setUser] = useState<any>(null);
+  const [userLoading, setUserLoading] = useState(true);
+
+  // Récupérer l'utilisateur connecté
+  useEffect(() => {
+    async function loadUser() {
+      try {
+        const supabase = getSupabaseClient();
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (user) {
+          console.log("[Dashboard] User logged in:", user);
+          setUser(user);
+        } else {
+          console.log("[Dashboard] No user logged in");
+          // Optionnel : rediriger vers la page de connexion
+          // window.location.href = '/';
+        }
+      } catch (error) {
+        console.error("[Dashboard] Error loading user:", error);
+      } finally {
+        setUserLoading(false);
+      }
+    }
+
+    loadUser();
+  }, []);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -135,6 +164,54 @@ export default function App() {
     if (isMobile) {
       setSidebarOpen(false);
     }
+  };
+
+  // Fonction de déconnexion
+  const handleLogout = async () => {
+    try {
+      const supabase = getSupabaseClient();
+      await supabase.auth.signOut();
+      console.log("[Dashboard] User logged out");
+      // Rediriger vers la page d'accueil
+      window.location.href = '/';
+    } catch (error) {
+      console.error("[Dashboard] Error logging out:", error);
+    }
+  };
+
+  // Fonction pour obtenir les initiales
+  const getUserInitials = () => {
+    if (!user) return "??";
+
+    const firstName = user.user_metadata?.first_name || "";
+    const lastName = user.user_metadata?.last_name || "";
+
+    if (firstName && lastName) {
+      return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
+    }
+
+    if (user.email) {
+      return user.email.charAt(0).toUpperCase();
+    }
+
+    return "U";
+  };
+
+  // Fonction pour obtenir le nom complet
+  const getUserFullName = () => {
+    if (!user) return "Utilisateur";
+
+    const firstName = user.user_metadata?.first_name || "";
+    const lastName = user.user_metadata?.last_name || "";
+
+    if (firstName && lastName) {
+      return `${firstName} ${lastName}`;
+    }
+
+    if (firstName) return firstName;
+    if (lastName) return lastName;
+
+    return user.email?.split('@')[0] || "Utilisateur";
   };
 
   // Hide sidebar for OAuth callback page and public pages
@@ -213,17 +290,34 @@ export default function App() {
 
             {/* User Profile */}
             <div className="p-4 border-t border-border">
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 cursor-pointer hover:bg-secondary transition-colors">
-                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">
-                  JD
+              {userLoading ? (
+                <div className="flex items-center justify-center p-3">
+                  <div className="w-5 h-5 border-2 border-gold border-t-transparent rounded-full animate-spin" />
                 </div>
-                <div className="flex-1">
-                  <h4>John Doe</h4>
-                  <p className="text-xs text-muted-foreground">
-                    john@example.com
-                  </p>
+              ) : (
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
+                    <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-semibold">
+                      {getUserInitials()}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="truncate">{getUserFullName()}</h4>
+                      <p className="text-xs text-muted-foreground truncate">
+                        {user?.email || "Pas d'email"}
+                      </p>
+                    </div>
+                  </div>
+                  <motion.button
+                    onClick={handleLogout}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-500 border border-red-500/30 hover:bg-red-500/20 transition-all"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span className="text-sm font-medium">Déconnexion</span>
+                  </motion.button>
                 </div>
-              </div>
+              )}
             </div>
           </motion.aside>
           )}

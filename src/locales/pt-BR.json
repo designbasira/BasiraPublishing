@@ -244,31 +244,79 @@
       "tagline": "A plataforma completa para gerenciar suas redes sociais",
       "product": "Produto",
       "product_links": [
-        { "label": "Funcionalidades", "href": "#features" },
-        { "label": "Preços", "href": "#pricing" },
-        { "label": "Roadmap", "href": "#roadmap" },
-        { "label": "Changelog", "href": "#changelog" }
+        {
+          "label": "Funcionalidades",
+          "href": "#features"
+        },
+        {
+          "label": "Preços",
+          "href": "#pricing"
+        },
+        {
+          "label": "Roadmap",
+          "href": "#roadmap"
+        },
+        {
+          "label": "Changelog",
+          "href": "#changelog"
+        }
       ],
       "resources": "Recursos",
       "resources_links": [
-        { "label": "Blog", "href": "#blog" },
-        { "label": "Documentação", "href": "#docs" },
-        { "label": "Guias", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Documentação",
+          "href": "#docs"
+        },
+        {
+          "label": "Guias",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "Empresa",
       "company_links": [
-        { "label": "Sobre", "href": "#about" },
-        { "label": "Carreiras", "href": "#careers" },
-        { "label": "Imprensa", "href": "#press" },
-        { "label": "Parceiros", "href": "#partners" }
+        {
+          "label": "Sobre",
+          "href": "#about"
+        },
+        {
+          "label": "Carreiras",
+          "href": "#careers"
+        },
+        {
+          "label": "Imprensa",
+          "href": "#press"
+        },
+        {
+          "label": "Parceiros",
+          "href": "#partners"
+        }
       ],
       "legal": "Legal",
       "legal_links": [
-        { "label": "Privacidade", "href": "#privacy" },
-        { "label": "Termos de Uso", "href": "#terms" },
-        { "label": "Cookies", "href": "#cookies" },
-        { "label": "Exclusão de dados", "href": "#data-deletion" }
+        {
+          "label": "Privacidade",
+          "href": "#privacy"
+        },
+        {
+          "label": "Termos de Uso",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookies",
+          "href": "#cookies"
+        },
+        {
+          "label": "Exclusão de dados",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. Todos os direitos reservados."
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "Bem-vindo",
     "new_post": "Nova Publicação",
-    "loading": "Carregando..."
+    "loading": "Carregando...",
+    "settings": {
+      "title": "Configurações",
+      "subtitle": "Gerencie suas preferências e conta",
+      "tabs": {
+        "profile": "Perfil",
+        "notifications": "Notificações",
+        "security": "Segurança",
+        "billing": "Assinatura"
+      },
+      "profile": {
+        "title": "Informações do Perfil",
+        "change_photo": "Alterar foto",
+        "photo_instructions": "JPG, PNG ou GIF. Máx 5MB.",
+        "first_name": "Nome",
+        "last_name": "Sobrenome",
+        "email": "E-mail",
+        "email_readonly": "O e-mail não pode ser alterado",
+        "company": "Empresa",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "uploading": "Enviando...",
+        "saving": "Salvando..."
+      },
+      "preferences": {
+        "title": "Preferências",
+        "dark_mode": "Modo escuro",
+        "dark_mode_desc": "Ativar tema escuro",
+        "language": "Idioma da interface",
+        "language_desc": "Escolher idioma do aplicativo",
+        "save": "Salvar preferências"
+      },
+      "notifications": {
+        "title": "Preferências de Notificação",
+        "email_title": "Notificações por E-mail",
+        "push_title": "Notificações Push",
+        "scheduled_posts": "Publicações agendadas",
+        "new_comments": "Novos comentários",
+        "social_mentions": "Menções sociais",
+        "weekly_reports": "Relatórios semanais",
+        "app_updates": "Atualizações do aplicativo",
+        "realtime_alerts": "Alertas em tempo real",
+        "important_stats": "Estatísticas importantes",
+        "publication_reminders": "Lembretes de publicação",
+        "save": "Salvar notificações"
+      },
+      "security": {
+        "password_title": "Alterar Senha",
+        "current_password": "Senha atual",
+        "new_password": "Nova senha",
+        "confirm_password": "Confirmar senha",
+        "update_password": "Atualizar senha",
+        "updating": "Atualizando...",
+        "2fa_title": "Autenticação de Dois Fatores",
+        "enable_2fa": "Ativar 2FA",
+        "2fa_desc": "Adicionar uma camada extra de segurança",
+        "coming_soon": "Funcionalidade em breve",
+        "api_keys": "Chaves API",
+        "api_keys_desc": "Gerencie suas chaves API para integrações",
+        "generate_key": "Gerar nova chave"
+      },
+      "billing": {
+        "plan": "Plano Premium",
+        "plan_desc": "Acesso completo a todos os recursos",
+        "price": "R$ 249/mês",
+        "billing_period": "Cobrança mensal",
+        "change_plan": "Mudar plano",
+        "manage_subscription": "Gerenciar assinatura",
+        "history_title": "Histórico de Cobrança",
+        "paid": "Pago",
+        "download": "Baixar"
+      },
+      "messages": {
+        "profile_updated": "Perfil atualizado com sucesso!",
+        "preferences_saved": "Preferências salvas!",
+        "password_updated": "Senha atualizada com sucesso!",
+        "photo_updated": "Foto do perfil atualizada!",
+        "image_too_large": "A imagem é muito grande (máx 5MB)",
+        "passwords_mismatch": "As senhas não coincidem",
+        "password_too_short": "A senha deve ter pelo menos 6 caracteres",
+        "error_saving": "Erro ao salvar",
+        "error_uploading": "Erro ao enviar"
+      }
+    }
   }
 }

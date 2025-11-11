@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -6,37 +7,444 @@ import { Label } from "./ui/label";
 import { Switch } from "./ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { User, Bell, Shield, CreditCard, Users, Key, Moon, Sun } from "lucide-react";
+import { User, Bell, Shield, CreditCard, Key, Loader2, Upload, Check } from "lucide-react";
+import { getSupabaseClient } from "../api/supabaseClient";
+import { useTranslation } from "react-i18next";
+
+// Types
+interface UserProfile {
+  id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  company: string;
+  avatar_url: string;
+}
+
+interface UserPreferences {
+  language: string;
+  darkMode: boolean;
+  notifications: {
+    scheduledPosts: boolean;
+    newComments: boolean;
+    socialMentions: boolean;
+    weeklyReports: boolean;
+    appUpdates: boolean;
+    realtimeAlerts: boolean;
+    importantStats: boolean;
+    publicationReminders: boolean;
+  };
+}
+
+// Langues disponibles (les mêmes que sur la landing page)
+const AVAILABLE_LANGUAGES = [
+  { code: "fr", name: "Français", flag: "🇫🇷" },
+  { code: "en", name: "English", flag: "🇬🇧" },
+  { code: "es", name: "Español", flag: "🇪🇸" },
+  { code: "it", name: "Italiano", flag: "🇮🇹" },
+  { code: "pt-BR", name: "Português", flag: "🇧🇷" },
+  { code: "zh", name: "中文", flag: "🇨🇳" },
+  { code: "ja", name: "日本語", flag: "🇯🇵" },
+  { code: "ko", name: "한국어", flag: "🇰🇷" },
+  { code: "id", name: "Bahasa Indonesia", flag: "🇮🇩" },
+];
 
 export function SettingsPage() {
+  const { t, i18n } = useTranslation();
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const [user, setUser] = useState<any>(null);
+  const [profile, setProfile] = useState<UserProfile>({
+    id: "",
+    email: "",
+    first_name: "",
+    last_name: "",
+    company: "",
+    avatar_url: "",
+  });
+
+  const [preferences, setPreferences] = useState<UserPreferences>({
+    language: i18n.language || "fr",
+    darkMode: true,
+    notifications: {
+      scheduledPosts: true,
+      newComments: true,
+      socialMentions: true,
+      weeklyReports: true,
+      appUpdates: true,
+      realtimeAlerts: true,
+      importantStats: true,
+      publicationReminders: true,
+    },
+  });
+
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  // Charger les données utilisateur
+  useEffect(() => {
+    loadUserData();
+  }, []);
+
+  async function loadUserData() {
+    try {
+      const supabase = getSupabaseClient();
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (!user) {
+        console.log("[Settings] No user logged in");
+        setLoading(false);
+        return;
+      }
+
+      setUser(user);
+
+      // Charger le profil (ignorer l'erreur si la table n'existe pas)
+      try {
+        const { data: profileData } = await supabase
+          .from("user_profiles")
+          .select("*")
+          .eq("id", user.id)
+          .single();
+
+        if (profileData) {
+          setProfile(profileData);
+        } else {
+          throw new Error("No profile data");
+        }
+      } catch (profileError) {
+        // Si la table n'existe pas ou pas de données, utiliser les métadonnées
+        console.log("[Settings] No profile in database, using user metadata");
+        setProfile({
+          id: user.id,
+          email: user.email || "",
+          first_name: user.user_metadata?.first_name || "",
+          last_name: user.user_metadata?.last_name || "",
+          company: "",
+          avatar_url: user.user_metadata?.avatar_url || "",
+        });
+      }
+
+      // Charger les préférences (d'abord depuis localStorage, puis depuis Supabase)
+      let loadedPreferences = null;
+
+      // Essayer localStorage d'abord
+      try {
+        const localPrefs = localStorage.getItem('user_preferences');
+        if (localPrefs) {
+          loadedPreferences = JSON.parse(localPrefs);
+          console.log("[Settings] Loaded preferences from localStorage");
+        }
+      } catch (localError) {
+        console.log("[Settings] No preferences in localStorage");
+      }
+
+      // Essayer de charger depuis la base de données (ignorer l'erreur si la table n'existe pas)
+      try {
+        const { data: prefsData } = await supabase
+          .from("user_preferences")
+          .select("*")
+          .eq("user_id", user.id)
+          .single();
+
+        if (prefsData) {
+          loadedPreferences = {
+            language: prefsData.language || "fr",
+            darkMode: prefsData.dark_mode ?? true,
+            notifications: prefsData.notifications || preferences.notifications,
+          };
+          console.log("[Settings] Loaded preferences from database");
+        }
+      } catch (prefsError) {
+        console.log("[Settings] No preferences in database, using localStorage or defaults");
+      }
+
+      // Appliquer les préférences chargées
+      if (loadedPreferences) {
+        setPreferences(loadedPreferences);
+        i18n.changeLanguage(loadedPreferences.language || "fr");
+      }
+
+    } catch (error) {
+      console.error("[Settings] Error loading user data:", error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Sauvegarder le profil
+  async function handleSaveProfile() {
+    setSaving(true);
+    setMessage(null);
+
+    try {
+      const supabase = getSupabaseClient();
+
+      // Sauvegarder dans localStorage en backup
+      localStorage.setItem('user_profile', JSON.stringify(profile));
+
+      // Toujours mettre à jour les métadonnées de l'utilisateur (ça marche toujours)
+      const { error: metadataError } = await supabase.auth.updateUser({
+        data: {
+          first_name: profile.first_name,
+          last_name: profile.last_name,
+          full_name: `${profile.first_name} ${profile.last_name}`,
+          company: profile.company, // Ajouter company dans les métadonnées
+        },
+      });
+
+      if (metadataError) throw metadataError;
+
+      // Essayer de mettre à jour la table user_profiles (peut échouer si elle n'existe pas)
+      try {
+        const { error: profileError } = await supabase
+          .from("user_profiles")
+          .upsert({
+            id: user.id,
+            email: profile.email,
+            first_name: profile.first_name,
+            last_name: profile.last_name,
+            company: profile.company,
+            avatar_url: profile.avatar_url,
+            updated_at: new Date().toISOString(),
+          });
+
+        if (profileError) {
+          console.warn("[Settings] Could not save to user_profiles table:", profileError);
+        }
+      } catch (tableError) {
+        console.warn("[Settings] Table user_profiles may not exist:", tableError);
+      }
+
+      setMessage({ type: "success", text: t('dashboard.settings.messages.profile_updated') });
+
+      // Recharger les données
+      await loadUserData();
+
+    } catch (error: any) {
+      console.error("[Settings] Error saving profile:", error);
+      setMessage({ type: "error", text: error.message || t('dashboard.settings.messages.error_saving') });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  // Upload d'avatar
+  async function handleAvatarUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    // Vérifier la taille (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage({ type: "error", text: t('dashboard.settings.messages.image_too_large') });
+      return;
+    }
+
+    setUploadingAvatar(true);
+    setMessage(null);
+
+    try {
+      const supabase = getSupabaseClient();
+
+      // Convertir l'image en base64 pour l'instant (jusqu'à ce que le bucket soit créé)
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const base64String = reader.result as string;
+
+        // Mettre à jour le profil avec la nouvelle URL base64
+        setProfile({ ...profile, avatar_url: base64String });
+
+        // Sauvegarder dans les métadonnées user
+        try {
+          await supabase.auth.updateUser({
+            data: {
+              avatar_url: base64String,
+            },
+          });
+
+          // Essayer de sauvegarder dans la table aussi (si elle existe)
+          try {
+            await supabase
+              .from("user_profiles")
+              .upsert({
+                id: user.id,
+                avatar_url: base64String,
+                updated_at: new Date().toISOString(),
+              });
+          } catch (tableError) {
+            console.warn("[Settings] Could not save avatar to user_profiles:", tableError);
+          }
+
+          setMessage({ type: "success", text: t('dashboard.settings.messages.photo_updated') });
+        } catch (error: any) {
+          console.error("[Settings] Error saving avatar:", error);
+          setMessage({ type: "error", text: t('dashboard.settings.messages.error_saving') });
+        } finally {
+          setUploadingAvatar(false);
+        }
+      };
+
+      reader.readAsDataURL(file);
+
+    } catch (error: any) {
+      console.error("[Settings] Error uploading avatar:", error);
+      setMessage({ type: "error", text: error.message || t('dashboard.settings.messages.error_uploading') });
+      setUploadingAvatar(false);
+    }
+  }
+
+  // Sauvegarder les préférences
+  async function handleSavePreferences() {
+    setSaving(true);
+    setMessage(null);
+
+    try {
+      const supabase = getSupabaseClient();
+
+      // Toujours appliquer la langue immédiatement (ne nécessite pas de table)
+      i18n.changeLanguage(preferences.language);
+
+      // Sauvegarder dans localStorage en backup
+      localStorage.setItem('user_preferences', JSON.stringify(preferences));
+
+      // Essayer de sauvegarder dans la table (si elle existe)
+      try {
+        const { error } = await supabase
+          .from("user_preferences")
+          .upsert({
+            user_id: user.id,
+            language: preferences.language,
+            dark_mode: preferences.darkMode,
+            notifications: preferences.notifications,
+            updated_at: new Date().toISOString(),
+          });
+
+        if (error) {
+          console.warn("[Settings] Could not save preferences to database:", error);
+        }
+      } catch (tableError) {
+        console.warn("[Settings] Table user_preferences may not exist:", tableError);
+      }
+
+      setMessage({ type: "success", text: t('dashboard.settings.messages.preferences_saved') });
+
+    } catch (error: any) {
+      console.error("[Settings] Error saving preferences:", error);
+      setMessage({ type: "error", text: error.message || t('dashboard.settings.messages.error_saving') });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  // Changer le mot de passe
+  async function handleChangePassword() {
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      setMessage({ type: "error", text: t('dashboard.settings.messages.passwords_mismatch') });
+      return;
+    }
+
+    if (passwordData.newPassword.length < 6) {
+      setMessage({ type: "error", text: t('dashboard.settings.messages.password_too_short') });
+      return;
+    }
+
+    setSaving(true);
+    setMessage(null);
+
+    try {
+      const supabase = getSupabaseClient();
+
+      const { error } = await supabase.auth.updateUser({
+        password: passwordData.newPassword,
+      });
+
+      if (error) throw error;
+
+      setMessage({ type: "success", text: t('dashboard.settings.messages.password_updated') });
+
+      // Réinitialiser les champs
+      setPasswordData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+
+    } catch (error: any) {
+      console.error("[Settings] Error changing password:", error);
+      setMessage({ type: "error", text: error.message || "Erreur lors du changement de mot de passe" });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  // Obtenir les initiales
+  const getUserInitials = () => {
+    if (!profile.first_name && !profile.last_name) {
+      return profile.email.charAt(0).toUpperCase();
+    }
+    return `${profile.first_name.charAt(0)}${profile.last_name.charAt(0)}`.toUpperCase();
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="w-8 h-8 animate-spin text-gold" />
+      </div>
+    );
+  }
+
   return (
-    <div className="p-8 max-w-5xl mx-auto">
+    <div className="p-4 sm:p-8 max-w-5xl mx-auto pb-20 lg:pb-8">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">Paramètres</h1>
-        <p className="text-muted-foreground">Gérez vos préférences et votre compte</p>
+        <h1 className="text-gold-gradient mb-2">{t('dashboard.settings.title')}</h1>
+        <p className="text-muted-foreground">{t('dashboard.settings.subtitle')}</p>
       </motion.div>
+
+      {/* Message de feedback */}
+      {message && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className={`mb-6 p-4 rounded-lg border ${
+            message.type === "success"
+              ? "bg-green-500/10 border-green-500/30 text-green-400"
+              : "bg-red-500/10 border-red-500/30 text-red-400"
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            {message.type === "success" && <Check className="w-5 h-5" />}
+            <p>{message.text}</p>
+          </div>
+        </motion.div>
+      )}
 
       <Tabs defaultValue="profile" className="space-y-6">
         <TabsList className="bg-card border border-border">
           <TabsTrigger value="profile" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
             <User className="w-4 h-4 mr-2" />
-            Profil
+            {t('dashboard.settings.tabs.profile')}
           </TabsTrigger>
           <TabsTrigger value="notifications" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
             <Bell className="w-4 h-4 mr-2" />
-            Notifications
+            {t('dashboard.settings.tabs.notifications')}
           </TabsTrigger>
           <TabsTrigger value="security" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
             <Shield className="w-4 h-4 mr-2" />
-            Sécurité
+            {t('dashboard.settings.tabs.security')}
           </TabsTrigger>
           <TabsTrigger value="billing" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
             <CreditCard className="w-4 h-4 mr-2" />
-            Abonnement
+            {t('dashboard.settings.tabs.billing')}
           </TabsTrigger>
         </TabsList>
 
@@ -48,67 +456,160 @@ export function SettingsPage() {
             className="space-y-6"
           >
             <Card className="p-6 card-luxury">
-              <h3 className="mb-6 text-gold">Informations du Profil</h3>
-              
+              <h3 className="mb-6 text-gold">{t('dashboard.settings.profile.title')}</h3>
+
               <div className="flex items-center gap-6 mb-6">
                 <Avatar className="w-24 h-24 border-2 border-gold">
-                  <AvatarImage src="" />
-                  <AvatarFallback className="bg-gold/20 text-gold">MC</AvatarFallback>
+                  <AvatarImage src={profile.avatar_url} />
+                  <AvatarFallback className="bg-gold/20 text-gold text-2xl">
+                    {getUserInitials()}
+                  </AvatarFallback>
                 </Avatar>
                 <div>
-                  <Button className="gold-gradient hover:gold-glow mb-2">
-                    Changer la photo
+                  <input
+                    type="file"
+                    id="avatar-upload"
+                    accept="image/jpeg,image/png,image/gif"
+                    onChange={handleAvatarUpload}
+                    className="hidden"
+                  />
+                  <Button
+                    onClick={() => document.getElementById("avatar-upload")?.click()}
+                    disabled={uploadingAvatar}
+                    className="gold-gradient hover:gold-glow mb-2"
+                  >
+                    {uploadingAvatar ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        {t('dashboard.settings.profile.uploading')}
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 mr-2" />
+                        {t('dashboard.settings.profile.change_photo')}
+                      </>
+                    )}
                   </Button>
-                  <p className="text-sm text-muted-foreground">JPG, PNG ou GIF. Max 5MB.</p>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.settings.profile.photo_instructions')}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="firstName">Prénom</Label>
-                  <Input id="firstName" defaultValue="John" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="firstName">{t('dashboard.settings.profile.first_name')}</Label>
+                  <Input
+                    id="firstName"
+                    value={profile.first_name}
+                    onChange={(e) => setProfile({ ...profile, first_name: e.target.value })}
+                    className="bg-secondary/50 border-border mt-2"
+                  />
                 </div>
                 <div>
-                  <Label htmlFor="lastName">Nom</Label>
-                  <Input id="lastName" defaultValue="Doe" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="lastName">{t('dashboard.settings.profile.last_name')}</Label>
+                  <Input
+                    id="lastName"
+                    value={profile.last_name}
+                    onChange={(e) => setProfile({ ...profile, last_name: e.target.value })}
+                    className="bg-secondary/50 border-border mt-2"
+                  />
                 </div>
                 <div className="md:col-span-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue="john.doe@example.com" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="email">{t('dashboard.settings.profile.email')}</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={profile.email}
+                    disabled
+                    className="bg-secondary/50 border-border mt-2 opacity-60 cursor-not-allowed"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">{t('dashboard.settings.profile.email_readonly')}</p>
                 </div>
                 <div className="md:col-span-2">
-                  <Label htmlFor="company">Entreprise</Label>
-                  <Input id="company" defaultValue="My Company" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="company">{t('dashboard.settings.profile.company')}</Label>
+                  <Input
+                    id="company"
+                    value={profile.company}
+                    onChange={(e) => setProfile({ ...profile, company: e.target.value })}
+                    className="bg-secondary/50 border-border mt-2"
+                  />
                 </div>
               </div>
 
               <div className="flex justify-end gap-3 mt-6">
-                <Button variant="outline" className="border-gold/30">Annuler</Button>
-                <Button className="gold-gradient hover:gold-glow">Enregistrer</Button>
+                <Button
+                  variant="outline"
+                  className="border-gold/30"
+                  onClick={loadUserData}
+                  disabled={saving}
+                >
+                  {t('dashboard.settings.profile.cancel')}
+                </Button>
+                <Button
+                  className="gold-gradient hover:gold-glow"
+                  onClick={handleSaveProfile}
+                  disabled={saving}
+                >
+                  {saving ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t('dashboard.settings.profile.saving')}
+                    </>
+                  ) : (
+                    t('dashboard.settings.profile.save')
+                  )}
+                </Button>
               </div>
             </Card>
 
             <Card className="p-6 card-luxury">
-              <h3 className="mb-6 text-gold">Préférences</h3>
+              <h3 className="mb-6 text-gold">{t('dashboard.settings.preferences.title')}</h3>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4>Mode sombre</h4>
-                    <p className="text-sm text-muted-foreground">Activer le thème sombre</p>
+                    <h4>{t('dashboard.settings.preferences.dark_mode')}</h4>
+                    <p className="text-sm text-muted-foreground">{t('dashboard.settings.preferences.dark_mode_desc')}</p>
                   </div>
-                  <Switch defaultChecked />
+                  <Switch
+                    checked={preferences.darkMode}
+                    onCheckedChange={(checked) =>
+                      setPreferences({ ...preferences, darkMode: checked })
+                    }
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4>Langue</h4>
-                    <p className="text-sm text-muted-foreground">Choisir la langue de l'interface</p>
+                    <h4>{t('dashboard.settings.preferences.language')}</h4>
+                    <p className="text-sm text-muted-foreground">{t('dashboard.settings.preferences.language_desc')}</p>
                   </div>
-                  <select className="px-4 py-2 rounded-lg bg-secondary border border-border text-foreground">
-                    <option>Français</option>
-                    <option>English</option>
-                    <option>Español</option>
+                  <select
+                    value={preferences.language}
+                    onChange={(e) => setPreferences({ ...preferences, language: e.target.value })}
+                    className="px-4 py-2 rounded-lg bg-secondary border border-border text-foreground"
+                  >
+                    {AVAILABLE_LANGUAGES.map((lang) => (
+                      <option key={lang.code} value={lang.code}>
+                        {lang.flag} {lang.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
+              </div>
+
+              <div className="flex justify-end gap-3 mt-6">
+                <Button
+                  className="gold-gradient hover:gold-glow"
+                  onClick={handleSavePreferences}
+                  disabled={saving}
+                >
+                  {saving ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t('dashboard.settings.profile.saving')}
+                    </>
+                  ) : (
+                    t('dashboard.settings.preferences.save')
+                  )}
+                </Button>
               </div>
             </Card>
           </motion.div>
@@ -121,41 +622,80 @@ export function SettingsPage() {
             animate={{ opacity: 1, y: 0 }}
           >
             <Card className="p-6 card-luxury">
-              <h3 className="mb-6 text-gold">Préférences de Notifications</h3>
+              <h3 className="mb-6 text-gold">{t('dashboard.settings.notifications.title')}</h3>
               <div className="space-y-6">
                 <div>
-                  <h4 className="mb-4">Notifications par Email</h4>
+                  <h4 className="mb-4">{t('dashboard.settings.notifications.email_title')}</h4>
                   <div className="space-y-3">
                     {[
-                      "Publications programmées",
-                      "Nouveaux commentaires",
-                      "Mentions sur les réseaux",
-                      "Rapports hebdomadaires",
-                      "Mises à jour de l'application"
+                      { key: "scheduledPosts", label: t('dashboard.settings.notifications.scheduled_posts') },
+                      { key: "newComments", label: t('dashboard.settings.notifications.new_comments') },
+                      { key: "socialMentions", label: t('dashboard.settings.notifications.social_mentions') },
+                      { key: "weeklyReports", label: t('dashboard.settings.notifications.weekly_reports') },
+                      { key: "appUpdates", label: t('dashboard.settings.notifications.app_updates') },
                     ].map((item) => (
-                      <div key={item} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span>{item}</span>
-                        <Switch defaultChecked />
+                      <div key={item.key} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
+                        <span>{item.label}</span>
+                        <Switch
+                          checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
+                          onCheckedChange={(checked) =>
+                            setPreferences({
+                              ...preferences,
+                              notifications: {
+                                ...preferences.notifications,
+                                [item.key]: checked,
+                              },
+                            })
+                          }
+                        />
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <h4 className="mb-4">Notifications Push</h4>
+                  <h4 className="mb-4">{t('dashboard.settings.notifications.push_title')}</h4>
                   <div className="space-y-3">
                     {[
-                      "Alertes en temps réel",
-                      "Statistiques importantes",
-                      "Rappels de publication"
+                      { key: "realtimeAlerts", label: t('dashboard.settings.notifications.realtime_alerts') },
+                      { key: "importantStats", label: t('dashboard.settings.notifications.important_stats') },
+                      { key: "publicationReminders", label: t('dashboard.settings.notifications.publication_reminders') },
                     ].map((item) => (
-                      <div key={item} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span>{item}</span>
-                        <Switch defaultChecked />
+                      <div key={item.key} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
+                        <span>{item.label}</span>
+                        <Switch
+                          checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
+                          onCheckedChange={(checked) =>
+                            setPreferences({
+                              ...preferences,
+                              notifications: {
+                                ...preferences.notifications,
+                                [item.key]: checked,
+                              },
+                            })
+                          }
+                        />
                       </div>
                     ))}
                   </div>
                 </div>
+              </div>
+
+              <div className="flex justify-end gap-3 mt-6">
+                <Button
+                  className="gold-gradient hover:gold-glow"
+                  onClick={handleSavePreferences}
+                  disabled={saving}
+                >
+                  {saving ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t('dashboard.settings.profile.saving')}
+                    </>
+                  ) : (
+                    t('dashboard.settings.notifications.save')
+                  )}
+                </Button>
               </div>
             </Card>
           </motion.div>
@@ -169,42 +709,77 @@ export function SettingsPage() {
             className="space-y-6"
           >
             <Card className="p-6 card-luxury">
-              <h3 className="mb-6 text-gold">Changer le Mot de Passe</h3>
+              <h3 className="mb-6 text-gold">{t('dashboard.settings.security.password_title')}</h3>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="currentPassword">Mot de passe actuel</Label>
-                  <Input id="currentPassword" type="password" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="currentPassword">{t('dashboard.settings.security.current_password')}</Label>
+                  <Input
+                    id="currentPassword"
+                    type="password"
+                    value={passwordData.currentPassword}
+                    onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
+                    className="bg-secondary/50 border-border mt-2"
+                  />
                 </div>
                 <div>
-                  <Label htmlFor="newPassword">Nouveau mot de passe</Label>
-                  <Input id="newPassword" type="password" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="newPassword">{t('dashboard.settings.security.new_password')}</Label>
+                  <Input
+                    id="newPassword"
+                    type="password"
+                    value={passwordData.newPassword}
+                    onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
+                    className="bg-secondary/50 border-border mt-2"
+                  />
                 </div>
                 <div>
-                  <Label htmlFor="confirmPassword">Confirmer le mot de passe</Label>
-                  <Input id="confirmPassword" type="password" className="bg-secondary/50 border-border mt-2" />
+                  <Label htmlFor="confirmPassword">{t('dashboard.settings.security.confirm_password')}</Label>
+                  <Input
+                    id="confirmPassword"
+                    type="password"
+                    value={passwordData.confirmPassword}
+                    onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
+                    className="bg-secondary/50 border-border mt-2"
+                  />
                 </div>
-                <Button className="gold-gradient hover:gold-glow">Mettre à jour</Button>
+                <Button
+                  className="gold-gradient hover:gold-glow"
+                  onClick={handleChangePassword}
+                  disabled={saving || !passwordData.newPassword || !passwordData.confirmPassword}
+                >
+                  {saving ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      {t('dashboard.settings.security.updating')}
+                    </>
+                  ) : (
+                    t('dashboard.settings.security.update_password')
+                  )}
+                </Button>
               </div>
             </Card>
 
             <Card className="p-6 card-luxury">
-              <h3 className="mb-6 text-gold">Authentification à Deux Facteurs</h3>
+              <h3 className="mb-6 text-gold">{t('dashboard.settings.security.2fa_title')}</h3>
               <div className="flex items-center justify-between">
                 <div>
-                  <h4>Activer 2FA</h4>
-                  <p className="text-sm text-muted-foreground">Ajouter une couche de sécurité supplémentaire</p>
+                  <h4>{t('dashboard.settings.security.enable_2fa')}</h4>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.settings.security.2fa_desc')}</p>
                 </div>
-                <Switch />
+                <Switch disabled />
               </div>
+              <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
             </Card>
 
             <Card className="p-6 card-luxury">
               <h3 className="mb-6 text-gold flex items-center gap-2">
                 <Key className="w-5 h-5" />
-                Clés API
+                {t('dashboard.settings.security.api_keys')}
               </h3>
-              <p className="text-muted-foreground mb-4">Gérez vos clés API pour les intégrations</p>
-              <Button className="gold-gradient hover:gold-glow">Générer une nouvelle clé</Button>
+              <p className="text-muted-foreground mb-4">{t('dashboard.settings.security.api_keys_desc')}</p>
+              <Button className="gold-gradient hover:gold-glow" disabled>
+                {t('dashboard.settings.security.generate_key')}
+              </Button>
+              <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
             </Card>
           </motion.div>
         </TabsContent>
@@ -219,27 +794,32 @@ export function SettingsPage() {
             <Card className="p-6 card-luxury border-gold/30 gold-glow">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-gold mb-2">Plan Premium</h3>
-                  <p className="text-muted-foreground">Accès complet à toutes les fonctionnalités</p>
+                  <h3 className="text-gold mb-2">{t('dashboard.settings.billing.plan')}</h3>
+                  <p className="text-muted-foreground">{t('dashboard.settings.billing.plan_desc')}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-gold-gradient">49€/mois</p>
-                  <p className="text-sm text-muted-foreground">Facturation mensuelle</p>
+                  <p className="text-gold-gradient">{t('dashboard.settings.billing.price')}</p>
+                  <p className="text-sm text-muted-foreground">{t('dashboard.settings.billing.billing_period')}</p>
                 </div>
               </div>
               <div className="flex gap-3">
-                <Button variant="outline" className="flex-1 border-gold/30">Changer de plan</Button>
-                <Button className="flex-1 gold-gradient hover:gold-glow">Gérer l'abonnement</Button>
+                <Button variant="outline" className="flex-1 border-gold/30" disabled>
+                  {t('dashboard.settings.billing.change_plan')}
+                </Button>
+                <Button className="flex-1 gold-gradient hover:gold-glow" disabled>
+                  {t('dashboard.settings.billing.manage_subscription')}
+                </Button>
               </div>
+              <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
             </Card>
 
             <Card className="p-6 card-luxury">
-              <h3 className="mb-6 text-gold">Historique de Facturation</h3>
+              <h3 className="mb-6 text-gold">{t('dashboard.settings.billing.history_title')}</h3>
               <div className="space-y-3">
                 {[
-                  { date: "Oct 2025", amount: "49€", status: "Payé" },
-                  { date: "Sep 2025", amount: "49€", status: "Payé" },
-                  { date: "Août 2025", amount: "49€", status: "Payé" },
+                  { date: "Nov 2025", amount: "49€", status: t('dashboard.settings.billing.paid') },
+                  { date: "Oct 2025", amount: "49€", status: t('dashboard.settings.billing.paid') },
+                  { date: "Sep 2025", amount: "49€", status: t('dashboard.settings.billing.paid') },
                 ].map((invoice, index) => (
                   <div
                     key={index}
@@ -251,8 +831,8 @@ export function SettingsPage() {
                     </div>
                     <div className="flex items-center gap-4">
                       <span className="text-gold">{invoice.amount}</span>
-                      <Button variant="outline" size="sm" className="border-gold/30">
-                        Télécharger
+                      <Button variant="outline" size="sm" className="border-gold/30" disabled>
+                        {t('dashboard.settings.billing.download')}
                       </Button>
                     </div>
                   </div>

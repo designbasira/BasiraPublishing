@@ -244,31 +244,79 @@
       "tagline": "소셜 네트워크를 관리하는 올인원 플랫폼",
       "product": "제품",
       "product_links": [
-        { "label": "기능", "href": "#features" },
-        { "label": "가격", "href": "#pricing" },
-        { "label": "로드맵", "href": "#roadmap" },
-        { "label": "변경 로그", "href": "#changelog" }
+        {
+          "label": "기능",
+          "href": "#features"
+        },
+        {
+          "label": "가격",
+          "href": "#pricing"
+        },
+        {
+          "label": "로드맵",
+          "href": "#roadmap"
+        },
+        {
+          "label": "변경 로그",
+          "href": "#changelog"
+        }
       ],
       "resources": "리소스",
       "resources_links": [
-        { "label": "블로그", "href": "#blog" },
-        { "label": "문서", "href": "#docs" },
-        { "label": "가이드", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "블로그",
+          "href": "#blog"
+        },
+        {
+          "label": "문서",
+          "href": "#docs"
+        },
+        {
+          "label": "가이드",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "회사",
       "company_links": [
-        { "label": "회사 소개", "href": "#about" },
-        { "label": "채용", "href": "#careers" },
-        { "label": "보도", "href": "#press" },
-        { "label": "파트너", "href": "#partners" }
+        {
+          "label": "회사 소개",
+          "href": "#about"
+        },
+        {
+          "label": "채용",
+          "href": "#careers"
+        },
+        {
+          "label": "보도",
+          "href": "#press"
+        },
+        {
+          "label": "파트너",
+          "href": "#partners"
+        }
       ],
       "legal": "법률",
       "legal_links": [
-        { "label": "개인정보 보호", "href": "#privacy" },
-        { "label": "이용 약관", "href": "#terms" },
-        { "label": "쿠키", "href": "#cookies" },
-        { "label": "데이터 삭제", "href": "#data-deletion" }
+        {
+          "label": "개인정보 보호",
+          "href": "#privacy"
+        },
+        {
+          "label": "이용 약관",
+          "href": "#terms"
+        },
+        {
+          "label": "쿠키",
+          "href": "#cookies"
+        },
+        {
+          "label": "데이터 삭제",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. 모든 권리 보유."
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "환영합니다",
     "new_post": "새 게시물",
-    "loading": "로딩 중..."
+    "loading": "로딩 중...",
+    "settings": {
+      "title": "설정",
+      "subtitle": "환경 설정 및 계정 관리",
+      "tabs": {
+        "profile": "프로필",
+        "notifications": "알림",
+        "security": "보안",
+        "billing": "구독"
+      },
+      "profile": {
+        "title": "프로필 정보",
+        "change_photo": "사진 변경",
+        "photo_instructions": "JPG, PNG 또는 GIF. 최대 5MB.",
+        "first_name": "이름",
+        "last_name": "성",
+        "email": "이메일",
+        "email_readonly": "이메일은 변경할 수 없습니다",
+        "company": "회사",
+        "cancel": "취소",
+        "save": "저장",
+        "uploading": "업로드 중...",
+        "saving": "저장 중..."
+      },
+      "preferences": {
+        "title": "환경 설정",
+        "dark_mode": "다크 모드",
+        "dark_mode_desc": "다크 테마 활성화",
+        "language": "인터페이스 언어",
+        "language_desc": "앱 언어 선택",
+        "save": "환경 설정 저장"
+      },
+      "notifications": {
+        "title": "알림 설정",
+        "email_title": "이메일 알림",
+        "push_title": "푸시 알림",
+        "scheduled_posts": "예약된 게시물",
+        "new_comments": "새 댓글",
+        "social_mentions": "소셜 멘션",
+        "weekly_reports": "주간 보고서",
+        "app_updates": "앱 업데이트",
+        "realtime_alerts": "실시간 알림",
+        "important_stats": "중요한 통계",
+        "publication_reminders": "게시 알림",
+        "save": "알림 저장"
+      },
+      "security": {
+        "password_title": "비밀번호 변경",
+        "current_password": "현재 비밀번호",
+        "new_password": "새 비밀번호",
+        "confirm_password": "비밀번호 확인",
+        "update_password": "비밀번호 업데이트",
+        "updating": "업데이트 중...",
+        "2fa_title": "2단계 인증",
+        "enable_2fa": "2FA 활성화",
+        "2fa_desc": "추가 보안 계층 추가",
+        "coming_soon": "곧 제공될 기능",
+        "api_keys": "API 키",
+        "api_keys_desc": "통합을 위한 API 키 관리",
+        "generate_key": "새 키 생성"
+      },
+      "billing": {
+        "plan": "프리미엄 플랜",
+        "plan_desc": "모든 기능에 대한 전체 액세스",
+        "price": "₩65,000/월",
+        "billing_period": "월간 청구",
+        "change_plan": "플랜 변경",
+        "manage_subscription": "구독 관리",
+        "history_title": "청구 내역",
+        "paid": "결제 완료",
+        "download": "다운로드"
+      },
+      "messages": {
+        "profile_updated": "프로필이 성공적으로 업데이트되었습니다!",
+        "preferences_saved": "환경 설정이 저장되었습니다!",
+        "password_updated": "비밀번호가 성공적으로 업데이트되었습니다!",
+        "photo_updated": "프로필 사진이 업데이트되었습니다!",
+        "image_too_large": "이미지가 너무 큽니다 (최대 5MB)",
+        "passwords_mismatch": "비밀번호가 일치하지 않습니다",
+        "password_too_short": "비밀번호는 최소 6자 이상이어야 합니다",
+        "error_saving": "저장 오류",
+        "error_uploading": "업로드 오류"
+      }
+    }
   }
 }

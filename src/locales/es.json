@@ -244,31 +244,79 @@
       "tagline": "La plataforma todo-en-uno para gestionar tus redes sociales",
       "product": "Producto",
       "product_links": [
-        { "label": "Características", "href": "#features" },
-        { "label": "Precios", "href": "#pricing" },
-        { "label": "Hoja de ruta", "href": "#roadmap" },
-        { "label": "Registro de cambios", "href": "#changelog" }
+        {
+          "label": "Características",
+          "href": "#features"
+        },
+        {
+          "label": "Precios",
+          "href": "#pricing"
+        },
+        {
+          "label": "Hoja de ruta",
+          "href": "#roadmap"
+        },
+        {
+          "label": "Registro de cambios",
+          "href": "#changelog"
+        }
       ],
       "resources": "Recursos",
       "resources_links": [
-        { "label": "Blog", "href": "#blog" },
-        { "label": "Documentación", "href": "#docs" },
-        { "label": "Guías", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Documentación",
+          "href": "#docs"
+        },
+        {
+          "label": "Guías",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "Empresa",
       "company_links": [
-        { "label": "Acerca de", "href": "#about" },
-        { "label": "Carreras", "href": "#careers" },
-        { "label": "Prensa", "href": "#press" },
-        { "label": "Socios", "href": "#partners" }
+        {
+          "label": "Acerca de",
+          "href": "#about"
+        },
+        {
+          "label": "Carreras",
+          "href": "#careers"
+        },
+        {
+          "label": "Prensa",
+          "href": "#press"
+        },
+        {
+          "label": "Socios",
+          "href": "#partners"
+        }
       ],
       "legal": "Legal",
       "legal_links": [
-        { "label": "Privacidad", "href": "#privacy" },
-        { "label": "Términos", "href": "#terms" },
-        { "label": "Cookies", "href": "#cookies" },
-        { "label": "Eliminación de datos", "href": "#data-deletion" }
+        {
+          "label": "Privacidad",
+          "href": "#privacy"
+        },
+        {
+          "label": "Términos",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookies",
+          "href": "#cookies"
+        },
+        {
+          "label": "Eliminación de datos",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. Todos los derechos reservados."
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "Bienvenido",
     "new_post": "Nueva publicación",
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "settings": {
+      "title": "Configuración",
+      "subtitle": "Gestiona tus preferencias y tu cuenta",
+      "tabs": {
+        "profile": "Perfil",
+        "notifications": "Notificaciones",
+        "security": "Seguridad",
+        "billing": "Suscripción"
+      },
+      "profile": {
+        "title": "Información del Perfil",
+        "change_photo": "Cambiar foto",
+        "photo_instructions": "JPG, PNG o GIF. Máx 5MB.",
+        "first_name": "Nombre",
+        "last_name": "Apellido",
+        "email": "Correo electrónico",
+        "email_readonly": "El correo no se puede modificar",
+        "company": "Empresa",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "uploading": "Subiendo...",
+        "saving": "Guardando..."
+      },
+      "preferences": {
+        "title": "Preferencias",
+        "dark_mode": "Modo oscuro",
+        "dark_mode_desc": "Activar tema oscuro",
+        "language": "Idioma de la interfaz",
+        "language_desc": "Elegir idioma de la aplicación",
+        "save": "Guardar preferencias"
+      },
+      "notifications": {
+        "title": "Preferencias de Notificaciones",
+        "email_title": "Notificaciones por Correo",
+        "push_title": "Notificaciones Push",
+        "scheduled_posts": "Publicaciones programadas",
+        "new_comments": "Nuevos comentarios",
+        "social_mentions": "Menciones en redes",
+        "weekly_reports": "Informes semanales",
+        "app_updates": "Actualizaciones de la aplicación",
+        "realtime_alerts": "Alertas en tiempo real",
+        "important_stats": "Estadísticas importantes",
+        "publication_reminders": "Recordatorios de publicación",
+        "save": "Guardar notificaciones"
+      },
+      "security": {
+        "password_title": "Cambiar Contraseña",
+        "current_password": "Contraseña actual",
+        "new_password": "Nueva contraseña",
+        "confirm_password": "Confirmar contraseña",
+        "update_password": "Actualizar contraseña",
+        "updating": "Actualizando...",
+        "2fa_title": "Autenticación de Dos Factores",
+        "enable_2fa": "Activar 2FA",
+        "2fa_desc": "Añadir una capa extra de seguridad",
+        "coming_soon": "Funcionalidad próximamente",
+        "api_keys": "Claves API",
+        "api_keys_desc": "Gestiona tus claves API para integraciones",
+        "generate_key": "Generar nueva clave"
+      },
+      "billing": {
+        "plan": "Plan Premium",
+        "plan_desc": "Acceso completo a todas las funciones",
+        "price": "49€/mes",
+        "billing_period": "Facturación mensual",
+        "change_plan": "Cambiar plan",
+        "manage_subscription": "Gestionar suscripción",
+        "history_title": "Historial de Facturación",
+        "paid": "Pagado",
+        "download": "Descargar"
+      },
+      "messages": {
+        "profile_updated": "¡Perfil actualizado con éxito!",
+        "preferences_saved": "¡Preferencias guardadas!",
+        "password_updated": "¡Contraseña actualizada con éxito!",
+        "photo_updated": "¡Foto de perfil actualizada!",
+        "image_too_large": "La imagen es demasiado grande (máx 5MB)",
+        "passwords_mismatch": "Las contraseñas no coinciden",
+        "password_too_short": "La contraseña debe tener al menos 6 caracteres",
+        "error_saving": "Error al guardar",
+        "error_uploading": "Error al subir"
+      }
+    }
   }
 }

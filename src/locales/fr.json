@@ -325,6 +325,89 @@
     },
     "welcome": "Bienvenue",
     "new_post": "Nouvelle Publication",
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "settings": {
+      "title": "Paramètres",
+      "subtitle": "Gérez vos préférences et votre compte",
+      "tabs": {
+        "profile": "Profil",
+        "notifications": "Notifications",
+        "security": "Sécurité",
+        "billing": "Abonnement"
+      },
+      "profile": {
+        "title": "Informations du Profil",
+        "change_photo": "Changer la photo",
+        "photo_instructions": "JPG, PNG ou GIF. Max 5MB.",
+        "first_name": "Prénom",
+        "last_name": "Nom",
+        "email": "Email",
+        "email_readonly": "L'email ne peut pas être modifié",
+        "company": "Entreprise",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "uploading": "Upload...",
+        "saving": "Enregistrement..."
+      },
+      "preferences": {
+        "title": "Préférences",
+        "dark_mode": "Mode sombre",
+        "dark_mode_desc": "Activer le thème sombre",
+        "language": "Langue de l'interface",
+        "language_desc": "Choisir la langue de l'application",
+        "save": "Enregistrer les préférences"
+      },
+      "notifications": {
+        "title": "Préférences de Notifications",
+        "email_title": "Notifications par Email",
+        "push_title": "Notifications Push",
+        "scheduled_posts": "Publications programmées",
+        "new_comments": "Nouveaux commentaires",
+        "social_mentions": "Mentions sur les réseaux",
+        "weekly_reports": "Rapports hebdomadaires",
+        "app_updates": "Mises à jour de l'application",
+        "realtime_alerts": "Alertes en temps réel",
+        "important_stats": "Statistiques importantes",
+        "publication_reminders": "Rappels de publication",
+        "save": "Enregistrer les notifications"
+      },
+      "security": {
+        "password_title": "Changer le Mot de Passe",
+        "current_password": "Mot de passe actuel",
+        "new_password": "Nouveau mot de passe",
+        "confirm_password": "Confirmer le mot de passe",
+        "update_password": "Mettre à jour le mot de passe",
+        "updating": "Mise à jour...",
+        "2fa_title": "Authentification à Deux Facteurs",
+        "enable_2fa": "Activer 2FA",
+        "2fa_desc": "Ajouter une couche de sécurité supplémentaire",
+        "coming_soon": "Fonctionnalité à venir prochainement",
+        "api_keys": "Clés API",
+        "api_keys_desc": "Gérez vos clés API pour les intégrations",
+        "generate_key": "Générer une nouvelle clé"
+      },
+      "billing": {
+        "plan": "Plan Premium",
+        "plan_desc": "Accès complet à toutes les fonctionnalités",
+        "price": "49€/mois",
+        "billing_period": "Facturation mensuelle",
+        "change_plan": "Changer de plan",
+        "manage_subscription": "Gérer l'abonnement",
+        "history_title": "Historique de Facturation",
+        "paid": "Payé",
+        "download": "Télécharger"
+      },
+      "messages": {
+        "profile_updated": "Profil mis à jour avec succès !",
+        "preferences_saved": "Préférences sauvegardées !",
+        "password_updated": "Mot de passe mis à jour avec succès !",
+        "photo_updated": "Photo de profil mise à jour !",
+        "image_too_large": "L'image est trop grande (max 5MB)",
+        "passwords_mismatch": "Les mots de passe ne correspondent pas",
+        "password_too_short": "Le mot de passe doit contenir au moins 6 caractères",
+        "error_saving": "Erreur lors de la sauvegarde",
+        "error_uploading": "Erreur lors de l'upload"
+      }
+    }
   }
 }

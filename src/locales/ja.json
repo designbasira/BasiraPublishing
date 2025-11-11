@@ -244,31 +244,79 @@
       "tagline": "ソーシャルネットワークを管理するオールインワンプラットフォーム",
       "product": "製品",
       "product_links": [
-        { "label": "機能", "href": "#features" },
-        { "label": "料金", "href": "#pricing" },
-        { "label": "ロードマップ", "href": "#roadmap" },
-        { "label": "変更履歴", "href": "#changelog" }
+        {
+          "label": "機能",
+          "href": "#features"
+        },
+        {
+          "label": "料金",
+          "href": "#pricing"
+        },
+        {
+          "label": "ロードマップ",
+          "href": "#roadmap"
+        },
+        {
+          "label": "変更履歴",
+          "href": "#changelog"
+        }
       ],
       "resources": "リソース",
       "resources_links": [
-        { "label": "ブログ", "href": "#blog" },
-        { "label": "ドキュメント", "href": "#docs" },
-        { "label": "ガイド", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "ブログ",
+          "href": "#blog"
+        },
+        {
+          "label": "ドキュメント",
+          "href": "#docs"
+        },
+        {
+          "label": "ガイド",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "会社",
       "company_links": [
-        { "label": "会社概要", "href": "#about" },
-        { "label": "採用情報", "href": "#careers" },
-        { "label": "プレス", "href": "#press" },
-        { "label": "パートナー", "href": "#partners" }
+        {
+          "label": "会社概要",
+          "href": "#about"
+        },
+        {
+          "label": "採用情報",
+          "href": "#careers"
+        },
+        {
+          "label": "プレス",
+          "href": "#press"
+        },
+        {
+          "label": "パートナー",
+          "href": "#partners"
+        }
       ],
       "legal": "法的情報",
       "legal_links": [
-        { "label": "プライバシー", "href": "#privacy" },
-        { "label": "利用規約", "href": "#terms" },
-        { "label": "クッキー", "href": "#cookies" },
-        { "label": "データ削除", "href": "#data-deletion" }
+        {
+          "label": "プライバシー",
+          "href": "#privacy"
+        },
+        {
+          "label": "利用規約",
+          "href": "#terms"
+        },
+        {
+          "label": "クッキー",
+          "href": "#cookies"
+        },
+        {
+          "label": "データ削除",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. 全著作権所有。"
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "ようこそ",
     "new_post": "新規投稿",
-    "loading": "読み込み中..."
+    "loading": "読み込み中...",
+    "settings": {
+      "title": "設定",
+      "subtitle": "設定とアカウントを管理",
+      "tabs": {
+        "profile": "プロフィール",
+        "notifications": "通知",
+        "security": "セキュリティ",
+        "billing": "サブスクリプション"
+      },
+      "profile": {
+        "title": "プロフィール情報",
+        "change_photo": "写真を変更",
+        "photo_instructions": "JPG、PNGまたはGIF。最大5MB。",
+        "first_name": "名",
+        "last_name": "姓",
+        "email": "メールアドレス",
+        "email_readonly": "メールアドレスは変更できません",
+        "company": "会社",
+        "cancel": "キャンセル",
+        "save": "保存",
+        "uploading": "アップロード中...",
+        "saving": "保存中..."
+      },
+      "preferences": {
+        "title": "設定",
+        "dark_mode": "ダークモード",
+        "dark_mode_desc": "ダークテーマを有効にする",
+        "language": "インターフェース言語",
+        "language_desc": "アプリの言語を選択",
+        "save": "設定を保存"
+      },
+      "notifications": {
+        "title": "通知設定",
+        "email_title": "メール通知",
+        "push_title": "プッシュ通知",
+        "scheduled_posts": "予約投稿",
+        "new_comments": "新しいコメント",
+        "social_mentions": "ソーシャルメンション",
+        "weekly_reports": "週次レポート",
+        "app_updates": "アプリの更新",
+        "realtime_alerts": "リアルタイムアラート",
+        "important_stats": "重要な統計",
+        "publication_reminders": "投稿リマインダー",
+        "save": "通知を保存"
+      },
+      "security": {
+        "password_title": "パスワードの変更",
+        "current_password": "現在のパスワード",
+        "new_password": "新しいパスワード",
+        "confirm_password": "パスワードを確認",
+        "update_password": "パスワードを更新",
+        "updating": "更新中...",
+        "2fa_title": "二要素認証",
+        "enable_2fa": "2FAを有効にする",
+        "2fa_desc": "追加のセキュリティ層を追加",
+        "coming_soon": "機能は近日公開",
+        "api_keys": "APIキー",
+        "api_keys_desc": "統合用のAPIキーを管理",
+        "generate_key": "新しいキーを生成"
+      },
+      "billing": {
+        "plan": "プレミアムプラン",
+        "plan_desc": "すべての機能へのフルアクセス",
+        "price": "¥6,900/月",
+        "billing_period": "月額請求",
+        "change_plan": "プランを変更",
+        "manage_subscription": "サブスクリプションを管理",
+        "history_title": "請求履歴",
+        "paid": "支払済",
+        "download": "ダウンロード"
+      },
+      "messages": {
+        "profile_updated": "プロフィールが正常に更新されました！",
+        "preferences_saved": "設定が保存されました！",
+        "password_updated": "パスワードが正常に更新されました！",
+        "photo_updated": "プロフィール写真が更新されました！",
+        "image_too_large": "画像が大きすぎます（最大5MB）",
+        "passwords_mismatch": "パスワードが一致しません",
+        "password_too_short": "パスワードは少なくとも6文字である必要があります",
+        "error_saving": "保存エラー",
+        "error_uploading": "アップロードエラー"
+      }
+    }
   }
 }

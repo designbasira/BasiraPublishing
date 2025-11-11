@@ -244,31 +244,79 @@
       "tagline": "管理社交媒体的一体化平台",
       "product": "产品",
       "product_links": [
-        { "label": "功能", "href": "#features" },
-        { "label": "定价", "href": "#pricing" },
-        { "label": "路线图", "href": "#roadmap" },
-        { "label": "更新日志", "href": "#changelog" }
+        {
+          "label": "功能",
+          "href": "#features"
+        },
+        {
+          "label": "定价",
+          "href": "#pricing"
+        },
+        {
+          "label": "路线图",
+          "href": "#roadmap"
+        },
+        {
+          "label": "更新日志",
+          "href": "#changelog"
+        }
       ],
       "resources": "资源",
       "resources_links": [
-        { "label": "博客", "href": "#blog" },
-        { "label": "文档", "href": "#docs" },
-        { "label": "指南", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "博客",
+          "href": "#blog"
+        },
+        {
+          "label": "文档",
+          "href": "#docs"
+        },
+        {
+          "label": "指南",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "公司",
       "company_links": [
-        { "label": "关于", "href": "#about" },
-        { "label": "职业", "href": "#careers" },
-        { "label": "新闻", "href": "#press" },
-        { "label": "合作伙伴", "href": "#partners" }
+        {
+          "label": "关于",
+          "href": "#about"
+        },
+        {
+          "label": "职业",
+          "href": "#careers"
+        },
+        {
+          "label": "新闻",
+          "href": "#press"
+        },
+        {
+          "label": "合作伙伴",
+          "href": "#partners"
+        }
       ],
       "legal": "法律",
       "legal_links": [
-        { "label": "隐私", "href": "#privacy" },
-        { "label": "条款", "href": "#terms" },
-        { "label": "Cookie", "href": "#cookies" },
-        { "label": "数据删除", "href": "#data-deletion" }
+        {
+          "label": "隐私",
+          "href": "#privacy"
+        },
+        {
+          "label": "条款",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookie",
+          "href": "#cookies"
+        },
+        {
+          "label": "数据删除",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. 保留所有权利。"
     },
@@ -325,6 +373,89 @@
     },
     "welcome": "欢迎",
     "new_post": "新帖子",
-    "loading": "加载中..."
+    "loading": "加载中...",
+    "settings": {
+      "title": "设置",
+      "subtitle": "管理您的偏好和账户",
+      "tabs": {
+        "profile": "个人资料",
+        "notifications": "通知",
+        "security": "安全",
+        "billing": "订阅"
+      },
+      "profile": {
+        "title": "个人资料信息",
+        "change_photo": "更改照片",
+        "photo_instructions": "JPG、PNG或GIF。最大5MB。",
+        "first_name": "名字",
+        "last_name": "姓氏",
+        "email": "电子邮件",
+        "email_readonly": "无法更改电子邮件",
+        "company": "公司",
+        "cancel": "取消",
+        "save": "保存",
+        "uploading": "上传中...",
+        "saving": "保存中..."
+      },
+      "preferences": {
+        "title": "偏好设置",
+        "dark_mode": "深色模式",
+        "dark_mode_desc": "启用深色主题",
+        "language": "界面语言",
+        "language_desc": "选择应用语言",
+        "save": "保存偏好"
+      },
+      "notifications": {
+        "title": "通知偏好",
+        "email_title": "电子邮件通知",
+        "push_title": "推送通知",
+        "scheduled_posts": "预定帖子",
+        "new_comments": "新评论",
+        "social_mentions": "社交提及",
+        "weekly_reports": "每周报告",
+        "app_updates": "应用更新",
+        "realtime_alerts": "实时警报",
+        "important_stats": "重要统计",
+        "publication_reminders": "发布提醒",
+        "save": "保存通知"
+      },
+      "security": {
+        "password_title": "更改密码",
+        "current_password": "当前密码",
+        "new_password": "新密码",
+        "confirm_password": "确认密码",
+        "update_password": "更新密码",
+        "updating": "更新中...",
+        "2fa_title": "双因素认证",
+        "enable_2fa": "启用2FA",
+        "2fa_desc": "添加额外的安全层",
+        "coming_soon": "功能即将推出",
+        "api_keys": "API密钥",
+        "api_keys_desc": "管理您的API密钥以进行集成",
+        "generate_key": "生成新密钥"
+      },
+      "billing": {
+        "plan": "高级计划",
+        "plan_desc": "完全访问所有功能",
+        "price": "¥349/月",
+        "billing_period": "按月计费",
+        "change_plan": "更改计划",
+        "manage_subscription": "管理订阅",
+        "history_title": "账单历史",
+        "paid": "已付",
+        "download": "下载"
+      },
+      "messages": {
+        "profile_updated": "个人资料更新成功！",
+        "preferences_saved": "偏好已保存！",
+        "password_updated": "密码更新成功！",
+        "photo_updated": "个人照片已更新！",
+        "image_too_large": "图片太大（最大5MB）",
+        "passwords_mismatch": "密码不匹配",
+        "password_too_short": "密码必须至少6个字符",
+        "error_saving": "保存错误",
+        "error_uploading": "上传错误"
+      }
+    }
   }
 }
