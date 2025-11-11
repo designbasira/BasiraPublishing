@@ -505,7 +505,13 @@
         "content": {
           "upload_from_computer": "コンピュータからアップロード：",
           "or_choose_from_library": "またはライブラリから選択：",
-          "image_video": "画像/動画"
+          "image_video": "画像/動画",
+          "title": "コンテンツ",
+          "placeholder": "メッセージをここに書いてください...",
+          "image": "画像",
+          "video": "動画",
+          "carousel": "カルーセル",
+          "ai_assistant": "AIアシスタント"
         },
         "platforms": {
           "only_connected": "接続済みアカウントのみ選択できます"
@@ -513,7 +519,12 @@
         "scheduling": {
           "scheduling": "スケジュール中...",
           "publishing": "投稿中...",
-          "results": "結果："
+          "results": "結果：",
+          "title": "スケジュール",
+          "date_label": "日付",
+          "time_label": "時刻",
+          "schedule_button": "スケジュール",
+          "publish_now": "今すぐ投稿"
         },
         "preview": {
           "title": "プレビュー",
@@ -578,6 +589,28 @@
         "list_view": {
           "video": "動画",
           "image": "画像"
+        },
+        "file_count": "{{count}}個のファイル - {{size}}",
+        "no_media_found": "メディアが見つかりません",
+        "try_another_search": "別の検索を試してください",
+        "upload_first_media": "最初の画像または動画をアップロード",
+        "preview": {
+          "type": "タイプ",
+          "size": "サイズ",
+          "created_on": "作成日",
+          "actions": "アクション",
+          "rename": "名前を変更",
+          "delete": "削除"
+        },
+        "alerts": {
+          "upload_success": "{{count}}個のファイルが正常にアップロードされました!",
+          "upload_error": "アップロード中にエラーが発生しました",
+          "confirm_delete": "このファイルを削除してもよろしいですか？",
+          "delete_success": "ファイルが正常に削除されました",
+          "delete_error": "削除中にエラーが発生しました",
+          "enter_name": "名前を入力してください",
+          "rename_success": "ファイル名が正常に変更されました",
+          "rename_error": "名前変更中にエラーが発生しました"
         }
       },
       "accounts": {

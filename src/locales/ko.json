@@ -505,7 +505,13 @@
         "content": {
           "upload_from_computer": "컴퓨터에서 업로드:",
           "or_choose_from_library": "또는 라이브러리에서 선택:",
-          "image_video": "이미지/동영상"
+          "image_video": "이미지/동영상",
+          "title": "콘텐츠",
+          "placeholder": "여기에 메시지를 작성하세요...",
+          "image": "이미지",
+          "video": "비디오",
+          "carousel": "캐러셀",
+          "ai_assistant": "AI 어시스턴트"
         },
         "platforms": {
           "only_connected": "연결된 계정만 선택할 수 있습니다"
@@ -513,7 +519,12 @@
         "scheduling": {
           "scheduling": "예약 중...",
           "publishing": "게시 중...",
-          "results": "결과:"
+          "results": "결과:",
+          "title": "일정",
+          "date_label": "날짜",
+          "time_label": "시간",
+          "schedule_button": "일정 예약",
+          "publish_now": "지금 게시"
         },
         "preview": {
           "title": "미리보기",
@@ -578,6 +589,28 @@
         "list_view": {
           "video": "동영상",
           "image": "이미지"
+        },
+        "file_count": "{{count}}개 파일 - {{size}}",
+        "no_media_found": "미디어를 찾을 수 없습니다",
+        "try_another_search": "다른 검색을 시도하세요",
+        "upload_first_media": "첫 번째 이미지 또는 비디오 업로드",
+        "preview": {
+          "type": "유형",
+          "size": "크기",
+          "created_on": "생성일",
+          "actions": "작업",
+          "rename": "이름 변경",
+          "delete": "삭제"
+        },
+        "alerts": {
+          "upload_success": "{{count}}개 파일이 성공적으로 업로드되었습니다!",
+          "upload_error": "업로드 중 오류 발생",
+          "confirm_delete": "이 파일을 삭제하시겠습니까?",
+          "delete_success": "파일이 성공적으로 삭제되었습니다",
+          "delete_error": "삭제 중 오류 발생",
+          "enter_name": "이름을 입력하세요",
+          "rename_success": "파일 이름이 성공적으로 변경되었습니다",
+          "rename_error": "이름 변경 중 오류 발생"
         }
       },
       "accounts": {

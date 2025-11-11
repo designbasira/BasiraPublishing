@@ -5,8 +5,10 @@ import { Input } from "./ui/input";
 import { useState, useEffect, useRef } from "react";
 import { Image, Video, Grid3x3, List, Upload, Search, Filter, MoreVertical, Play, Trash2, Edit2, Loader2, X, Check } from "lucide-react";
 import { MediaService, MediaFile } from "../services/MediaService";
+import { useTranslation } from "react-i18next";
 
 export function MediaLibraryPage() {
+  const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
@@ -79,10 +81,10 @@ export function MediaLibraryPage() {
       }
 
       await loadMediaFiles();
-      alert(`${files.length} fichier(s) uploadé(s) avec succès!`);
+      alert(t('dashboard.pages.media_library.alerts.upload_success', { count: files.length }));
     } catch (err) {
       console.error('Error uploading files:', err);
-      alert('Erreur lors de l\'upload');
+      alert(t('dashboard.pages.media_library.alerts.upload_error'));
     } finally {
       setUploading(false);
       setUploadProgress(0);
@@ -93,7 +95,7 @@ export function MediaLibraryPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer ce fichier ?')) {
+    if (!confirm(t('dashboard.pages.media_library.alerts.confirm_delete'))) {
       return;
     }
 
@@ -101,19 +103,19 @@ export function MediaLibraryPage() {
       const success = await mediaService.deleteFile(id);
       if (success) {
         await loadMediaFiles();
-        alert('Fichier supprimé avec succès');
+        alert(t('dashboard.pages.media_library.alerts.delete_success'));
       } else {
-        alert('Erreur lors de la suppression');
+        alert(t('dashboard.pages.media_library.alerts.delete_error'));
       }
     } catch (err) {
       console.error('Error deleting file:', err);
-      alert('Erreur lors de la suppression');
+      alert(t('dashboard.pages.media_library.alerts.delete_error'));
     }
   }
 
   async function handleRename(id: string) {
     if (!newName.trim()) {
-      alert('Veuillez entrer un nom');
+      alert(t('dashboard.pages.media_library.alerts.enter_name'));
       return;
     }
 
@@ -123,13 +125,13 @@ export function MediaLibraryPage() {
         await loadMediaFiles();
         setEditingId(null);
         setNewName('');
-        alert('Fichier renommé avec succès');
+        alert(t('dashboard.pages.media_library.alerts.rename_success'));
       } else {
-        alert('Erreur lors du renommage');
+        alert(t('dashboard.pages.media_library.alerts.rename_error'));
       }
     } catch (err) {
       console.error('Error renaming file:', err);
-      alert('Erreur lors du renommage');
+      alert(t('dashboard.pages.media_library.alerts.rename_error'));
     }
   }
 
@@ -151,9 +153,9 @@ export function MediaLibraryPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Bibliothèque Média</h1>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.media_library.title')}</h1>
           <p className="text-muted-foreground text-sm sm:text-base">
-            {mediaFiles.length} fichier(s) - {mediaService.formatSize(totalSize)}
+            {t('dashboard.pages.media_library.file_count', { count: mediaFiles.length, size: mediaService.formatSize(totalSize) })}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -178,7 +180,7 @@ export function MediaLibraryPage() {
             ) : (
               <>
                 <Upload className="w-4 h-4 mr-2" />
-                Uploader
+                {t('dashboard.pages.media_library.upload_button')}
               </>
             )}
           </Button>
@@ -198,7 +200,7 @@ export function MediaLibraryPage() {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
-                  placeholder="Rechercher des médias..."
+                  placeholder={t('dashboard.pages.media_library.search_placeholder')}
                   className="pl-10 bg-secondary/50 border-border"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -221,7 +223,7 @@ export function MediaLibraryPage() {
                 onClick={() => setFilter("all")}
                 className={`${filter === "all" ? "gold-gradient" : "border-gold/30"} flex-1 sm:flex-none text-xs sm:text-sm`}
               >
-                Tous
+                {t('dashboard.pages.media_library.filters.all')}
               </Button>
               <Button
                 variant={filter === "image" ? "default" : "outline"}
@@ -230,7 +232,7 @@ export function MediaLibraryPage() {
                 className={`${filter === "image" ? "gold-gradient" : "border-gold/30"} flex-1 sm:flex-none text-xs sm:text-sm`}
               >
                 <Image className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
-                <span className="hidden sm:inline">Images</span>
+                <span className="hidden sm:inline">{t('dashboard.pages.media_library.filters.images')}</span>
               </Button>
               <Button
                 variant={filter === "video" ? "default" : "outline"}
@@ -239,7 +241,7 @@ export function MediaLibraryPage() {
                 className={`${filter === "video" ? "gold-gradient" : "border-gold/30"} flex-1 sm:flex-none text-xs sm:text-sm`}
               >
                 <Video className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
-                <span className="hidden sm:inline">Vidéos</span>
+                <span className="hidden sm:inline">{t('dashboard.pages.media_library.filters.videos')}</span>
               </Button>
             </div>
 
@@ -273,9 +275,9 @@ export function MediaLibraryPage() {
       ) : filteredItems.length === 0 ? (
         <Card className="p-12 card-luxury text-center">
           <Upload className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <p className="text-muted-foreground mb-2">Aucun média trouvé</p>
+          <p className="text-muted-foreground mb-2">{t('dashboard.pages.media_library.no_media_found')}</p>
           <p className="text-sm text-muted-foreground">
-            {searchQuery ? 'Essayez une autre recherche' : 'Uploadez vos premières images ou vidéos'}
+            {searchQuery ? t('dashboard.pages.media_library.try_another_search') : t('dashboard.pages.media_library.upload_first_media')}
           </p>
         </Card>
       ) : viewMode === "grid" ? (
@@ -383,7 +385,7 @@ export function MediaLibraryPage() {
                 </div>
                 <div className="flex-1">
                   <h4>{item.name}</h4>
-                  <p className="text-sm text-muted-foreground">{item.type === "video" ? "Vidéo" : "Image"}</p>
+                  <p className="text-sm text-muted-foreground">{item.type === "video" ? t('dashboard.pages.media_library.list_view.video') : t('dashboard.pages.media_library.list_view.image')}</p>
                 </div>
                 <div className="text-sm text-muted-foreground">
                   {item.date}
@@ -446,28 +448,28 @@ export function MediaLibraryPage() {
 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-muted-foreground">Type</p>
+                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.type')}</p>
                   <p className="text-gold capitalize">{selectedFile.type}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Taille</p>
+                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.size')}</p>
                   <p className="text-gold">{mediaService.formatSize(selectedFile.size)}</p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Créé le</p>
+                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.created_on')}</p>
                   <p className="text-gold">
                     {new Date(selectedFile.created_at).toLocaleString('fr-FR')}
                   </p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">Actions</p>
+                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.actions')}</p>
                   <div className="flex gap-2 mt-1">
                     <Button size="sm" variant="outline" onClick={() => {
                       setSelectedFile(null);
                       startEdit(selectedFile);
                     }}>
                       <Edit2 className="w-3 h-3 mr-1" />
-                      Renommer
+                      {t('dashboard.pages.media_library.preview.rename')}
                     </Button>
                     <Button
                       size="sm"
@@ -479,7 +481,7 @@ export function MediaLibraryPage() {
                       }}
                     >
                       <Trash2 className="w-3 h-3 mr-1" />
-                      Supprimer
+                      {t('dashboard.pages.media_library.preview.delete')}
                     </Button>
                   </div>
                 </div>

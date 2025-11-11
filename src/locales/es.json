@@ -505,7 +505,13 @@
         "content": {
           "upload_from_computer": "Subir desde tu ordenador:",
           "or_choose_from_library": "O elegir de la biblioteca:",
-          "image_video": "Imagen/Video"
+          "image_video": "Imagen/Video",
+          "title": "Contenido",
+          "placeholder": "Escribe tu mensaje aquí...",
+          "image": "Imagen",
+          "video": "Video",
+          "carousel": "Carrusel",
+          "ai_assistant": "Asistente IA"
         },
         "platforms": {
           "only_connected": "Solo se pueden seleccionar cuentas conectadas"
@@ -513,7 +519,12 @@
         "scheduling": {
           "scheduling": "Programando...",
           "publishing": "Publicando...",
-          "results": "Resultados:"
+          "results": "Resultados:",
+          "title": "Programar",
+          "date_label": "Fecha",
+          "time_label": "Hora",
+          "schedule_button": "Programar",
+          "publish_now": "Publicar ahora"
         },
         "preview": {
           "title": "Vista previa",
@@ -578,6 +589,28 @@
         "list_view": {
           "video": "Video",
           "image": "Imagen"
+        },
+        "file_count": "{{count}} archivo(s) - {{size}}",
+        "no_media_found": "No se encontraron medios",
+        "try_another_search": "Intenta otra búsqueda",
+        "upload_first_media": "Sube tus primeras imágenes o videos",
+        "preview": {
+          "type": "Tipo",
+          "size": "Tamaño",
+          "created_on": "Creado el",
+          "actions": "Acciones",
+          "rename": "Renombrar",
+          "delete": "Eliminar"
+        },
+        "alerts": {
+          "upload_success": "{{count}} archivo(s) subido(s) con éxito!",
+          "upload_error": "Error durante la carga",
+          "confirm_delete": "¿Estás seguro de que quieres eliminar este archivo?",
+          "delete_success": "Archivo eliminado con éxito",
+          "delete_error": "Error durante la eliminación",
+          "enter_name": "Por favor ingresa un nombre",
+          "rename_success": "Archivo renombrado con éxito",
+          "rename_error": "Error durante el renombrado"
         }
       },
       "accounts": {

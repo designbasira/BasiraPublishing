@@ -505,7 +505,13 @@
         "content": {
           "upload_from_computer": "Unggah dari komputer Anda:",
           "or_choose_from_library": "Atau pilih dari perpustakaan:",
-          "image_video": "Gambar/Video"
+          "image_video": "Gambar/Video",
+          "title": "Konten",
+          "placeholder": "Tulis pesan Anda di sini...",
+          "image": "Gambar",
+          "video": "Video",
+          "carousel": "Korsel",
+          "ai_assistant": "Asisten AI"
         },
         "platforms": {
           "only_connected": "Hanya akun yang terhubung yang dapat dipilih"
@@ -513,7 +519,12 @@
         "scheduling": {
           "scheduling": "Menjadwalkan...",
           "publishing": "Mempublikasikan...",
-          "results": "Hasil:"
+          "results": "Hasil:",
+          "title": "Jadwalkan",
+          "date_label": "Tanggal",
+          "time_label": "Waktu",
+          "schedule_button": "Jadwalkan",
+          "publish_now": "Publikasikan Sekarang"
         },
         "preview": {
           "title": "Pratinjau",
@@ -578,6 +589,28 @@
         "list_view": {
           "video": "Video",
           "image": "Gambar"
+        },
+        "file_count": "{{count}} file - {{size}}",
+        "no_media_found": "Tidak ada media ditemukan",
+        "try_another_search": "Coba pencarian lain",
+        "upload_first_media": "Unggah gambar atau video pertama Anda",
+        "preview": {
+          "type": "Tipe",
+          "size": "Ukuran",
+          "created_on": "Dibuat pada",
+          "actions": "Aksi",
+          "rename": "Ubah Nama",
+          "delete": "Hapus"
+        },
+        "alerts": {
+          "upload_success": "{{count}} file berhasil diunggah!",
+          "upload_error": "Kesalahan saat mengunggah",
+          "confirm_delete": "Apakah Anda yakin ingin menghapus file ini?",
+          "delete_success": "File berhasil dihapus",
+          "delete_error": "Kesalahan saat menghapus",
+          "enter_name": "Silakan masukkan nama",
+          "rename_success": "File berhasil diubah namanya",
+          "rename_error": "Kesalahan saat mengubah nama"
         }
       },
       "accounts": {

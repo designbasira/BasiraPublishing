@@ -798,39 +798,39 @@ export function CreatePostPage() {
                   />
                 </div>
               </div>
-              <div className="flex items-center gap-3 mt-4">
+              <div className="flex flex-col sm:flex-row items-stretch gap-3 mt-4">
                 <Button
                   variant="outline"
-                  className="flex-1 border-gold/30 hover:bg-gold/10"
+                  className="flex-1 border-gold/30 hover:bg-gold/10 whitespace-nowrap overflow-hidden"
                   onClick={handleSchedule}
                   disabled={!scheduledDate || !scheduledTime || savingDraft || !content.trim() || selectedPlatforms.length === 0}
                 >
                   {savingDraft ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      {t('dashboard.pages.create_post.scheduling.scheduling')}
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin flex-shrink-0" />
+                      <span className="truncate">{t('dashboard.pages.create_post.scheduling.scheduling')}</span>
                     </>
                   ) : (
                     <>
-                      <Calendar className="w-4 h-4 mr-2" />
-                      {t('dashboard.pages.create_post.scheduling.schedule_button')}
+                      <Calendar className="w-4 h-4 mr-2 flex-shrink-0" />
+                      <span className="truncate">{t('dashboard.pages.create_post.scheduling.schedule_button')}</span>
                     </>
                   )}
                 </Button>
                 <Button
-                  className="flex-1 gold-gradient hover:gold-glow"
+                  className="flex-1 gold-gradient hover:gold-glow whitespace-nowrap overflow-hidden"
                   onClick={handlePublish}
                   disabled={publishing || selectedPlatforms.length === 0 || !content.trim()}
                 >
                   {publishing ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      {t('dashboard.pages.create_post.scheduling.publishing')}
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin flex-shrink-0" />
+                      <span className="truncate">{t('dashboard.pages.create_post.scheduling.publishing')}</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 mr-2" />
-                      {t('dashboard.pages.create_post.scheduling.publish_now')}
+                      <Send className="w-4 h-4 mr-2 flex-shrink-0" />
+                      <span className="truncate">{t('dashboard.pages.create_post.scheduling.publish_now')}</span>
                     </>
                   )}
                 </Button>

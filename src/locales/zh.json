@@ -505,7 +505,13 @@
         "content": {
           "upload_from_computer": "从您的计算机上传：",
           "or_choose_from_library": "或从库中选择：",
-          "image_video": "图片/视频"
+          "image_video": "图片/视频",
+          "title": "内容",
+          "placeholder": "在此处写下您的消息...",
+          "image": "图片",
+          "video": "视频",
+          "carousel": "轮播",
+          "ai_assistant": "AI助手"
         },
         "platforms": {
           "only_connected": "只能选择已连接的账户"
@@ -513,7 +519,12 @@
         "scheduling": {
           "scheduling": "计划中...",
           "publishing": "发布中...",
-          "results": "结果："
+          "results": "结果：",
+          "title": "日程安排",
+          "date_label": "日期",
+          "time_label": "时间",
+          "schedule_button": "安排",
+          "publish_now": "立即发布"
         },
         "preview": {
           "title": "预览",
@@ -578,6 +589,28 @@
         "list_view": {
           "video": "视频",
           "image": "图片"
+        },
+        "file_count": "{{count}}个文件 - {{size}}",
+        "no_media_found": "未找到媒体",
+        "try_another_search": "尝试其他搜索",
+        "upload_first_media": "上传您的第一张图片或视频",
+        "preview": {
+          "type": "类型",
+          "size": "大小",
+          "created_on": "创建于",
+          "actions": "操作",
+          "rename": "重命名",
+          "delete": "删除"
+        },
+        "alerts": {
+          "upload_success": "成功上传{{count}}个文件！",
+          "upload_error": "上传时出错",
+          "confirm_delete": "您确定要删除此文件吗？",
+          "delete_success": "文件已成功删除",
+          "delete_error": "删除时出错",
+          "enter_name": "请输入名称",
+          "rename_success": "文件已成功重命名",
+          "rename_error": "重命名时出错"
         }
       },
       "accounts": {

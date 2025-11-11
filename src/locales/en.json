@@ -505,7 +505,13 @@
         "content": {
           "upload_from_computer": "Upload from your computer:",
           "or_choose_from_library": "Or choose from library:",
-          "image_video": "Image/Video"
+          "image_video": "Image/Video",
+          "title": "Content",
+          "placeholder": "Write your message here...",
+          "image": "Image",
+          "video": "Video",
+          "carousel": "Carousel",
+          "ai_assistant": "AI Assistant"
         },
         "platforms": {
           "only_connected": "Only connected accounts can be selected"
@@ -513,7 +519,12 @@
         "scheduling": {
           "scheduling": "Scheduling...",
           "publishing": "Publishing...",
-          "results": "Results:"
+          "results": "Results:",
+          "title": "Schedule",
+          "date_label": "Date",
+          "time_label": "Time",
+          "schedule_button": "Schedule",
+          "publish_now": "Publish Now"
         },
         "preview": {
           "title": "Preview",
@@ -578,6 +589,28 @@
         "list_view": {
           "video": "Video",
           "image": "Image"
+        },
+        "file_count": "{{count}} file(s) - {{size}}",
+        "no_media_found": "No media found",
+        "try_another_search": "Try another search",
+        "upload_first_media": "Upload your first images or videos",
+        "preview": {
+          "type": "Type",
+          "size": "Size",
+          "created_on": "Created on",
+          "actions": "Actions",
+          "rename": "Rename",
+          "delete": "Delete"
+        },
+        "alerts": {
+          "upload_success": "{{count}} file(s) uploaded successfully!",
+          "upload_error": "Error during upload",
+          "confirm_delete": "Are you sure you want to delete this file?",
+          "delete_success": "File deleted successfully",
+          "delete_error": "Error during deletion",
+          "enter_name": "Please enter a name",
+          "rename_success": "File renamed successfully",
+          "rename_error": "Error during rename"
         }
       },
       "accounts": {
