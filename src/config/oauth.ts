@@ -35,9 +35,9 @@ const getRedirectUri = (platform: SocialPlatform): string => {
 const FACEBOOK_APP_ID = '24854724030832799';
 const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
 
-// TikTok credentials (Sandbox mode)
-const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'sbawqvnuvx6vhtm63v';
-const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'Kz9s2LtusPLTo4pyPPdEfaB1jGANHrJy';
+// TikTok credentials - PRODUCTION (Basirapublishing App)
+const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'aw6p0ajx3j6setlx';
+const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'Eq8DWS3JjADt6w10wKyhnyO2TVgkb5Kp';
 
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
@@ -64,9 +64,14 @@ export const instagramConfig: OAuthConfig = {
 };
 
 /**
- * Configuration TikTok
+ * Configuration TikTok - PRODUCTION
+ * App: Basirapublishing
  * Documentation: https://developers.tiktok.com/doc/login-kit-web
- * SANDBOX MODE: Using sandbox credentials for testing
+ *
+ * IMPORTANT: Vous devez configurer dans TikTok Developer Portal:
+ * 1. Products → Ajouter "Login Kit" + "Content Posting API"
+ * 2. Scopes → Ajouter: user.info.basic, video.list, video.upload, video.publish
+ * 3. Redirect URI → https://basirapublishing.com/auth/callback/tiktok
  */
 export const tiktokConfig: OAuthConfig = {
   clientId: TIKTOK_CLIENT_KEY,
@@ -74,11 +79,12 @@ export const tiktokConfig: OAuthConfig = {
   redirectUri: getRedirectUri('tiktok'),
   authorizationUrl: 'https://www.tiktok.com/v2/auth/authorize/',
   tokenUrl: 'https://open.tiktokapis.com/v2/oauth/token/',
-  // Sandbox scopes: user info, video upload and publish
+  // Production scopes: user info, video list/upload/publish
   scopes: [
-    'user.info.basic',
-    'video.upload',
-    'video.publish'
+    'user.info.basic',    // Info utilisateur basique (nom, avatar)
+    'video.list',         // Lister les vidéos de l'utilisateur
+    'video.upload',       // Uploader des vidéos
+    'video.publish'       // Publier des vidéos
   ],
   responseType: 'code'
 };
