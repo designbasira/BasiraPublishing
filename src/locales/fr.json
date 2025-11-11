@@ -244,31 +244,79 @@
       "tagline": "La plateforme tout-en-un pour gérer vos réseaux sociaux",
       "product": "Produit",
       "product_links": [
-        { "label": "Fonctionnalités", "href": "#features" },
-        { "label": "Tarifs", "href": "#pricing" },
-        { "label": "Roadmap", "href": "#roadmap" },
-        { "label": "Changelog", "href": "#changelog" }
+        {
+          "label": "Fonctionnalités",
+          "href": "#features"
+        },
+        {
+          "label": "Tarifs",
+          "href": "#pricing"
+        },
+        {
+          "label": "Roadmap",
+          "href": "#roadmap"
+        },
+        {
+          "label": "Changelog",
+          "href": "#changelog"
+        }
       ],
       "resources": "Ressources",
       "resources_links": [
-        { "label": "Blog", "href": "#blog" },
-        { "label": "Documentation", "href": "#docs" },
-        { "label": "Guides", "href": "#guides" },
-        { "label": "API", "href": "#api" }
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Documentation",
+          "href": "#docs"
+        },
+        {
+          "label": "Guides",
+          "href": "#guides"
+        },
+        {
+          "label": "API",
+          "href": "#api"
+        }
       ],
       "company": "Entreprise",
       "company_links": [
-        { "label": "À propos", "href": "#about" },
-        { "label": "Carrières", "href": "#careers" },
-        { "label": "Presse", "href": "#press" },
-        { "label": "Partenaires", "href": "#partners" }
+        {
+          "label": "À propos",
+          "href": "#about"
+        },
+        {
+          "label": "Carrières",
+          "href": "#careers"
+        },
+        {
+          "label": "Presse",
+          "href": "#press"
+        },
+        {
+          "label": "Partenaires",
+          "href": "#partners"
+        }
       ],
       "legal": "Légal",
       "legal_links": [
-        { "label": "Confidentialité", "href": "#privacy" },
-        { "label": "CGU", "href": "#terms" },
-        { "label": "Cookies", "href": "#cookies" },
-        { "label": "Suppression de données", "href": "#data-deletion" }
+        {
+          "label": "Confidentialité",
+          "href": "#privacy"
+        },
+        {
+          "label": "CGU",
+          "href": "#terms"
+        },
+        {
+          "label": "Cookies",
+          "href": "#cookies"
+        },
+        {
+          "label": "Suppression de données",
+          "href": "#data-deletion"
+        }
       ],
       "copyright": "© 2025 BasiraPublishing. Tous droits réservés."
     },
@@ -367,6 +415,106 @@
           "sat": "Sam",
           "sun": "Dim"
         }
+      },
+      "create_post": {
+        "title": "Créer une Publication",
+        "subtitle": "Publiez sur tous vos réseaux en un clic",
+        "content": {
+          "title": "Contenu",
+          "placeholder": "Écrivez votre message ici...",
+          "image": "Image",
+          "video": "Vidéo",
+          "carousel": "Carrousel",
+          "ai_assistant": "IA Assistant"
+        },
+        "platforms": {
+          "title": "Plateformes"
+        },
+        "scheduling": {
+          "title": "Planification",
+          "date_label": "Date",
+          "time_label": "Heure",
+          "schedule_button": "Planifier",
+          "publish_now": "Publier maintenant"
+        },
+        "preview": {
+          "title": "Aperçu",
+          "content_placeholder": "Votre contenu apparaîtra ici...",
+          "select_platform": "Sélectionnez au moins une plateforme"
+        }
+      },
+      "media_library": {
+        "title": "Bibliothèque Média",
+        "subtitle": "Gérez vos images et vidéos",
+        "upload_button": "Uploader",
+        "search_placeholder": "Rechercher des médias...",
+        "filters": {
+          "all": "Tous",
+          "images": "Images",
+          "videos": "Vidéos"
+        },
+        "list_view": {
+          "video": "Vidéo",
+          "image": "Image"
+        }
+      },
+      "accounts": {
+        "title": "Comptes Connectés",
+        "subtitle": "Gérez vos connexions aux réseaux sociaux",
+        "add_account": "Ajouter un compte",
+        "status": {
+          "connected": "Connecté",
+          "disconnected": "Déconnecté"
+        },
+        "followers": "abonnés",
+        "actions": {
+          "refresh": "Actualiser",
+          "disconnect": "Déconnecter",
+          "connect": "Connecter"
+        },
+        "info": {
+          "last_connection": "Dernière connexion",
+          "posts": "Publications",
+          "api_status": "Statut API",
+          "active": "Active",
+          "ago": "Il y a",
+          "hours": "heures"
+        },
+        "help": {
+          "title": "💡 Besoin d'aide ?",
+          "description": "Pour connecter un nouveau compte, assurez-vous d'avoir les autorisations nécessaires et suivez les instructions d'authentification OAuth.",
+          "button": "Voir la documentation"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "Analyses détaillées de vos performances",
+        "filters": "Filtres",
+        "export": "Exporter",
+        "performance_chart_title": "Performance par Plateforme (6 mois)",
+        "engagement_comparison": "Comparaison d'Engagement",
+        "monthly_growth": "Croissance Mensuelle",
+        "top_posts": "Meilleures Publications",
+        "table_headers": {
+          "post": "Publication",
+          "platform": "Plateforme",
+          "likes": "Likes",
+          "comments": "Commentaires",
+          "shares": "Partages",
+          "engagement": "Engagement"
+        }
+      },
+      "keywords": {
+        "title": "Recherche de Mots-Clés",
+        "subtitle": "Découvrez les tendances et hashtags populaires",
+        "search_placeholder": "Rechercher des mots-clés...",
+        "all_platforms": "Toutes plateformes",
+        "generate_ai": "Générer avec IA",
+        "trending_keywords": "Mots-Clés Tendances",
+        "volume": "Volume",
+        "difficulty": "Difficulté",
+        "recommended_hashtags": "Hashtags Recommandés",
+        "copy_all": "Copier tout"
       }
     },
     "settings": {

@@ -498,6 +498,106 @@
           "sat": "周六",
           "sun": "周日"
         }
+      },
+      "create_post": {
+        "title": "创建帖子",
+        "subtitle": "一键发布到所有网络",
+        "content": {
+          "title": "内容",
+          "placeholder": "在此写下您的消息...",
+          "image": "图片",
+          "video": "视频",
+          "carousel": "轮播",
+          "ai_assistant": "AI助手"
+        },
+        "platforms": {
+          "title": "平台"
+        },
+        "scheduling": {
+          "title": "日程安排",
+          "date_label": "日期",
+          "time_label": "时间",
+          "schedule_button": "安排",
+          "publish_now": "立即发布"
+        },
+        "preview": {
+          "title": "预览",
+          "content_placeholder": "您的内容将在此显示...",
+          "select_platform": "选择至少一个平台"
+        }
+      },
+      "media_library": {
+        "title": "媒体库",
+        "subtitle": "管理您的图片和视频",
+        "upload_button": "上传",
+        "search_placeholder": "搜索媒体...",
+        "filters": {
+          "all": "全部",
+          "images": "图片",
+          "videos": "视频"
+        },
+        "list_view": {
+          "video": "视频",
+          "image": "图片"
+        }
+      },
+      "accounts": {
+        "title": "已连接账户",
+        "subtitle": "管理您的社交网络连接",
+        "add_account": "添加账户",
+        "status": {
+          "connected": "已连接",
+          "disconnected": "未连接"
+        },
+        "followers": "关注者",
+        "actions": {
+          "refresh": "刷新",
+          "disconnect": "断开",
+          "connect": "连接"
+        },
+        "info": {
+          "last_connection": "最后连接",
+          "posts": "帖子",
+          "api_status": "API状态",
+          "active": "活跃",
+          "ago": "前",
+          "hours": "小时"
+        },
+        "help": {
+          "title": "💡 需要帮助？",
+          "description": "要连接新账户，请确保您拥有必要的权限并遵循OAuth身份验证说明。",
+          "button": "查看文档"
+        }
+      },
+      "analytics": {
+        "title": "分析 & KPI",
+        "subtitle": "详细的性能分析",
+        "filters": "筛选",
+        "export": "导出",
+        "performance_chart_title": "平台性能（6个月）",
+        "engagement_comparison": "互动比较",
+        "monthly_growth": "月度增长",
+        "top_posts": "最佳表现帖子",
+        "table_headers": {
+          "post": "帖子",
+          "platform": "平台",
+          "likes": "点赞",
+          "comments": "评论",
+          "shares": "分享",
+          "engagement": "互动"
+        }
+      },
+      "keywords": {
+        "title": "关键词研究",
+        "subtitle": "发现趋势和热门标签",
+        "search_placeholder": "搜索关键词...",
+        "all_platforms": "所有平台",
+        "generate_ai": "用AI生成",
+        "trending_keywords": "热门关键词",
+        "volume": "搜索量",
+        "difficulty": "难度",
+        "recommended_hashtags": "推荐标签",
+        "copy_all": "全部复制"
       }
     }
   }

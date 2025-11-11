@@ -498,6 +498,106 @@
           "sat": "土",
           "sun": "日"
         }
+      },
+      "create_post": {
+        "title": "投稿を作成",
+        "subtitle": "ワンクリックですべてのネットワークに公開",
+        "content": {
+          "title": "コンテンツ",
+          "placeholder": "メッセージをここに書いてください...",
+          "image": "画像",
+          "video": "動画",
+          "carousel": "カルーセル",
+          "ai_assistant": "AIアシスタント"
+        },
+        "platforms": {
+          "title": "プラットフォーム"
+        },
+        "scheduling": {
+          "title": "スケジュール",
+          "date_label": "日付",
+          "time_label": "時間",
+          "schedule_button": "スケジュール",
+          "publish_now": "今すぐ公開"
+        },
+        "preview": {
+          "title": "プレビュー",
+          "content_placeholder": "コンテンツがここに表示されます...",
+          "select_platform": "少なくとも1つのプラットフォームを選択"
+        }
+      },
+      "media_library": {
+        "title": "メディアライブラリ",
+        "subtitle": "画像と動画を管理",
+        "upload_button": "アップロード",
+        "search_placeholder": "メディアを検索...",
+        "filters": {
+          "all": "すべて",
+          "images": "画像",
+          "videos": "動画"
+        },
+        "list_view": {
+          "video": "動画",
+          "image": "画像"
+        }
+      },
+      "accounts": {
+        "title": "接続済みアカウント",
+        "subtitle": "ソーシャルネットワーク接続を管理",
+        "add_account": "アカウントを追加",
+        "status": {
+          "connected": "接続済み",
+          "disconnected": "未接続"
+        },
+        "followers": "フォロワー",
+        "actions": {
+          "refresh": "更新",
+          "disconnect": "切断",
+          "connect": "接続"
+        },
+        "info": {
+          "last_connection": "最終接続",
+          "posts": "投稿",
+          "api_status": "APIステータス",
+          "active": "アクティブ",
+          "ago": "前",
+          "hours": "時間"
+        },
+        "help": {
+          "title": "💡 ヘルプが必要ですか？",
+          "description": "新しいアカウントを接続するには、必要な権限があることを確認し、OAuth認証の指示に従ってください。",
+          "button": "ドキュメントを見る"
+        }
+      },
+      "analytics": {
+        "title": "アナリティクス & KPI",
+        "subtitle": "パフォーマンスの詳細分析",
+        "filters": "フィルター",
+        "export": "エクスポート",
+        "performance_chart_title": "プラットフォームパフォーマンス（6ヶ月）",
+        "engagement_comparison": "エンゲージメント比較",
+        "monthly_growth": "月次成長",
+        "top_posts": "トップパフォーマンス投稿",
+        "table_headers": {
+          "post": "投稿",
+          "platform": "プラットフォーム",
+          "likes": "いいね",
+          "comments": "コメント",
+          "shares": "シェア",
+          "engagement": "エンゲージメント"
+        }
+      },
+      "keywords": {
+        "title": "キーワード調査",
+        "subtitle": "トレンドと人気ハッシュタグを発見",
+        "search_placeholder": "キーワードを検索...",
+        "all_platforms": "すべてのプラットフォーム",
+        "generate_ai": "AIで生成",
+        "trending_keywords": "トレンドキーワード",
+        "volume": "ボリューム",
+        "difficulty": "難易度",
+        "recommended_hashtags": "おすすめハッシュタグ",
+        "copy_all": "すべてコピー"
       }
     }
   }

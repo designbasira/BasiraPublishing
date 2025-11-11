@@ -498,6 +498,106 @@
           "sat": "Sat",
           "sun": "Sun"
         }
+      },
+      "create_post": {
+        "title": "Create a Post",
+        "subtitle": "Publish to all your networks with one click",
+        "content": {
+          "title": "Content",
+          "placeholder": "Write your message here...",
+          "image": "Image",
+          "video": "Video",
+          "carousel": "Carousel",
+          "ai_assistant": "AI Assistant"
+        },
+        "platforms": {
+          "title": "Platforms"
+        },
+        "scheduling": {
+          "title": "Scheduling",
+          "date_label": "Date",
+          "time_label": "Time",
+          "schedule_button": "Schedule",
+          "publish_now": "Publish now"
+        },
+        "preview": {
+          "title": "Preview",
+          "content_placeholder": "Your content will appear here...",
+          "select_platform": "Select at least one platform"
+        }
+      },
+      "media_library": {
+        "title": "Media Library",
+        "subtitle": "Manage your images and videos",
+        "upload_button": "Upload",
+        "search_placeholder": "Search media...",
+        "filters": {
+          "all": "All",
+          "images": "Images",
+          "videos": "Videos"
+        },
+        "list_view": {
+          "video": "Video",
+          "image": "Image"
+        }
+      },
+      "accounts": {
+        "title": "Connected Accounts",
+        "subtitle": "Manage your social network connections",
+        "add_account": "Add account",
+        "status": {
+          "connected": "Connected",
+          "disconnected": "Disconnected"
+        },
+        "followers": "followers",
+        "actions": {
+          "refresh": "Refresh",
+          "disconnect": "Disconnect",
+          "connect": "Connect"
+        },
+        "info": {
+          "last_connection": "Last connection",
+          "posts": "Posts",
+          "api_status": "API Status",
+          "active": "Active",
+          "ago": "ago",
+          "hours": "hours"
+        },
+        "help": {
+          "title": "💡 Need help?",
+          "description": "To connect a new account, make sure you have the necessary permissions and follow the OAuth authentication instructions.",
+          "button": "View documentation"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "Detailed analysis of your performance",
+        "filters": "Filters",
+        "export": "Export",
+        "performance_chart_title": "Platform Performance (6 months)",
+        "engagement_comparison": "Engagement Comparison",
+        "monthly_growth": "Monthly Growth",
+        "top_posts": "Top Performing Posts",
+        "table_headers": {
+          "post": "Post",
+          "platform": "Platform",
+          "likes": "Likes",
+          "comments": "Comments",
+          "shares": "Shares",
+          "engagement": "Engagement"
+        }
+      },
+      "keywords": {
+        "title": "Keyword Research",
+        "subtitle": "Discover trends and popular hashtags",
+        "search_placeholder": "Search keywords...",
+        "all_platforms": "All platforms",
+        "generate_ai": "Generate with AI",
+        "trending_keywords": "Trending Keywords",
+        "volume": "Volume",
+        "difficulty": "Difficulty",
+        "recommended_hashtags": "Recommended Hashtags",
+        "copy_all": "Copy all"
       }
     }
   }

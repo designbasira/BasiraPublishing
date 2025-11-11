@@ -498,6 +498,106 @@
           "sat": "Sáb",
           "sun": "Dom"
         }
+      },
+      "create_post": {
+        "title": "Crear una Publicación",
+        "subtitle": "Publica en todas tus redes con un clic",
+        "content": {
+          "title": "Contenido",
+          "placeholder": "Escribe tu mensaje aquí...",
+          "image": "Imagen",
+          "video": "Video",
+          "carousel": "Carrusel",
+          "ai_assistant": "Asistente IA"
+        },
+        "platforms": {
+          "title": "Plataformas"
+        },
+        "scheduling": {
+          "title": "Programación",
+          "date_label": "Fecha",
+          "time_label": "Hora",
+          "schedule_button": "Programar",
+          "publish_now": "Publicar ahora"
+        },
+        "preview": {
+          "title": "Vista previa",
+          "content_placeholder": "Tu contenido aparecerá aquí...",
+          "select_platform": "Selecciona al menos una plataforma"
+        }
+      },
+      "media_library": {
+        "title": "Biblioteca de Medios",
+        "subtitle": "Gestiona tus imágenes y videos",
+        "upload_button": "Subir",
+        "search_placeholder": "Buscar medios...",
+        "filters": {
+          "all": "Todos",
+          "images": "Imágenes",
+          "videos": "Videos"
+        },
+        "list_view": {
+          "video": "Video",
+          "image": "Imagen"
+        }
+      },
+      "accounts": {
+        "title": "Cuentas Conectadas",
+        "subtitle": "Gestiona tus conexiones de redes sociales",
+        "add_account": "Agregar cuenta",
+        "status": {
+          "connected": "Conectado",
+          "disconnected": "Desconectado"
+        },
+        "followers": "seguidores",
+        "actions": {
+          "refresh": "Actualizar",
+          "disconnect": "Desconectar",
+          "connect": "Conectar"
+        },
+        "info": {
+          "last_connection": "Última conexión",
+          "posts": "Publicaciones",
+          "api_status": "Estado API",
+          "active": "Activa",
+          "ago": "hace",
+          "hours": "horas"
+        },
+        "help": {
+          "title": "💡 ¿Necesitas ayuda?",
+          "description": "Para conectar una nueva cuenta, asegúrate de tener los permisos necesarios y sigue las instrucciones de autenticación OAuth.",
+          "button": "Ver documentación"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "Análisis detallado de tu rendimiento",
+        "filters": "Filtros",
+        "export": "Exportar",
+        "performance_chart_title": "Rendimiento por Plataforma (6 meses)",
+        "engagement_comparison": "Comparación de Engagement",
+        "monthly_growth": "Crecimiento Mensual",
+        "top_posts": "Mejores Publicaciones",
+        "table_headers": {
+          "post": "Publicación",
+          "platform": "Plataforma",
+          "likes": "Me gusta",
+          "comments": "Comentarios",
+          "shares": "Compartidos",
+          "engagement": "Engagement"
+        }
+      },
+      "keywords": {
+        "title": "Investigación de Palabras Clave",
+        "subtitle": "Descubre tendencias y hashtags populares",
+        "search_placeholder": "Buscar palabras clave...",
+        "all_platforms": "Todas las plataformas",
+        "generate_ai": "Generar con IA",
+        "trending_keywords": "Palabras Clave en Tendencia",
+        "volume": "Volumen",
+        "difficulty": "Dificultad",
+        "recommended_hashtags": "Hashtags Recomendados",
+        "copy_all": "Copiar todo"
       }
     }
   }

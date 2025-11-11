@@ -498,6 +498,106 @@
           "sat": "토",
           "sun": "일"
         }
+      },
+      "create_post": {
+        "title": "게시물 만들기",
+        "subtitle": "한 번의 클릭으로 모든 네트워크에 게시",
+        "content": {
+          "title": "콘텐츠",
+          "placeholder": "여기에 메시지를 작성하세요...",
+          "image": "이미지",
+          "video": "동영상",
+          "carousel": "캐러셀",
+          "ai_assistant": "AI 어시스턴트"
+        },
+        "platforms": {
+          "title": "플랫폼"
+        },
+        "scheduling": {
+          "title": "일정",
+          "date_label": "날짜",
+          "time_label": "시간",
+          "schedule_button": "예약",
+          "publish_now": "지금 게시"
+        },
+        "preview": {
+          "title": "미리보기",
+          "content_placeholder": "콘텐츠가 여기에 표시됩니다...",
+          "select_platform": "최소 하나의 플랫폼 선택"
+        }
+      },
+      "media_library": {
+        "title": "미디어 라이브러리",
+        "subtitle": "이미지와 동영상 관리",
+        "upload_button": "업로드",
+        "search_placeholder": "미디어 검색...",
+        "filters": {
+          "all": "전체",
+          "images": "이미지",
+          "videos": "동영상"
+        },
+        "list_view": {
+          "video": "동영상",
+          "image": "이미지"
+        }
+      },
+      "accounts": {
+        "title": "연결된 계정",
+        "subtitle": "소셜 네트워크 연결 관리",
+        "add_account": "계정 추가",
+        "status": {
+          "connected": "연결됨",
+          "disconnected": "연결 끊김"
+        },
+        "followers": "팔로워",
+        "actions": {
+          "refresh": "새로고침",
+          "disconnect": "연결 해제",
+          "connect": "연결"
+        },
+        "info": {
+          "last_connection": "마지막 연결",
+          "posts": "게시물",
+          "api_status": "API 상태",
+          "active": "활성",
+          "ago": "전",
+          "hours": "시간"
+        },
+        "help": {
+          "title": "💡 도움이 필요하신가요?",
+          "description": "새 계정을 연결하려면 필요한 권한이 있는지 확인하고 OAuth 인증 지침을 따르세요.",
+          "button": "문서 보기"
+        }
+      },
+      "analytics": {
+        "title": "분석 & KPI",
+        "subtitle": "성과에 대한 상세 분석",
+        "filters": "필터",
+        "export": "내보내기",
+        "performance_chart_title": "플랫폼 성과 (6개월)",
+        "engagement_comparison": "참여도 비교",
+        "monthly_growth": "월간 성장",
+        "top_posts": "최고 성과 게시물",
+        "table_headers": {
+          "post": "게시물",
+          "platform": "플랫폼",
+          "likes": "좋아요",
+          "comments": "댓글",
+          "shares": "공유",
+          "engagement": "참여도"
+        }
+      },
+      "keywords": {
+        "title": "키워드 조사",
+        "subtitle": "트렌드 및 인기 해시태그 발견",
+        "search_placeholder": "키워드 검색...",
+        "all_platforms": "모든 플랫폼",
+        "generate_ai": "AI로 생성",
+        "trending_keywords": "트렌딩 키워드",
+        "volume": "볼륨",
+        "difficulty": "난이도",
+        "recommended_hashtags": "추천 해시태그",
+        "copy_all": "모두 복사"
       }
     }
   }

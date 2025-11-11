@@ -498,6 +498,106 @@
           "sat": "Sab",
           "sun": "Min"
         }
+      },
+      "create_post": {
+        "title": "Buat Posting",
+        "subtitle": "Publikasikan ke semua jaringan dengan satu klik",
+        "content": {
+          "title": "Konten",
+          "placeholder": "Tulis pesan Anda di sini...",
+          "image": "Gambar",
+          "video": "Video",
+          "carousel": "Carousel",
+          "ai_assistant": "Asisten AI"
+        },
+        "platforms": {
+          "title": "Platform"
+        },
+        "scheduling": {
+          "title": "Penjadwalan",
+          "date_label": "Tanggal",
+          "time_label": "Waktu",
+          "schedule_button": "Jadwalkan",
+          "publish_now": "Publikasikan sekarang"
+        },
+        "preview": {
+          "title": "Pratinjau",
+          "content_placeholder": "Konten Anda akan muncul di sini...",
+          "select_platform": "Pilih setidaknya satu platform"
+        }
+      },
+      "media_library": {
+        "title": "Pustaka Media",
+        "subtitle": "Kelola gambar dan video Anda",
+        "upload_button": "Unggah",
+        "search_placeholder": "Cari media...",
+        "filters": {
+          "all": "Semua",
+          "images": "Gambar",
+          "videos": "Video"
+        },
+        "list_view": {
+          "video": "Video",
+          "image": "Gambar"
+        }
+      },
+      "accounts": {
+        "title": "Akun Terhubung",
+        "subtitle": "Kelola koneksi media sosial Anda",
+        "add_account": "Tambah akun",
+        "status": {
+          "connected": "Terhubung",
+          "disconnected": "Terputus"
+        },
+        "followers": "pengikut",
+        "actions": {
+          "refresh": "Segarkan",
+          "disconnect": "Putuskan",
+          "connect": "Hubungkan"
+        },
+        "info": {
+          "last_connection": "Koneksi terakhir",
+          "posts": "Posting",
+          "api_status": "Status API",
+          "active": "Aktif",
+          "ago": "yang lalu",
+          "hours": "jam"
+        },
+        "help": {
+          "title": "💡 Butuh bantuan?",
+          "description": "Untuk menghubungkan akun baru, pastikan Anda memiliki izin yang diperlukan dan ikuti instruksi autentikasi OAuth.",
+          "button": "Lihat dokumentasi"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "Analisis terperinci kinerja Anda",
+        "filters": "Filter",
+        "export": "Ekspor",
+        "performance_chart_title": "Kinerja Platform (6 bulan)",
+        "engagement_comparison": "Perbandingan Engagement",
+        "monthly_growth": "Pertumbuhan Bulanan",
+        "top_posts": "Posting Terbaik",
+        "table_headers": {
+          "post": "Posting",
+          "platform": "Platform",
+          "likes": "Suka",
+          "comments": "Komentar",
+          "shares": "Bagikan",
+          "engagement": "Engagement"
+        }
+      },
+      "keywords": {
+        "title": "Riset Kata Kunci",
+        "subtitle": "Temukan tren dan hashtag populer",
+        "search_placeholder": "Cari kata kunci...",
+        "all_platforms": "Semua platform",
+        "generate_ai": "Hasilkan dengan AI",
+        "trending_keywords": "Kata Kunci Trending",
+        "volume": "Volume",
+        "difficulty": "Kesulitan",
+        "recommended_hashtags": "Hashtag Direkomendasikan",
+        "copy_all": "Salin semua"
       }
     }
   }
