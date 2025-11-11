@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { User, Bell, Shield, CreditCard, Key, Loader2, Upload, Check } from "lucide-react";
 import { getSupabaseClient } from "../api/supabaseClient";
 import { useTranslation } from "react-i18next";
+import { changeLanguage } from "../lib/i18n";
 
 // Types
 interface UserProfile {
@@ -93,8 +94,12 @@ export function SettingsPage() {
   }, []);
 
   async function loadUserData() {
+    const startTime = performance.now();
+
     try {
       const supabase = getSupabaseClient();
+
+      // Charger UNIQUEMENT l'utilisateur (1 seule requête critique)
       const { data: { user } } = await supabase.auth.getUser();
 
       if (!user) {
@@ -105,71 +110,43 @@ export function SettingsPage() {
 
       setUser(user);
 
-      // Charger le profil (ignorer l'erreur si la table n'existe pas)
-      try {
-        const { data: profileData } = await supabase
-          .from("user_profiles")
-          .select("*")
-          .eq("id", user.id)
-          .single();
+      // Utiliser DIRECTEMENT les métadonnées user (pas de requête DB)
+      // Les métadonnées sont déjà chargées avec getUser()
+      setProfile({
+        id: user.id,
+        email: user.email || "",
+        first_name: user.user_metadata?.first_name || "",
+        last_name: user.user_metadata?.last_name || "",
+        company: user.user_metadata?.company || "",
+        avatar_url: user.user_metadata?.avatar_url || "",
+      });
 
-        if (profileData) {
-          setProfile(profileData);
-        } else {
-          throw new Error("No profile data");
+      // Charger les préférences depuis localStorage UNIQUEMENT
+      // La langue est déjà gérée par i18n.ts au démarrage de l'app
+      const currentLanguage = i18n.language || "fr";
+      const localPrefs = localStorage.getItem('user_preferences');
+
+      if (localPrefs) {
+        try {
+          const parsedPrefs = JSON.parse(localPrefs);
+          setPreferences({
+            ...parsedPrefs,
+            language: currentLanguage, // Toujours utiliser la langue actuelle de i18n
+          });
+          console.log("[Settings] Loaded preferences from localStorage");
+        } catch (parseError) {
+          console.log("[Settings] Error parsing localStorage preferences");
         }
-      } catch (profileError) {
-        // Si la table n'existe pas ou pas de données, utiliser les métadonnées
-        console.log("[Settings] No profile in database, using user metadata");
-        setProfile({
-          id: user.id,
-          email: user.email || "",
-          first_name: user.user_metadata?.first_name || "",
-          last_name: user.user_metadata?.last_name || "",
-          company: "",
-          avatar_url: user.user_metadata?.avatar_url || "",
+      } else {
+        // Utiliser les valeurs par défaut avec la langue actuelle
+        setPreferences({
+          ...preferences,
+          language: currentLanguage,
         });
       }
 
-      // Charger les préférences (d'abord depuis localStorage, puis depuis Supabase)
-      let loadedPreferences = null;
-
-      // Essayer localStorage d'abord
-      try {
-        const localPrefs = localStorage.getItem('user_preferences');
-        if (localPrefs) {
-          loadedPreferences = JSON.parse(localPrefs);
-          console.log("[Settings] Loaded preferences from localStorage");
-        }
-      } catch (localError) {
-        console.log("[Settings] No preferences in localStorage");
-      }
-
-      // Essayer de charger depuis la base de données (ignorer l'erreur si la table n'existe pas)
-      try {
-        const { data: prefsData } = await supabase
-          .from("user_preferences")
-          .select("*")
-          .eq("user_id", user.id)
-          .single();
-
-        if (prefsData) {
-          loadedPreferences = {
-            language: prefsData.language || "fr",
-            darkMode: prefsData.dark_mode ?? true,
-            notifications: prefsData.notifications || preferences.notifications,
-          };
-          console.log("[Settings] Loaded preferences from database");
-        }
-      } catch (prefsError) {
-        console.log("[Settings] No preferences in database, using localStorage or defaults");
-      }
-
-      // Appliquer les préférences chargées
-      if (loadedPreferences) {
-        setPreferences(loadedPreferences);
-        i18n.changeLanguage(loadedPreferences.language || "fr");
-      }
+      const endTime = performance.now();
+      console.log(`[Settings] Page loaded in ${(endTime - startTime).toFixed(2)}ms`);
 
     } catch (error) {
       console.error("[Settings] Error loading user data:", error);
@@ -307,13 +284,14 @@ export function SettingsPage() {
     try {
       const supabase = getSupabaseClient();
 
-      // Toujours appliquer la langue immédiatement (ne nécessite pas de table)
-      i18n.changeLanguage(preferences.language);
+      // Utiliser la fonction centralisée pour changer la langue
+      // Elle met à jour localStorage ET i18n en même temps
+      await changeLanguage(preferences.language);
 
-      // Sauvegarder dans localStorage en backup
+      // Sauvegarder les autres préférences dans localStorage
       localStorage.setItem('user_preferences', JSON.stringify(preferences));
 
-      // Essayer de sauvegarder dans la table (si elle existe)
+      // Essayer de sauvegarder dans la table (si elle existe) - OPTIONNEL
       try {
         const { error } = await supabase
           .from("user_preferences")

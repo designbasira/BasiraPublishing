@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Globe } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { changeLanguage as changeLanguageCentralized } from "../lib/i18n";
 
 const languages = [
   { code: "fr", name: "Français", flag: "🇫🇷" },
@@ -21,9 +22,11 @@ export function LanguageSelector() {
 
   const currentLanguage = languages.find((lang) => lang.code === i18n.language) || languages[0];
 
-  const changeLanguage = (langCode: string) => {
-    i18n.changeLanguage(langCode);
+  const handleChangeLanguage = async (langCode: string) => {
+    // Utiliser la fonction centralisée qui sauvegarde dans localStorage
+    await changeLanguageCentralized(langCode);
     setIsOpen(false);
+    console.log('[LanguageSelector] Langue changée vers:', langCode);
   };
 
   return (
@@ -53,7 +56,7 @@ export function LanguageSelector() {
             {languages.map((lang) => (
               <button
                 key={lang.code}
-                onClick={() => changeLanguage(lang.code)}
+                onClick={() => handleChangeLanguage(lang.code)}
                 className={`w-full px-4 py-2 text-left hover:bg-secondary transition-colors flex items-center gap-3 ${
                   i18n.language === lang.code
                     ? "bg-gold/10 text-gold"
