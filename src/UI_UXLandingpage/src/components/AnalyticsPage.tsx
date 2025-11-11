@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
+import { useTranslation } from "react-i18next";
 import { TrendingUp, TrendingDown, Download, Filter } from "lucide-react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 
@@ -28,6 +29,7 @@ const topPosts = [
 ];
 
 export function AnalyticsPage() {
+  const { t } = useTranslation();
   return (
     <div className="p-8">
       <motion.div
@@ -36,17 +38,17 @@ export function AnalyticsPage() {
         className="flex items-center justify-between mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Analytics & KPI</h1>
-          <p className="text-muted-foreground">Analyses détaillées de vos performances</p>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.analytics.title')}</h1>
+          <p className="text-muted-foreground">{t('dashboard.pages.analytics.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" className="border-gold/30 hover:bg-gold/10">
             <Filter className="w-4 h-4 mr-2" />
-            Filtres
+            {t('dashboard.pages.analytics.filters')}
           </Button>
           <Button className="gold-gradient hover:gold-glow">
             <Download className="w-4 h-4 mr-2" />
-            Exporter
+            {t('dashboard.pages.analytics.export')}
           </Button>
         </div>
       </motion.div>

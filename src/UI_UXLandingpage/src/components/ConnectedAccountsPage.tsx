@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
+import { useTranslation } from "react-i18next";
 import { Instagram, Youtube, Twitter, MessageCircle, Send, CheckCircle2, XCircle, RefreshCw, Plus } from "lucide-react";
 
 const connectedAccounts = [
@@ -13,6 +14,7 @@ const connectedAccounts = [
 ];
 
 export function ConnectedAccountsPage() {
+  const { t } = useTranslation();
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto pb-20 lg:pb-8">
       <motion.div
@@ -21,12 +23,12 @@ export function ConnectedAccountsPage() {
         className="flex items-center justify-between mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Comptes Connectés</h1>
-          <p className="text-muted-foreground">Gérez vos connexions aux réseaux sociaux</p>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.accounts.title')}</h1>
+          <p className="text-muted-foreground">{t('dashboard.pages.accounts.subtitle')}</p>
         </div>
         <Button className="gold-gradient hover:gold-glow">
           <Plus className="w-4 h-4 mr-2" />
-          Ajouter un compte
+          {t('dashboard.pages.accounts.add_account')}
         </Button>
       </motion.div>
 
@@ -54,18 +56,18 @@ export function ConnectedAccountsPage() {
                       {account.connected ? (
                         <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
                           <CheckCircle2 className="w-3 h-3 mr-1" />
-                          Connecté
+                          {t('dashboard.pages.accounts.status.connected')}
                         </Badge>
                       ) : (
                         <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
                           <XCircle className="w-3 h-3 mr-1" />
-                          Déconnecté
+                          {t('dashboard.pages.accounts.status.disconnected')}
                         </Badge>
                       )}
                     </div>
                     <p className="text-muted-foreground">{account.username}</p>
                     {account.connected && (
-                      <p className="text-sm text-gold mt-1">{account.followers} abonnés</p>
+                      <p className="text-sm text-gold mt-1">{account.followers} {t('dashboard.pages.accounts.followers')}</p>
                     )}
                   </div>
 
@@ -75,15 +77,15 @@ export function ConnectedAccountsPage() {
                       <>
                         <Button variant="outline" size="sm" className="border-gold/30 hover:bg-gold/10">
                           <RefreshCw className="w-4 h-4 mr-2" />
-                          Actualiser
+                          {t('dashboard.pages.accounts.actions.refresh')}
                         </Button>
                         <Button variant="outline" size="sm" className="border-red-500/30 hover:bg-red-500/10 text-red-400">
-                          Déconnecter
+                          {t('dashboard.pages.accounts.actions.disconnect')}
                         </Button>
                       </>
                     ) : (
                       <Button className="gold-gradient hover:gold-glow">
-                        Connecter
+                        {t('dashboard.pages.accounts.actions.connect')}
                       </Button>
                     )}
                   </div>
@@ -98,16 +100,16 @@ export function ConnectedAccountsPage() {
                   >
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
-                        <p className="text-muted-foreground mb-1">Dernière connexion</p>
-                        <p>Il y a 2 heures</p>
+                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.accounts.info.last_connection')}</p>
+                        <p>{t('dashboard.pages.accounts.info.ago', { count: 2, unit: t('dashboard.pages.accounts.info.hours') })}</p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground mb-1">Publications</p>
+                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.accounts.info.posts')}</p>
                         <p>{Math.floor(Math.random() * 100 + 50)}</p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground mb-1">Statut API</p>
-                        <p className="text-green-400">Active</p>
+                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.accounts.info.api_status')}</p>
+                        <p className="text-green-400">{t('dashboard.pages.accounts.info.active')}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -126,12 +128,12 @@ export function ConnectedAccountsPage() {
         className="mt-8"
       >
         <Card className="p-6 card-luxury border-gold/20">
-          <h3 className="text-gold mb-3">💡 Besoin d'aide ?</h3>
+          <h3 className="text-gold mb-3">{t('dashboard.pages.accounts.help.title')}</h3>
           <p className="text-muted-foreground mb-4">
-            Pour connecter un nouveau compte, assurez-vous d'avoir les autorisations nécessaires et suivez les instructions d'authentification OAuth.
+            {t('dashboard.pages.accounts.help.description')}
           </p>
           <Button variant="outline" className="border-gold/30 hover:bg-gold/10">
-            Voir la documentation
+            {t('dashboard.pages.accounts.help.button')}
           </Button>
         </Card>
       </motion.div>

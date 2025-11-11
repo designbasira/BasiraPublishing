@@ -4,6 +4,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Badge } from "./ui/badge";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Search, TrendingUp, Hash, Copy, Sparkles } from "lucide-react";
 
 const trendingKeywords = [
@@ -27,6 +28,7 @@ const platformKeywords = {
 };
 
 export function KeywordResearchPage() {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPlatform, setSelectedPlatform] = useState("all");
 
@@ -37,8 +39,8 @@ export function KeywordResearchPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">Recherche de Mots-Clés</h1>
-        <p className="text-muted-foreground">Découvrez les tendances et hashtags populaires</p>
+        <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.keywords.title')}</h1>
+        <p className="text-muted-foreground">{t('dashboard.pages.keywords.subtitle')}</p>
       </motion.div>
 
       {/* Search Bar */}
@@ -54,7 +56,7 @@ export function KeywordResearchPage() {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
-                  placeholder="Rechercher des mots-clés..."
+                  placeholder={t('dashboard.pages.keywords.search_placeholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-12 bg-secondary/50 border-border h-12"
@@ -66,7 +68,7 @@ export function KeywordResearchPage() {
               onChange={(e) => setSelectedPlatform(e.target.value)}
               className="px-4 py-2 rounded-lg bg-secondary border border-border text-foreground min-w-[150px]"
             >
-              <option value="all">Toutes plateformes</option>
+              <option value="all">{t('dashboard.pages.keywords.all_platforms')}</option>
               <option value="instagram">Instagram</option>
               <option value="tiktok">TikTok</option>
               <option value="youtube">YouTube</option>
@@ -74,7 +76,7 @@ export function KeywordResearchPage() {
             </select>
             <Button className="gold-gradient hover:gold-glow">
               <Sparkles className="w-4 h-4 mr-2" />
-              Générer avec IA
+              {t('dashboard.pages.keywords.generate_ai')}
             </Button>
           </div>
         </Card>
@@ -90,7 +92,7 @@ export function KeywordResearchPage() {
         <Card className="p-6 card-luxury">
           <h3 className="mb-6 text-gold flex items-center gap-2">
             <TrendingUp className="w-5 h-5" />
-            Mots-Clés Tendances
+            {t('dashboard.pages.keywords.trending_keywords')}
           </h3>
           <div className="space-y-3">
             {trendingKeywords.map((item, index) => (
@@ -106,7 +108,7 @@ export function KeywordResearchPage() {
                   <div>
                     <h4>{item.keyword}</h4>
                     <p className="text-sm text-muted-foreground">
-                      Volume: {item.volume} • Difficulté: {item.difficulty}
+                      {t('dashboard.pages.keywords.volume')}: {item.volume} • {t('dashboard.pages.keywords.difficulty')}: {item.difficulty}
                     </p>
                   </div>
                 </div>
@@ -139,11 +141,11 @@ export function KeywordResearchPage() {
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-gold flex items-center gap-2">
               <Hash className="w-5 h-5" />
-              Hashtags Recommandés
+              {t('dashboard.pages.keywords.recommended_hashtags')}
             </h3>
             <Button variant="outline" className="border-gold/30 hover:bg-gold/10" size="sm">
               <Copy className="w-4 h-4 mr-2" />
-              Copier tout
+              {t('dashboard.pages.keywords.copy_all')}
             </Button>
           </div>
           <div className="flex flex-wrap gap-2">

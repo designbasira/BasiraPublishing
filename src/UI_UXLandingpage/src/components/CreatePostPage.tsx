@@ -4,6 +4,7 @@ import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
 import { Input } from "./ui/input";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
@@ -15,6 +16,7 @@ const socialPlatforms = [
 ];
 
 export function CreatePostPage() {
+  const { t } = useTranslation();
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["instagram", "tiktok"]);
   const [content, setContent] = useState("");
 
@@ -33,8 +35,8 @@ export function CreatePostPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-6 sm:mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">Créer une Publication</h1>
-        <p className="text-muted-foreground text-sm sm:text-base">Publiez sur tous vos réseaux en un clic</p>
+        <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.create_post.title')}</h1>
+        <p className="text-muted-foreground text-sm sm:text-base">{t('dashboard.pages.create_post.subtitle')}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
@@ -46,9 +48,9 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Contenu</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.content.title')}</h3>
               <Textarea
-                placeholder="Écrivez votre message ici..."
+                placeholder={t('dashboard.pages.create_post.content.placeholder')}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 className="min-h-[150px] sm:min-h-[200px] bg-secondary/50 border-border resize-none mb-4"
@@ -56,19 +58,19 @@ export function CreatePostPage() {
               <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                 <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm">
                   <Image className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Image</span>
+                  <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.image')}</span>
                 </Button>
                 <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm">
                   <Video className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Vidéo</span>
+                  <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.video')}</span>
                 </Button>
                 <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm">
                   <Upload className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Carrousel</span>
+                  <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.carousel')}</span>
                 </Button>
                 <Button variant="outline" className="border-gold/30 hover:bg-gold/10 text-sm" size="sm">
                   <Sparkles className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">IA Assistant</span>
+                  <span className="hidden sm:inline">{t('dashboard.pages.create_post.content.ai_assistant')}</span>
                 </Button>
               </div>
             </Card>
@@ -81,7 +83,7 @@ export function CreatePostPage() {
             transition={{ delay: 0.1 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Plateformes</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.platforms.title')}</h3>
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 {socialPlatforms.map((platform) => {
                   const Icon = platform.icon;
@@ -114,25 +116,25 @@ export function CreatePostPage() {
             transition={{ delay: 0.2 }}
           >
             <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">Planification</h3>
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.scheduling.title')}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block">Date</label>
+                  <label className="text-sm text-muted-foreground mb-2 block">{t('dashboard.pages.create_post.scheduling.date_label')}</label>
                   <Input type="date" className="bg-secondary/50 border-border" />
                 </div>
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block">Heure</label>
+                  <label className="text-sm text-muted-foreground mb-2 block">{t('dashboard.pages.create_post.scheduling.time_label')}</label>
                   <Input type="time" className="bg-secondary/50 border-border" />
                 </div>
               </div>
               <div className="flex items-center gap-3 mt-4">
                 <Button variant="outline" className="flex-1 border-gold/30 hover:bg-gold/10">
                   <Calendar className="w-4 h-4 mr-2" />
-                  Planifier
+                  {t('dashboard.pages.create_post.scheduling.schedule_button')}
                 </Button>
                 <Button className="flex-1 gold-gradient hover:gold-glow">
                   <Send className="w-4 h-4 mr-2" />
-                  Publier maintenant
+                  {t('dashboard.pages.create_post.scheduling.publish_now')}
                 </Button>
               </div>
             </Card>
@@ -146,13 +148,13 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
           >
             <Card className="p-4 sm:p-6 card-luxury xl:sticky xl:top-6">
-              <h3 className="mb-4 text-gold">Aperçu</h3>
-              
+              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.preview.title')}</h3>
+
               {selectedPlatforms.map((platformId, index) => {
                 const platform = socialPlatforms.find(p => p.id === platformId);
                 if (!platform) return null;
                 const Icon = platform.icon;
-                
+
                 return (
                   <motion.div
                     key={platformId}
@@ -170,7 +172,7 @@ export function CreatePostPage() {
                         <Upload className="w-8 h-8 text-muted-foreground" />
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-3">
-                        {content || "Votre contenu apparaîtra ici..."}
+                        {content || t('dashboard.pages.create_post.preview.content_placeholder')}
                       </p>
                     </div>
                   </motion.div>
@@ -179,7 +181,7 @@ export function CreatePostPage() {
 
               {selectedPlatforms.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
-                  <p>Sélectionnez au moins une plateforme</p>
+                  <p>{t('dashboard.pages.create_post.preview.select_platform')}</p>
                 </div>
               )}
             </Card>

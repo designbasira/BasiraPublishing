@@ -3,6 +3,7 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Image, Video, Grid3x3, List, Upload, Search, Filter, MoreVertical, Play } from "lucide-react";
 
 const mediaItems = [
@@ -17,6 +18,7 @@ const mediaItems = [
 ];
 
 export function MediaLibraryPage() {
+  const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
 
@@ -32,12 +34,12 @@ export function MediaLibraryPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">Bibliothèque Média</h1>
-          <p className="text-muted-foreground text-sm sm:text-base">Gérez vos images et vidéos</p>
+          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.media_library.title')}</h1>
+          <p className="text-muted-foreground text-sm sm:text-base">{t('dashboard.pages.media_library.subtitle')}</p>
         </div>
         <Button className="gold-gradient hover:gold-glow w-full sm:w-auto">
           <Upload className="w-4 h-4 mr-2" />
-          Uploader
+          {t('dashboard.pages.media_library.upload_button')}
         </Button>
       </motion.div>
 
@@ -54,7 +56,7 @@ export function MediaLibraryPage() {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
-                  placeholder="Rechercher des médias..."
+                  placeholder={t('dashboard.pages.media_library.search_placeholder')}
                   className="pl-10 bg-secondary/50 border-border"
                 />
               </div>
@@ -67,7 +69,7 @@ export function MediaLibraryPage() {
                 onClick={() => setFilter("all")}
                 className={`${filter === "all" ? "gold-gradient" : "border-gold/30"} flex-1 sm:flex-none text-xs sm:text-sm`}
               >
-                Tous
+                {t('dashboard.pages.media_library.filters.all')}
               </Button>
               <Button
                 variant={filter === "image" ? "default" : "outline"}
@@ -76,7 +78,7 @@ export function MediaLibraryPage() {
                 className={`${filter === "image" ? "gold-gradient" : "border-gold/30"} flex-1 sm:flex-none text-xs sm:text-sm`}
               >
                 <Image className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
-                <span className="hidden sm:inline">Images</span>
+                <span className="hidden sm:inline">{t('dashboard.pages.media_library.filters.images')}</span>
               </Button>
               <Button
                 variant={filter === "video" ? "default" : "outline"}
@@ -85,7 +87,7 @@ export function MediaLibraryPage() {
                 className={`${filter === "video" ? "gold-gradient" : "border-gold/30"} flex-1 sm:flex-none text-xs sm:text-sm`}
               >
                 <Video className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
-                <span className="hidden sm:inline">Vidéos</span>
+                <span className="hidden sm:inline">{t('dashboard.pages.media_library.filters.videos')}</span>
               </Button>
             </div>
 
@@ -169,7 +171,7 @@ export function MediaLibraryPage() {
                 </div>
                 <div className="flex-1">
                   <h4>{item.name}</h4>
-                  <p className="text-sm text-muted-foreground">{item.type === "video" ? "Vidéo" : "Image"}</p>
+                  <p className="text-sm text-muted-foreground">{item.type === "video" ? t('dashboard.pages.media_library.list_view.video') : t('dashboard.pages.media_library.list_view.image')}</p>
                 </div>
                 <div className="text-sm text-muted-foreground">
                   {item.date}
