@@ -175,7 +175,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           onComplete();
         } else {
           // Rediriger vers la page des comptes après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
-          const redirectUrl = '/dashboard?page=accounts';
+          const redirectUrl = '/comptes';
           console.log('[OAuth Callback] Redirecting to:', redirectUrl);
           window.location.replace(redirectUrl);
         }
@@ -195,7 +195,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
   };
 
   const handleRetry = () => {
-    window.location.href = '/dashboard?page=accounts';
+    window.location.href = '/comptes';
   };
 
   return (

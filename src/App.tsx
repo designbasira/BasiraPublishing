@@ -55,9 +55,67 @@ function App() {
           }
         />
 
-        {/* Dashboard - Protected */}
+        {/* Dashboard Routes - Protected */}
         <Route
           path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/creer"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/media"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/comptes"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/analytics"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/mots-cles"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parametres"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* OAuth Callback - requires authentication to complete */}
+        <Route
+          path="/auth/callback/:platform"
           element={
             <ProtectedRoute>
               <DashboardLayout />
@@ -71,16 +129,6 @@ function App() {
         <Route path="/terms" element={<DashboardLayout />} />
         <Route path="/terms-of-service" element={<DashboardLayout />} />
         <Route path="/data-deletion" element={<DashboardLayout />} />
-
-        {/* OAuth Callback - requires authentication to complete */}
-        <Route
-          path="/auth/callback"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
 
         {/* Catch all - redirect to landing */}
         <Route path="*" element={<Navigate to="/" replace />} />

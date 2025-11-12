@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
   LayoutDashboard,
@@ -42,31 +43,34 @@ type Page =
 
 export default function App() {
   const { t } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
     {
       id: "dashboard" as Page,
+      path: "/dashboard",
       label: t('dashboard.nav.dashboard'),
       icon: LayoutDashboard,
     },
-    { id: "create" as Page, label: t('dashboard.nav.create'), icon: PenSquare },
-    { id: "media" as Page, label: t('dashboard.nav.media'), icon: Image },
-    { id: "accounts" as Page, label: t('dashboard.nav.accounts'), icon: Link2 },
+    { id: "create" as Page, path: "/creer", label: t('dashboard.nav.create'), icon: PenSquare },
+    { id: "media" as Page, path: "/media", label: t('dashboard.nav.media'), icon: Image },
+    { id: "accounts" as Page, path: "/comptes", label: t('dashboard.nav.accounts'), icon: Link2 },
     {
       id: "analytics" as Page,
+      path: "/analytics",
       label: t('dashboard.nav.analytics'),
       icon: BarChart3,
     },
-    { id: "keywords" as Page, label: t('dashboard.nav.keywords'), icon: Search },
+    { id: "keywords" as Page, path: "/mots-cles", label: t('dashboard.nav.keywords'), icon: Search },
     {
       id: "settings" as Page,
+      path: "/parametres",
       label: t('dashboard.nav.settings'),
       icon: Settings,
     },
   ];
 
-  const [currentPage, setCurrentPage] =
-    useState<Page>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [user, setUser] = useState<any>(null);
@@ -109,83 +113,48 @@ export default function App() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Check if we're on OAuth callback route or public pages
-  useEffect(() => {
-    const checkUrlAndUpdatePage = () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const path = window.location.pathname;
-
-      console.log('[DashboardLayout] Checking URL:', { path, search: window.location.search });
-
-      // Check for public pages (privacy policy, terms of service, data deletion)
-      if (path.includes('/privacy') || path.includes('/privacy-policy')) {
-        console.log('[DashboardLayout] Setting page to: privacy-policy');
-        setCurrentPage("privacy-policy");
-      } else if (path.includes('/terms') || path.includes('/terms-of-service')) {
-        console.log('[DashboardLayout] Setting page to: terms-of-service');
-        setCurrentPage("terms-of-service");
-      } else if (path.includes('/data-deletion')) {
-        console.log('[DashboardLayout] Setting page to: data-deletion');
-        setCurrentPage("data-deletion");
-      } else if (path.includes('/auth/callback') || urlParams.has('code')) {
-        // Check if URL contains OAuth callback parameters or path
-        console.log('[DashboardLayout] Setting page to: oauth-callback');
-        setCurrentPage("oauth-callback");
-      }
-
-      // Support for page query parameter (higher priority)
-      const page = urlParams.get('page');
-      if (page && page !== 'oauth-callback') {
-        console.log('[DashboardLayout] Setting page from query param:', page);
-        setCurrentPage(page as Page);
-      }
-    };
-
-    // Check immediately on mount
-    checkUrlAndUpdatePage();
-
-    // Also check when the URL changes (popstate event)
-    window.addEventListener('popstate', checkUrlAndUpdatePage);
-
-    // Cleanup
-    return () => {
-      window.removeEventListener('popstate', checkUrlAndUpdatePage);
-    };
-  }, []);
-
   const renderPage = () => {
-    switch (currentPage) {
-      case "dashboard":
+    const path = location.pathname;
+
+    // Handle OAuth callback route
+    if (path.startsWith('/auth/callback')) {
+      return <OAuthCallback />;
+    }
+
+    // Handle public pages
+    if (path.includes('/privacy') || path.includes('/privacy-policy')) {
+      return <PrivacyPolicyPage />;
+    }
+    if (path.includes('/terms') || path.includes('/terms-of-service')) {
+      return <TermsOfServicePage />;
+    }
+    if (path.includes('/data-deletion')) {
+      return <DataDeletionPage />;
+    }
+
+    // Handle dashboard pages
+    switch (path) {
+      case "/dashboard":
         return <DashboardPage />;
-      case "create":
+      case "/creer":
         return <CreatePostPage />;
-      case "media":
+      case "/media":
         return <MediaLibraryPage />;
-      case "accounts":
+      case "/comptes":
         return <ConnectedAccountsPage />;
-      case "analytics":
+      case "/analytics":
         return <AnalyticsPage />;
-      case "keywords":
+      case "/mots-cles":
         return <KeywordResearchPage />;
-      case "settings":
+      case "/parametres":
         return <SettingsPage />;
-      case "oauth-callback":
-        // Ne pas passer onComplete pour forcer la redirection avec window.location.replace
-        // Cela permet de conserver le paramètre ?page=accounts dans l'URL
-        return <OAuthCallback />;
-      case "privacy-policy":
-        return <PrivacyPolicyPage />;
-      case "terms-of-service":
-        return <TermsOfServicePage />;
-      case "data-deletion":
-        return <DataDeletionPage />;
       default:
         return <DashboardPage />;
     }
   };
 
-  const handleNavClick = (pageId: Page) => {
-    setCurrentPage(pageId);
+  const handleNavClick = (path: string) => {
+    navigate(path);
     if (isMobile) {
       setSidebarOpen(false);
     }
@@ -240,7 +209,11 @@ export default function App() {
   };
 
   // Hide sidebar for OAuth callback page and public pages
-  const showSidebar = !["oauth-callback", "privacy-policy", "terms-of-service", "data-deletion"].includes(currentPage);
+  const path = location.pathname;
+  const showSidebar = !path.startsWith('/auth/callback') &&
+                      !path.includes('/privacy') &&
+                      !path.includes('/terms') &&
+                      !path.includes('/data-deletion');
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
@@ -293,11 +266,11 @@ export default function App() {
             <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = currentPage === item.id;
+                const isActive = location.pathname === item.path;
                 return (
                   <motion.button
                     key={item.id}
-                    onClick={() => handleNavClick(item.id)}
+                    onClick={() => handleNavClick(item.path)}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
                       isActive
                         ? "bg-gold/10 text-gold border border-gold/30 gold-glow"
@@ -373,7 +346,7 @@ export default function App() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-3 sm:px-4 py-2 rounded-lg bg-gold/10 text-gold border border-gold/30 hover:gold-glow transition-all"
-              onClick={() => handleNavClick("create")}
+              onClick={() => handleNavClick("/creer")}
             >
               <PenSquare className="w-4 h-4 sm:inline sm:mr-2" />
               <span className="hidden sm:inline">{t('dashboard.new_post')}</span>
@@ -386,7 +359,7 @@ export default function App() {
         <main className="flex-1 overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentPage}
+              key={location.pathname}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
@@ -413,11 +386,11 @@ export default function App() {
           <nav className="flex items-center justify-around p-2">
             {navItems.slice(0, 5).map((item) => {
               const Icon = item.icon;
-              const isActive = currentPage === item.id;
+              const isActive = location.pathname === item.path;
               return (
                 <button
                   key={item.id}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={() => handleNavClick(item.path)}
                   className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-all ${
                     isActive
                       ? "text-gold"
