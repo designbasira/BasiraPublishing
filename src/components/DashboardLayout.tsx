@@ -170,7 +170,10 @@ export default function App() {
       case "settings":
         return <SettingsPage />;
       case "oauth-callback":
-        return <OAuthCallback onComplete={() => setCurrentPage("accounts")} />;
+        return <OAuthCallback onComplete={() => {
+          console.log('[DashboardLayout] OAuth onComplete called, setting page to accounts');
+          setCurrentPage("accounts");
+        }} />;
       case "privacy-policy":
         return <PrivacyPolicyPage />;
       case "terms-of-service":

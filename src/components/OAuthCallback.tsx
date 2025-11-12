@@ -161,12 +161,16 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       sessionStorage.removeItem('oauth_platform');
 
       // Callback de succès
+      console.log('[OAuth Callback] Success! Redirecting to accounts page...');
       setTimeout(() => {
         if (onComplete) {
+          console.log('[OAuth Callback] Calling onComplete callback');
           onComplete();
         } else {
           // Rediriger vers la page des comptes après 1.5 secondes
-          window.location.href = '/dashboard?page=accounts';
+          const redirectUrl = '/dashboard?page=accounts';
+          console.log('[OAuth Callback] Redirecting to:', redirectUrl);
+          window.location.replace(redirectUrl);
         }
       }, 1500);
     } catch (err: any) {
