@@ -154,19 +154,22 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       setStatus('success');
       setMessage(`Connexion à ${savedPlatform} réussie !`);
 
-      // Nettoyer le sessionStorage
+      // Stocker le platform pour la notification de succès
+      sessionStorage.setItem('oauth_success_platform', savedPlatform);
+
+      // Nettoyer le sessionStorage OAuth
       sessionStorage.removeItem('oauth_platform');
 
       // Callback de succès
       if (onComplete) {
         setTimeout(() => {
           onComplete();
-        }, 2000);
+        }, 1500);
       } else {
-        // Rediriger vers la page des comptes après 2 secondes
+        // Rediriger vers la page des comptes après 1.5 secondes
         setTimeout(() => {
-          window.location.href = '/?page=accounts';
-        }, 2000);
+          window.location.href = '/comptes';
+        }, 1500);
       }
     } catch (err: any) {
       console.error('OAuth callback error:', err);
@@ -183,7 +186,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
   };
 
   const handleRetry = () => {
-    window.location.href = '/?page=accounts';
+    window.location.href = '/comptes';
   };
 
   return (

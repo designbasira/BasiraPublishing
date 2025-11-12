@@ -11,6 +11,7 @@ import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 import { ProjectManager } from "./ProjectManager";
 import { useTranslation } from "react-i18next";
+import { useToast, ToastContainer } from "./ui/toast";
 
 interface SocialAccount {
   id: number;
@@ -49,10 +50,23 @@ export function ConnectedAccountsPage() {
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<SocialAccount | null>(null);
+  const { toasts, showToast, removeToast } = useToast();
 
-  // Load connections from Supabase on mount
+  // Load connections from Supabase on mount and check for OAuth success
   useEffect(() => {
     loadConnections();
+
+    // Check for OAuth success notification
+    const platform = sessionStorage.getItem('oauth_success_platform');
+    if (platform) {
+      showToast(`Connexion à ${platform} réussie!`, 'success');
+      sessionStorage.removeItem('oauth_success_platform');
+
+      // Reload connections after a short delay to ensure data is saved
+      setTimeout(() => {
+        loadConnections();
+      }, 500);
+    }
   }, []);
 
   // Reload connections when page becomes visible (after OAuth redirect)
@@ -282,12 +296,14 @@ export function ConnectedAccountsPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto pb-20 lg:pb-8">
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between mb-8"
-      >
+    <>
+      <ToastContainer toasts={toasts} onRemove={removeToast} />
+      <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto pb-20 lg:pb-8">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center justify-between mb-8"
+        >
         <div>
           <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.connected_accounts.title')}</h1>
           <p className="text-muted-foreground">{t('dashboard.pages.connected_accounts.subtitle')}</p>
@@ -531,6 +547,7 @@ export function ConnectedAccountsPage() {
         </motion.div>
       )}
 
-    </div>
+      </div>
+    </>
   );
 }
