@@ -326,6 +326,8 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
 
   if (platform === 'tiktok') {
     params.append('state', generateRandomState());
+    // Force TikTok to ask for authorization again (allows switching accounts)
+    params.append('force_verify', '1');
   }
 
   if (platform === 'facebook' || platform === 'instagram' || platform === 'whatsapp') {
