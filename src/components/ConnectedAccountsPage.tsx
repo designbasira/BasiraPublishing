@@ -291,19 +291,74 @@ export function ConnectedAccountsPage() {
       // Use lowercase platform name to match database
       const platformName = account.platform.toLowerCase();
 
-      const { error } = await supabase
+      // Récupérer les données de connexion depuis Supabase
+      const { data: connection, error: fetchError } = await supabase
         .from('social_connections')
-        .update({ last_sync_at: new Date().toISOString() })
+        .select('*')
+        .eq('platform', platformName)
+        .single();
+
+      if (fetchError || !connection) {
+        console.error('Error fetching connection:', fetchError);
+        showToast(t('dashboard.pages.connected_accounts.alerts.refresh_error'), 'error');
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
+      // Récupérer les nouvelles données du profil depuis l'API
+      console.log(`[Refresh] Fetching fresh profile data for ${platformName}...`);
+      const profile = await oauthManager.getUserProfile(platformName as any, connection.access_token);
+
+      if (!profile) {
+        showToast('Impossible de récupérer les données du profil', 'error');
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
+      console.log(`[Refresh] Profile data received:`, profile);
+
+      // Extraire les données selon la plateforme
+      let followersCount = '0';
+      let postsCount = '0';
+
+      switch (platformName) {
+        case 'tiktok':
+          followersCount = profile.data?.user?.follower_count?.toString() || '0';
+          postsCount = profile.data?.user?.video_count?.toString() || '0';
+          break;
+        case 'instagram':
+          followersCount = profile.followers_count?.toString() || '0';
+          postsCount = profile.media_count?.toString() || '0';
+          break;
+        case 'youtube':
+          followersCount = profile.items?.[0]?.statistics?.subscriberCount || '0';
+          postsCount = profile.items?.[0]?.statistics?.videoCount || '0';
+          break;
+        // Ajoutez d'autres plateformes ici...
+      }
+
+      console.log(`[Refresh] Extracted data:`, { followersCount, postsCount });
+
+      // Mettre à jour dans Supabase
+      const { error: updateError } = await supabase
+        .from('social_connections')
+        .update({
+          followers_count: followersCount,
+          posts_count: postsCount,
+          last_sync_at: new Date().toISOString()
+        })
         .eq('platform', platformName);
 
-      if (error) {
-        console.error('Error refreshing account:', error);
-        alert(t('dashboard.pages.connected_accounts.alerts.refresh_error'));
+      if (updateError) {
+        console.error('Error updating connection:', updateError);
+        showToast(t('dashboard.pages.connected_accounts.alerts.refresh_error'), 'error');
       } else {
+        showToast(`Données de ${account.platform} mises à jour!`, 'success');
         await loadConnections();
       }
     } catch (err) {
       console.error('Error in handleRefresh:', err);
+      showToast('Erreur lors de la mise à jour', 'error');
     } finally {
       setLoading({ ...loading, [account.id]: false });
     }
