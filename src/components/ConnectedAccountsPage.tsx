@@ -127,11 +127,15 @@ export function ConnectedAccountsPage() {
       const instagramAnalytics = new InstagramAnalytics();
       const facebookAnalytics = new FacebookAnalytics();
 
+      console.log('[ConnectedAccountsPage] Merging data with templates. Connections:', data.map(c => ({ platform: c.platform, connected: c.connected, username: c.username })));
+
       const updatedAccountsPromises = socialAccounts.map(async (template) => {
         // Normalize platform names for comparison (case-insensitive)
         const connection = data?.find(c =>
           c.platform.toLowerCase() === template.platform.toLowerCase()
         );
+
+        console.log(`[ConnectedAccountsPage] Template: ${template.platform}, Found connection:`, connection ? `YES (${connection.platform})` : 'NO');
 
         if (connection) {
           let postsCount = 0;

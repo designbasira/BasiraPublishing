@@ -111,26 +111,46 @@ export default function App() {
 
   // Check if we're on OAuth callback route or public pages
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const path = window.location.pathname;
+    const checkUrlAndUpdatePage = () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const path = window.location.pathname;
 
-    // Check for public pages (privacy policy, terms of service, data deletion)
-    if (path.includes('/privacy') || path.includes('/privacy-policy')) {
-      setCurrentPage("privacy-policy");
-    } else if (path.includes('/terms') || path.includes('/terms-of-service')) {
-      setCurrentPage("terms-of-service");
-    } else if (path.includes('/data-deletion')) {
-      setCurrentPage("data-deletion");
-    } else if (path.includes('/auth/callback') || urlParams.has('code')) {
-      // Check if URL contains OAuth callback parameters or path
-      setCurrentPage("oauth-callback");
-    }
+      console.log('[DashboardLayout] Checking URL:', { path, search: window.location.search });
 
-    // Support for page query parameter
-    const page = urlParams.get('page');
-    if (page && page !== 'oauth-callback') {
-      setCurrentPage(page as Page);
-    }
+      // Check for public pages (privacy policy, terms of service, data deletion)
+      if (path.includes('/privacy') || path.includes('/privacy-policy')) {
+        console.log('[DashboardLayout] Setting page to: privacy-policy');
+        setCurrentPage("privacy-policy");
+      } else if (path.includes('/terms') || path.includes('/terms-of-service')) {
+        console.log('[DashboardLayout] Setting page to: terms-of-service');
+        setCurrentPage("terms-of-service");
+      } else if (path.includes('/data-deletion')) {
+        console.log('[DashboardLayout] Setting page to: data-deletion');
+        setCurrentPage("data-deletion");
+      } else if (path.includes('/auth/callback') || urlParams.has('code')) {
+        // Check if URL contains OAuth callback parameters or path
+        console.log('[DashboardLayout] Setting page to: oauth-callback');
+        setCurrentPage("oauth-callback");
+      }
+
+      // Support for page query parameter (higher priority)
+      const page = urlParams.get('page');
+      if (page && page !== 'oauth-callback') {
+        console.log('[DashboardLayout] Setting page from query param:', page);
+        setCurrentPage(page as Page);
+      }
+    };
+
+    // Check immediately on mount
+    checkUrlAndUpdatePage();
+
+    // Also check when the URL changes (popstate event)
+    window.addEventListener('popstate', checkUrlAndUpdatePage);
+
+    // Cleanup
+    return () => {
+      window.removeEventListener('popstate', checkUrlAndUpdatePage);
+    };
   }, []);
 
   const renderPage = () => {
