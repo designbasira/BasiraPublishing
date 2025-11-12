@@ -101,14 +101,24 @@ export function ConnectedAccountsPage() {
         return;
       }
 
+      console.log('[SocialConnectionsAPI] Fetching all connected accounts | Data:', {});
+
       const { data, error } = await supabase
         .from('social_connections')
         .select('*')
         .order('created_at', { ascending: false });
 
+      console.log('[SocialConnectionsAPI] Connected accounts fetched | Data:', { count: data?.length || 0 });
+
       if (error) {
-        console.error('Error loading connections:', error);
+        console.error('[SocialConnectionsAPI] Error loading connections:', error);
         // Fallback to template accounts if error
+        setAccounts(socialAccounts);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        console.log('[ConnectedAccountsPage] No connected accounts found');
         setAccounts(socialAccounts);
         return;
       }

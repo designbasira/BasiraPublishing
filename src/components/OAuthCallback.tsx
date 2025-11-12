@@ -161,16 +161,14 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       sessionStorage.removeItem('oauth_platform');
 
       // Callback de succès
-      if (onComplete) {
-        setTimeout(() => {
+      setTimeout(() => {
+        if (onComplete) {
           onComplete();
-        }, 1500);
-      } else {
-        // Rediriger vers la page des comptes après 1.5 secondes
-        setTimeout(() => {
-          window.location.href = '/comptes';
-        }, 1500);
-      }
+        } else {
+          // Rediriger vers la page des comptes après 1.5 secondes
+          window.location.href = '/dashboard?page=accounts';
+        }
+      }, 1500);
     } catch (err: any) {
       console.error('OAuth callback error:', err);
       setStatus('error');
@@ -186,7 +184,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
   };
 
   const handleRetry = () => {
-    window.location.href = '/comptes';
+    window.location.href = '/dashboard?page=accounts';
   };
 
   return (
