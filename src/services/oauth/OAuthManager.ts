@@ -159,14 +159,25 @@ export class OAuthManager {
 
       // Préparer la requête pour échanger le code contre un token
       const body = new URLSearchParams({
-        client_id: config.clientId,
-        client_secret: config.clientSecret || '',
         code: code,
         redirect_uri: config.redirectUri,
         grant_type: 'authorization_code',
       });
 
-      console.log(`Exchanging code for tokens on ${platform}`);
+      // TikTok uses client_key instead of client_id
+      if (platform === 'tiktok') {
+        body.append('client_key', config.clientId);
+        body.append('client_secret', config.clientSecret || '');
+      } else {
+        body.append('client_id', config.clientId);
+        body.append('client_secret', config.clientSecret || '');
+      }
+
+      console.log(`[OAuth] Exchanging code for tokens on ${platform}`, {
+        tokenUrl: config.tokenUrl,
+        redirectUri: config.redirectUri,
+        hasCode: !!code
+      });
 
       const response = await fetch(config.tokenUrl, {
         method: 'POST',
@@ -178,7 +189,11 @@ export class OAuthManager {
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.error(`Error exchanging code: ${errorText}`);
+        console.error(`[OAuth] Error exchanging code for ${platform}:`, {
+          status: response.status,
+          statusText: response.statusText,
+          error: errorText
+        });
         return null;
       }
 
@@ -212,7 +227,13 @@ export class OAuthManager {
           profileUrl = 'https://graph.instagram.com/me?fields=id,username,account_type,media_count';
           break;
         case 'tiktok':
-          profileUrl = 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,union_id,avatar_url,display_name,follower_count,following_count,likes_count,video_count';
+          // Only request basic fields available with user.info.basic scope
+          // follower_count, following_count, likes_count, video_count require additional scopes
+          profileUrl = 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,union_id,avatar_url,display_name';
+          headers = {
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          };
           break;
         case 'youtube':
           profileUrl = 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true';
@@ -252,14 +273,27 @@ export class OAuthManager {
           return null;
       }
 
+      console.log(`[OAuth] Fetching profile for ${platform}`, {
+        url: profileUrl,
+        hasAccessToken: !!accessToken
+      });
+
       const response = await fetch(profileUrl, { headers });
 
       if (!response.ok) {
-        console.error(`Error fetching profile for ${platform}`);
+        const errorText = await response.text();
+        console.error(`[OAuth] Error fetching profile for ${platform}:`, {
+          status: response.status,
+          statusText: response.statusText,
+          error: errorText
+        });
         return null;
       }
 
-      return await response.json();
+      const profileData = await response.json();
+      console.log(`[OAuth] Profile data received for ${platform}:`, profileData);
+
+      return profileData;
     } catch (error) {
       console.error(`Error in getUserProfile for ${platform}:`, error);
       return null;

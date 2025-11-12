@@ -35,9 +35,9 @@ const getRedirectUri = (platform: SocialPlatform): string => {
 const FACEBOOK_APP_ID = '24854724030832799';
 const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
 
-// TikTok credentials - PRODUCTION (Basirapublishing App)
-const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'aw6p0ajx3j6setlx';
-const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'Eq8DWS3JjADt6w10wKyhnyO2TVgkb5Kp';
+// TikTok credentials - SANDBOX (Mode Développement)
+const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'sbawcwmqqdfczfstyo';
+const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'XN4KEjiQSghhipMLkCZj5G1sJcNotV93';
 
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
@@ -64,27 +64,28 @@ export const instagramConfig: OAuthConfig = {
 };
 
 /**
- * Configuration TikTok - PRODUCTION
- * App: Basirapublishing
+ * Configuration TikTok - SANDBOX (Mode Développement)
+ * App: Basirapublishing (Sandbox)
  * Documentation: https://developers.tiktok.com/doc/login-kit-web
  *
- * IMPORTANT: Vous devez configurer dans TikTok Developer Portal:
- * 1. Products → Ajouter "Login Kit" + "Content Posting API"
- * 2. Scopes → Ajouter: user.info.basic, video.list, video.upload, video.publish
- * 3. Redirect URI → https://basirapublishing.com/auth/callback/tiktok
+ * IMPORTANT: Configuration Sandbox dans TikTok Developer Portal:
+ * 1. Products → "Login Kit" activé (Sandbox mode)
+ * 2. Scopes → user.info.basic, video.upload
+ * 3. Redirect URIs configurés:
+ *    - https://basirapublishing.com/auth/callback/tiktok
+ * 4. Webhooks → https://basirapublishing.com/api/webhooks/tiktok
  */
 export const tiktokConfig: OAuthConfig = {
   clientId: TIKTOK_CLIENT_KEY,
   clientSecret: TIKTOK_CLIENT_SECRET,
-  redirectUri: getRedirectUri('tiktok'),
+  // Use env variable for redirect URI to ensure it matches TikTok Portal configuration
+  redirectUri: import.meta.env.VITE_TIKTOK_REDIRECT_URI || getRedirectUri('tiktok'),
   authorizationUrl: 'https://www.tiktok.com/v2/auth/authorize/',
   tokenUrl: 'https://open.tiktokapis.com/v2/oauth/token/',
-  // Production scopes: user info, video list/upload/publish
+  // Sandbox scopes: Scopes activés dans le TikTok Portal
   scopes: [
-    'user.info.basic',    // Info utilisateur basique (nom, avatar)
-    'video.list',         // Lister les vidéos de l'utilisateur
-    'video.upload',       // Uploader des vidéos
-    'video.publish'       // Publier des vidéos
+    'user.info.basic',    // Info utilisateur basique - Included in Login Kit
+    'video.upload'        // Upload vidéos en draft - Included in Content Posting API
   ],
   responseType: 'code'
 };
@@ -297,11 +298,18 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   }
 
   const params = new URLSearchParams({
-    client_id: config.clientId,
     redirect_uri: config.redirectUri,
     response_type: config.responseType,
-    scope: config.scopes.join(' '),
   });
+
+  // TikTok uses comma-separated scopes, other platforms use space-separated
+  if (platform === 'tiktok') {
+    params.append('scope', config.scopes.join(','));  // Comma for TikTok
+    params.append('client_key', config.clientId);     // client_key for TikTok
+  } else {
+    params.append('scope', config.scopes.join(' '));  // Space for other platforms
+    params.append('client_id', config.clientId);      // client_id for others
+  }
 
   // Paramètres spécifiques par plateforme
   if (platform === 'twitter') {
