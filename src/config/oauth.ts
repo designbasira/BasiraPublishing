@@ -85,6 +85,7 @@ export const tiktokConfig: OAuthConfig = {
   // Sandbox scopes: Scopes activés dans le TikTok Portal
   scopes: [
     'user.info.basic',    // Info utilisateur basique - Included in Login Kit
+    'user.info.stats',    // Statistiques utilisateur (followers, videos) - TEST
     'video.upload'        // Upload vidéos en draft - Included in Content Posting API
   ],
   responseType: 'code'
