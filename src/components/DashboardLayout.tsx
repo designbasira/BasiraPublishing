@@ -170,10 +170,9 @@ export default function App() {
       case "settings":
         return <SettingsPage />;
       case "oauth-callback":
-        return <OAuthCallback onComplete={() => {
-          console.log('[DashboardLayout] OAuth onComplete called, setting page to accounts');
-          setCurrentPage("accounts");
-        }} />;
+        // Ne pas passer onComplete pour forcer la redirection avec window.location.replace
+        // Cela permet de conserver le paramètre ?page=accounts dans l'URL
+        return <OAuthCallback />;
       case "privacy-policy":
         return <PrivacyPolicyPage />;
       case "terms-of-service":
