@@ -85,6 +85,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       // Extraire le username selon la plateforme
       let username = '';
       let followersCount = '0';
+      let postsCount = '0';
       let profileData: any = {};
 
       switch (savedPlatform) {
@@ -96,6 +97,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         case 'tiktok':
           username = profile.data?.user?.display_name || '';
           followersCount = profile.data?.user?.follower_count?.toString() || '0';
+          postsCount = profile.data?.user?.video_count?.toString() || '0';
           profileData = profile.data?.user;
           break;
         case 'youtube':
@@ -126,7 +128,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       setMessage('Sauvegarde de la connexion...');
 
-      console.log('[OAuth Callback] Storing tokens for:', savedPlatform, { username, followersCount });
+      console.log('[OAuth Callback] Storing tokens for:', savedPlatform, { username, followersCount, postsCount });
 
       // Stocker les tokens et les informations dans Supabase
       const account = await oauthManager.storeTokens(
@@ -147,6 +149,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         .from('social_connections')
         .update({
           followers_count: followersCount,
+          posts_count: postsCount,
           profile_data: profileData,
         })
         .eq('platform', savedPlatform);

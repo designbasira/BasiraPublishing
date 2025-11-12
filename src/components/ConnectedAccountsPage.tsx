@@ -177,7 +177,7 @@ export function ConnectedAccountsPage() {
             username: connection.username || '',
             followers: connection.followers_count || '0',
             dbId: connection.id,
-            postsCount,
+            postsCount: connection.posts_count ? parseInt(connection.posts_count) : postsCount,
             lastSync,
           };
         }
