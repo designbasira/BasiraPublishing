@@ -126,6 +126,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       setMessage('Sauvegarde de la connexion...');
 
+      console.log('[OAuth Callback] Storing tokens for:', savedPlatform, { username, followersCount });
+
       // Stocker les tokens et les informations dans Supabase
       const account = await oauthManager.storeTokens(
         savedPlatform,
@@ -134,8 +136,11 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       );
 
       if (!account) {
+        console.error('[OAuth Callback] Failed to store tokens in Supabase');
         throw new Error('Échec de la sauvegarde de la connexion');
       }
+
+      console.log('[OAuth Callback] Tokens stored successfully. Account ID:', account.id);
 
       // Mettre à jour les informations supplémentaires
       const { error: updateError } = await supabase
@@ -147,7 +152,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         .eq('platform', savedPlatform);
 
       if (updateError) {
-        console.warn('Warning: Could not update profile data:', updateError);
+        console.error('[OAuth Callback] Failed to update profile data:', updateError);
+      } else {
+        console.log('[OAuth Callback] Profile data updated successfully');
       }
 
       // Succès !
@@ -161,18 +168,18 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       sessionStorage.removeItem('oauth_platform');
 
       // Callback de succès
-      console.log('[OAuth Callback] Success! Redirecting to accounts page...');
+      console.log('[OAuth Callback] Success! Redirecting to accounts page in 2.5s...');
       setTimeout(() => {
         if (onComplete) {
           console.log('[OAuth Callback] Calling onComplete callback');
           onComplete();
         } else {
-          // Rediriger vers la page des comptes après 1.5 secondes
+          // Rediriger vers la page des comptes après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
           const redirectUrl = '/dashboard?page=accounts';
           console.log('[OAuth Callback] Redirecting to:', redirectUrl);
           window.location.replace(redirectUrl);
         }
-      }, 1500);
+      }, 2500);
     } catch (err: any) {
       console.error('OAuth callback error:', err);
       setStatus('error');
