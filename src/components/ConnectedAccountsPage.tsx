@@ -219,6 +219,21 @@ export function ConnectedAccountsPage() {
         throw new Error(t('dashboard.pages.connected_accounts.alerts.platform_not_supported', { platform: account.platform }));
       }
 
+      // Special warning for TikTok about account switching
+      if (platform === 'tiktok') {
+        const message = `⚠️ IMPORTANT: Changer de compte TikTok\n\n` +
+          `Si vous êtes déjà connecté à TikTok dans ce navigateur et que vous voulez changer de compte:\n\n` +
+          `1. Ouvrez TikTok.com dans un nouvel onglet\n` +
+          `2. Déconnectez-vous de votre compte TikTok actuel\n` +
+          `3. Revenez ici et cliquez à nouveau sur "Connecter"\n\n` +
+          `Voulez-vous continuer maintenant?`;
+
+        if (!confirm(message)) {
+          setLoading({ ...loading, [account.id]: false });
+          return;
+        }
+      }
+
       console.log(`Initiating OAuth for ${platform}`);
 
       // Initiate OAuth flow - this will redirect the user
