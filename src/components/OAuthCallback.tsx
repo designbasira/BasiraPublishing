@@ -82,6 +82,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         throw new Error('Échec de la récupération du profil');
       }
 
+      console.log('[OAuth Callback] RAW Profile data received:', JSON.stringify(profile, null, 2));
+
       // Extraire le username selon la plateforme
       let username = '';
       let followersCount = '0';
@@ -95,10 +97,19 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           profileData = { account_type: profile.account_type, media_count: profile.media_count };
           break;
         case 'tiktok':
+          // TikTok API returns data in profile.data.user structure
+          console.log('[OAuth Callback] TikTok profile structure:', {
+            hasData: !!profile.data,
+            hasUser: !!profile.data?.user,
+            displayName: profile.data?.user?.display_name,
+            followerCount: profile.data?.user?.follower_count,
+            videoCount: profile.data?.user?.video_count
+          });
           username = profile.data?.user?.display_name || '';
           followersCount = profile.data?.user?.follower_count?.toString() || '0';
           postsCount = profile.data?.user?.video_count?.toString() || '0';
           profileData = profile.data?.user;
+          console.log('[OAuth Callback] Extracted TikTok data:', { username, followersCount, postsCount });
           break;
         case 'youtube':
           username = profile.items?.[0]?.snippet?.title || '';
