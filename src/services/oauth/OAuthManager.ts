@@ -227,8 +227,8 @@ export class OAuthManager {
           profileUrl = 'https://graph.instagram.com/me?fields=id,username,account_type,media_count';
           break;
         case 'tiktok':
-          // TEST: Add follower_count field with user.info.stats scope
-          profileUrl = 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,union_id,avatar_url,display_name,follower_count';
+          // TEST: Add follower_count and video_count fields with user.info.stats scope
+          profileUrl = 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,union_id,avatar_url,display_name,follower_count,video_count';
           headers = {
             'Authorization': `Bearer ${accessToken}`,
             'Content-Type': 'application/json'
