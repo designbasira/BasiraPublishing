@@ -234,6 +234,22 @@ export function ConnectedAccountsPage() {
         }
       }
 
+      // Special warning for YouTube about account switching
+      if (platform === 'youtube') {
+        const message = `⚠️ IMPORTANT: Changer de compte YouTube\n\n` +
+          `Si vous êtes déjà connecté à Google/YouTube dans ce navigateur et que vous voulez changer de compte:\n\n` +
+          `1. Ouvrez YouTube.com dans un nouvel onglet\n` +
+          `2. Déconnectez-vous de votre compte Google actuel\n` +
+          `3. Revenez ici et cliquez à nouveau sur "Connecter"\n\n` +
+          `NOTE: YouTube utilise l'authentification Google.\n\n` +
+          `Voulez-vous continuer maintenant?`;
+
+        if (!confirm(message)) {
+          setLoading({ ...loading, [account.id]: false });
+          return;
+        }
+      }
+
       // Special warning for Twitter/X about account switching and limitations
       if (platform === 'twitter') {
         const message = `⚠️ IMPORTANT: Twitter/X - Plan Gratuit\n\n` +

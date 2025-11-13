@@ -44,6 +44,10 @@ const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'XN4KE
 const TWITTER_CLIENT_ID = 'UnQ2MWdBNmhjWVhtQUNCdlBMRUU6MTpjaQ';
 const TWITTER_CLIENT_SECRET = 'LXYV9oXPSl-_eAi_RSIKSIwlN8U9JtHocgNweAFxWojcMF5D9o';
 
+// YouTube credentials (Google OAuth)
+const YOUTUBE_CLIENT_ID = '320918778481-neebgd9a37fv5vuh4fb47krss54amjs3.apps.googleusercontent.com';
+const YOUTUBE_CLIENT_SECRET = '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';
+
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
  * Documentation: https://developers.facebook.com/docs/instagram-api/getting-started
@@ -101,14 +105,14 @@ export const tiktokConfig: OAuthConfig = {
  * Documentation: https://developers.google.com/youtube/v3/guides/auth/server-side-web-apps
  */
 export const youtubeConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_YOUTUBE_CLIENT_ID || '',
-  clientSecret: import.meta.env.VITE_YOUTUBE_CLIENT_SECRET || '',
+  clientId: YOUTUBE_CLIENT_ID,
+  clientSecret: YOUTUBE_CLIENT_SECRET,
   redirectUri: getRedirectUri('youtube'),
   authorizationUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',
   scopes: [
-    'https://www.googleapis.com/auth/youtube.upload',
     'https://www.googleapis.com/auth/youtube.readonly',
+    'https://www.googleapis.com/auth/youtube.upload',
     'https://www.googleapis.com/auth/userinfo.profile'
   ],
   responseType: 'code'
@@ -327,17 +331,15 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   if (platform === 'twitter') {
     const state = generateRandomState();
     params.append('state', state);
-    // Twitter OAuth 2.0 requires PKCE with S256
+
+    // IMPORTANT: Twitter OAuth 2.0 is problematic with our current implementation
+    // The async nature of PKCE S256 doesn't work well with synchronous URL generation
+    // For now, we'll use plain method which is simpler but Twitter may reject it
     const codeVerifier = generateCodeVerifier();
     sessionStorage.setItem('twitter_code_verifier', codeVerifier);
 
-    // Generate code_challenge from code_verifier using SHA-256
-    generateCodeChallenge(codeVerifier).then(codeChallenge => {
-      sessionStorage.setItem('twitter_code_challenge', codeChallenge);
-    });
+    console.log('[Twitter OAuth] code_verifier generated:', codeVerifier.substring(0, 10) + '...');
 
-    // For now, use a simpler approach: use the verifier itself as challenge with 'plain'
-    // This is less secure but more compatible
     params.append('code_challenge', codeVerifier);
     params.append('code_challenge_method', 'plain');
   }
