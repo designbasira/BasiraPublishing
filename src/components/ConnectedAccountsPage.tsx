@@ -234,6 +234,56 @@ export function ConnectedAccountsPage() {
         }
       }
 
+      // Instagram not available in Development mode - requires App Review
+      if (platform === 'instagram') {
+        const message = `🚫 Instagram non disponible en mode Développement\n\n` +
+          `⚠️ IMPORTANT: Actuellement, "se connecter à Instagram" connecte en réalité votre profil FACEBOOK (pas Instagram).\n\n` +
+          `Pour avoir le VRAI Instagram, il faut:\n\n` +
+          `1. Facebook App Review (permissions instagram_basic, instagram_content_publish)\n` +
+          `2. Un compte Instagram BUSINESS (pas personnel)\n` +
+          `3. Une Page Facebook liée à ce compte Instagram Business\n\n` +
+          `Sans ces prérequis, vous verrez seulement votre profil Facebook déguisé en "Instagram".\n\n` +
+          `➡️ Pour le moment, utilisez Facebook directement.\n` +
+          `➡️ Instagram sera disponible après Facebook App Review.`;
+
+        alert(message);
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
+      // WhatsApp not available - requires complex setup
+      if (platform === 'whatsapp') {
+        const message = `🚫 WhatsApp Business non disponible\n\n` +
+          `WhatsApp Business API nécessite une configuration très complexe:\n\n` +
+          `1. Compte WhatsApp Business (application verte)\n` +
+          `2. Facebook Business Manager vérifié\n` +
+          `3. Vérification d'entreprise Facebook (plusieurs semaines)\n` +
+          `4. Numéro de téléphone professionnel dédié\n` +
+          `5. Facebook App Review pour permissions WhatsApp\n\n` +
+          `Cette configuration nécessite des prérequis professionnels avancés.\n\n` +
+          `➡️ WhatsApp sera configuré plus tard en production.`;
+
+        alert(message);
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
+      // Threads not available - requires App Review (same as Instagram)
+      if (platform === 'threads') {
+        const message = `🚫 Threads non disponible en mode Développement\n\n` +
+          `Threads appartient à Meta/Facebook et nécessite:\n\n` +
+          `1. Facebook App Review (permissions threads_basic, threads_content_publish)\n` +
+          `2. Compte Instagram lié (Threads est lié à Instagram)\n` +
+          `3. API Threads séparée nécessitant validation Meta\n\n` +
+          `Même système que Instagram - nécessite App Review.\n\n` +
+          `➡️ Pour le moment, utilisez Facebook directement.\n` +
+          `➡️ Threads sera disponible après Facebook App Review.`;
+
+        alert(message);
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
       console.log(`Initiating OAuth for ${platform}`);
 
       // Initiate OAuth flow - this will redirect the user
