@@ -39,6 +39,10 @@ const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
 const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'sbawcwmqqdfczfstyo';
 const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'XN4KEjiQSghhipMLkCZj5G1sJcNotV93';
 
+// Twitter/X credentials - FREE PLAN (Lecture seule)
+const TWITTER_CLIENT_ID = 'UnQ2MWdBNmhjWVhtQUNCdlBMRUU6MTpjaQ';
+const TWITTER_CLIENT_SECRET = 'LXYV9oXPSl-_eAi_RSIKSIwlN8U9JtHocgNweAFxWojcMF5D9o';
+
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
  * Documentation: https://developers.facebook.com/docs/instagram-api/getting-started
@@ -110,16 +114,22 @@ export const youtubeConfig: OAuthConfig = {
 };
 
 /**
- * Configuration Twitter/X (OAuth 2.0)
+ * Configuration Twitter/X (OAuth 2.0) - FREE PLAN
  * Documentation: https://developer.twitter.com/en/docs/authentication/oauth-2-0
+ * NOTE: Plan Free - lecture seule (pas de publication de tweets)
  */
 export const twitterConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_TWITTER_CLIENT_ID || '',
-  clientSecret: import.meta.env.VITE_TWITTER_CLIENT_SECRET || '',
+  clientId: TWITTER_CLIENT_ID,
+  clientSecret: TWITTER_CLIENT_SECRET,
   redirectUri: getRedirectUri('twitter'),
   authorizationUrl: 'https://twitter.com/i/oauth2/authorize',
   tokenUrl: 'https://api.twitter.com/2/oauth2/token',
-  scopes: ['tweet.read', 'tweet.write', 'users.read', 'offline.access'],
+  // FREE PLAN scopes - lecture seule uniquement
+  scopes: [
+    'tweet.read',      // Lecture des tweets
+    'users.read',      // Lecture des profils utilisateurs
+    'offline.access'   // Refresh token pour accès persistant
+  ],
   responseType: 'code'
 };
 

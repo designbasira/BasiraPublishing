@@ -234,6 +234,25 @@ export function ConnectedAccountsPage() {
         }
       }
 
+      // Special warning for Twitter/X about account switching and limitations
+      if (platform === 'twitter') {
+        const message = `⚠️ IMPORTANT: Twitter/X - Plan Gratuit\n\n` +
+          `Limitations du plan gratuit:\n\n` +
+          `✅ Connexion à votre compte X\n` +
+          `✅ Lecture de votre profil (followers, tweets)\n` +
+          `❌ Publication de tweets (nécessite plan Basic à $100/mois)\n\n` +
+          `Si vous voulez changer de compte:\n` +
+          `1. Ouvrez X.com (Twitter) dans un nouvel onglet\n` +
+          `2. Déconnectez-vous de votre compte X actuel\n` +
+          `3. Revenez ici et cliquez à nouveau sur "Connecter"\n\n` +
+          `Voulez-vous continuer maintenant?`;
+
+        if (!confirm(message)) {
+          setLoading({ ...loading, [account.id]: false });
+          return;
+        }
+      }
+
       // Instagram not available in Development mode - requires App Review
       if (platform === 'instagram') {
         const message = `🚫 Instagram non disponible en mode Développement\n\n` +
