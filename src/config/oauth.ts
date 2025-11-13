@@ -20,7 +20,8 @@ const PRODUCTION_URL = 'https://basirapublishing.com';
 const getRedirectUri = (platform: SocialPlatform): string => {
   // Use production URL ONLY when on the actual production domain
   const isProduction = window.location.hostname === 'basirapublishing.com';
-  const baseUrl = isProduction ? PRODUCTION_URL : (import.meta.env.VITE_APP_URL || window.location.origin);
+  // Always use window.location.origin for local development (localhost)
+  const baseUrl = isProduction ? PRODUCTION_URL : window.location.origin;
 
   // Instagram uses Facebook Login, so use facebook callback
   // This avoids needing to configure a separate redirect URI for Instagram
