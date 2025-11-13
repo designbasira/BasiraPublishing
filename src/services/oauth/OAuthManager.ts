@@ -173,6 +173,15 @@ export class OAuthManager {
         body.append('client_secret', config.clientSecret || '');
       }
 
+      // Twitter requires code_verifier for PKCE
+      if (platform === 'twitter') {
+        const codeVerifier = sessionStorage.getItem('twitter_code_verifier');
+        if (codeVerifier) {
+          body.append('code_verifier', codeVerifier);
+          sessionStorage.removeItem('twitter_code_verifier');
+        }
+      }
+
       console.log(`[OAuth] Exchanging code for tokens on ${platform}`, {
         tokenUrl: config.tokenUrl,
         redirectUri: config.redirectUri,

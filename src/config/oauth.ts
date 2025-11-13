@@ -324,8 +324,13 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
 
   // Paramètres spécifiques par plateforme
   if (platform === 'twitter') {
-    params.append('state', generateRandomState());
-    params.append('code_challenge', 'challenge');
+    const state = generateRandomState();
+    params.append('state', state);
+    // Twitter OAuth 2.0 requires PKCE
+    // Using 'plain' method with a random code_verifier
+    const codeVerifier = generateRandomState() + generateRandomState(); // Long random string
+    sessionStorage.setItem('twitter_code_verifier', codeVerifier);
+    params.append('code_challenge', codeVerifier);
     params.append('code_challenge_method', 'plain');
   }
 
