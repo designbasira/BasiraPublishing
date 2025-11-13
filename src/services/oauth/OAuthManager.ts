@@ -185,7 +185,8 @@ export class OAuthManager {
       console.log(`[OAuth] Exchanging code for tokens on ${platform}`, {
         tokenUrl: config.tokenUrl,
         redirectUri: config.redirectUri,
-        hasCode: !!code
+        hasCode: !!code,
+        hasCodeVerifier: platform === 'twitter' ? !!sessionStorage.getItem('twitter_code_verifier') : undefined
       });
 
       const response = await fetch(config.tokenUrl, {
@@ -201,7 +202,12 @@ export class OAuthManager {
         console.error(`[OAuth] Error exchanging code for ${platform}:`, {
           status: response.status,
           statusText: response.statusText,
-          error: errorText
+          error: errorText,
+          // Pour Twitter, afficher les détails de la requête
+          ...(platform === 'twitter' ? {
+            bodyParams: body.toString(),
+            redirectUri: config.redirectUri
+          } : {})
         });
         return null;
       }

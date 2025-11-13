@@ -18,14 +18,15 @@ export interface OAuthConfig {
 const PRODUCTION_URL = 'https://basirapublishing.com';
 
 const getRedirectUri = (platform: SocialPlatform): string => {
-  // Always use production URL for production build
-  const isProduction = window.location.hostname.includes('vercel.app') ||
-                       window.location.hostname === 'basirapublishing.com';
+  // Use production URL ONLY when on the actual production domain
+  const isProduction = window.location.hostname === 'basirapublishing.com';
   const baseUrl = isProduction ? PRODUCTION_URL : (import.meta.env.VITE_APP_URL || window.location.origin);
 
   // Instagram uses Facebook Login, so use facebook callback
   // This avoids needing to configure a separate redirect URI for Instagram
   const callbackPlatform = platform === 'instagram' ? 'facebook' : platform;
+
+  console.log(`[getRedirectUri] Platform: ${platform}, hostname: ${window.location.hostname}, baseUrl: ${baseUrl}`);
 
   return `${baseUrl}/auth/callback/${callbackPlatform}`;
 };
