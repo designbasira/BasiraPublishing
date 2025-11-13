@@ -250,23 +250,21 @@ export function ConnectedAccountsPage() {
         }
       }
 
-      // Special warning for Twitter/X about account switching and limitations
+      // Twitter not available - OAuth 2.0 too complex for now
       if (platform === 'twitter') {
-        const message = `⚠️ IMPORTANT: Twitter/X - Plan Gratuit\n\n` +
-          `Limitations du plan gratuit:\n\n` +
-          `✅ Connexion à votre compte X\n` +
-          `✅ Lecture de votre profil (followers, tweets)\n` +
-          `❌ Publication de tweets (nécessite plan Basic à $100/mois)\n\n` +
-          `Si vous voulez changer de compte:\n` +
-          `1. Ouvrez X.com (Twitter) dans un nouvel onglet\n` +
-          `2. Déconnectez-vous de votre compte X actuel\n` +
-          `3. Revenez ici et cliquez à nouveau sur "Connecter"\n\n` +
-          `Voulez-vous continuer maintenant?`;
+        const message = `🚫 Twitter/X non disponible pour le moment\n\n` +
+          `Twitter/X OAuth 2.0 nécessite une configuration complexe:\n\n` +
+          `1. PKCE avec SHA-256 (Proof Key for Code Exchange)\n` +
+          `2. Gestion stricte des redirect URIs\n` +
+          `3. Cross-Origin-Opener-Policy complexe\n` +
+          `4. Plan Free limite à lecture seule (pas de tweets)\n\n` +
+          `Configuration en cours de débogage.\n\n` +
+          `➡️ Twitter/X sera disponible dans une prochaine version.\n` +
+          `➡️ Pour le moment, utilisez les autres plateformes (TikTok, YouTube, Facebook).`;
 
-        if (!confirm(message)) {
-          setLoading({ ...loading, [account.id]: false });
-          return;
-        }
+        alert(message);
+        setLoading({ ...loading, [account.id]: false });
+        return;
       }
 
       // Instagram not available in Development mode - requires App Review
