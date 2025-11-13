@@ -299,6 +299,209 @@ Sans cette migration, vous verrez:
 
 ---
 
+## TIKTOK-META-BLOCKED
+
+**Date:** 14 novembre 2025
+**Tag Git:** `TIKTOK-META-BLOCKED`
+**Commit:** `6a05403`
+
+### Description
+Version stable avec TikTok fonctionnel et blocage explicite d'Instagram, WhatsApp et Threads. Messages clairs expliquant pourquoi ces plateformes Meta ne sont pas disponibles en mode Développement.
+
+### Fonctionnalités incluses
+Toutes les fonctionnalités de `TIKTOK-ACCOUNT-SWITCHING` PLUS:
+- ✅ **Blocage Instagram** - Popup expliquant que c'est Facebook déguisé
+- ✅ **Blocage WhatsApp** - Popup expliquant la complexité de WhatsApp Business API
+- ✅ **Blocage Threads** - Popup expliquant que c'est Meta et nécessite App Review
+- ✅ **Messages éducatifs** - L'utilisateur comprend pourquoi ces plateformes sont bloquées
+- ✅ **Expérience utilisateur claire** - Pas de confusion sur les limitations
+
+### Nouveaux popups de blocage
+
+#### 🚫 Instagram
+```
+Instagram non disponible en mode Développement
+
+⚠️ IMPORTANT: Actuellement, "se connecter à Instagram" connecte en réalité
+votre profil FACEBOOK (pas Instagram).
+
+Pour avoir le VRAI Instagram, il faut:
+
+1. Facebook App Review (permissions instagram_basic, instagram_content_publish)
+2. Un compte Instagram BUSINESS (pas personnel)
+3. Une Page Facebook liée à ce compte Instagram Business
+
+Sans ces prérequis, vous verrez seulement votre profil Facebook déguisé
+en "Instagram".
+
+➡️ Pour le moment, utilisez Facebook directement.
+➡️ Instagram sera disponible après Facebook App Review.
+```
+
+#### 🚫 WhatsApp Business
+```
+WhatsApp Business non disponible
+
+WhatsApp Business API nécessite une configuration très complexe:
+
+1. Compte WhatsApp Business (application verte)
+2. Facebook Business Manager vérifié
+3. Vérification d'entreprise Facebook (plusieurs semaines)
+4. Numéro de téléphone professionnel dédié
+5. Facebook App Review pour permissions WhatsApp
+
+Cette configuration nécessite des prérequis professionnels avancés.
+
+➡️ WhatsApp sera configuré plus tard en production.
+```
+
+#### 🚫 Threads
+```
+Threads non disponible en mode Développement
+
+Threads appartient à Meta/Facebook et nécessite:
+
+1. Facebook App Review (permissions threads_basic, threads_content_publish)
+2. Compte Instagram lié (Threads est lié à Instagram)
+3. API Threads séparée nécessitant validation Meta
+
+Même système que Instagram - nécessite App Review.
+
+➡️ Pour le moment, utilisez Facebook directement.
+➡️ Threads sera disponible après Facebook App Review.
+```
+
+### Configuration TikTok
+Identique à `TIKTOK-ACCOUNT-SWITCHING`:
+```env
+VITE_TIKTOK_CLIENT_KEY=sbawcwmqqdfczfstyo
+VITE_TIKTOK_CLIENT_SECRET=XN4KEjiQSghhipMLkCZj5G1sJcNotV93
+VITE_TIKTOK_REDIRECT_URI=https://basirapublishing.com/auth/callback/tiktok
+```
+
+**Scopes TikTok actifs:**
+- `user.info.basic` - Informations de base
+- `user.info.stats` - Statistiques utilisateur
+- `video.upload` - Upload vidéos
+
+### Comment revenir à cette version
+
+#### Option 1: Via le tag Git
+```bash
+git checkout TIKTOK-META-BLOCKED
+npm install
+npm run dev
+```
+
+#### Option 2: Via le commit hash
+```bash
+git checkout 6a05403
+npm install
+npm run dev
+```
+
+#### Option 3: Créer une nouvelle branche depuis ce tag
+```bash
+git checkout -b restore-meta-blocked TIKTOK-META-BLOCKED
+npm install
+npm run dev
+```
+
+### Déploiement Vercel
+Pour déployer cette version en production:
+```bash
+git checkout TIKTOK-META-BLOCKED
+
+# IMPORTANT: Appliquer d'abord la migration SQL dans Supabase
+# Voir supabase/APPLY-MIGRATION-003.md
+
+vercel --prod
+```
+
+### Fichiers modifiés
+
+#### Blocage des plateformes Meta
+- `src/components/ConnectedAccountsPage.tsx` - Ajout de 3 blocs de vérification:
+  - Instagram: lignes 237-252
+  - WhatsApp: lignes 254-269
+  - Threads: lignes 271-285
+- Chaque bloc affiche un `alert()` avec message explicatif et annule la connexion
+
+### Plateformes disponibles
+
+| Plateforme | Statut | Description |
+|------------|--------|-------------|
+| TikTok | ✅ Fonctionnel | Connexion + Statistiques + Avertissement changement de compte |
+| Instagram | 🚫 Bloqué | Nécessite Facebook App Review + compte Business |
+| WhatsApp | 🚫 Bloqué | Nécessite Business Manager + vérification entreprise |
+| Threads | 🚫 Bloqué | Nécessite Facebook App Review + compte Instagram |
+| Facebook | ⚠️ Non configuré | À configurer (sera utilisé à la place d'Instagram/Threads) |
+| YouTube | ⚠️ Non configuré | À configurer |
+| Twitter/X | ⚠️ Non configuré | Credentials sauvegardés dans `docs/TWITTER-CREDENTIALS.md` |
+| LinkedIn | ⚠️ Non configuré | À configurer |
+| Pinterest | ⚠️ Non configuré | À configurer |
+| Snapchat | ⚠️ Non configuré | À configurer |
+| Reddit | ⚠️ Non configuré | À configurer |
+| Telegram | ⚠️ Non configuré | À configurer |
+
+### Tests effectués
+- ✅ Clic sur "Connecter" Instagram → Popup s'affiche → Connexion annulée
+- ✅ Clic sur "Connecter" WhatsApp → Popup s'affiche → Connexion annulée
+- ✅ Clic sur "Connecter" Threads → Popup s'affiche → Connexion annulée
+- ✅ TikTok fonctionne toujours normalement
+- ✅ Avertissement TikTok (changement de compte) toujours présent
+- ✅ Bouton Actualiser TikTok toujours fonctionnel
+- ✅ Statistiques TikTok toujours affichées
+
+### Problèmes résolus
+
+**Problème:** Les utilisateurs cliquent sur Instagram/WhatsApp/Threads et se retrouvent avec des connexions limitées ou non fonctionnelles, sans comprendre pourquoi.
+
+**Solution:** Messages de blocage explicites qui:
+- Expliquent clairement pourquoi la plateforme n'est pas disponible
+- Listent les prérequis nécessaires (App Review, compte Business, etc.)
+- Orientent vers des alternatives (Facebook directement)
+- Indiquent quand ces plateformes seront disponibles (après App Review)
+
+**Résultat:** L'utilisateur comprend les limitations et n'est pas frustré par des fonctionnalités incomplètes.
+
+### Documentation associée
+
+**Twitter/X credentials:**
+- Les credentials Twitter sont sauvegardés dans `docs/TWITTER-CREDENTIALS.md`
+- Prêts à être intégrés une fois le code stabilisé
+- Client ID: `UnQ2MWdBNmhjWVhtQUNCdlBMRUU6MTpjaQ`
+- Plan Free (lecture seule)
+
+### Limitations connues
+- Sandbox TikTok uniquement (pas en production TikTok)
+- Uniquement les comptes de test TikTok peuvent se connecter
+- Instagram, WhatsApp, Threads bloqués jusqu'à Facebook App Review
+- Autres plateformes (YouTube, Facebook, Twitter, LinkedIn, etc.) pas encore configurées
+
+### Prochaines étapes possibles
+1. **Activer Twitter/X** - Intégrer les credentials sauvegardés
+2. **Configurer Facebook** - Pour remplacer Instagram/Threads en dev
+3. **Configurer YouTube** - Avec Google OAuth
+4. **Configurer LinkedIn** - OAuth professionnel
+5. **Configurer Pinterest, Snapchat, Reddit, Telegram**
+6. **Soumettre Facebook App Review** - Pour débloquer Instagram/WhatsApp/Threads
+7. **Implémenter la publication** - Tester publication sur plateformes disponibles
+
+### Notes importantes
+
+✅ **Version recommandée pour continuer le développement:** Cette version est stable et claire sur les limitations. Elle inclut:
+- TikTok complètement fonctionnel
+- Blocages explicites pour plateformes Meta
+- Documentation complète
+- Base solide pour ajouter d'autres plateformes
+
+⚠️ **Migration SQL requise:** Comme `TIKTOK-ACCOUNT-SWITCHING`, cette version nécessite la migration `003_add_posts_count.sql`.
+
+📝 **Twitter prêt:** Les credentials Twitter sont sauvegardés et prêts à être intégrés quand vous le souhaitez.
+
+---
+
 ## Comment utiliser ce document
 
 Quand vous voulez revenir à une version stable:
