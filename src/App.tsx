@@ -6,6 +6,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { supabase } from "./lib/supabase";
 import { PrivacyPolicyPage } from "./pages/legal/PrivacyPolicyPage";
 import { TermsOfServicePage } from "./pages/legal/TermsOfServicePage";
+import { CookiePolicyPage } from "./pages/legal/CookiePolicyPage";
 import { DataDeletionInstructionsPage } from "./pages/legal/DataDeletionInstructionsPage";
 import { DataDeletionCallbackPage } from "./pages/DataDeletionCallbackPage";
 import { SupportPage } from "./pages/legal/SupportPage";
@@ -133,6 +134,7 @@ function App() {
         {/* Public Legal Pages - accessible sans authentification */}
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+        <Route path="/cookies" element={<CookiePolicyPage />} />
         <Route path="/data-deletion-instructions" element={<DataDeletionInstructionsPage />} />
         <Route path="/data-deletion" element={<DataDeletionCallbackPage />} />
         <Route path="/support" element={<SupportPage />} />

@@ -20,7 +20,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
   const footerLinks = {
     product: t("landing.footer.product_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
     resources: t("landing.footer.resources_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
-    support: t("landing.footer.support_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
+    about: t("landing.footer.about_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
     legal: t("landing.footer.legal_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
   };
 
@@ -134,11 +134,11 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             </ul>
           </div>
 
-          {/* Support */}
+          {/* À propos */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.support")}</h4>
+            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.about")}</h4>
             <ul className="space-y-3">
-              {footerLinks.support.map((link, index) => (
+              {footerLinks.about.map((link, index) => (
                 <li key={index}>
                   {link.href.startsWith('#') || link.href.startsWith('mailto:') ? (
                     <a

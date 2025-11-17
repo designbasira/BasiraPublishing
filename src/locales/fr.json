@@ -280,33 +280,33 @@
           "href": "#api"
         }
       ],
-      "support": "Support",
-      "support_links": [
-        {
-          "label": "Centre d'aide",
-          "href": "/support"
-        },
+      "about": "À propos",
+      "about_links": [
         {
           "label": "À propos",
           "href": "/about"
         },
         {
           "label": "Contact",
-          "href": "mailto:contact@basirapublishing.com"
+          "href": "/support"
         }
       ],
       "legal": "Légal",
       "legal_links": [
         {
-          "label": "Politique de confidentialité",
+          "label": "Privacy",
           "href": "/privacy-policy"
         },
         {
-          "label": "Conditions d'utilisation",
+          "label": "Terms",
           "href": "/terms-of-service"
         },
         {
-          "label": "Suppression de données",
+          "label": "Cookies",
+          "href": "/cookies"
+        },
+        {
+          "label": "Data deletion",
           "href": "/data-deletion-instructions"
         }
       ],
@@ -1246,6 +1246,69 @@
       "contact_cta": {
         "title": "Envie d'en savoir plus ?",
         "button": "Nous Contacter"
+      }
+    },
+    "cookie_policy": {
+      "title": "Politique de Cookies",
+      "subtitle": "Comment nous utilisons les cookies sur BasiraPublishing",
+      "last_updated": "Dernière mise à jour : Janvier 2025",
+      "sections": {
+        "introduction": {
+          "title": "Introduction",
+          "content": "Cette Politique de Cookies explique comment BasiraPublishing utilise les cookies et technologies similaires pour améliorer votre expérience sur notre plateforme. En utilisant BasiraPublishing, vous acceptez l'utilisation de cookies conformément à cette politique."
+        },
+        "what_are_cookies": {
+          "title": "Qu'est-ce qu'un Cookie ?",
+          "content": "Un cookie est un petit fichier texte stocké sur votre appareil (ordinateur, smartphone, tablette) lorsque vous visitez un site web. Les cookies permettent au site de mémoriser vos préférences et d'améliorer votre expérience de navigation."
+        },
+        "types_of_cookies": {
+          "title": "Types de Cookies Utilisés",
+          "items": [
+            {
+              "title": "Cookies Essentiels (Nécessaires)",
+              "description": "Ces cookies sont indispensables au fonctionnement de la plateforme. Ils permettent l'authentification, la sécurité des sessions et la navigation. Vous ne pouvez pas les désactiver."
+            },
+            {
+              "title": "Cookies de Préférences",
+              "description": "Ces cookies mémorisent vos choix (langue d'interface, thème clair/foncé, paramètres d'affichage). Ils améliorent votre confort d'utilisation."
+            },
+            {
+              "title": "Cookies Analytiques",
+              "description": "Ces cookies nous aident à comprendre comment vous utilisez la plateforme (pages visitées, temps de visite, erreurs rencontrées). Les données sont anonymisées et utilisées uniquement pour améliorer nos services."
+            },
+            {
+              "title": "Cookies de Performance",
+              "description": "Ces cookies collectent des informations sur les performances de la plateforme (temps de chargement, erreurs techniques) pour optimiser la vitesse et la fiabilité."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "Finalités d'Utilisation",
+          "items": [
+            "Authentification et sécurité : Maintenir votre session active et protéger votre compte",
+            "Préférences utilisateur : Mémoriser vos choix (langue, thème, paramètres)",
+            "Analytics : Mesurer l'utilisation de la plateforme (pages vues, fonctionnalités utilisées)",
+            "Performance : Optimiser les temps de chargement et détecter les erreurs techniques",
+            "Amélioration continue : Identifier les points d'amélioration de l'expérience utilisateur",
+            "Conformité OAuth : Stocker temporairement les tokens d'authentification des réseaux sociaux connectés"
+          ]
+        },
+        "duration": {
+          "title": "Durée de Conservation",
+          "content": "• Cookies de session : Supprimés automatiquement à la fermeture de votre navigateur\n• Cookies persistants : Conservés jusqu'à 12 mois maximum\n• Cookies de préférences : Conservés jusqu'à modification ou suppression manuelle\n• Tokens OAuth : Conservés tant que vous restez connecté à vos comptes sociaux"
+        },
+        "consent": {
+          "title": "Votre Consentement",
+          "content": "Lors de votre première visite sur BasiraPublishing, nous affichons une bannière de consentement. Vous pouvez :\n• Accepter tous les cookies (recommandé pour une expérience optimale)\n• Refuser les cookies non essentiels (seuls les cookies nécessaires seront activés)\n• Modifier vos préférences à tout moment via les paramètres de votre compte\n\nLes cookies essentiels ne nécessitent pas de consentement car ils sont indispensables au fonctionnement de la plateforme."
+        },
+        "manage_cookies": {
+          "title": "Gérer vos Cookies",
+          "content": "Vous pouvez contrôler et supprimer les cookies de plusieurs manières :\n\n1. Via les Paramètres de BasiraPublishing :\n   • Accédez à Paramètres > Confidentialité > Gestion des cookies\n   • Activez/désactivez chaque catégorie de cookies\n\n2. Via votre Navigateur :\n   • Chrome : Paramètres > Confidentialité et sécurité > Cookies\n   • Firefox : Options > Vie privée et sécurité > Cookies\n   • Safari : Préférences > Confidentialité > Cookies\n   • Edge : Paramètres > Confidentialité > Cookies\n\n3. Via des Outils Tiers :\n   • Extensions de navigateur (Privacy Badger, uBlock Origin)\n   • Paramètres de confidentialité de votre système d'exploitation\n\nATTENTION : La désactivation de certains cookies peut affecter le fonctionnement de la plateforme (déconnexions fréquentes, perte de préférences, erreurs de chargement)."
+        }
+      },
+      "contact": {
+        "title": "Questions sur les Cookies ?",
+        "description": "Si vous avez des questions concernant notre utilisation des cookies, n'hésitez pas à nous contacter :"
       }
     },
     "cookie_consent": {

@@ -6,6 +6,7 @@
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/index.html" },
     { "source": "/terms-of-service", "destination": "/index.html" },
+    { "source": "/cookies", "destination": "/index.html" },
     { "source": "/data-deletion", "destination": "/index.html" },
     { "source": "/data-deletion-instructions", "destination": "/index.html" },
     { "source": "/support", "destination": "/index.html" },
