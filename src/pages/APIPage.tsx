@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Card } from "../components/ui/card";
-import { Code, Key, Zap, Shield, Clock, Terminal } from "lucide-react";
+import { Code, Key, Zap, Shield, Clock, Terminal, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function APIPage() {
   const { t } = useTranslation();
@@ -140,6 +141,14 @@ export function APIPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A0A0F] via-[#13131A] to-[#0A0A0F] pt-20">
+      {/* Back to Home Button */}
+      <Link
+        to="/"
+        className="fixed top-24 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+      >
+        <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
+      </Link>
+
       {/* Hero Section */}
       <div className="relative border-b border-[#d4af37]/20 bg-gradient-to-b from-[#0A0A0F] to-[#13131A]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#d4af37]/5 via-transparent to-transparent" />

@@ -1,15 +1,24 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { Card } from "../../components/ui/card";
-import { Trash2, Mail, Settings, Clock, AlertTriangle, ExternalLink } from "lucide-react";
+import { Trash2, Mail, Settings, Clock, AlertTriangle, ExternalLink, ArrowLeft } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { COMPANY_INFO } from "../../config/company-info";
+import { Link } from "react-router-dom";
 
 export function DataDeletionInstructionsPage() {
   const { t } = useTranslation();
 
   return (
     <div className="min-h-screen bg-background pt-20">
+      {/* Back to Home Button */}
+      <Link
+        to="/"
+        className="fixed top-24 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+      >
+        <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
+      </Link>
+
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}

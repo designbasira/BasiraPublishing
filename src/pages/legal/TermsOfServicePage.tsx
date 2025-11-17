@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { Card } from "../../components/ui/card";
-import { FileText, CheckCircle, XCircle, CreditCard, AlertTriangle, Scale, Shield } from "lucide-react";
+import { FileText, CheckCircle, XCircle, CreditCard, AlertTriangle, Scale, Shield, ArrowLeft } from "lucide-react";
 import { COMPANY_INFO } from "../../config/company-info";
+import { Link } from "react-router-dom";
 
 export function TermsOfServicePage() {
   const { t } = useTranslation();
@@ -10,6 +11,14 @@ export function TermsOfServicePage() {
 
   return (
     <div className="min-h-screen bg-background pt-20">
+      {/* Back to Home Button */}
+      <Link
+        to="/"
+        className="fixed top-24 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+      >
+        <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
+      </Link>
+
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
