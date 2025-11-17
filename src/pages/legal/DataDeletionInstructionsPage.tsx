@@ -14,7 +14,7 @@ export function DataDeletionInstructionsPage() {
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-24 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
       >
         <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
       </Link>
@@ -26,7 +26,7 @@ export function DataDeletionInstructionsPage() {
         className="bg-gradient-to-r from-red-500/10 via-red-500/5 to-transparent border-b border-red-500/20 py-16"
       >
         <div className="max-w-4xl mx-auto px-6">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-6">
             <Trash2 className="w-10 h-10 text-red-400" />
             <h1 className="text-4xl font-bold bg-gradient-to-r from-red-400 to-red-600 bg-clip-text text-transparent">
               {t("legal.data_deletion.title")}

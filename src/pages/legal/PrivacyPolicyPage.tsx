@@ -15,7 +15,7 @@ export function PrivacyPolicyPage() {
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-24 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
       >
         <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
       </Link>
@@ -27,7 +27,7 @@ export function PrivacyPolicyPage() {
         className="bg-gradient-to-r from-gold/10 via-gold/5 to-transparent border-b border-gold/20 py-16"
       >
         <div className="max-w-4xl mx-auto px-6">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-6">
             <Shield className="w-10 h-10 text-gold" />
             <h1 className="text-gold-gradient">{t("legal.privacy_policy.title")}</h1>
           </div>

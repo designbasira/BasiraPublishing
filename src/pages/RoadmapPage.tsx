@@ -59,7 +59,7 @@ export function RoadmapPage() {
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-24 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
       >
         <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
       </Link>
@@ -75,7 +75,7 @@ export function RoadmapPage() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <div className="mb-6 flex justify-center">
+            <div className="mb-8 flex justify-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_30px_rgba(212,175,55,0.3)]">
                 <Map className="h-8 w-8 text-[#0A0A0F]" />
               </div>
