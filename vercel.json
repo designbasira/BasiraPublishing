@@ -5,7 +5,11 @@
   "installCommand": "npm install",
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/terms-of-service", "destination": "/index.html" },
     { "source": "/data-deletion", "destination": "/index.html" },
+    { "source": "/data-deletion-instructions", "destination": "/index.html" },
+    { "source": "/support", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
     { "source": "/auth/callback/:platform", "destination": "/index.html" },
     {
       "source": "/((?!tiktok.*\\.txt$|.*\\.txt$|.*\\.json$|.*\\.xml$).*)",

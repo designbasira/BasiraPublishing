@@ -42,7 +42,8 @@
       "Bash(else echo \"docs missing - need to create\")",
       "Bash(printf \"sbawcwmqqdfczfstyo\")",
       "Bash(printf \"XN4KEjiQSghhipMLkCZj5G1sJcNotV93\")",
-      "Bash(printf \"https://basirapublishing.com/auth/callback/tiktok\")"
+      "Bash(printf \"https://basirapublishing.com/auth/callback/tiktok\")",
+      "Bash(git tag:*)"
     ],
     "deny": [],
     "ask": []

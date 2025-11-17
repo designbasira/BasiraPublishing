@@ -7,6 +7,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 interface FooterProps {
   theme: "light" | "dark";
@@ -87,12 +88,21 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             <ul className="space-y-3">
               {footerLinks.product.map((link, index) => (
                 <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('#') ? (
+                    <a
+                      href={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -104,12 +114,21 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             <ul className="space-y-3">
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('#') ? (
+                    <a
+                      href={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -121,12 +140,21 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             <ul className="space-y-3">
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('#') ? (
+                    <a
+                      href={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -138,12 +166,12 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             <ul className="space-y-3">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

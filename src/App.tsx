@@ -4,6 +4,13 @@ import { LandingPage } from "./pages/LandingPage";
 import DashboardLayout from "./components/DashboardLayout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { supabase } from "./lib/supabase";
+import { PrivacyPolicyPage } from "./pages/legal/PrivacyPolicyPage";
+import { TermsOfServicePage } from "./pages/legal/TermsOfServicePage";
+import { DataDeletionInstructionsPage } from "./pages/legal/DataDeletionInstructionsPage";
+import { DataDeletionCallbackPage } from "./pages/DataDeletionCallbackPage";
+import { SupportPage } from "./pages/legal/SupportPage";
+import { AboutPage } from "./pages/legal/AboutPage";
+import { CookieConsentBanner } from "./components/CookieConsentBanner";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -123,16 +130,24 @@ function App() {
           }
         />
 
-        {/* Public Pages - accessible without authentication */}
-        <Route path="/privacy" element={<DashboardLayout />} />
-        <Route path="/privacy-policy" element={<DashboardLayout />} />
-        <Route path="/terms" element={<DashboardLayout />} />
-        <Route path="/terms-of-service" element={<DashboardLayout />} />
-        <Route path="/data-deletion" element={<DashboardLayout />} />
+        {/* Public Legal Pages - accessible sans authentification */}
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+        <Route path="/data-deletion-instructions" element={<DataDeletionInstructionsPage />} />
+        <Route path="/data-deletion" element={<DataDeletionCallbackPage />} />
+        <Route path="/support" element={<SupportPage />} />
+        <Route path="/about" element={<AboutPage />} />
+
+        {/* Redirects for old URLs */}
+        <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+        <Route path="/terms" element={<Navigate to="/terms-of-service" replace />} />
 
         {/* Catch all - redirect to landing */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+
+      {/* Cookie Consent Banner - Affiché sur toutes les pages */}
+      <CookieConsentBanner />
     </BrowserRouter>
   );
 }
