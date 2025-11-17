@@ -764,6 +764,561 @@
       }
     }
   },
+  "legal": {
+    "privacy_policy": {
+      "title": "Kebijakan Privasi",
+      "last_updated": "Terakhir diperbarui",
+      "sections": {
+        "introduction": {
+          "title": "Pendahuluan",
+          "content": "BasiraPublishing (\"kami\", \"milik kami\", \"kita\") berkomitmen untuk melindungi privasi data pribadi Anda. Kebijakan privasi ini menjelaskan informasi apa yang kami kumpulkan, bagaimana kami menggunakannya, dan hak Anda terkait data ini ketika Anda menggunakan platform manajemen multi-saluran kami untuk jejaring sosial."
+        },
+        "platforms": {
+          "title": "Platform Terintegrasi",
+          "intro": "BasiraPublishing memungkinkan Anda menghubungkan dan mengelola akun Anda di 12 jejaring sosial berikut:",
+          "list": "Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit dan Telegram"
+        },
+        "data_collected": {
+          "title": "Data yang Dikumpulkan",
+          "personal_info": {
+            "title": "Informasi Pribadi",
+            "items": [
+              "Email (hanya bila disediakan oleh platform OAuth)",
+              "Nama depan dan nama belakang (bila disediakan oleh Anda atau melalui OAuth)",
+              "Foto profil (bila tersedia melalui API media sosial)"
+            ]
+          },
+          "social_data": {
+            "title": "Data Jejaring Sosial",
+            "items": [
+              "Statistik publikasi (tayangan, tampilan, keterlibatan, CTR, tren)",
+              "Jumlah pelanggan/pengikut (hanya agregat, tidak pernah individual)",
+              "Identifier konten yang dipublikasikan dan metadata",
+              "Metrik kinerja per platform"
+            ]
+          },
+          "content_data": {
+            "title": "Data Konten",
+            "items": [
+              "Konten yang dibuat melalui Basira (draft, media yang diunggah, metadata)",
+              "Pengaturan proyek, tag, dan pengelompokan tim",
+              "Kalender publikasi terjadwal"
+            ]
+          },
+          "technical_data": {
+            "title": "Data Teknis",
+            "items": [
+              "Token akses OAuth (dienkripsi dengan AES-256 melalui pgcrypto di Supabase)",
+              "Riwayat tindakan minimal (log terenkripsi untuk audit)",
+              "Preferensi tampilan (tema terang/gelap, bahasa antarmuka)",
+              "Status pekerjaan dan antrian publikasi"
+            ]
+          }
+        },
+        "data_usage": {
+          "title": "Penggunaan Data",
+          "intro": "Kami menggunakan data Anda secara eksklusif untuk menyediakan layanan kami kepada Anda:",
+          "items": [
+            "Publikasi konten: Distribusi otomatis postingan Anda di platform yang diotorisasi",
+            "Analitik: Pembuatan dashboard, laporan komparatif, dan deteksi konten berkinerja tinggi",
+            "Manajemen kalender: Organisasi publikasi terjadwal dengan pengingat tenggat waktu",
+            "Riset kata kunci: Saran hashtag yang relevan dan pelacakan tren",
+            "Manajemen tim: Koordinasi proyek dengan hak pengguna yang dibedakan",
+            "Personalisasi: Meningkatkan pengalaman pengguna Anda (tema, bahasa)",
+            "Otomasi: Keandalan kampanye melalui antrian dan pemulihan kesalahan"
+          ],
+          "no_sell": "Kami TIDAK PERNAH menjual kembali data Anda atau membagikannya kepada pihak ketiga untuk tujuan komersial."
+        },
+        "data_storage": {
+          "title": "Penyimpanan dan Keamanan",
+          "items": [
+            "Hosting: Vercel (frontend) dan Supabase (database PostgreSQL)",
+            "Enkripsi: AES-256 at rest melalui pgcrypto untuk semua token dan data sensitif",
+            "Lokasi: Cloud terdistribusi multi-wilayah yang mematuhi GDPR",
+            "Akses: Terbatas pada server yang diotorisasi dengan autentikasi aman",
+            "Retensi: Data disimpan selama diperlukan untuk menyediakan layanan, penghapusan otomatis saat penutupan akun"
+          ]
+        },
+        "user_rights": {
+          "title": "Hak Anda (GDPR)",
+          "intro": "Sesuai dengan Peraturan Perlindungan Data Umum (GDPR), Anda memiliki hak-hak berikut:",
+          "items": [
+            "Hak akses: Dapatkan salinan data pribadi Anda",
+            "Hak pembetulan: Perbaiki data yang tidak akurat atau tidak lengkap",
+            "Hak penghapusan: Minta penghapusan data Anda (lihat halaman Penghapusan Data)",
+            "Hak portabilitas: Terima data Anda dalam format terstruktur",
+            "Hak menolak: Menolak pemrosesan data Anda",
+            "Hak pembatasan: Batasi pemrosesan data Anda"
+          ],
+          "contact": "Untuk menggunakan hak-hak ini, hubungi kami di: contact@basirapublishing.com"
+        },
+        "third_parties": {
+          "title": "Berbagi dengan Pihak Ketiga",
+          "intro": "Kami hanya membagikan data Anda dengan:",
+          "items": [
+            "Platform sosial: Untuk mempublikasikan konten sesuai instruksi Anda (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)",
+            "Penyedia infrastruktur: Vercel (hosting web) dan Supabase (database) - semua mematuhi GDPR",
+            "Otoritas hukum: Jika diwajibkan oleh hukum atau untuk melindungi hak kami"
+          ],
+          "no_marketing": "Kami TIDAK PERNAH membagikan data Anda dengan pengiklan atau pihak ketiga untuk tujuan pemasaran."
+        },
+        "cookies": {
+          "title": "Cookie dan Teknologi Serupa",
+          "items": [
+            "Cookie esensial: Diperlukan untuk operasi platform (autentikasi, sesi)",
+            "Cookie preferensi: Menyimpan bahasa, tema, dan pengaturan Anda",
+            "Cookie analitik: Pengukuran audiens anonim untuk meningkatkan layanan kami"
+          ],
+          "control": "Anda dapat mengontrol dan menghapus cookie melalui pengaturan browser Anda."
+        },
+        "international_transfers": {
+          "title": "Transfer Internasional",
+          "content": "Data Anda dapat ditransfer dan disimpan di berbagai negara tergantung pada infrastruktur cloud Vercel dan Supabase. Semua transfer aman dan mematuhi Klausul Kontrak Standar UE (SCC)."
+        },
+        "children": {
+          "title": "Perlindungan Anak di Bawah Umur",
+          "content": "BasiraPublishing tidak ditujukan untuk anak-anak di bawah usia 16 tahun. Kami tidak secara sadar mengumpulkan data pribadi dari anak-anak. Jika Anda adalah orang tua dan mengetahui bahwa anak Anda telah memberikan data kepada kami, hubungi kami segera."
+        },
+        "changes": {
+          "title": "Perubahan pada Kebijakan Ini",
+          "content": "Kami dapat memperbarui kebijakan privasi ini secara berkala. Perubahan signifikan akan diberitahukan melalui email atau melalui notifikasi di platform. Tanggal pembaruan terakhir ditunjukkan di bagian atas halaman ini."
+        },
+        "contact": {
+          "title": "Hubungi Kami",
+          "intro": "Untuk pertanyaan apa pun mengenai kebijakan privasi ini atau data pribadi Anda:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Email: contact@basirapublishing.com",
+          "phone": "Telepon: +6285775094497",
+          "dpo": "Petugas Perlindungan Data: contact@basirapublishing.com"
+        }
+      }
+    },
+    "terms_of_service": {
+      "title": "Ketentuan Layanan",
+      "last_updated": "Terakhir diperbarui",
+      "sections": {
+        "acceptance": {
+          "title": "Penerimaan Ketentuan",
+          "content": "Dengan mengakses dan menggunakan BasiraPublishing, Anda setuju untuk terikat oleh Ketentuan Layanan ini dan Kebijakan Privasi kami. Jika Anda tidak menerima ketentuan ini, harap jangan gunakan layanan kami."
+        },
+        "service_description": {
+          "title": "Deskripsi Layanan",
+          "content": "BasiraPublishing adalah platform manajemen multi-saluran yang memungkinkan Anda menghubungkan, menjadwalkan, mempublikasikan, dan menganalisis konten Anda di 12 jejaring sosial: Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, dan Telegram.",
+          "features": [
+            "Publikasi multi-platform dengan satu klik",
+            "Manajemen proyek tematik",
+            "Kalender publikasi terjadwal",
+            "Analitik dan KPI real-time",
+            "Riset kata kunci dan hashtag",
+            "Perpustakaan media terpusat"
+          ]
+        },
+        "account": {
+          "title": "Akun Pengguna",
+          "items": [
+            "Anda harus membuat akun untuk menggunakan BasiraPublishing",
+            "Anda bertanggung jawab atas kerahasiaan kredensial Anda",
+            "Anda harus memberikan informasi yang akurat dan terkini",
+            "Akun tidak dapat dibagikan dengan beberapa orang",
+            "Anda bertanggung jawab atas semua aktivitas di akun Anda"
+          ]
+        },
+        "acceptable_use": {
+          "title": "Penggunaan yang Dapat Diterima",
+          "intro": "Anda setuju untuk TIDAK menggunakan BasiraPublishing untuk:",
+          "prohibited": [
+            "Mempublikasikan konten ilegal, fitnah, ofensif atau konten yang melanggar hak pihak ketiga",
+            "Mendistribusikan spam, virus, atau kode berbahaya",
+            "Meniru orang atau entitas",
+            "Melecehkan, mengancam, atau mengintimidasi pengguna lain",
+            "Melanggar ketentuan layanan platform sosial yang terhubung",
+            "Mengotomatisasi tindakan secara berlebihan (bot, scraping tidak sah)",
+            "Melewati batasan teknis atau keamanan"
+          ]
+        },
+        "intellectual_property": {
+          "title": "Kekayaan Intelektual",
+          "user_content": "Anda mempertahankan semua hak atas konten yang Anda publikasikan melalui BasiraPublishing. Dengan menggunakan layanan kami, Anda memberikan kami lisensi terbatas untuk memproses, menyimpan, dan mendistribusikan konten Anda semata-mata untuk tujuan menyediakan layanan kami.",
+          "platform_rights": "Kode, desain, merek dagang, dan semua elemen BasiraPublishing dilindungi oleh hukum kekayaan intelektual dan menjadi milik BasiraPublishing."
+        },
+        "third_party_platforms": {
+          "title": "Platform Pihak Ketiga",
+          "content": "BasiraPublishing terintegrasi dengan platform pihak ketiga (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram). Anda harus mematuhi ketentuan layanan setiap platform. Kami tidak bertanggung jawab atas perubahan API, penangguhan akun, atau modifikasi kebijakan oleh platform-platform ini."
+        },
+        "subscription": {
+          "title": "Langganan dan Pembayaran",
+          "items": [
+            "Paket Gratis: Gratis dengan batasan (1 proyek, 3 akun, 10 publikasi/bulan)",
+            "Paket Premium: Rp699.000/bulan - Proyek dan publikasi tak terbatas",
+            "Paket Enterprise: Harga kustom untuk tim besar",
+            "Penagihan bulanan otomatis melalui Stripe",
+            "Pembatalan dapat dilakukan kapan saja tanpa biaya pembatalan",
+            "TIDAK ADA PENGEMBALIAN DANA setelah pembayaran dilakukan",
+            "Harga dapat dimodifikasi dengan pemberitahuan 30 hari"
+          ]
+        },
+        "refund_policy": {
+          "title": "Kebijakan Pengembalian Dana",
+          "no_refund_title": "TIDAK ADA PENGEMBALIAN DANA",
+          "content": "PENTING: Semua pembayaran bersifat final dan tidak dapat dikembalikan. Setelah langganan Anda dibayar (bulanan atau tahunan), tidak ada pengembalian dana yang akan diberikan dalam keadaan apa pun.",
+          "details": [
+            "Tidak ada pengembalian dana parsial atau penuh setelah pembayaran",
+            "Tidak ada pengembalian dana dalam kasus pembatalan selama periode",
+            "Tidak ada pengembalian dana untuk tidak menggunakan layanan",
+            "Tidak ada pengembalian dana dalam kasus penangguhan akun karena pelanggaran Ketentuan",
+            "Akses ke layanan tetap aktif hingga akhir periode yang dibayar"
+          ],
+          "recommendation": "Kami sangat menyarankan untuk menguji paket Gratis atau uji coba gratis 14 hari sebelum berlangganan paket berbayar.",
+          "cancellation_note": "Anda dapat membatalkan langganan Anda kapan saja tanpa biaya pembatalan, tetapi Anda akan mempertahankan akses hingga akhir periode yang sudah dibayar. Tidak ada pengembalian dana yang akan dilakukan untuk periode saat ini."
+        },
+        "termination": {
+          "title": "Penghentian",
+          "by_user": "Anda dapat membatalkan langganan Anda kapan saja dari pengaturan akun Anda. Data Anda akan disimpan selama 30 hari kemudian dihapus secara permanen.",
+          "by_us": "Kami dapat menangguhkan atau menghentikan akun Anda dalam kasus pelanggaran ketentuan ini, dengan atau tanpa pemberitahuan tergantung pada tingkat keparahan."
+        },
+        "disclaimer": {
+          "title": "Batasan Tanggung Jawab",
+          "content": "BasiraPublishing disediakan \"sebagaimana adanya\" tanpa jaminan apa pun. Kami tidak menjamin bahwa layanan akan tidak terputus, bebas kesalahan, atau sepenuhnya aman. Kami tidak bertanggung jawab atas kehilangan data, kehilangan pendapatan, atau kerusakan tidak langsung yang diakibatkan oleh penggunaan atau ketidakmampuan untuk menggunakan layanan kami."
+        },
+        "data_security": {
+          "title": "Keamanan Data",
+          "content": "Kami menerapkan langkah-langkah keamanan yang ketat (enkripsi AES-256, autentikasi aman, audit reguler). Namun, tidak ada transmisi melalui Internet yang sepenuhnya aman. Anda menggunakan layanan ini dengan risiko Anda sendiri."
+        },
+        "changes": {
+          "title": "Perubahan pada Ketentuan",
+          "content": "Kami berhak untuk memodifikasi ketentuan ini kapan saja. Perubahan signifikan akan diberitahukan melalui email 30 hari sebelum berlaku. Penggunaan layanan yang berkelanjutan setelah modifikasi merupakan penerimaan Anda terhadap ketentuan baru."
+        },
+        "governing_law": {
+          "title": "Hukum yang Berlaku",
+          "content": "Ketentuan ini diatur oleh hukum Prancis dan Eropa (GDPR). Setiap sengketa akan tunduk pada yurisdiksi eksklusif pengadilan Prancis."
+        },
+        "contact": {
+          "title": "Hubungi Kami",
+          "content": "Untuk pertanyaan apa pun mengenai ketentuan ini:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Email: contact@basirapublishing.com",
+          "phone": "Telepon: +6285775094497"
+        }
+      }
+    },
+    "data_deletion": {
+      "title": "Instruksi Penghapusan Data",
+      "subtitle": "Cara menghapus data Anda dari BasiraPublishing",
+      "intro": "Sesuai dengan GDPR dan persyaratan platform sosial (termasuk Facebook, Instagram, TikTok), kami menjelaskan cara menghapus data Anda secara permanen.",
+      "methods": {
+        "title": "Metode Penghapusan",
+        "account_settings": {
+          "title": "1. Melalui Pengaturan Akun",
+          "steps": [
+            "Masuk ke akun BasiraPublishing Anda",
+            "Buka Pengaturan > Akun",
+            "Klik \"Hapus akun saya\"",
+            "Konfirmasi permintaan Anda",
+            "Anda akan menerima email konfirmasi dalam waktu 24 jam"
+          ]
+        },
+        "email_request": {
+          "title": "2. Melalui Email",
+          "content": "Kirim email ke contact@basirapublishing.com dengan:",
+          "required": [
+            "Subjek: \"Permintaan penghapusan data\"",
+            "Alamat email Anda yang terkait dengan akun",
+            "Konfirmasi eksplisit permintaan Anda"
+          ],
+          "response": "Kami akan memproses permintaan Anda dalam waktu 48 jam kerja."
+        },
+        "data_deletion_url": {
+          "title": "3. Formulir Penghapusan (Facebook/Instagram)",
+          "content": "Untuk pengguna yang terhubung melalui Facebook/Instagram, gunakan URL penghapusan resmi kami:",
+          "url": "https://basirapublishing.com/data-deletion",
+          "note": "URL ini terdaftar dengan Meta untuk kepatuhan App Review."
+        }
+      },
+      "what_gets_deleted": {
+        "title": "Data yang Dihapus",
+        "intro": "Penghapusan akun secara permanen menghapus:",
+        "items": [
+          "Semua informasi pribadi Anda (nama, email, foto)",
+          "Semua token OAuth dan akses ke platform yang terhubung",
+          "Semua proyek, draft, dan publikasi terjadwal Anda",
+          "Semua media yang Anda unggah (gambar, video)",
+          "Semua riwayat pencarian kata kunci",
+          "Semua pengaturan dan preferensi",
+          "Semua log dan riwayat tindakan"
+        ],
+        "important": "PENTING: Tindakan ini tidak dapat dibatalkan. Postingan Anda yang sudah dipublikasikan di jejaring sosial TIDAK akan dihapus (mereka tetap di Instagram, TikTok, dll.)."
+      },
+      "timeline": {
+        "title": "Jadwal Penghapusan",
+        "items": [
+          "Konfirmasi permintaan: Dalam waktu 24-48 jam",
+          "Penghapusan data aktif: Segera setelah konfirmasi",
+          "Penghapusan cadangan: Maksimal 30 hari",
+          "Log keamanan: Disimpan 90 hari untuk kepatuhan hukum (dianonimkan)"
+        ]
+      },
+      "retain_info": {
+        "title": "Informasi yang Disimpan",
+        "intro": "Untuk alasan hukum, kami dapat sementara menyimpan:",
+        "items": [
+          "Data penagihan: 10 tahun (kewajiban pajak hukum)",
+          "Log keamanan anonim: 90 hari (pencegahan penipuan)",
+          "Data agregat non-pribadi: Statistik penggunaan anonim"
+        ]
+      },
+      "revoke_social_access": {
+        "title": "Cabut Akses Jejaring Sosial",
+        "intro": "Untuk penghapusan lengkap, cabut juga akses BasiraPublishing di setiap platform:",
+        "platforms": [
+          {
+            "name": "Facebook/Instagram",
+            "url": "facebook.com/settings?tab=business_tools",
+            "steps": "Pengaturan > Aplikasi dan Situs Web > Hapus BasiraPublishing"
+          },
+          {
+            "name": "TikTok",
+            "url": "www.tiktok.com/setting/privacy-and-safety",
+            "steps": "Pengaturan > Privasi > Izinkan Akses > Cabut BasiraPublishing"
+          },
+          {
+            "name": "YouTube/Google",
+            "url": "myaccount.google.com/permissions",
+            "steps": "Akun Google > Keamanan > Akses pihak ketiga > Hapus BasiraPublishing"
+          },
+          {
+            "name": "Twitter (X)",
+            "url": "twitter.com/settings/connected_apps",
+            "steps": "Pengaturan > Keamanan > Aplikasi > Cabut akses"
+          },
+          {
+            "name": "LinkedIn",
+            "url": "www.linkedin.com/psettings/permitted-services",
+            "steps": "Pengaturan > Privasi > Layanan yang Diizinkan > Hapus"
+          }
+        ]
+      },
+      "contact": {
+        "title": "Butuh Bantuan?",
+        "content": "Jika Anda mengalami kesulitan atau memiliki pertanyaan:",
+        "email": "Email: contact@basirapublishing.com",
+        "response": "Waktu respons: Maksimal 48 jam kerja"
+      }
+    },
+    "support": {
+      "title": "Dukungan & Kontak",
+      "subtitle": "Kami siap membantu Anda",
+      "contact_methods": {
+        "title": "Cara menghubungi kami",
+        "email": {
+          "title": "Melalui Email",
+          "address": "contact@basirapublishing.com",
+          "response": "Waktu respons: 24-48 jam"
+        },
+        "phone": {
+          "title": "Melalui Telepon",
+          "number": "+6285775094497",
+          "hours": "Jam: Sen-Jum 9:00-18:00 (GMT+7)"
+        }
+      },
+      "form": {
+        "title": "Formulir Kontak",
+        "name": "Nama lengkap",
+        "email": "Email",
+        "subject": "Subjek",
+        "message": "Pesan",
+        "send": "Kirim",
+        "sending": "Mengirim...",
+        "success": "Pesan berhasil dikirim! Kami akan membalas dalam waktu 48 jam.",
+        "error": "Kesalahan pengiriman. Silakan coba lagi atau hubungi kami melalui email."
+      },
+      "faq_link": "Periksa FAQ kami untuk jawaban cepat",
+      "company_info": {
+        "title": "Informasi Hukum",
+        "company": "BasiraPublishing",
+        "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+        "business_number": "Nomor registrasi: 1000000006838488",
+        "representative": "Perwakilan: Soule Saidou"
+      }
+    },
+    "about": {
+      "title": "Tentang BasiraPublishing",
+      "subtitle": "Menara kontrol digital untuk jejaring sosial Anda",
+      "mission": {
+        "title": "Misi Kami",
+        "content": "Basira Publishing adalah platform manajemen multi-saluran yang memusatkan koneksi, penjadwalan, dan analisis akun sosial, mengubah KPI menjadi rencana yang dapat ditindaklanjuti. Ini mengotomatiskan orkestrasi publikasi sambil menghormati persyaratan setiap jejaring, memastikan konsistensi merek antara kampanye global dan aktivasi lokal."
+      },
+      "vision": {
+        "title": "Visi Kami",
+        "content": "Menjadi solusi terkemuka di dunia untuk kreator konten, tim pemasaran, dan agen komunikasi yang ingin memaksimalkan kehadiran media sosial mereka sambil menghemat waktu berharga."
+      },
+      "platforms": {
+        "title": "12 Platform Terintegrasi",
+        "intro": "Kelola semua akun Anda dari satu antarmuka:",
+        "list": [
+          "Instagram - Foto dan Reels",
+          "Facebook - Halaman dan grup",
+          "TikTok - Video pendek",
+          "YouTube - Video panjang",
+          "Twitter (X) - Tweet dan thread",
+          "LinkedIn - Jejaring profesional",
+          "Pinterest - Pin visual",
+          "Snapchat - Story singkat",
+          "WhatsApp - Pesan massal",
+          "Threads - Microblogging",
+          "Reddit - Komunitas",
+          "Telegram - Saluran dan grup"
+        ]
+      },
+      "features": {
+        "title": "Fitur Utama",
+        "items": [
+          "Publikasi multi-platform dalam 1 klik",
+          "Manajemen proyek tematik",
+          "Kalender publikasi terjadwal",
+          "Analitik dan KPI real-time",
+          "Riset kata kunci dan hashtag",
+          "Perpustakaan media terpusat",
+          "Kolaborasi tim dengan hak",
+          "Keamanan tingkat bank (AES-256)"
+        ]
+      },
+      "technology": {
+        "title": "Teknologi Kami",
+        "stack": [
+          "Frontend: React + TypeScript + Vite",
+          "Backend: Vercel Edge Functions",
+          "Database: Supabase (PostgreSQL)",
+          "Enkripsi: AES-256 melalui pgcrypto",
+          "Kepatuhan: GDPR + OAuth 2.0"
+        ]
+      },
+      "target_audience": {
+        "title": "Untuk Siapa?",
+        "intro": "BasiraPublishing dirancang untuk:",
+        "groups": [
+          "Kreator konten independen",
+          "Tim pemasaran dan komunikasi",
+          "Agen media sosial",
+          "UKM dan perusahaan besar",
+          "Influencer dan tokoh publik"
+        ]
+      },
+      "values": {
+        "title": "Nilai Kami",
+        "items": [
+          {
+            "name": "Privasi",
+            "description": "Data Anda milik Anda. Enkripsi end-to-end, tidak ada penjualan kembali."
+          },
+          {
+            "name": "Kesederhanaan",
+            "description": "Antarmuka intuitif, otomasi pintar, nol kurva pembelajaran."
+          },
+          {
+            "name": "Kinerja",
+            "description": "Analitik real-time, optimasi berkelanjutan, hasil terukur."
+          },
+          {
+            "name": "Dukungan",
+            "description": "Tim responsif, dokumentasi lengkap, komunitas aktif."
+          }
+        ]
+      },
+      "stats": {
+        "title": "BasiraPublishing dalam Angka",
+        "items": [
+          { "value": "12", "label": "Platform terintegrasi" },
+          { "value": "9", "label": "Bahasa yang didukung" },
+          { "value": "18", "label": "Negara target" },
+          { "value": "24/7", "label": "Ketersediaan" }
+        ]
+      },
+      "team": {
+        "title": "Tim",
+        "founder": {
+          "name": "Soule Saidou",
+          "role": "Pendiri & Pengembang Utama",
+          "bio": "Bersemangat tentang teknologi web dan optimasi kehadiran digital, saya menciptakan BasiraPublishing untuk memenuhi kebutuhan yang berkembang akan otomasi dan sentralisasi dalam manajemen media sosial."
+        }
+      },
+      "contact_cta": {
+        "title": "Ingin tahu lebih banyak?",
+        "button": "Hubungi Kami"
+      }
+    },
+    "cookie_policy": {
+      "title": "Kebijakan Cookie",
+      "subtitle": "Cara kami menggunakan cookie di BasiraPublishing",
+      "last_updated": "Terakhir diperbarui: Januari 2025",
+      "sections": {
+        "introduction": {
+          "title": "Pendahuluan",
+          "content": "Kebijakan Cookie ini menjelaskan cara BasiraPublishing menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda di platform kami. Dengan menggunakan BasiraPublishing, Anda menerima penggunaan cookie sesuai dengan kebijakan ini."
+        },
+        "what_are_cookies": {
+          "title": "Apa itu Cookie?",
+          "content": "Cookie adalah file teks kecil yang disimpan di perangkat Anda (komputer, smartphone, tablet) saat Anda mengunjungi situs web. Cookie memungkinkan situs untuk mengingat preferensi Anda dan meningkatkan pengalaman browsing Anda."
+        },
+        "types_of_cookies": {
+          "title": "Jenis Cookie yang Digunakan",
+          "items": [
+            {
+              "title": "Cookie Esensial (Diperlukan)",
+              "description": "Cookie ini sangat penting untuk fungsi platform. Mereka memungkinkan autentikasi, keamanan sesi, dan navigasi. Anda tidak dapat menonaktifkannya."
+            },
+            {
+              "title": "Cookie Preferensi",
+              "description": "Cookie ini mengingat pilihan Anda (bahasa antarmuka, tema terang/gelap, pengaturan tampilan). Mereka meningkatkan kenyamanan pengguna Anda."
+            },
+            {
+              "title": "Cookie Analitik",
+              "description": "Cookie ini membantu kami memahami cara Anda menggunakan platform (halaman yang dikunjungi, waktu kunjungan, kesalahan yang ditemui). Data dianonimkan dan hanya digunakan untuk meningkatkan layanan kami."
+            },
+            {
+              "title": "Cookie Kinerja",
+              "description": "Cookie ini mengumpulkan informasi tentang kinerja platform (waktu pemuatan, kesalahan teknis) untuk mengoptimalkan kecepatan dan keandalan."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "Tujuan Penggunaan",
+          "items": [
+            "Autentikasi dan keamanan: Mempertahankan sesi aktif Anda dan melindungi akun Anda",
+            "Preferensi pengguna: Mengingat pilihan Anda (bahasa, tema, pengaturan)",
+            "Analitik: Mengukur penggunaan platform (tampilan halaman, fitur yang digunakan)",
+            "Kinerja: Mengoptimalkan waktu pemuatan dan mendeteksi kesalahan teknis",
+            "Peningkatan berkelanjutan: Mengidentifikasi area untuk peningkatan dalam pengalaman pengguna",
+            "Kepatuhan OAuth: Menyimpan token autentikasi sementara untuk jejaring sosial yang terhubung"
+          ]
+        },
+        "duration": {
+          "title": "Periode Retensi",
+          "content": "• Cookie sesi: Dihapus otomatis saat Anda menutup browser Anda\n• Cookie persisten: Disimpan hingga maksimal 12 bulan\n• Cookie preferensi: Disimpan hingga dimodifikasi atau dihapus secara manual\n• Token OAuth: Disimpan selama Anda tetap terhubung ke akun sosial Anda"
+        },
+        "consent": {
+          "title": "Persetujuan Anda",
+          "content": "Selama kunjungan pertama Anda ke BasiraPublishing, kami menampilkan banner persetujuan. Anda dapat:\n• Menerima semua cookie (disarankan untuk pengalaman optimal)\n• Menolak cookie non-esensial (hanya cookie yang diperlukan akan diaktifkan)\n• Memodifikasi preferensi Anda kapan saja melalui pengaturan akun Anda\n\nCookie esensial tidak memerlukan persetujuan karena diperlukan untuk fungsi platform."
+        },
+        "manage_cookies": {
+          "title": "Kelola Cookie Anda",
+          "content": "Anda dapat mengontrol dan menghapus cookie dengan beberapa cara:\n\n1. Melalui Pengaturan BasiraPublishing:\n   • Buka Pengaturan > Privasi > Manajemen Cookie\n   • Aktifkan/nonaktifkan setiap kategori cookie\n\n2. Melalui Browser Anda:\n   • Chrome: Pengaturan > Privasi dan keamanan > Cookie\n   • Firefox: Opsi > Privasi dan keamanan > Cookie\n   • Safari: Preferensi > Privasi > Cookie\n   • Edge: Pengaturan > Privasi > Cookie\n\n3. Melalui Alat Pihak Ketiga:\n   • Ekstensi browser (Privacy Badger, uBlock Origin)\n   • Pengaturan privasi sistem operasi Anda\n\nPERINGATAN: Menonaktifkan cookie tertentu dapat mempengaruhi fungsionalitas platform (pemutusan koneksi yang sering, hilangnya preferensi, kesalahan pemuatan)."
+        }
+      },
+      "contact": {
+        "title": "Pertanyaan tentang Cookie?",
+        "description": "Jika Anda memiliki pertanyaan tentang penggunaan cookie kami, silakan hubungi kami:"
+      }
+    },
+    "cookie_consent": {
+      "message": "Kami menggunakan cookie esensial untuk memastikan fungsi platform dan cookie analitik untuk meningkatkan pengalaman Anda. Dengan melanjutkan, Anda menerima penggunaan cookie kami.",
+      "accept": "Terima",
+      "decline": "Tolak",
+      "settings": "Pengaturan",
+      "learn_more": "Pelajari lebih lanjut"
+    }
+  },
   "roadmap": {
     "title": "Peta Jalan",
     "subtitle": "Temukan fitur mendatang dan visi kami untuk BasiraPublishing",

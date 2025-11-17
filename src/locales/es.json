@@ -1199,6 +1199,561 @@
       "button": "Solicitar una guía"
     }
   },
+  "legal": {
+    "privacy_policy": {
+      "title": "Política de Privacidad",
+      "last_updated": "Última actualización",
+      "sections": {
+        "introduction": {
+          "title": "Introducción",
+          "content": "BasiraPublishing (\"nosotros\", \"nuestro\", \"nuestra\") se compromete a proteger la privacidad de sus datos personales. Esta política de privacidad explica qué información recopilamos, cómo la utilizamos y sus derechos respecto a estos datos cuando utiliza nuestra plataforma de gestión multicanal para redes sociales."
+        },
+        "platforms": {
+          "title": "Plataformas Integradas",
+          "intro": "BasiraPublishing le permite conectar y gestionar sus cuentas en las siguientes 12 redes sociales:",
+          "list": "Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit y Telegram"
+        },
+        "data_collected": {
+          "title": "Datos Recopilados",
+          "personal_info": {
+            "title": "Información Personal",
+            "items": [
+              "Correo electrónico (únicamente cuando lo proporciona la plataforma OAuth)",
+              "Nombre y apellidos (cuando usted los proporciona o vía OAuth)",
+              "Foto de perfil (cuando está disponible vía las APIs de redes sociales)"
+            ]
+          },
+          "social_data": {
+            "title": "Datos de Redes Sociales",
+            "items": [
+              "Estadísticas de publicaciones (impresiones, visualizaciones, engagement, CTR, tendencias)",
+              "Recuento de suscriptores/seguidores (únicamente agregados, nunca individuales)",
+              "Identificadores y metadatos del contenido publicado",
+              "Métricas de rendimiento por plataforma"
+            ]
+          },
+          "content_data": {
+            "title": "Datos de Contenido",
+            "items": [
+              "Contenido creado vía Basira (borradores, medios subidos, metadatos)",
+              "Configuración de proyectos, etiquetas y agrupaciones de equipo",
+              "Calendario de publicación programada"
+            ]
+          },
+          "technical_data": {
+            "title": "Datos Técnicos",
+            "items": [
+              "Tokens de acceso OAuth (cifrados con AES-256 vía pgcrypto en Supabase)",
+              "Historial mínimo de acciones (logs cifrados para auditoría)",
+              "Preferencias de visualización (tema claro/oscuro, idioma de la interfaz)",
+              "Estados de trabajos y colas de publicación"
+            ]
+          }
+        },
+        "data_usage": {
+          "title": "Uso de los Datos",
+          "intro": "Utilizamos sus datos exclusivamente para proporcionarle nuestros servicios:",
+          "items": [
+            "Publicación de contenido: Distribución automática de sus publicaciones en las plataformas autorizadas",
+            "Análisis: Generación de paneles, informes comparativos y detección de contenido de alto rendimiento",
+            "Gestión de calendario: Organización de publicaciones programadas con recordatorios de plazos",
+            "Investigación de palabras clave: Sugerencias de hashtags relevantes y seguimiento de tendencias",
+            "Gestión de equipos: Coordinación de proyectos con derechos de usuario diferenciados",
+            "Personalización: Mejora de su experiencia de usuario (tema, idioma)",
+            "Automatización: Fiabilidad de campañas vía colas y recuperación de errores"
+          ],
+          "no_sell": "NUNCA revendemos sus datos ni los compartimos con terceros con fines comerciales."
+        },
+        "data_storage": {
+          "title": "Almacenamiento y Seguridad",
+          "items": [
+            "Alojamiento: Vercel (frontend) y Supabase (base de datos PostgreSQL)",
+            "Cifrado: AES-256 en reposo vía pgcrypto para todos los tokens y datos sensibles",
+            "Ubicación: Nube distribuida en múltiples regiones conforme al RGPD",
+            "Acceso: Limitado a servidores autorizados con autenticación segura",
+            "Retención: Datos conservados el tiempo necesario para proporcionar el servicio, eliminación automática al cerrar cuenta"
+          ]
+        },
+        "user_rights": {
+          "title": "Sus Derechos (RGPD)",
+          "intro": "De conformidad con el Reglamento General de Protección de Datos (RGPD), usted dispone de los siguientes derechos:",
+          "items": [
+            "Derecho de acceso: Obtener una copia de sus datos personales",
+            "Derecho de rectificación: Corregir datos inexactos o incompletos",
+            "Derecho de supresión: Solicitar la eliminación de sus datos (ver página de Eliminación de Datos)",
+            "Derecho a la portabilidad: Recibir sus datos en un formato estructurado",
+            "Derecho de oposición: Oponerse al tratamiento de sus datos",
+            "Derecho de limitación: Limitar el tratamiento de sus datos"
+          ],
+          "contact": "Para ejercer estos derechos, contáctenos en: contact@basirapublishing.com"
+        },
+        "third_parties": {
+          "title": "Compartir con Terceros",
+          "intro": "Únicamente compartimos sus datos con:",
+          "items": [
+            "Plataformas sociales: Para publicar contenido según sus instrucciones (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)",
+            "Proveedores de infraestructura: Vercel (alojamiento web) y Supabase (base de datos) - todos conformes al RGPD",
+            "Autoridades legales: Si lo exige la ley o para proteger nuestros derechos"
+          ],
+          "no_marketing": "NUNCA compartimos sus datos con anunciantes o terceros con fines de marketing."
+        },
+        "cookies": {
+          "title": "Cookies y Tecnologías Similares",
+          "items": [
+            "Cookies esenciales: Necesarias para el funcionamiento de la plataforma (autenticación, sesiones)",
+            "Cookies de preferencias: Guardar su idioma, tema y configuración",
+            "Cookies analíticas: Medición anónima de audiencia para mejorar nuestros servicios"
+          ],
+          "control": "Puede controlar y eliminar las cookies a través de la configuración de su navegador."
+        },
+        "international_transfers": {
+          "title": "Transferencias Internacionales",
+          "content": "Sus datos pueden ser transferidos y almacenados en diferentes países según la infraestructura en la nube de Vercel y Supabase. Todas las transferencias son seguras y cumplen con las Cláusulas Contractuales Tipo (SCC) de la UE."
+        },
+        "children": {
+          "title": "Protección de Menores",
+          "content": "BasiraPublishing no está destinado a menores de 16 años. No recopilamos conscientemente datos personales de menores. Si usted es padre o madre y descubre que su hijo nos ha proporcionado datos, contáctenos inmediatamente."
+        },
+        "changes": {
+          "title": "Cambios en esta Política",
+          "content": "Podemos actualizar esta política de privacidad periódicamente. Los cambios significativos se notificarán por correo electrónico o mediante una notificación en la plataforma. La fecha de última actualización se indica en la parte superior de esta página."
+        },
+        "contact": {
+          "title": "Contáctenos",
+          "intro": "Para cualquier pregunta sobre esta política de privacidad o sus datos personales:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Correo electrónico: contact@basirapublishing.com",
+          "phone": "Teléfono: +6285775094497",
+          "dpo": "Delegado de Protección de Datos: contact@basirapublishing.com"
+        }
+      }
+    },
+    "terms_of_service": {
+      "title": "Términos de Servicio",
+      "last_updated": "Última actualización",
+      "sections": {
+        "acceptance": {
+          "title": "Aceptación de los Términos",
+          "content": "Al acceder y utilizar BasiraPublishing, usted acepta quedar vinculado por estos Términos de Servicio y nuestra Política de Privacidad. Si no acepta estos términos, por favor no utilice nuestros servicios."
+        },
+        "service_description": {
+          "title": "Descripción del Servicio",
+          "content": "BasiraPublishing es una plataforma de gestión multicanal que le permite conectar, programar, publicar y analizar su contenido en 12 redes sociales: Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit y Telegram.",
+          "features": [
+            "Publicación multiplataforma con un solo clic",
+            "Gestión de proyectos temáticos",
+            "Calendario de publicación programada",
+            "Análisis y KPIs en tiempo real",
+            "Investigación de palabras clave y hashtags",
+            "Biblioteca de medios centralizada"
+          ]
+        },
+        "account": {
+          "title": "Cuenta de Usuario",
+          "items": [
+            "Debe crear una cuenta para utilizar BasiraPublishing",
+            "Usted es responsable de la confidencialidad de sus credenciales",
+            "Debe proporcionar información precisa y actualizada",
+            "Una cuenta no puede ser compartida con varias personas",
+            "Usted es responsable de todas las actividades en su cuenta"
+          ]
+        },
+        "acceptable_use": {
+          "title": "Uso Aceptable",
+          "intro": "Usted acepta NO utilizar BasiraPublishing para:",
+          "prohibited": [
+            "Publicar contenido ilegal, difamatorio, ofensivo o que viole derechos de terceros",
+            "Distribuir spam, virus o código malicioso",
+            "Hacerse pasar por una persona o entidad",
+            "Acosar, amenazar o intimidar a otros usuarios",
+            "Violar los términos de servicio de las plataformas sociales conectadas",
+            "Automatizar abusivamente acciones (bot, scraping no autorizado)",
+            "Eludir limitaciones técnicas o de seguridad"
+          ]
+        },
+        "intellectual_property": {
+          "title": "Propiedad Intelectual",
+          "user_content": "Usted conserva todos los derechos sobre el contenido que publica a través de BasiraPublishing. Al utilizar nuestro servicio, nos otorga una licencia limitada para procesar, almacenar y distribuir su contenido únicamente con el fin de proporcionar nuestros servicios.",
+          "platform_rights": "El código, diseño, marcas comerciales y todos los elementos de BasiraPublishing están protegidos por las leyes de propiedad intelectual y pertenecen a BasiraPublishing."
+        },
+        "third_party_platforms": {
+          "title": "Plataformas de Terceros",
+          "content": "BasiraPublishing se integra con plataformas de terceros (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram). Usted debe cumplir con los términos de servicio de cada plataforma. No somos responsables de cambios en las APIs, suspensiones de cuentas o modificaciones de políticas por parte de estas plataformas."
+        },
+        "subscription": {
+          "title": "Suscripciones y Pagos",
+          "items": [
+            "Plan Gratuito: Gratuito con limitaciones (1 proyecto, 3 cuentas, 10 publicaciones/mes)",
+            "Plan Premium: 49€/mes - Proyectos y publicaciones ilimitados",
+            "Plan Enterprise: Precios personalizados para grandes equipos",
+            "Facturación mensual automática vía Stripe",
+            "Cancelación posible en cualquier momento sin gastos de cancelación",
+            "SIN REEMBOLSO una vez realizado el pago",
+            "Los precios pueden modificarse con un aviso de 30 días"
+          ]
+        },
+        "refund_policy": {
+          "title": "Política de Reembolso",
+          "no_refund_title": "SIN REEMBOLSO",
+          "content": "IMPORTANTE: Todos los pagos son definitivos y no reembolsables. Una vez que su suscripción esté pagada (mensual o anual), no se otorgará ningún reembolso bajo ninguna circunstancia.",
+          "details": [
+            "Sin reembolso parcial o total después del pago",
+            "Sin reembolso en caso de cancelación durante el período",
+            "Sin reembolso por no utilización del servicio",
+            "Sin reembolso en caso de suspensión de cuenta por violación de los Términos",
+            "El acceso al servicio permanece activo hasta el final del período pagado"
+          ],
+          "recommendation": "Le recomendamos encarecidamente probar el plan Gratuito o la prueba gratuita de 14 días antes de suscribirse a un plan de pago.",
+          "cancellation_note": "Puede cancelar su suscripción en cualquier momento sin gastos de cancelación, pero conservará el acceso hasta el final del período ya pagado. No se realizará ningún reembolso por el período actual."
+        },
+        "termination": {
+          "title": "Terminación",
+          "by_user": "Puede cancelar su suscripción en cualquier momento desde la configuración de su cuenta. Sus datos se conservarán durante 30 días y luego se eliminarán permanentemente.",
+          "by_us": "Podemos suspender o terminar su cuenta en caso de violación de estos términos, con o sin previo aviso según la gravedad."
+        },
+        "disclaimer": {
+          "title": "Limitación de Responsabilidad",
+          "content": "BasiraPublishing se proporciona \"tal cual\" sin garantía de ningún tipo. No garantizamos que el servicio sea ininterrumpido, libre de errores o completamente seguro. No somos responsables de pérdida de datos, pérdida de ingresos o daños indirectos resultantes del uso o imposibilidad de usar nuestros servicios."
+        },
+        "data_security": {
+          "title": "Seguridad de Datos",
+          "content": "Implementamos medidas de seguridad estrictas (cifrado AES-256, autenticación segura, auditorías regulares). Sin embargo, ninguna transmisión por Internet es completamente segura. Usted utiliza el servicio bajo su propio riesgo."
+        },
+        "changes": {
+          "title": "Cambios en los Términos",
+          "content": "Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios significativos se notificarán por correo electrónico 30 días antes de que entren en vigor. Su uso continuado del servicio después de las modificaciones constituye su aceptación de los nuevos términos."
+        },
+        "governing_law": {
+          "title": "Ley Aplicable",
+          "content": "Estos términos se rigen por las leyes francesas y europeas (RGPD). Cualquier disputa estará sujeta a la jurisdicción exclusiva de los tribunales franceses."
+        },
+        "contact": {
+          "title": "Contáctenos",
+          "content": "Para cualquier pregunta sobre estos términos:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Correo electrónico: contact@basirapublishing.com",
+          "phone": "Teléfono: +6285775094497"
+        }
+      }
+    },
+    "data_deletion": {
+      "title": "Instrucciones de Eliminación de Datos",
+      "subtitle": "Cómo eliminar sus datos de BasiraPublishing",
+      "intro": "De conformidad con el RGPD y los requisitos de las plataformas sociales (incluidos Facebook, Instagram, TikTok), explicamos cómo eliminar permanentemente sus datos.",
+      "methods": {
+        "title": "Métodos de Eliminación",
+        "account_settings": {
+          "title": "1. Vía Configuración de Cuenta",
+          "steps": [
+            "Inicie sesión en su cuenta de BasiraPublishing",
+            "Vaya a Configuración > Cuenta",
+            "Haga clic en \"Eliminar mi cuenta\"",
+            "Confirme su solicitud",
+            "Recibirá un correo de confirmación en un plazo de 24 horas"
+          ]
+        },
+        "email_request": {
+          "title": "2. Por Correo Electrónico",
+          "content": "Envíe un correo electrónico a contact@basirapublishing.com con:",
+          "required": [
+            "Asunto: \"Solicitud de eliminación de datos\"",
+            "Su dirección de correo electrónico asociada a la cuenta",
+            "Confirmación explícita de su solicitud"
+          ],
+          "response": "Procesaremos su solicitud en un plazo de 48 horas laborables."
+        },
+        "data_deletion_url": {
+          "title": "3. Formulario de Eliminación (Facebook/Instagram)",
+          "content": "Para usuarios conectados vía Facebook/Instagram, utilice nuestra URL oficial de eliminación:",
+          "url": "https://basirapublishing.com/data-deletion",
+          "note": "Esta URL está registrada en Meta para el cumplimiento de App Review."
+        }
+      },
+      "what_gets_deleted": {
+        "title": "Datos Eliminados",
+        "intro": "La eliminación de cuenta elimina permanentemente:",
+        "items": [
+          "Toda su información personal (nombre, correo electrónico, foto)",
+          "Todos los tokens OAuth y accesos a plataformas conectadas",
+          "Todos sus proyectos, borradores y publicaciones programadas",
+          "Todos sus medios subidos (imágenes, vídeos)",
+          "Todo el historial de búsqueda de palabras clave",
+          "Todas las configuraciones y preferencias",
+          "Todos los logs e historial de acciones"
+        ],
+        "important": "IMPORTANTE: Esta acción es irreversible. Sus publicaciones ya publicadas en redes sociales NO serán eliminadas (permanecen en Instagram, TikTok, etc.)."
+      },
+      "timeline": {
+        "title": "Cronograma de Eliminación",
+        "items": [
+          "Confirmación de solicitud: En un plazo de 24-48 horas",
+          "Eliminación de datos activos: Inmediata tras confirmación",
+          "Eliminación de copias de seguridad: Máximo 30 días",
+          "Logs de seguridad: Conservados 90 días por cumplimiento legal (anonimizados)"
+        ]
+      },
+      "retain_info": {
+        "title": "Información Conservada",
+        "intro": "Por razones legales, podemos conservar temporalmente:",
+        "items": [
+          "Datos de facturación: 10 años (obligación legal fiscal)",
+          "Logs de seguridad anonimizados: 90 días (prevención de fraude)",
+          "Datos agregados no personales: Estadísticas de uso anonimizadas"
+        ]
+      },
+      "revoke_social_access": {
+        "title": "Revocar Acceso a Redes Sociales",
+        "intro": "Para una eliminación completa, revoque también el acceso de BasiraPublishing en cada plataforma:",
+        "platforms": [
+          {
+            "name": "Facebook/Instagram",
+            "url": "facebook.com/settings?tab=business_tools",
+            "steps": "Configuración > Aplicaciones y Sitios Web > Eliminar BasiraPublishing"
+          },
+          {
+            "name": "TikTok",
+            "url": "www.tiktok.com/setting/privacy-and-safety",
+            "steps": "Configuración > Privacidad > Permitir Acceso > Revocar BasiraPublishing"
+          },
+          {
+            "name": "YouTube/Google",
+            "url": "myaccount.google.com/permissions",
+            "steps": "Cuenta de Google > Seguridad > Acceso de terceros > Eliminar BasiraPublishing"
+          },
+          {
+            "name": "Twitter (X)",
+            "url": "twitter.com/settings/connected_apps",
+            "steps": "Configuración > Seguridad > Aplicaciones > Revocar acceso"
+          },
+          {
+            "name": "LinkedIn",
+            "url": "www.linkedin.com/psettings/permitted-services",
+            "steps": "Configuración > Privacidad > Servicios Permitidos > Eliminar"
+          }
+        ]
+      },
+      "contact": {
+        "title": "¿Necesita Ayuda?",
+        "content": "Si encuentra dificultades o tiene preguntas:",
+        "email": "Correo electrónico: contact@basirapublishing.com",
+        "response": "Tiempo de respuesta: Máximo 48 horas laborables"
+      }
+    },
+    "support": {
+      "title": "Soporte y Contacto",
+      "subtitle": "Estamos aquí para ayudarle",
+      "contact_methods": {
+        "title": "Cómo contactarnos",
+        "email": {
+          "title": "Por Correo Electrónico",
+          "address": "contact@basirapublishing.com",
+          "response": "Tiempo de respuesta: 24-48 horas"
+        },
+        "phone": {
+          "title": "Por Teléfono",
+          "number": "+6285775094497",
+          "hours": "Horario: Lun-Vie 9h-18h (GMT+7)"
+        }
+      },
+      "form": {
+        "title": "Formulario de Contacto",
+        "name": "Nombre completo",
+        "email": "Correo electrónico",
+        "subject": "Asunto",
+        "message": "Mensaje",
+        "send": "Enviar",
+        "sending": "Enviando...",
+        "success": "¡Mensaje enviado con éxito! Responderemos en un plazo de 48 horas.",
+        "error": "Error al enviar. Por favor, inténtelo de nuevo o contáctenos por correo electrónico."
+      },
+      "faq_link": "Consulte nuestras preguntas frecuentes para respuestas rápidas",
+      "company_info": {
+        "title": "Información Legal",
+        "company": "BasiraPublishing",
+        "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+        "business_number": "Número de registro: 1000000006838488",
+        "representative": "Representante: Soule Saidou"
+      }
+    },
+    "about": {
+      "title": "Acerca de BasiraPublishing",
+      "subtitle": "La torre de control digital para sus redes sociales",
+      "mission": {
+        "title": "Nuestra Misión",
+        "content": "Basira Publishing es una plataforma de gestión multicanal que centraliza la conexión, programación y análisis de cuentas sociales, transformando los KPIs en planes de acción. Automatiza la orquestación de publicaciones respetando los requisitos de cada red, asegurando la coherencia de marca entre campañas globales y activaciones locales."
+      },
+      "vision": {
+        "title": "Nuestra Visión",
+        "content": "Convertirnos en la solución líder mundial para creadores de contenido, equipos de marketing y agencias de comunicación que desean maximizar su presencia en redes sociales ahorrando tiempo valioso."
+      },
+      "platforms": {
+        "title": "12 Plataformas Integradas",
+        "intro": "Gestione todas sus cuentas desde una única interfaz:",
+        "list": [
+          "Instagram - Fotos y Reels",
+          "Facebook - Páginas y grupos",
+          "TikTok - Vídeos cortos",
+          "YouTube - Vídeos largos",
+          "Twitter (X) - Tweets e hilos",
+          "LinkedIn - Red profesional",
+          "Pinterest - Pines visuales",
+          "Snapchat - Historias efímeras",
+          "WhatsApp - Mensajería masiva",
+          "Threads - Microblogging",
+          "Reddit - Comunidades",
+          "Telegram - Canales y grupos"
+        ]
+      },
+      "features": {
+        "title": "Funciones Clave",
+        "items": [
+          "Publicación multiplataforma en 1 clic",
+          "Gestión de proyectos temáticos",
+          "Calendario de publicación programada",
+          "Análisis y KPIs en tiempo real",
+          "Investigación de palabras clave y hashtags",
+          "Biblioteca de medios centralizada",
+          "Colaboración en equipo con derechos",
+          "Seguridad de nivel bancario (AES-256)"
+        ]
+      },
+      "technology": {
+        "title": "Nuestra Tecnología",
+        "stack": [
+          "Frontend: React + TypeScript + Vite",
+          "Backend: Vercel Edge Functions",
+          "Base de datos: Supabase (PostgreSQL)",
+          "Cifrado: AES-256 vía pgcrypto",
+          "Cumplimiento: RGPD + OAuth 2.0"
+        ]
+      },
+      "target_audience": {
+        "title": "¿Para Quién?",
+        "intro": "BasiraPublishing está diseñado para:",
+        "groups": [
+          "Creadores de contenido independientes",
+          "Equipos de marketing y comunicación",
+          "Agencias de redes sociales",
+          "PYMEs y grandes empresas",
+          "Influencers y figuras públicas"
+        ]
+      },
+      "values": {
+        "title": "Nuestros Valores",
+        "items": [
+          {
+            "name": "Privacidad",
+            "description": "Sus datos le pertenecen. Cifrado de extremo a extremo, sin reventa."
+          },
+          {
+            "name": "Simplicidad",
+            "description": "Interfaz intuitiva, automatización inteligente, curva de aprendizaje cero."
+          },
+          {
+            "name": "Rendimiento",
+            "description": "Análisis en tiempo real, optimización continua, resultados medibles."
+          },
+          {
+            "name": "Soporte",
+            "description": "Equipo receptivo, documentación completa, comunidad activa."
+          }
+        ]
+      },
+      "stats": {
+        "title": "BasiraPublishing en Cifras",
+        "items": [
+          { "value": "12", "label": "Plataformas integradas" },
+          { "value": "9", "label": "Idiomas soportados" },
+          { "value": "18", "label": "Países objetivo" },
+          { "value": "24/7", "label": "Disponibilidad" }
+        ]
+      },
+      "team": {
+        "title": "El Equipo",
+        "founder": {
+          "name": "Soule Saidou",
+          "role": "Fundador y Desarrollador Principal",
+          "bio": "Apasionado por las tecnologías web y la optimización de la presencia digital, creé BasiraPublishing para satisfacer la creciente necesidad de automatización y centralización en la gestión de redes sociales."
+        }
+      },
+      "contact_cta": {
+        "title": "¿Quiere saber más?",
+        "button": "Contáctenos"
+      }
+    },
+    "cookie_policy": {
+      "title": "Política de Cookies",
+      "subtitle": "Cómo utilizamos las cookies en BasiraPublishing",
+      "last_updated": "Última actualización: Enero 2025",
+      "sections": {
+        "introduction": {
+          "title": "Introducción",
+          "content": "Esta Política de Cookies explica cómo BasiraPublishing utiliza cookies y tecnologías similares para mejorar su experiencia en nuestra plataforma. Al utilizar BasiraPublishing, usted acepta el uso de cookies de conformidad con esta política."
+        },
+        "what_are_cookies": {
+          "title": "¿Qué es una Cookie?",
+          "content": "Una cookie es un pequeño archivo de texto almacenado en su dispositivo (ordenador, smartphone, tableta) cuando visita un sitio web. Las cookies permiten al sitio recordar sus preferencias y mejorar su experiencia de navegación."
+        },
+        "types_of_cookies": {
+          "title": "Tipos de Cookies Utilizadas",
+          "items": [
+            {
+              "title": "Cookies Esenciales (Necesarias)",
+              "description": "Estas cookies son esenciales para el funcionamiento de la plataforma. Permiten la autenticación, seguridad de sesión y navegación. No puede desactivarlas."
+            },
+            {
+              "title": "Cookies de Preferencias",
+              "description": "Estas cookies recuerdan sus elecciones (idioma de la interfaz, tema claro/oscuro, configuración de visualización). Mejoran su comodidad de usuario."
+            },
+            {
+              "title": "Cookies Analíticas",
+              "description": "Estas cookies nos ayudan a comprender cómo utiliza la plataforma (páginas visitadas, tiempo de visita, errores encontrados). Los datos son anonimizados y se utilizan únicamente para mejorar nuestros servicios."
+            },
+            {
+              "title": "Cookies de Rendimiento",
+              "description": "Estas cookies recopilan información sobre el rendimiento de la plataforma (tiempos de carga, errores técnicos) para optimizar la velocidad y fiabilidad."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "Fines de Uso",
+          "items": [
+            "Autenticación y seguridad: Mantener su sesión activa y proteger su cuenta",
+            "Preferencias de usuario: Recordar sus elecciones (idioma, tema, configuración)",
+            "Análisis: Medir el uso de la plataforma (vistas de página, funciones utilizadas)",
+            "Rendimiento: Optimizar tiempos de carga y detectar errores técnicos",
+            "Mejora continua: Identificar áreas de mejora en la experiencia de usuario",
+            "Cumplimiento OAuth: Almacenar temporalmente tokens de autenticación para redes sociales conectadas"
+          ]
+        },
+        "duration": {
+          "title": "Período de Conservación",
+          "content": "• Cookies de sesión: Se eliminan automáticamente al cerrar su navegador\n• Cookies persistentes: Se conservan hasta 12 meses como máximo\n• Cookies de preferencias: Se conservan hasta que se modifiquen o eliminen manualmente\n• Tokens OAuth: Se conservan mientras permanezca conectado a sus cuentas sociales"
+        },
+        "consent": {
+          "title": "Su Consentimiento",
+          "content": "Durante su primera visita a BasiraPublishing, mostramos un banner de consentimiento. Usted puede:\n• Aceptar todas las cookies (recomendado para una experiencia óptima)\n• Rechazar cookies no esenciales (solo se activarán las cookies necesarias)\n• Modificar sus preferencias en cualquier momento vía la configuración de su cuenta\n\nLas cookies esenciales no requieren consentimiento ya que son necesarias para el funcionamiento de la plataforma."
+        },
+        "manage_cookies": {
+          "title": "Gestionar Sus Cookies",
+          "content": "Puede controlar y eliminar las cookies de varias maneras:\n\n1. Vía Configuración de BasiraPublishing:\n   • Vaya a Configuración > Privacidad > Gestión de Cookies\n   • Active/desactive cada categoría de cookies\n\n2. Vía su Navegador:\n   • Chrome: Configuración > Privacidad y seguridad > Cookies\n   • Firefox: Opciones > Privacidad y seguridad > Cookies\n   • Safari: Preferencias > Privacidad > Cookies\n   • Edge: Configuración > Privacidad > Cookies\n\n3. Vía Herramientas de Terceros:\n   • Extensiones de navegador (Privacy Badger, uBlock Origin)\n   • Configuración de privacidad de su sistema operativo\n\nADVERTENCIA: Desactivar ciertas cookies puede afectar el funcionamiento de la plataforma (desconexiones frecuentes, pérdida de preferencias, errores de carga)."
+        }
+      },
+      "contact": {
+        "title": "¿Preguntas sobre las Cookies?",
+        "description": "Si tiene preguntas sobre nuestro uso de cookies, por favor contáctenos:"
+      }
+    },
+    "cookie_consent": {
+      "message": "Utilizamos cookies esenciales para asegurar el funcionamiento de la plataforma y cookies analíticas para mejorar su experiencia. Al continuar, acepta nuestro uso de cookies.",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "settings": "Configuración",
+      "learn_more": "Más información"
+    }
+  },
   "api": {
     "title": "Documentación API",
     "subtitle": "Integra BasiraPublishing en tus aplicaciones",
