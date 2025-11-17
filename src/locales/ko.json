@@ -280,42 +280,34 @@
           "href": "#api"
         }
       ],
-      "company": "회사",
-      "company_links": [
+      "about": "회사 소개",
+      "about_links": [
         {
           "label": "회사 소개",
-          "href": "#about"
+          "href": "/about"
         },
         {
-          "label": "채용",
-          "href": "#careers"
-        },
-        {
-          "label": "보도",
-          "href": "#press"
-        },
-        {
-          "label": "파트너",
-          "href": "#partners"
+          "label": "문의하기",
+          "href": "/support"
         }
       ],
       "legal": "법률",
       "legal_links": [
         {
           "label": "개인정보 보호",
-          "href": "#privacy"
+          "href": "/privacy-policy"
         },
         {
           "label": "이용 약관",
-          "href": "#terms"
+          "href": "/terms-of-service"
         },
         {
           "label": "쿠키",
-          "href": "#cookies"
+          "href": "/cookies"
         },
         {
           "label": "데이터 삭제",
-          "href": "#data-deletion"
+          "href": "/data-deletion-instructions"
         }
       ],
       "copyright": "© 2025 BasiraPublishing. 모든 권리 보유."

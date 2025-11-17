@@ -280,42 +280,34 @@
           "href": "#api"
         }
       ],
-      "company": "Perusahaan",
-      "company_links": [
+      "about": "Tentang",
+      "about_links": [
         {
           "label": "Tentang",
-          "href": "#about"
+          "href": "/about"
         },
         {
-          "label": "Karir",
-          "href": "#careers"
-        },
-        {
-          "label": "Pers",
-          "href": "#press"
-        },
-        {
-          "label": "Mitra",
-          "href": "#partners"
+          "label": "Kontak",
+          "href": "/support"
         }
       ],
       "legal": "Hukum",
       "legal_links": [
         {
           "label": "Privasi",
-          "href": "#privacy"
+          "href": "/privacy-policy"
         },
         {
           "label": "Ketentuan",
-          "href": "#terms"
+          "href": "/terms-of-service"
         },
         {
           "label": "Cookie",
-          "href": "#cookies"
+          "href": "/cookies"
         },
         {
           "label": "Penghapusan data",
-          "href": "#data-deletion"
+          "href": "/data-deletion-instructions"
         }
       ],
       "copyright": "© 2025 BasiraPublishing. Semua hak dilindungi."

@@ -280,42 +280,34 @@
           "href": "#api"
         }
       ],
-      "company": "公司",
-      "company_links": [
+      "about": "关于",
+      "about_links": [
         {
           "label": "关于",
-          "href": "#about"
+          "href": "/about"
         },
         {
-          "label": "职业",
-          "href": "#careers"
-        },
-        {
-          "label": "新闻",
-          "href": "#press"
-        },
-        {
-          "label": "合作伙伴",
-          "href": "#partners"
+          "label": "联系我们",
+          "href": "/support"
         }
       ],
       "legal": "法律",
       "legal_links": [
         {
           "label": "隐私",
-          "href": "#privacy"
+          "href": "/privacy-policy"
         },
         {
           "label": "条款",
-          "href": "#terms"
+          "href": "/terms-of-service"
         },
         {
           "label": "Cookie",
-          "href": "#cookies"
+          "href": "/cookies"
         },
         {
           "label": "数据删除",
-          "href": "#data-deletion"
+          "href": "/data-deletion-instructions"
         }
       ],
       "copyright": "© 2025 BasiraPublishing. 保留所有权利。"

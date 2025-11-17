@@ -280,42 +280,34 @@
           "href": "#api"
         }
       ],
-      "company": "Empresa",
-      "company_links": [
+      "about": "Sobre",
+      "about_links": [
         {
           "label": "Sobre",
-          "href": "#about"
+          "href": "/about"
         },
         {
-          "label": "Carreiras",
-          "href": "#careers"
-        },
-        {
-          "label": "Imprensa",
-          "href": "#press"
-        },
-        {
-          "label": "Parceiros",
-          "href": "#partners"
+          "label": "Contato",
+          "href": "/support"
         }
       ],
       "legal": "Legal",
       "legal_links": [
         {
           "label": "Privacidade",
-          "href": "#privacy"
+          "href": "/privacy-policy"
         },
         {
           "label": "Termos de Uso",
-          "href": "#terms"
+          "href": "/terms-of-service"
         },
         {
           "label": "Cookies",
-          "href": "#cookies"
+          "href": "/cookies"
         },
         {
           "label": "Exclusão de dados",
-          "href": "#data-deletion"
+          "href": "/data-deletion-instructions"
         }
       ],
       "copyright": "© 2025 BasiraPublishing. Todos os direitos reservados."

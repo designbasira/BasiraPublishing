@@ -280,42 +280,34 @@
           "href": "#api"
         }
       ],
-      "company": "会社",
-      "company_links": [
+      "about": "会社概要",
+      "about_links": [
         {
           "label": "会社概要",
-          "href": "#about"
+          "href": "/about"
         },
         {
-          "label": "採用情報",
-          "href": "#careers"
-        },
-        {
-          "label": "プレス",
-          "href": "#press"
-        },
-        {
-          "label": "パートナー",
-          "href": "#partners"
+          "label": "お問い合わせ",
+          "href": "/support"
         }
       ],
       "legal": "法的情報",
       "legal_links": [
         {
           "label": "プライバシー",
-          "href": "#privacy"
+          "href": "/privacy-policy"
         },
         {
           "label": "利用規約",
-          "href": "#terms"
+          "href": "/terms-of-service"
         },
         {
           "label": "クッキー",
-          "href": "#cookies"
+          "href": "/cookies"
         },
         {
           "label": "データ削除",
-          "href": "#data-deletion"
+          "href": "/data-deletion-instructions"
         }
       ],
       "copyright": "© 2025 BasiraPublishing. 全著作権所有。"
