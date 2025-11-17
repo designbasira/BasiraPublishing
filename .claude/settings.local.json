@@ -43,7 +43,12 @@
       "Bash(printf \"sbawcwmqqdfczfstyo\")",
       "Bash(printf \"XN4KEjiQSghhipMLkCZj5G1sJcNotV93\")",
       "Bash(printf \"https://basirapublishing.com/auth/callback/tiktok\")",
-      "Bash(git tag:*)"
+      "Bash(git tag:*)",
+      "Bash(npx vercel:*)",
+      "Bash(for file in it.json pt-BR.json id.json ja.json ko.json zh.json)",
+      "Bash(do)",
+      "Bash(echo:*)",
+      "Bash(done)"
     ],
     "deny": [],
     "ask": []

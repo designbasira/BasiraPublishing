@@ -11,6 +11,11 @@ import { DataDeletionInstructionsPage } from "./pages/legal/DataDeletionInstruct
 import { DataDeletionCallbackPage } from "./pages/DataDeletionCallbackPage";
 import { SupportPage } from "./pages/legal/SupportPage";
 import { AboutPage } from "./pages/legal/AboutPage";
+import { RoadmapPage } from "./pages/RoadmapPage";
+import { ChangelogPage } from "./pages/ChangelogPage";
+import { DocumentationPage } from "./pages/DocumentationPage";
+import { GuidesPage } from "./pages/GuidesPage";
+import { APIPage } from "./pages/APIPage";
 import { CookieConsentBanner } from "./components/CookieConsentBanner";
 
 function App() {
@@ -139,6 +144,13 @@ function App() {
         <Route path="/data-deletion" element={<DataDeletionCallbackPage />} />
         <Route path="/support" element={<SupportPage />} />
         <Route path="/about" element={<AboutPage />} />
+
+        {/* Public Resource Pages */}
+        <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/changelog" element={<ChangelogPage />} />
+        <Route path="/documentation" element={<DocumentationPage />} />
+        <Route path="/guides" element={<GuidesPage />} />
+        <Route path="/api" element={<APIPage />} />
 
         {/* Redirects for old URLs */}
         <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />

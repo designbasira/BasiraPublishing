@@ -254,11 +254,11 @@
         },
         {
           "label": "ロードマップ",
-          "href": "#roadmap"
+          "href": "/roadmap"
         },
         {
           "label": "変更履歴",
-          "href": "#changelog"
+          "href": "/changelog"
         }
       ],
       "resources": "リソース",
@@ -269,15 +269,15 @@
         },
         {
           "label": "ドキュメント",
-          "href": "#docs"
+          "href": "/documentation"
         },
         {
           "label": "ガイド",
-          "href": "#guides"
+          "href": "/guides"
         },
         {
           "label": "API",
-          "href": "#api"
+          "href": "/api"
         }
       ],
       "about": "会社概要",

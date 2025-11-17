@@ -254,11 +254,11 @@
         },
         {
           "label": "Hoja de ruta",
-          "href": "#roadmap"
+          "href": "/roadmap"
         },
         {
           "label": "Registro de cambios",
-          "href": "#changelog"
+          "href": "/changelog"
         }
       ],
       "resources": "Recursos",
@@ -269,15 +269,15 @@
         },
         {
           "label": "Documentación",
-          "href": "#docs"
+          "href": "/documentation"
         },
         {
           "label": "Guías",
-          "href": "#guides"
+          "href": "/guides"
         },
         {
           "label": "API",
-          "href": "#api"
+          "href": "/api"
         }
       ],
       "about": "Acerca de",

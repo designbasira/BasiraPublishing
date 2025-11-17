@@ -254,11 +254,11 @@
         },
         {
           "label": "로드맵",
-          "href": "#roadmap"
+          "href": "/roadmap"
         },
         {
           "label": "변경 로그",
-          "href": "#changelog"
+          "href": "/changelog"
         }
       ],
       "resources": "리소스",
@@ -269,15 +269,15 @@
         },
         {
           "label": "문서",
-          "href": "#docs"
+          "href": "/documentation"
         },
         {
           "label": "가이드",
-          "href": "#guides"
+          "href": "/guides"
         },
         {
           "label": "API",
-          "href": "#api"
+          "href": "/api"
         }
       ],
       "about": "회사 소개",

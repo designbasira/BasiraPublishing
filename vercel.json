@@ -11,6 +11,11 @@
     { "source": "/data-deletion-instructions", "destination": "/index.html" },
     { "source": "/support", "destination": "/index.html" },
     { "source": "/about", "destination": "/index.html" },
+    { "source": "/roadmap", "destination": "/index.html" },
+    { "source": "/changelog", "destination": "/index.html" },
+    { "source": "/documentation", "destination": "/index.html" },
+    { "source": "/guides", "destination": "/index.html" },
+    { "source": "/api", "destination": "/index.html" },
     { "source": "/auth/callback/:platform", "destination": "/index.html" },
     {
       "source": "/((?!tiktok.*\\.txt$|.*\\.txt$|.*\\.json$|.*\\.xml$).*)",

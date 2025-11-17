@@ -254,11 +254,11 @@
         },
         {
           "label": "Roadmap",
-          "href": "#roadmap"
+          "href": "/roadmap"
         },
         {
           "label": "Changelog",
-          "href": "#changelog"
+          "href": "/changelog"
         }
       ],
       "resources": "Sumber Daya",
@@ -269,15 +269,15 @@
         },
         {
           "label": "Dokumentasi",
-          "href": "#docs"
+          "href": "/documentation"
         },
         {
           "label": "Panduan",
-          "href": "#guides"
+          "href": "/guides"
         },
         {
           "label": "API",
-          "href": "#api"
+          "href": "/api"
         }
       ],
       "about": "Tentang",

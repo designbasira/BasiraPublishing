@@ -254,11 +254,11 @@
         },
         {
           "label": "路线图",
-          "href": "#roadmap"
+          "href": "/roadmap"
         },
         {
           "label": "更新日志",
-          "href": "#changelog"
+          "href": "/changelog"
         }
       ],
       "resources": "资源",
@@ -269,15 +269,15 @@
         },
         {
           "label": "文档",
-          "href": "#docs"
+          "href": "/documentation"
         },
         {
           "label": "指南",
-          "href": "#guides"
+          "href": "/guides"
         },
         {
           "label": "API",
-          "href": "#api"
+          "href": "/api"
         }
       ],
       "about": "关于",
