@@ -9,7 +9,7 @@ export function AboutPage() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pt-20">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}

@@ -9,7 +9,7 @@ export function TermsOfServicePage() {
   const lastUpdated = COMPANY_INFO.dates.lastUpdated;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pt-20">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
