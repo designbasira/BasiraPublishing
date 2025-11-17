@@ -763,5 +763,550 @@
         "remove_account_error": "移除账户时出错"
       }
     }
+  },
+  "roadmap": {
+    "title": "路线图",
+    "subtitle": "发现BasiraPublishing的未来功能和愿景",
+    "status": {
+      "completed": "已完成",
+      "in_progress": "进行中",
+      "planned": "已计划"
+    },
+    "items": [
+      {
+        "quarter": "2025年第1季度 - 已完成",
+        "status": "completed",
+        "features": [
+          {
+            "title": "连接12个平台",
+            "description": "完整集成Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "项目管理",
+            "description": "创建主题项目以按主题组织您的社交账户",
+            "status": "completed"
+          },
+          {
+            "title": "媒体库",
+            "description": "集中上传和管理您的图片和视频",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年第2季度 - 进行中",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "高级分析",
+            "description": "具有跨平台比较和自定义报告的交互式仪表板",
+            "status": "in_progress"
+          },
+          {
+            "title": "AI关键词研究",
+            "description": "智能标签建议和自动趋势检测",
+            "status": "in_progress"
+          },
+          {
+            "title": "团队协作",
+            "description": "角色和权限、验证工作流程、内部评论",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年第3季度 - 已计划",
+        "status": "planned",
+        "features": [
+          {
+            "title": "AI内容生成",
+            "description": "自动生成标题、视觉建议、多平台适配",
+            "status": "planned"
+          },
+          {
+            "title": "智能日历",
+            "description": "基于您的分析建议最佳发布时间",
+            "status": "planned"
+          },
+          {
+            "title": "统一社交收件箱",
+            "description": "在一个地方回复所有平台的消息和评论",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年第4季度 - 已计划",
+        "status": "planned",
+        "features": [
+          {
+            "title": "广告活动",
+            "description": "从BasiraPublishing管理Meta Ads、TikTok Ads、Google Ads",
+            "status": "planned"
+          },
+          {
+            "title": "白标报告",
+            "description": "为客户生成带有您品牌的自定义报告",
+            "status": "planned"
+          },
+          {
+            "title": "公共API",
+            "description": "将BasiraPublishing集成到您自己的工具和工作流程中",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "有功能想法吗？",
+      "description": "我们倾听用户的声音！分享您的改进想法并投票选择您想首先看到的功能。",
+      "button": "建议功能"
+    }
+  },
+  "changelog": {
+    "title": "更新日志",
+    "subtitle": "逐个版本跟踪BasiraPublishing的演变",
+    "latest": "最新版本",
+    "types": {
+      "new": "新功能",
+      "improvement": "改进",
+      "fix": "修复",
+      "security": "安全"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "2025年1月17日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "添加了支持多平台的关键词研究页面"
+          },
+          {
+            "type": "new",
+            "description": "用于组织账户的主题项目管理系统"
+          },
+          {
+            "type": "improvement",
+            "description": "带有交互式图表的Analytics界面完全重新设计"
+          },
+          {
+            "type": "fix",
+            "description": "修复了大于50MB文件的视频上传错误"
+          },
+          {
+            "type": "security",
+            "description": "使用AES-256增强OAuth令牌加密"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "2025年1月10日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "完整集成12个社交平台 (Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "优化了发布速度 (-40%延迟)"
+          },
+          {
+            "type": "fix",
+            "description": "解决了与Instagram API的同步问题"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "2025年1月1日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "支持Instagram轮播的媒体库"
+          },
+          {
+            "type": "new",
+            "description": "深色模式和9种语言支持"
+          },
+          {
+            "type": "improvement",
+            "description": "带有实时预览的帖子创建界面改进"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "了解新功能的信息",
+      "description": "通过电子邮件直接接收新版本和功能的通知",
+      "button": "订阅更新"
+    }
+  },
+  "documentation": {
+    "title": "技术文档",
+    "subtitle": "使用BasiraPublishing的完整指南",
+    "sections": {
+      "getting_started": {
+        "title": "快速入门",
+        "items": [
+          {
+            "title": "创建您的账户",
+            "description": "2分钟内免费注册，无需信用卡"
+          },
+          {
+            "title": "连接您的网络",
+            "description": "通过OAuth 2.0授权BasiraPublishing在您的社交账户上发布"
+          },
+          {
+            "title": "发布您的第一篇帖子",
+            "description": "创建内容并同时在所有平台上广播"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "平台概述",
+        "items": [
+          {
+            "title": "仪表板",
+            "description": "可视化您的KPI：参与度、覆盖范围、粉丝、每个平台的统计数据"
+          },
+          {
+            "title": "内容创建",
+            "description": "支持图片、视频、轮播和AI生成的集成编辑器"
+          },
+          {
+            "title": "媒体库",
+            "description": "具有高级搜索和过滤功能的媒体无限存储"
+          },
+          {
+            "title": "已连接账户",
+            "description": "具有实时状态的12个社交平台的集中管理"
+          },
+          {
+            "title": "Analytics",
+            "description": "具有跨平台比较和CSV导出功能的详细报告"
+          },
+          {
+            "title": "关键词",
+            "description": "趋势标签研究和按细分市场的个性化建议"
+          }
+        ]
+      },
+      "features": {
+        "title": "主要功能",
+        "items": [
+          {
+            "title": "多平台发布",
+            "description": "一键发布到Instagram、TikTok、YouTube和9个其他网络"
+          },
+          {
+            "title": "主题项目",
+            "description": "按主题组织您的账户：香水、运动、时尚等"
+          },
+          {
+            "title": "智能排程",
+            "description": "在最佳时间安排您的帖子，完全自动化"
+          },
+          {
+            "title": "团队协作",
+            "description": "管理权限、验证和团队工作流程"
+          },
+          {
+            "title": "AES-256安全",
+            "description": "所有令牌和敏感数据的银行级加密"
+          },
+          {
+            "title": "9种语言支持",
+            "description": "界面支持FR、EN、ES、IT、PT-BR、ID、JA、KO、ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "集成",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "照片、Reels、轮播 - 通过Graph API自动发布"
+          },
+          {
+            "title": "TikTok",
+            "description": "带标签的短视频 - Content Posting API集成"
+          },
+          {
+            "title": "YouTube",
+            "description": "长视频、Shorts - 通过YouTube Data API v3上传"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "页面、群组、故事 - 经过App Review验证的Graph API"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "推文、线程、媒体 - 带有OAuth 2.0的API v2"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "专业帖子、文章 - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "高级主题",
+        "items": [
+          {
+            "title": "OAuth管理",
+            "description": "令牌理解、自动刷新、过期处理"
+          },
+          {
+            "title": "队列系统",
+            "description": "发布失败时的自动重试系统"
+          },
+          {
+            "title": "数据加密",
+            "description": "使用Supabase中的pgcrypto的AES-256安全架构"
+          },
+          {
+            "title": "速率限制",
+            "description": "尊重每个平台的API限制，自动优化"
+          },
+          {
+            "title": "Webhooks",
+            "description": "接收重要事件的通知（即将推出）"
+          },
+          {
+            "title": "REST API",
+            "description": "将BasiraPublishing集成到您自己的工具中（2025年第4季度）"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "需要额外帮助？",
+      "description": "我们的支持团队24/7全天候回答您的技术问题",
+      "button": "联系支持"
+    }
+  },
+  "guides": {
+    "title": "实用指南",
+    "subtitle": "掌握BasiraPublishing的分步教程",
+    "categories": {
+      "beginners": {
+        "title": "入门",
+        "guides": [
+          {
+            "title": "创建您的第一个项目",
+            "description": "5分钟内按主题组织您的社交账户",
+            "duration": "5分钟"
+          },
+          {
+            "title": "连接Instagram和TikTok",
+            "description": "Meta和ByteDance的分步OAuth授权",
+            "duration": "10分钟"
+          },
+          {
+            "title": "发布您的第一个多平台帖子",
+            "description": "从草稿到在12个网络上同时发布",
+            "duration": "8分钟"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "掌握发布",
+        "guides": [
+          {
+            "title": "为每个平台优化您的图片",
+            "description": "每个社交网络推荐的格式、分辨率和比例",
+            "duration": "12分钟"
+          },
+          {
+            "title": "在最佳时间安排您的帖子",
+            "description": "基于您的分析的时间策略",
+            "duration": "15分钟"
+          },
+          {
+            "title": "创建有影响力的Instagram轮播",
+            "description": "设计、讲故事和有效的行动号召",
+            "duration": "20分钟"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics和性能",
+        "guides": [
+          {
+            "title": "像专业人士一样阅读您的KPI",
+            "description": "参与度、覆盖范围、CTR：理解并对指标采取行动",
+            "duration": "18分钟"
+          },
+          {
+            "title": "比较您的平台",
+            "description": "识别表现最佳的网络并调整您的策略",
+            "duration": "15分钟"
+          },
+          {
+            "title": "导出您的报告",
+            "description": "为客户或团队生成PDF和CSV报告",
+            "duration": "10分钟"
+          }
+        ]
+      },
+      "team": {
+        "title": "团队管理",
+        "guides": [
+          {
+            "title": "将成员添加到您的团队",
+            "description": "邀请、角色和详细权限",
+            "duration": "12分钟"
+          },
+          {
+            "title": "创建验证工作流程",
+            "description": "发布前批准、修改历史",
+            "duration": "20分钟"
+          },
+          {
+            "title": "使用项目管理多个客户",
+            "description": "数据隔离、计费和单独报告",
+            "duration": "25分钟"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "故障排除",
+        "guides": [
+          {
+            "title": "发布失败：该怎么办？",
+            "description": "诊断和解决最常见的API错误",
+            "duration": "10分钟"
+          },
+          {
+            "title": "重新授权断开的账户",
+            "description": "处理OAuth过期和密码更改",
+            "duration": "8分钟"
+          },
+          {
+            "title": "恢复已删除的草稿",
+            "description": "版本历史和内容恢复",
+            "duration": "5分钟"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "没有找到您要找的内容？",
+      "description": "查看我们的完整文档或联系我们的支持团队",
+      "button": "请求指南"
+    }
+  },
+  "api": {
+    "title": "API文档",
+    "subtitle": "将BasiraPublishing集成到您的应用程序中",
+    "sections": {
+      "introduction": {
+        "title": "介绍",
+        "content": "BasiraPublishing API允许您以编程方式访问平台的所有功能：帖子创建、账户管理、分析等。",
+        "note": "REST API目前正在开发中，将于2025年第4季度推出。本文档是未来功能的预览。"
+      },
+      "authentication": {
+        "title": "认证",
+        "items": [
+          {
+            "title": "API密钥",
+            "description": "从设置 > 安全 > API密钥生成您的API密钥"
+          },
+          {
+            "title": "认证格式",
+            "description": "添加标头：Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "安全",
+            "description": "永远不要共享您的API密钥。使用环境变量。"
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "主要端点",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "在一个或多个平台上创建和发布内容",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "按平台或项目检索您的统计数据和KPI",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "列出所有带状态的已连接账户",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "将图片/视频上传到您的库",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "搜索趋势关键词和标签",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "管理您的主题项目",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "使用限制",
+        "items": [
+          {
+            "title": "免费计划",
+            "description": "100请求 / 小时"
+          },
+          {
+            "title": "高级计划",
+            "description": "1000请求 / 小时"
+          },
+          {
+            "title": "企业计划",
+            "description": "10,000请求 / 小时（可定制）"
+          },
+          {
+            "title": "溢出处理",
+            "description": "X-RateLimit-Remaining标头用于跟踪您的配额"
+          }
+        ]
+      },
+      "examples": {
+        "title": "代码示例",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "使用fetch()发布多平台帖子"
+          },
+          {
+            "title": "Python",
+            "description": "使用requests检索您的分析"
+          },
+          {
+            "title": "cURL",
+            "description": "通过命令行上传图片"
+          },
+          {
+            "title": "PHP",
+            "description": "创建项目并关联账户"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "对API感兴趣？",
+      "description": "加入我们的候补名单，在2025年第4季度推出时获得通知并访问私人测试版",
+      "button": "加入候补名单"
+    }
   }
 }

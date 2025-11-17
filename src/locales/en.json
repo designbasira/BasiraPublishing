@@ -763,5 +763,550 @@
         "remove_account_error": "Error removing account"
       }
     }
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "subtitle": "Discover upcoming features and our vision for BasiraPublishing",
+    "status": {
+      "completed": "Completed",
+      "in_progress": "In Progress",
+      "planned": "Planned"
+    },
+    "items": [
+      {
+        "quarter": "Q1 2025 - Completed",
+        "status": "completed",
+        "features": [
+          {
+            "title": "12 platforms connection",
+            "description": "Complete integration of Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "Project management",
+            "description": "Create thematic projects to organize your social accounts by theme",
+            "status": "completed"
+          },
+          {
+            "title": "Media library",
+            "description": "Centralized upload and management of your images and videos",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "Q2 2025 - In Progress",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "Advanced analytics",
+            "description": "Interactive dashboards with cross-platform comparisons and custom reports",
+            "status": "in_progress"
+          },
+          {
+            "title": "AI keyword research",
+            "description": "Smart hashtag suggestions and automatic trend detection",
+            "status": "in_progress"
+          },
+          {
+            "title": "Team collaboration",
+            "description": "Roles and permissions, validation workflows, internal comments",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "Q3 2025 - Planned",
+        "status": "planned",
+        "features": [
+          {
+            "title": "AI content generation",
+            "description": "Automatic caption creation, visual suggestions, multi-platform adaptation",
+            "status": "planned"
+          },
+          {
+            "title": "Smart calendar",
+            "description": "Best time to post suggestions based on your analytics",
+            "status": "planned"
+          },
+          {
+            "title": "Unified social inbox",
+            "description": "Reply to messages and comments from all platforms in one place",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "Q4 2025 - Planned",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Advertising campaigns",
+            "description": "Manage Meta Ads, TikTok Ads, Google Ads from BasiraPublishing",
+            "status": "planned"
+          },
+          {
+            "title": "White-Label reports",
+            "description": "Generate custom reports with your branding for your clients",
+            "status": "planned"
+          },
+          {
+            "title": "Public API",
+            "description": "Integrate BasiraPublishing into your own tools and workflows",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Have a feature idea?",
+      "description": "We listen to our users! Share your improvement ideas and vote for the features you want to see first.",
+      "button": "Suggest a feature"
+    }
+  },
+  "changelog": {
+    "title": "Changelog",
+    "subtitle": "Follow BasiraPublishing's evolution version by version",
+    "latest": "Latest version",
+    "types": {
+      "new": "New",
+      "improvement": "Improvement",
+      "fix": "Fix",
+      "security": "Security"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "January 17, 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Added Keyword Research page with multi-platform support"
+          },
+          {
+            "type": "new",
+            "description": "Thematic project management system to organize your accounts"
+          },
+          {
+            "type": "improvement",
+            "description": "Complete redesign of Analytics interface with interactive charts"
+          },
+          {
+            "type": "fix",
+            "description": "Fixed video upload bug for files >50MB"
+          },
+          {
+            "type": "security",
+            "description": "Enhanced OAuth token encryption with AES-256"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "January 10, 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Complete integration of 12 social platforms (Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "Optimized publishing speed (-40% latency)"
+          },
+          {
+            "type": "fix",
+            "description": "Resolved synchronization issues with Instagram API"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "January 1, 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Media library with support for Instagram carousels"
+          },
+          {
+            "type": "new",
+            "description": "Dark mode and support for 9 languages"
+          },
+          {
+            "type": "improvement",
+            "description": "Improved post creation interface with real-time preview"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "Stay informed about new features",
+      "description": "Receive notifications of new versions and features directly by email",
+      "button": "Subscribe to updates"
+    }
+  },
+  "documentation": {
+    "title": "Technical Documentation",
+    "subtitle": "Complete guide to using BasiraPublishing",
+    "sections": {
+      "getting_started": {
+        "title": "Quick Start",
+        "items": [
+          {
+            "title": "Create your account",
+            "description": "Free signup in 2 minutes, no credit card required"
+          },
+          {
+            "title": "Connect your networks",
+            "description": "Authorize BasiraPublishing to publish on your social accounts via OAuth 2.0"
+          },
+          {
+            "title": "Publish your first post",
+            "description": "Create content and broadcast it simultaneously on all your platforms"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "Platform Overview",
+        "items": [
+          {
+            "title": "Dashboard",
+            "description": "Visualize your KPIs: engagement, reach, followers, statistics by platform"
+          },
+          {
+            "title": "Content creation",
+            "description": "Integrated editor with support for images, videos, carousels and AI generation"
+          },
+          {
+            "title": "Media library",
+            "description": "Unlimited storage for your media with advanced search and filtering"
+          },
+          {
+            "title": "Connected accounts",
+            "description": "Centralized management of your 12 social platforms with real-time statuses"
+          },
+          {
+            "title": "Analytics",
+            "description": "Detailed reports with cross-platform comparisons and CSV export"
+          },
+          {
+            "title": "Keywords",
+            "description": "Trending hashtag research and personalized suggestions by niche"
+          }
+        ]
+      },
+      "features": {
+        "title": "Key Features",
+        "items": [
+          {
+            "title": "Multi-platform publishing",
+            "description": "One click to publish on Instagram, TikTok, YouTube and 9 other networks"
+          },
+          {
+            "title": "Thematic projects",
+            "description": "Organize your accounts by theme: Perfumes, Sports, Fashion, etc."
+          },
+          {
+            "title": "Smart scheduling",
+            "description": "Schedule your posts for the best time, complete automation"
+          },
+          {
+            "title": "Team collaboration",
+            "description": "Manage permissions, validations and team workflows"
+          },
+          {
+            "title": "AES-256 security",
+            "description": "Bank-level encryption for all your tokens and sensitive data"
+          },
+          {
+            "title": "9 languages support",
+            "description": "Interface available in FR, EN, ES, IT, PT-BR, ID, JA, KO, ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "Integrations",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "Photos, Reels, carousels - Automatic publishing via Graph API"
+          },
+          {
+            "title": "TikTok",
+            "description": "Short videos with hashtags - Content Posting API integration"
+          },
+          {
+            "title": "YouTube",
+            "description": "Long videos, Shorts - Upload via YouTube Data API v3"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "Pages, groups, stories - Graph API with validated App Review"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "Tweets, threads, media - API v2 with OAuth 2.0"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "Professional posts, articles - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced Topics",
+        "items": [
+          {
+            "title": "OAuth management",
+            "description": "Understanding tokens, automatic refresh, expiration handling"
+          },
+          {
+            "title": "Queue system",
+            "description": "Automatic retry system in case of publication failure"
+          },
+          {
+            "title": "Data encryption",
+            "description": "AES-256 security architecture with pgcrypto in Supabase"
+          },
+          {
+            "title": "Rate limiting",
+            "description": "Respecting API limits of each platform, automatic optimization"
+          },
+          {
+            "title": "Webhooks",
+            "description": "Receive notifications for important events (coming soon)"
+          },
+          {
+            "title": "REST API",
+            "description": "Integrate BasiraPublishing into your own tools (Q4 2025)"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Need additional help?",
+      "description": "Our support team is available 7/7 to answer your technical questions",
+      "button": "Contact support"
+    }
+  },
+  "guides": {
+    "title": "Practical Guides",
+    "subtitle": "Step-by-step tutorials to master BasiraPublishing",
+    "categories": {
+      "beginners": {
+        "title": "Getting Started",
+        "guides": [
+          {
+            "title": "Create your first project",
+            "description": "Organize your social accounts by theme in 5 minutes",
+            "duration": "5 min"
+          },
+          {
+            "title": "Connect Instagram and TikTok",
+            "description": "Step-by-step OAuth authorizations for Meta and ByteDance",
+            "duration": "10 min"
+          },
+          {
+            "title": "Publish your first multi-platform post",
+            "description": "From draft to simultaneous publication on 12 networks",
+            "duration": "8 min"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "Master Publishing",
+        "guides": [
+          {
+            "title": "Optimize your images for each platform",
+            "description": "Recommended formats, resolutions and ratios by social network",
+            "duration": "12 min"
+          },
+          {
+            "title": "Schedule your posts at the best time",
+            "description": "Timing strategies based on your analytics",
+            "duration": "15 min"
+          },
+          {
+            "title": "Create impactful Instagram carousels",
+            "description": "Design, storytelling and effective call-to-action",
+            "duration": "20 min"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics and Performance",
+        "guides": [
+          {
+            "title": "Read your KPIs like a pro",
+            "description": "Engagement, reach, CTR: understand and act on metrics",
+            "duration": "18 min"
+          },
+          {
+            "title": "Compare your platforms",
+            "description": "Identify your best performing networks and adjust your strategy",
+            "duration": "15 min"
+          },
+          {
+            "title": "Export your reports",
+            "description": "Generate PDF and CSV reports for your clients or teams",
+            "duration": "10 min"
+          }
+        ]
+      },
+      "team": {
+        "title": "Team Management",
+        "guides": [
+          {
+            "title": "Add members to your team",
+            "description": "Invitations, roles and detailed permissions",
+            "duration": "12 min"
+          },
+          {
+            "title": "Create validation workflows",
+            "description": "Approval before publication, modification history",
+            "duration": "20 min"
+          },
+          {
+            "title": "Manage multiple clients with projects",
+            "description": "Data isolation, billing and separate reports",
+            "duration": "25 min"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "Troubleshooting",
+        "guides": [
+          {
+            "title": "Publication failure: what to do?",
+            "description": "Diagnose and resolve the most common API errors",
+            "duration": "10 min"
+          },
+          {
+            "title": "Reauthorize a disconnected account",
+            "description": "Handle OAuth expirations and password changes",
+            "duration": "8 min"
+          },
+          {
+            "title": "Recover a deleted draft",
+            "description": "Version history and content restoration",
+            "duration": "5 min"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Can't find what you're looking for?",
+      "description": "Check our complete documentation or contact our support team",
+      "button": "Request a guide"
+    }
+  },
+  "api": {
+    "title": "API Documentation",
+    "subtitle": "Integrate BasiraPublishing into your applications",
+    "sections": {
+      "introduction": {
+        "title": "Introduction",
+        "content": "The BasiraPublishing API allows you to programmatically access all platform features: post creation, account management, analytics and more.",
+        "note": "The REST API is currently in development and will be available in Q4 2025. This documentation is a preview of upcoming features."
+      },
+      "authentication": {
+        "title": "Authentication",
+        "items": [
+          {
+            "title": "API Keys",
+            "description": "Generate your API keys from Settings > Security > API Keys"
+          },
+          {
+            "title": "Authentication format",
+            "description": "Add the header: Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "Security",
+            "description": "NEVER share your API keys. Use environment variables."
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "Main Endpoints",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "Create and publish content on one or more platforms",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "Retrieve your statistics and KPIs by platform or project",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "List all your connected accounts with their statuses",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "Upload images/videos to your library",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "Search for trending keywords and hashtags",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "Manage your thematic projects",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "Usage Limits",
+        "items": [
+          {
+            "title": "Free Plan",
+            "description": "100 requests / hour"
+          },
+          {
+            "title": "Premium Plan",
+            "description": "1000 requests / hour"
+          },
+          {
+            "title": "Enterprise Plan",
+            "description": "10,000 requests / hour (customizable)"
+          },
+          {
+            "title": "Overflow handling",
+            "description": "X-RateLimit-Remaining header to track your quotas"
+          }
+        ]
+      },
+      "examples": {
+        "title": "Code Examples",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "Publish a multi-platform post with fetch()"
+          },
+          {
+            "title": "Python",
+            "description": "Retrieve your analytics with requests"
+          },
+          {
+            "title": "cURL",
+            "description": "Upload an image via command line"
+          },
+          {
+            "title": "PHP",
+            "description": "Create a project and associate accounts"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Interested in the API?",
+      "description": "Join our waiting list to be notified as soon as it launches in Q4 2025 and access the private beta",
+      "button": "Join the waiting list"
+    }
   }
 }

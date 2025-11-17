@@ -763,5 +763,550 @@
         "remove_account_error": "アカウント削除中にエラーが発生しました"
       }
     }
+  },
+  "roadmap": {
+    "title": "ロードマップ",
+    "subtitle": "今後の機能とBasiraPublishingのビジョンを発見",
+    "status": {
+      "completed": "完了",
+      "in_progress": "進行中",
+      "planned": "計画中"
+    },
+    "items": [
+      {
+        "quarter": "2025年Q1 - 完了",
+        "status": "completed",
+        "features": [
+          {
+            "title": "12プラットフォーム接続",
+            "description": "Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegramの完全統合",
+            "status": "completed"
+          },
+          {
+            "title": "プロジェクト管理",
+            "description": "テーマ別プロジェクトを作成してソーシャルアカウントを整理",
+            "status": "completed"
+          },
+          {
+            "title": "メディアライブラリ",
+            "description": "画像と動画の一元的なアップロードと管理",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年Q2 - 進行中",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "高度な分析",
+            "description": "プラットフォーム間比較とカスタムレポートを備えたインタラクティブダッシュボード",
+            "status": "in_progress"
+          },
+          {
+            "title": "AIキーワード検索",
+            "description": "スマートハッシュタグ提案と自動トレンド検出",
+            "status": "in_progress"
+          },
+          {
+            "title": "チームコラボレーション",
+            "description": "役割と権限、承認ワークフロー、内部コメント",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年Q3 - 計画中",
+        "status": "planned",
+        "features": [
+          {
+            "title": "AIコンテンツ生成",
+            "description": "自動キャプション作成、ビジュアル提案、マルチプラットフォーム適応",
+            "status": "planned"
+          },
+          {
+            "title": "スマートカレンダー",
+            "description": "分析に基づいた最適な投稿時間の提案",
+            "status": "planned"
+          },
+          {
+            "title": "統合ソーシャル受信トレイ",
+            "description": "すべてのプラットフォームのメッセージとコメントに一か所で返信",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年Q4 - 計画中",
+        "status": "planned",
+        "features": [
+          {
+            "title": "広告キャンペーン",
+            "description": "BasiraPublishingからMeta Ads、TikTok Ads、Google Adsを管理",
+            "status": "planned"
+          },
+          {
+            "title": "ホワイトラベルレポート",
+            "description": "クライアント向けにブランディングされたカスタムレポートを生成",
+            "status": "planned"
+          },
+          {
+            "title": "パブリックAPI",
+            "description": "BasiraPublishingを独自のツールとワークフローに統合",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "機能のアイデアはありますか？",
+      "description": "ユーザーの声を聞いています！改善のアイデアを共有し、最初に見たい機能に投票してください。",
+      "button": "機能を提案"
+    }
+  },
+  "changelog": {
+    "title": "変更履歴",
+    "subtitle": "バージョンごとにBasiraPublishingの進化を追跡",
+    "latest": "最新バージョン",
+    "types": {
+      "new": "新機能",
+      "improvement": "改善",
+      "fix": "修正",
+      "security": "セキュリティ"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "2025年1月17日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "マルチプラットフォーム対応のキーワード検索ページを追加"
+          },
+          {
+            "type": "new",
+            "description": "アカウント整理のためのテーマ別プロジェクト管理システム"
+          },
+          {
+            "type": "improvement",
+            "description": "インタラクティブチャート付きAnalyticsインターフェースの完全リデザイン"
+          },
+          {
+            "type": "fix",
+            "description": "50MB以上のビデオアップロードのバグを修正"
+          },
+          {
+            "type": "security",
+            "description": "AES-256によるOAuthトークン暗号化の強化"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "2025年1月10日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "12のソーシャルプラットフォームの完全統合（Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）"
+          },
+          {
+            "type": "improvement",
+            "description": "公開速度の最適化（レイテンシ-40%）"
+          },
+          {
+            "type": "fix",
+            "description": "Instagram APIとの同期問題を解決"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "2025年1月1日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Instagramカルーセル対応のメディアライブラリ"
+          },
+          {
+            "type": "new",
+            "description": "ダークモードと9言語サポート"
+          },
+          {
+            "type": "improvement",
+            "description": "リアルタイムプレビュー付き投稿作成インターフェースの改善"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "新機能について情報を受け取る",
+      "description": "新しいバージョンと機能の通知をメールで直接受け取る",
+      "button": "更新を購読"
+    }
+  },
+  "documentation": {
+    "title": "技術ドキュメント",
+    "subtitle": "BasiraPublishing使用の完全ガイド",
+    "sections": {
+      "getting_started": {
+        "title": "クイックスタート",
+        "items": [
+          {
+            "title": "アカウントを作成",
+            "description": "2分で無料登録、クレジットカード不要"
+          },
+          {
+            "title": "ネットワークを接続",
+            "description": "OAuth 2.0を介してソーシャルアカウントへの投稿をBasiraPublishingに承認"
+          },
+          {
+            "title": "最初の投稿を公開",
+            "description": "コンテンツを作成し、すべてのプラットフォームに同時配信"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "プラットフォーム概要",
+        "items": [
+          {
+            "title": "ダッシュボード",
+            "description": "KPIを可視化：エンゲージメント、リーチ、フォロワー、プラットフォーム別統計"
+          },
+          {
+            "title": "コンテンツ作成",
+            "description": "画像、動画、カルーセル、AI生成に対応した統合エディター"
+          },
+          {
+            "title": "メディアライブラリ",
+            "description": "高度な検索とフィルタリング機能を備えたメディアの無制限ストレージ"
+          },
+          {
+            "title": "接続済みアカウント",
+            "description": "リアルタイムステータスを備えた12のソーシャルプラットフォームの一元管理"
+          },
+          {
+            "title": "Analytics",
+            "description": "プラットフォーム間比較とCSVエクスポート機能を備えた詳細レポート"
+          },
+          {
+            "title": "キーワード",
+            "description": "トレンドハッシュタグ検索とニッチ別のパーソナライズされた提案"
+          }
+        ]
+      },
+      "features": {
+        "title": "主な機能",
+        "items": [
+          {
+            "title": "マルチプラットフォーム投稿",
+            "description": "ワンクリックでInstagram、TikTok、YouTubeと9つの他のネットワークに投稿"
+          },
+          {
+            "title": "テーマ別プロジェクト",
+            "description": "テーマ別にアカウントを整理：香水、スポーツ、ファッションなど"
+          },
+          {
+            "title": "スマートスケジューリング",
+            "description": "最適な時間に投稿をスケジュール、完全な自動化"
+          },
+          {
+            "title": "チームコラボレーション",
+            "description": "権限、承認、チームワークフローを管理"
+          },
+          {
+            "title": "AES-256セキュリティ",
+            "description": "すべてのトークンと機密データのための銀行レベルの暗号化"
+          },
+          {
+            "title": "9言語サポート",
+            "description": "FR、EN、ES、IT、PT-BR、ID、JA、KO、ZHで利用可能なインターフェース"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "統合",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "写真、Reels、カルーセル - Graph API経由の自動投稿"
+          },
+          {
+            "title": "TikTok",
+            "description": "ハッシュタグ付き短編動画 - Content Posting API統合"
+          },
+          {
+            "title": "YouTube",
+            "description": "長編動画、Shorts - YouTube Data API v3経由のアップロード"
+          },
+          {
+            "title": "Meta（Facebook）",
+            "description": "ページ、グループ、ストーリー - 検証済みApp ReviewのGraph API"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "ツイート、スレッド、メディア - OAuth 2.0対応API v2"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "プロフェッショナル投稿、記事 - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "高度なトピック",
+        "items": [
+          {
+            "title": "OAuth管理",
+            "description": "トークンの理解、自動更新、有効期限処理"
+          },
+          {
+            "title": "キューシステム",
+            "description": "公開失敗時の自動リトライシステム"
+          },
+          {
+            "title": "データ暗号化",
+            "description": "SupabaseのpgcryptoによるAES-256セキュリティアーキテクチャ"
+          },
+          {
+            "title": "レート制限",
+            "description": "各プラットフォームのAPI制限の尊重、自動最適化"
+          },
+          {
+            "title": "Webhooks",
+            "description": "重要なイベントの通知を受信（近日公開）"
+          },
+          {
+            "title": "REST API",
+            "description": "BasiraPublishingを独自のツールに統合（2025年Q4）"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "追加のヘルプが必要ですか？",
+      "description": "サポートチームが技術的な質問に24時間365日対応",
+      "button": "サポートに連絡"
+    }
+  },
+  "guides": {
+    "title": "実用ガイド",
+    "subtitle": "BasiraPublishingをマスターするためのステップバイステップチュートリアル",
+    "categories": {
+      "beginners": {
+        "title": "はじめに",
+        "guides": [
+          {
+            "title": "最初のプロジェクトを作成",
+            "description": "5分でテーマ別にソーシャルアカウントを整理",
+            "duration": "5分"
+          },
+          {
+            "title": "InstagramとTikTokを接続",
+            "description": "MetaとByteDanceのステップバイステップOAuth承認",
+            "duration": "10分"
+          },
+          {
+            "title": "最初のマルチプラットフォーム投稿を公開",
+            "description": "下書きから12ネットワークへの同時公開まで",
+            "duration": "8分"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "公開をマスター",
+        "guides": [
+          {
+            "title": "各プラットフォーム用に画像を最適化",
+            "description": "ソーシャルネットワーク別の推奨フォーマット、解像度、アスペクト比",
+            "duration": "12分"
+          },
+          {
+            "title": "最適な時間に投稿をスケジュール",
+            "description": "分析に基づいたタイミング戦略",
+            "duration": "15分"
+          },
+          {
+            "title": "インパクトのあるInstagramカルーセルを作成",
+            "description": "デザイン、ストーリーテリング、効果的な行動喚起",
+            "duration": "20分"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics とパフォーマンス",
+        "guides": [
+          {
+            "title": "プロのようにKPIを読む",
+            "description": "エンゲージメント、リーチ、CTR：メトリクスを理解し行動する",
+            "duration": "18分"
+          },
+          {
+            "title": "プラットフォームを比較",
+            "description": "最高のパフォーマンスを発揮するネットワークを特定し、戦略を調整",
+            "duration": "15分"
+          },
+          {
+            "title": "レポートをエクスポート",
+            "description": "クライアントやチーム向けにPDFとCSVレポートを生成",
+            "duration": "10分"
+          }
+        ]
+      },
+      "team": {
+        "title": "チーム管理",
+        "guides": [
+          {
+            "title": "チームにメンバーを追加",
+            "description": "招待、役割、詳細な権限",
+            "duration": "12分"
+          },
+          {
+            "title": "承認ワークフローを作成",
+            "description": "公開前の承認、変更履歴",
+            "duration": "20分"
+          },
+          {
+            "title": "プロジェクトで複数のクライアントを管理",
+            "description": "データの分離、請求、個別レポート",
+            "duration": "25分"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "トラブルシューティング",
+        "guides": [
+          {
+            "title": "公開失敗：どうする？",
+            "description": "最も一般的なAPIエラーを診断して解決",
+            "duration": "10分"
+          },
+          {
+            "title": "切断されたアカウントを再承認",
+            "description": "OAuth有効期限切れとパスワード変更に対処",
+            "duration": "8分"
+          },
+          {
+            "title": "削除された下書きを復元",
+            "description": "バージョン履歴とコンテンツ復元",
+            "duration": "5分"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "お探しのものが見つかりませんか？",
+      "description": "完全なドキュメントを確認するか、サポートチームにお問い合わせください",
+      "button": "ガイドをリクエスト"
+    }
+  },
+  "api": {
+    "title": "APIドキュメント",
+    "subtitle": "アプリケーションにBasiraPublishingを統合",
+    "sections": {
+      "introduction": {
+        "title": "はじめに",
+        "content": "BasiraPublishing APIを使用すると、プラットフォームのすべての機能にプログラムでアクセスできます：投稿作成、アカウント管理、分析など。",
+        "note": "REST APIは現在開発中で、2025年Q4に利用可能になります。このドキュメントは今後の機能のプレビューです。"
+      },
+      "authentication": {
+        "title": "認証",
+        "items": [
+          {
+            "title": "APIキー",
+            "description": "設定 > セキュリティ > APIキーからAPIキーを生成"
+          },
+          {
+            "title": "認証形式",
+            "description": "ヘッダーを追加：Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "セキュリティ",
+            "description": "APIキーを絶対に共有しないでください。環境変数を使用してください。"
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "主なエンドポイント",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "1つまたは複数のプラットフォームでコンテンツを作成して公開",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "プラットフォームまたはプロジェクト別の統計とKPIを取得",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "ステータス付きで接続されているすべてのアカウントをリスト",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "ライブラリに画像/動画をアップロード",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "トレンドキーワードとハッシュタグを検索",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "テーマ別プロジェクトを管理",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "使用制限",
+        "items": [
+          {
+            "title": "無料プラン",
+            "description": "100リクエスト/時間"
+          },
+          {
+            "title": "プレミアムプラン",
+            "description": "1000リクエスト/時間"
+          },
+          {
+            "title": "エンタープライズプラン",
+            "description": "10,000リクエスト/時間（カスタマイズ可能）"
+          },
+          {
+            "title": "オーバーフロー処理",
+            "description": "クォータを追跡するためのX-RateLimit-Remainingヘッダー"
+          }
+        ]
+      },
+      "examples": {
+        "title": "コード例",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "fetch()でマルチプラットフォーム投稿を公開"
+          },
+          {
+            "title": "Python",
+            "description": "requestsで分析を取得"
+          },
+          {
+            "title": "cURL",
+            "description": "コマンドラインで画像をアップロード"
+          },
+          {
+            "title": "PHP",
+            "description": "プロジェクトを作成してアカウントを関連付け"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "APIに興味がありますか？",
+      "description": "2025年Q4のローンチ時に通知を受け取り、プライベートベータにアクセスするためにウェイティングリストに参加",
+      "button": "ウェイティングリストに参加"
+    }
   }
 }

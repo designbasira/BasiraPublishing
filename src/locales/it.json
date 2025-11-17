@@ -763,5 +763,550 @@
         "remove_account_error": "Errore durante la rimozione dell'account"
       }
     }
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "subtitle": "Scopri le prossime funzionalità e la nostra visione per BasiraPublishing",
+    "status": {
+      "completed": "Completato",
+      "in_progress": "In Corso",
+      "planned": "Pianificato"
+    },
+    "items": [
+      {
+        "quarter": "Q1 2025 - Completato",
+        "status": "completed",
+        "features": [
+          {
+            "title": "Connessione di 12 piattaforme",
+            "description": "Integrazione completa di Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "Gestione progetti",
+            "description": "Crea progetti tematici per organizzare i tuoi account social per tema",
+            "status": "completed"
+          },
+          {
+            "title": "Libreria media",
+            "description": "Caricamento e gestione centralizzati delle tue immagini e video",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "Q2 2025 - In Corso",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "Analytics avanzati",
+            "description": "Dashboard interattive con confronti multi-piattaforma e report personalizzati",
+            "status": "in_progress"
+          },
+          {
+            "title": "Ricerca parole chiave con IA",
+            "description": "Suggerimenti intelligenti di hashtag e rilevamento automatico delle tendenze",
+            "status": "in_progress"
+          },
+          {
+            "title": "Collaborazione di team",
+            "description": "Ruoli e permessi, flussi di convalida, commenti interni",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "Q3 2025 - Pianificato",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Generazione contenuti con IA",
+            "description": "Creazione automatica di didascalie, suggerimenti visivi, adattamento multi-piattaforma",
+            "status": "planned"
+          },
+          {
+            "title": "Calendario intelligente",
+            "description": "Suggerimenti sul momento migliore per pubblicare basati sulle tue analisi",
+            "status": "planned"
+          },
+          {
+            "title": "Casella di posta sociale unificata",
+            "description": "Rispondi a messaggi e commenti da tutte le piattaforme in un unico posto",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "Q4 2025 - Pianificato",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Campagne pubblicitarie",
+            "description": "Gestisci Meta Ads, TikTok Ads, Google Ads da BasiraPublishing",
+            "status": "planned"
+          },
+          {
+            "title": "Report White-Label",
+            "description": "Genera report personalizzati con il tuo brand per i tuoi clienti",
+            "status": "planned"
+          },
+          {
+            "title": "API pubblica",
+            "description": "Integra BasiraPublishing nei tuoi strumenti e flussi di lavoro",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Hai un'idea per una funzionalità?",
+      "description": "Ascoltiamo i nostri utenti! Condividi le tue idee di miglioramento e vota per le funzionalità che vuoi vedere per prime.",
+      "button": "Suggerisci una funzionalità"
+    }
+  },
+  "changelog": {
+    "title": "Registro Modifiche",
+    "subtitle": "Segui l'evoluzione di BasiraPublishing versione per versione",
+    "latest": "Ultima versione",
+    "types": {
+      "new": "Nuovo",
+      "improvement": "Miglioramento",
+      "fix": "Correzione",
+      "security": "Sicurezza"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "17 gennaio 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Aggiunta pagina Ricerca Parole Chiave con supporto multi-piattaforma"
+          },
+          {
+            "type": "new",
+            "description": "Sistema di gestione progetti tematici per organizzare i tuoi account"
+          },
+          {
+            "type": "improvement",
+            "description": "Riprogettazione completa dell'interfaccia Analytics con grafici interattivi"
+          },
+          {
+            "type": "fix",
+            "description": "Risolto bug di caricamento video per file >50MB"
+          },
+          {
+            "type": "security",
+            "description": "Crittografia migliorata dei token OAuth con AES-256"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "10 gennaio 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Integrazione completa di 12 piattaforme social (Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "Velocità di pubblicazione ottimizzata (-40% latenza)"
+          },
+          {
+            "type": "fix",
+            "description": "Risolti problemi di sincronizzazione con l'API di Instagram"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "1 gennaio 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Libreria media con supporto per caroselli Instagram"
+          },
+          {
+            "type": "new",
+            "description": "Modalità scura e supporto per 9 lingue"
+          },
+          {
+            "type": "improvement",
+            "description": "Interfaccia di creazione post migliorata con anteprima in tempo reale"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "Rimani informato sulle nuove funzionalità",
+      "description": "Ricevi notifiche di nuove versioni e funzionalità direttamente via email",
+      "button": "Iscriviti agli aggiornamenti"
+    }
+  },
+  "documentation": {
+    "title": "Documentazione Tecnica",
+    "subtitle": "Guida completa all'utilizzo di BasiraPublishing",
+    "sections": {
+      "getting_started": {
+        "title": "Avvio Rapido",
+        "items": [
+          {
+            "title": "Crea il tuo account",
+            "description": "Registrazione gratuita in 2 minuti, nessuna carta di credito richiesta"
+          },
+          {
+            "title": "Connetti le tue reti",
+            "description": "Autorizza BasiraPublishing a pubblicare sui tuoi account social tramite OAuth 2.0"
+          },
+          {
+            "title": "Pubblica il tuo primo post",
+            "description": "Crea contenuto e diffondilo simultaneamente su tutte le tue piattaforme"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "Panoramica della Piattaforma",
+        "items": [
+          {
+            "title": "Dashboard",
+            "description": "Visualizza i tuoi KPI: engagement, portata, follower, statistiche per piattaforma"
+          },
+          {
+            "title": "Creazione contenuto",
+            "description": "Editor integrato con supporto per immagini, video, caroselli e generazione IA"
+          },
+          {
+            "title": "Libreria media",
+            "description": "Archiviazione illimitata per i tuoi media con ricerca e filtri avanzati"
+          },
+          {
+            "title": "Account collegati",
+            "description": "Gestione centralizzata delle tue 12 piattaforme social con stati in tempo reale"
+          },
+          {
+            "title": "Analytics",
+            "description": "Report dettagliati con confronti multi-piattaforma ed esportazione CSV"
+          },
+          {
+            "title": "Parole chiave",
+            "description": "Ricerca hashtag di tendenza e suggerimenti personalizzati per nicchia"
+          }
+        ]
+      },
+      "features": {
+        "title": "Funzionalità Chiave",
+        "items": [
+          {
+            "title": "Pubblicazione multi-piattaforma",
+            "description": "Un clic per pubblicare su Instagram, TikTok, YouTube e altre 9 reti"
+          },
+          {
+            "title": "Progetti tematici",
+            "description": "Organizza i tuoi account per tema: Profumi, Sport, Moda, ecc."
+          },
+          {
+            "title": "Programmazione intelligente",
+            "description": "Programma i tuoi post per il momento migliore, automazione completa"
+          },
+          {
+            "title": "Collaborazione di team",
+            "description": "Gestisci permessi, convalide e flussi di lavoro del team"
+          },
+          {
+            "title": "Sicurezza AES-256",
+            "description": "Crittografia di livello bancario per tutti i tuoi token e dati sensibili"
+          },
+          {
+            "title": "Supporto 9 lingue",
+            "description": "Interfaccia disponibile in FR, EN, ES, IT, PT-BR, ID, JA, KO, ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "Integrazioni",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "Foto, Reels, caroselli - Pubblicazione automatica via Graph API"
+          },
+          {
+            "title": "TikTok",
+            "description": "Video brevi con hashtag - Integrazione Content Posting API"
+          },
+          {
+            "title": "YouTube",
+            "description": "Video lunghi, Shorts - Caricamento via YouTube Data API v3"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "Pagine, gruppi, storie - Graph API con App Review validata"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "Tweet, thread, media - API v2 con OAuth 2.0"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "Post professionali, articoli - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Argomenti Avanzati",
+        "items": [
+          {
+            "title": "Gestione OAuth",
+            "description": "Comprensione token, aggiornamento automatico, gestione scadenza"
+          },
+          {
+            "title": "Sistema di coda",
+            "description": "Sistema di ripetizione automatica in caso di fallimento della pubblicazione"
+          },
+          {
+            "title": "Crittografia dati",
+            "description": "Architettura di sicurezza AES-256 con pgcrypto in Supabase"
+          },
+          {
+            "title": "Limitazione velocità",
+            "description": "Rispetto dei limiti API di ogni piattaforma, ottimizzazione automatica"
+          },
+          {
+            "title": "Webhook",
+            "description": "Ricevi notifiche per eventi importanti (prossimamente)"
+          },
+          {
+            "title": "API REST",
+            "description": "Integra BasiraPublishing nei tuoi strumenti (Q4 2025)"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Hai bisogno di aiuto aggiuntivo?",
+      "description": "Il nostro team di supporto è disponibile 7/7 per rispondere alle tue domande tecniche",
+      "button": "Contatta il supporto"
+    }
+  },
+  "guides": {
+    "title": "Guide Pratiche",
+    "subtitle": "Tutorial passo dopo passo per padroneggiare BasiraPublishing",
+    "categories": {
+      "beginners": {
+        "title": "Primi Passi",
+        "guides": [
+          {
+            "title": "Crea il tuo primo progetto",
+            "description": "Organizza i tuoi account social per tema in 5 minuti",
+            "duration": "5 min"
+          },
+          {
+            "title": "Connetti Instagram e TikTok",
+            "description": "Autorizzazioni OAuth passo dopo passo per Meta e ByteDance",
+            "duration": "10 min"
+          },
+          {
+            "title": "Pubblica il tuo primo post multi-piattaforma",
+            "description": "Dalla bozza alla pubblicazione simultanea su 12 reti",
+            "duration": "8 min"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "Padroneggia la Pubblicazione",
+        "guides": [
+          {
+            "title": "Ottimizza le tue immagini per ogni piattaforma",
+            "description": "Formati, risoluzioni e proporzioni raccomandati per social network",
+            "duration": "12 min"
+          },
+          {
+            "title": "Programma i tuoi post al momento migliore",
+            "description": "Strategie di timing basate sulle tue analisi",
+            "duration": "15 min"
+          },
+          {
+            "title": "Crea caroselli Instagram di impatto",
+            "description": "Design, storytelling e call-to-action efficace",
+            "duration": "20 min"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics e Prestazioni",
+        "guides": [
+          {
+            "title": "Leggi i tuoi KPI come un professionista",
+            "description": "Engagement, portata, CTR: comprendere e agire sulle metriche",
+            "duration": "18 min"
+          },
+          {
+            "title": "Confronta le tue piattaforme",
+            "description": "Identifica le tue reti con le migliori prestazioni e adatta la tua strategia",
+            "duration": "15 min"
+          },
+          {
+            "title": "Esporta i tuoi report",
+            "description": "Genera report PDF e CSV per i tuoi clienti o team",
+            "duration": "10 min"
+          }
+        ]
+      },
+      "team": {
+        "title": "Gestione del Team",
+        "guides": [
+          {
+            "title": "Aggiungi membri al tuo team",
+            "description": "Inviti, ruoli e permessi dettagliati",
+            "duration": "12 min"
+          },
+          {
+            "title": "Crea flussi di convalida",
+            "description": "Approvazione prima della pubblicazione, cronologia modifiche",
+            "duration": "20 min"
+          },
+          {
+            "title": "Gestisci più clienti con progetti",
+            "description": "Isolamento dati, fatturazione e report separati",
+            "duration": "25 min"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "Risoluzione Problemi",
+        "guides": [
+          {
+            "title": "Fallimento pubblicazione: cosa fare?",
+            "description": "Diagnostica e risolvi gli errori API più comuni",
+            "duration": "10 min"
+          },
+          {
+            "title": "Riautorizza un account disconnesso",
+            "description": "Gestisci scadenze OAuth e cambi password",
+            "duration": "8 min"
+          },
+          {
+            "title": "Recupera una bozza eliminata",
+            "description": "Cronologia versioni e ripristino contenuti",
+            "duration": "5 min"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Non trovi quello che cerchi?",
+      "description": "Consulta la nostra documentazione completa o contatta il nostro team di supporto",
+      "button": "Richiedi una guida"
+    }
+  },
+  "api": {
+    "title": "Documentazione API",
+    "subtitle": "Integra BasiraPublishing nelle tue applicazioni",
+    "sections": {
+      "introduction": {
+        "title": "Introduzione",
+        "content": "L'API di BasiraPublishing ti permette di accedere programmaticamente a tutte le funzionalità della piattaforma: creazione post, gestione account, analytics e altro.",
+        "note": "L'API REST è attualmente in sviluppo e sarà disponibile nel Q4 2025. Questa documentazione è un'anteprima delle prossime funzionalità."
+      },
+      "authentication": {
+        "title": "Autenticazione",
+        "items": [
+          {
+            "title": "Chiavi API",
+            "description": "Genera le tue chiavi API da Impostazioni > Sicurezza > Chiavi API"
+          },
+          {
+            "title": "Formato autenticazione",
+            "description": "Aggiungi l'intestazione: Authorization: Bearer TUA_CHIAVE_API"
+          },
+          {
+            "title": "Sicurezza",
+            "description": "MAI condividere le tue chiavi API. Usa variabili d'ambiente."
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "Endpoint Principali",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "Crea e pubblica contenuto su una o più piattaforme",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "Recupera le tue statistiche e KPI per piattaforma o progetto",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "Elenca tutti i tuoi account collegati con i loro stati",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "Carica immagini/video nella tua libreria",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "Cerca parole chiave e hashtag di tendenza",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "Gestisci i tuoi progetti tematici",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "Limiti di Utilizzo",
+        "items": [
+          {
+            "title": "Piano Gratuito",
+            "description": "100 richieste / ora"
+          },
+          {
+            "title": "Piano Premium",
+            "description": "1000 richieste / ora"
+          },
+          {
+            "title": "Piano Enterprise",
+            "description": "10,000 richieste / ora (personalizzabile)"
+          },
+          {
+            "title": "Gestione eccedenze",
+            "description": "Header X-RateLimit-Remaining per tracciare le tue quote"
+          }
+        ]
+      },
+      "examples": {
+        "title": "Esempi di Codice",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "Pubblica un post multi-piattaforma con fetch()"
+          },
+          {
+            "title": "Python",
+            "description": "Recupera le tue analytics con requests"
+          },
+          {
+            "title": "cURL",
+            "description": "Carica un'immagine via linea di comando"
+          },
+          {
+            "title": "PHP",
+            "description": "Crea un progetto e associa account"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Interessato all'API?",
+      "description": "Unisciti alla nostra lista d'attesa per essere notificato non appena sarà lanciata nel Q4 2025 e accedere alla beta privata",
+      "button": "Unisciti alla lista d'attesa"
+    }
   }
 }

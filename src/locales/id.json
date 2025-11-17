@@ -763,5 +763,550 @@
         "remove_account_error": "Kesalahan saat menghapus akun"
       }
     }
+  },
+  "roadmap": {
+    "title": "Peta Jalan",
+    "subtitle": "Temukan fitur mendatang dan visi kami untuk BasiraPublishing",
+    "status": {
+      "completed": "Selesai",
+      "in_progress": "Sedang Berlangsung",
+      "planned": "Direncanakan"
+    },
+    "items": [
+      {
+        "quarter": "Q1 2025 - Selesai",
+        "status": "completed",
+        "features": [
+          {
+            "title": "Koneksi 12 platform",
+            "description": "Integrasi lengkap Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "Manajemen proyek",
+            "description": "Buat proyek tematik untuk mengorganisir akun sosial Anda berdasarkan tema",
+            "status": "completed"
+          },
+          {
+            "title": "Perpustakaan media",
+            "description": "Upload dan manajemen terpusat untuk gambar dan video Anda",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "Q2 2025 - Sedang Berlangsung",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "Analitik lanjutan",
+            "description": "Dashboard interaktif dengan perbandingan lintas platform dan laporan kustom",
+            "status": "in_progress"
+          },
+          {
+            "title": "Riset kata kunci AI",
+            "description": "Saran hashtag pintar dan deteksi tren otomatis",
+            "status": "in_progress"
+          },
+          {
+            "title": "Kolaborasi tim",
+            "description": "Peran dan izin, alur kerja validasi, komentar internal",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "Q3 2025 - Direncanakan",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Pembuatan konten AI",
+            "description": "Pembuatan caption otomatis, saran visual, adaptasi multi-platform",
+            "status": "planned"
+          },
+          {
+            "title": "Kalender pintar",
+            "description": "Saran waktu terbaik untuk posting berdasarkan analitik Anda",
+            "status": "planned"
+          },
+          {
+            "title": "Kotak masuk sosial terpadu",
+            "description": "Balas pesan dan komentar dari semua platform di satu tempat",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "Q4 2025 - Direncanakan",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Kampanye iklan",
+            "description": "Kelola Meta Ads, TikTok Ads, Google Ads dari BasiraPublishing",
+            "status": "planned"
+          },
+          {
+            "title": "Laporan White-Label",
+            "description": "Buat laporan kustom dengan branding Anda untuk klien",
+            "status": "planned"
+          },
+          {
+            "title": "API Publik",
+            "description": "Integrasikan BasiraPublishing ke dalam alat dan alur kerja Anda sendiri",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Punya ide fitur?",
+      "description": "Kami mendengarkan pengguna kami! Bagikan ide perbaikan Anda dan pilih fitur yang ingin Anda lihat lebih dulu.",
+      "button": "Sarankan fitur"
+    }
+  },
+  "changelog": {
+    "title": "Log Perubahan",
+    "subtitle": "Ikuti evolusi BasiraPublishing versi demi versi",
+    "latest": "Versi terbaru",
+    "types": {
+      "new": "Baru",
+      "improvement": "Perbaikan",
+      "fix": "Perbaikan Bug",
+      "security": "Keamanan"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "17 Januari 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Ditambahkan halaman Riset Kata Kunci dengan dukungan multi-platform"
+          },
+          {
+            "type": "new",
+            "description": "Sistem manajemen proyek tematik untuk mengorganisir akun Anda"
+          },
+          {
+            "type": "improvement",
+            "description": "Redesain lengkap antarmuka Analytics dengan grafik interaktif"
+          },
+          {
+            "type": "fix",
+            "description": "Diperbaiki bug upload video untuk file >50MB"
+          },
+          {
+            "type": "security",
+            "description": "Enkripsi token OAuth yang ditingkatkan dengan AES-256"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "10 Januari 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Integrasi lengkap 12 platform sosial (Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "Kecepatan publikasi dioptimalkan (-40% latensi)"
+          },
+          {
+            "type": "fix",
+            "description": "Diselesaikan masalah sinkronisasi dengan Instagram API"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "1 Januari 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Perpustakaan media dengan dukungan untuk carousel Instagram"
+          },
+          {
+            "type": "new",
+            "description": "Mode gelap dan dukungan untuk 9 bahasa"
+          },
+          {
+            "type": "improvement",
+            "description": "Antarmuka pembuatan posting yang ditingkatkan dengan pratinjau real-time"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "Tetap terinformasi tentang fitur baru",
+      "description": "Terima notifikasi versi dan fitur baru langsung melalui email",
+      "button": "Berlangganan pembaruan"
+    }
+  },
+  "documentation": {
+    "title": "Dokumentasi Teknis",
+    "subtitle": "Panduan lengkap untuk menggunakan BasiraPublishing",
+    "sections": {
+      "getting_started": {
+        "title": "Mulai Cepat",
+        "items": [
+          {
+            "title": "Buat akun Anda",
+            "description": "Pendaftaran gratis dalam 2 menit, tanpa kartu kredit diperlukan"
+          },
+          {
+            "title": "Hubungkan jaringan Anda",
+            "description": "Izinkan BasiraPublishing untuk memposting di akun sosial Anda melalui OAuth 2.0"
+          },
+          {
+            "title": "Publikasikan postingan pertama Anda",
+            "description": "Buat konten dan siarkan secara bersamaan di semua platform Anda"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "Ikhtisar Platform",
+        "items": [
+          {
+            "title": "Dashboard",
+            "description": "Visualisasikan KPI Anda: keterlibatan, jangkauan, pengikut, statistik per platform"
+          },
+          {
+            "title": "Pembuatan konten",
+            "description": "Editor terintegrasi dengan dukungan untuk gambar, video, carousel dan generasi AI"
+          },
+          {
+            "title": "Perpustakaan media",
+            "description": "Penyimpanan tak terbatas untuk media Anda dengan pencarian dan filter lanjutan"
+          },
+          {
+            "title": "Akun terhubung",
+            "description": "Manajemen terpusat dari 12 platform sosial Anda dengan status real-time"
+          },
+          {
+            "title": "Analytics",
+            "description": "Laporan terperinci dengan perbandingan lintas platform dan ekspor CSV"
+          },
+          {
+            "title": "Kata kunci",
+            "description": "Riset hashtag trending dan saran yang dipersonalisasi berdasarkan niche"
+          }
+        ]
+      },
+      "features": {
+        "title": "Fitur Utama",
+        "items": [
+          {
+            "title": "Publikasi multi-platform",
+            "description": "Satu klik untuk memposting di Instagram, TikTok, YouTube dan 9 jaringan lainnya"
+          },
+          {
+            "title": "Proyek tematik",
+            "description": "Organisir akun Anda berdasarkan tema: Parfum, Olahraga, Mode, dll."
+          },
+          {
+            "title": "Penjadwalan pintar",
+            "description": "Jadwalkan posting Anda untuk waktu terbaik, otomasi lengkap"
+          },
+          {
+            "title": "Kolaborasi tim",
+            "description": "Kelola izin, validasi dan alur kerja tim"
+          },
+          {
+            "title": "Keamanan AES-256",
+            "description": "Enkripsi tingkat bank untuk semua token dan data sensitif Anda"
+          },
+          {
+            "title": "Dukungan 9 bahasa",
+            "description": "Antarmuka tersedia dalam FR, EN, ES, IT, PT-BR, ID, JA, KO, ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "Integrasi",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "Foto, Reels, carousel - Publikasi otomatis melalui Graph API"
+          },
+          {
+            "title": "TikTok",
+            "description": "Video pendek dengan hashtag - Integrasi Content Posting API"
+          },
+          {
+            "title": "YouTube",
+            "description": "Video panjang, Shorts - Upload melalui YouTube Data API v3"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "Halaman, grup, stories - Graph API dengan App Review tervalidasi"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "Tweet, thread, media - API v2 dengan OAuth 2.0"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "Posting profesional, artikel - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Topik Lanjutan",
+        "items": [
+          {
+            "title": "Manajemen OAuth",
+            "description": "Pemahaman token, refresh otomatis, penanganan kedaluwarsa"
+          },
+          {
+            "title": "Sistem antrian",
+            "description": "Sistem percobaan ulang otomatis jika publikasi gagal"
+          },
+          {
+            "title": "Enkripsi data",
+            "description": "Arsitektur keamanan AES-256 dengan pgcrypto di Supabase"
+          },
+          {
+            "title": "Pembatasan rate",
+            "description": "Menghormati batas API setiap platform, optimasi otomatis"
+          },
+          {
+            "title": "Webhooks",
+            "description": "Terima notifikasi untuk event penting (segera hadir)"
+          },
+          {
+            "title": "REST API",
+            "description": "Integrasikan BasiraPublishing ke dalam alat Anda sendiri (Q4 2025)"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Butuh bantuan tambahan?",
+      "description": "Tim dukungan kami tersedia 7/7 untuk menjawab pertanyaan teknis Anda",
+      "button": "Hubungi dukungan"
+    }
+  },
+  "guides": {
+    "title": "Panduan Praktis",
+    "subtitle": "Tutorial langkah demi langkah untuk menguasai BasiraPublishing",
+    "categories": {
+      "beginners": {
+        "title": "Memulai",
+        "guides": [
+          {
+            "title": "Buat proyek pertama Anda",
+            "description": "Organisir akun sosial Anda berdasarkan tema dalam 5 menit",
+            "duration": "5 menit"
+          },
+          {
+            "title": "Hubungkan Instagram dan TikTok",
+            "description": "Otorisasi OAuth langkah demi langkah untuk Meta dan ByteDance",
+            "duration": "10 menit"
+          },
+          {
+            "title": "Publikasikan postingan multi-platform pertama Anda",
+            "description": "Dari draft hingga publikasi simultan di 12 jaringan",
+            "duration": "8 menit"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "Kuasai Publikasi",
+        "guides": [
+          {
+            "title": "Optimalkan gambar Anda untuk setiap platform",
+            "description": "Format, resolusi dan rasio yang direkomendasikan per jejaring sosial",
+            "duration": "12 menit"
+          },
+          {
+            "title": "Jadwalkan posting Anda pada waktu terbaik",
+            "description": "Strategi timing berdasarkan analitik Anda",
+            "duration": "15 menit"
+          },
+          {
+            "title": "Buat carousel Instagram yang berdampak",
+            "description": "Desain, storytelling dan call-to-action yang efektif",
+            "duration": "20 menit"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics dan Kinerja",
+        "guides": [
+          {
+            "title": "Baca KPI Anda seperti profesional",
+            "description": "Engagement, reach, CTR: pahami dan ambil tindakan pada metrik",
+            "duration": "18 menit"
+          },
+          {
+            "title": "Bandingkan platform Anda",
+            "description": "Identifikasi jaringan dengan kinerja terbaik dan sesuaikan strategi Anda",
+            "duration": "15 menit"
+          },
+          {
+            "title": "Ekspor laporan Anda",
+            "description": "Buat laporan PDF dan CSV untuk klien atau tim Anda",
+            "duration": "10 menit"
+          }
+        ]
+      },
+      "team": {
+        "title": "Manajemen Tim",
+        "guides": [
+          {
+            "title": "Tambahkan anggota ke tim Anda",
+            "description": "Undangan, peran dan izin terperinci",
+            "duration": "12 menit"
+          },
+          {
+            "title": "Buat alur kerja validasi",
+            "description": "Persetujuan sebelum publikasi, riwayat modifikasi",
+            "duration": "20 menit"
+          },
+          {
+            "title": "Kelola beberapa klien dengan proyek",
+            "description": "Isolasi data, penagihan dan laporan terpisah",
+            "duration": "25 menit"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "Pemecahan Masalah",
+        "guides": [
+          {
+            "title": "Kegagalan publikasi: apa yang harus dilakukan?",
+            "description": "Diagnosis dan selesaikan kesalahan API paling umum",
+            "duration": "10 menit"
+          },
+          {
+            "title": "Otorisasi ulang akun yang terputus",
+            "description": "Tangani kedaluwarsa OAuth dan perubahan kata sandi",
+            "duration": "8 menit"
+          },
+          {
+            "title": "Pulihkan draft yang dihapus",
+            "description": "Riwayat versi dan pemulihan konten",
+            "duration": "5 menit"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Tidak menemukan yang Anda cari?",
+      "description": "Periksa dokumentasi lengkap kami atau hubungi tim dukungan kami",
+      "button": "Minta panduan"
+    }
+  },
+  "api": {
+    "title": "Dokumentasi API",
+    "subtitle": "Integrasikan BasiraPublishing ke dalam aplikasi Anda",
+    "sections": {
+      "introduction": {
+        "title": "Pendahuluan",
+        "content": "API BasiraPublishing memungkinkan Anda mengakses secara terprogram semua fitur platform: pembuatan posting, manajemen akun, analitik dan banyak lagi.",
+        "note": "REST API saat ini dalam pengembangan dan akan tersedia di Q4 2025. Dokumentasi ini adalah pratinjau fitur mendatang."
+      },
+      "authentication": {
+        "title": "Autentikasi",
+        "items": [
+          {
+            "title": "Kunci API",
+            "description": "Buat kunci API Anda dari Settings > Security > API Keys"
+          },
+          {
+            "title": "Format autentikasi",
+            "description": "Tambahkan header: Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "Keamanan",
+            "description": "JANGAN PERNAH berbagi kunci API Anda. Gunakan variabel lingkungan."
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "Endpoint Utama",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "Buat dan publikasikan konten di satu atau beberapa platform",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "Ambil statistik dan KPI Anda per platform atau proyek",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "Daftar semua akun terhubung Anda dengan statusnya",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "Upload gambar/video ke perpustakaan Anda",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "Cari kata kunci dan hashtag trending",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "Kelola proyek tematik Anda",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "Batas Penggunaan",
+        "items": [
+          {
+            "title": "Paket Gratis",
+            "description": "100 permintaan / jam"
+          },
+          {
+            "title": "Paket Premium",
+            "description": "1000 permintaan / jam"
+          },
+          {
+            "title": "Paket Enterprise",
+            "description": "10.000 permintaan / jam (dapat disesuaikan)"
+          },
+          {
+            "title": "Penanganan overflow",
+            "description": "Header X-RateLimit-Remaining untuk melacak kuota Anda"
+          }
+        ]
+      },
+      "examples": {
+        "title": "Contoh Kode",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "Publikasikan postingan multi-platform dengan fetch()"
+          },
+          {
+            "title": "Python",
+            "description": "Ambil analitik Anda dengan requests"
+          },
+          {
+            "title": "cURL",
+            "description": "Upload gambar melalui command line"
+          },
+          {
+            "title": "PHP",
+            "description": "Buat proyek dan kaitkan akun"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Tertarik dengan API?",
+      "description": "Bergabunglah dengan daftar tunggu kami untuk diberi tahu segera setelah diluncurkan di Q4 2025 dan akses beta pribadi",
+      "button": "Bergabung dengan daftar tunggu"
+    }
   }
 }
