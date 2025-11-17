@@ -280,42 +280,30 @@
           "href": "#api"
         }
       ],
-      "company": "Entreprise",
-      "company_links": [
+      "support": "Support",
+      "support_links": [
+        {
+          "label": "Centre d'aide",
+          "href": "/support"
+        },
         {
           "label": "À propos",
-          "href": "#about"
+          "href": "/about"
         },
         {
-          "label": "Carrières",
-          "href": "#careers"
-        },
-        {
-          "label": "Presse",
-          "href": "#press"
-        },
-        {
-          "label": "Partenaires",
-          "href": "#partners"
+          "label": "Contact",
+          "href": "mailto:contact@basirapublishing.com"
         }
       ],
       "legal": "Légal",
       "legal_links": [
         {
-          "label": "Confidentialité",
+          "label": "Politique de confidentialité",
           "href": "/privacy-policy"
         },
         {
-          "label": "CGU",
+          "label": "Conditions d'utilisation",
           "href": "/terms-of-service"
-        },
-        {
-          "label": "Support",
-          "href": "/support"
-        },
-        {
-          "label": "À Propos",
-          "href": "/about"
         },
         {
           "label": "Suppression de données",

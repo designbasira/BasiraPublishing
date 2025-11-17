@@ -20,7 +20,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
   const footerLinks = {
     product: t("landing.footer.product_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
     resources: t("landing.footer.resources_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
-    company: t("landing.footer.company_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
+    support: t("landing.footer.support_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
     legal: t("landing.footer.legal_links", { returnObjects: true }) as Array<{ label: string; href: string }>,
   };
 
@@ -134,13 +134,13 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             </ul>
           </div>
 
-          {/* Company */}
+          {/* Support */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.company")}</h4>
+            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.support")}</h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link, index) => (
+              {footerLinks.support.map((link, index) => (
                 <li key={index}>
-                  {link.href.startsWith('#') ? (
+                  {link.href.startsWith('#') || link.href.startsWith('mailto:') ? (
                     <a
                       href={link.href}
                       className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
@@ -166,12 +166,21 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             <ul className="space-y-3">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
-                  >
-                    {link.label}
-                  </Link>
+                  {link.href.startsWith('#') || link.href.startsWith('mailto:') ? (
+                    <a
+                      href={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
