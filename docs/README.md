@@ -2,94 +2,83 @@
 
 Bienvenue dans la documentation complète de **BasiraPublishing**, la plateforme de gestion multi-réseaux sociaux.
 
-## 📚 Table des Matières
+> **Version** : 3.0 | **Dernière mise à jour** : 2025-11-19
 
-### 🚀 Mise en Route
-- **[SETUP.md](SETUP.md)** - Configuration initiale et architecture
+---
+
+## Table des Matières
+
+### Vue d'Ensemble
+- **[PROJECT-OVERVIEW.md](PROJECT-OVERVIEW.md)** - Vue d'ensemble complète du projet
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Architecture technique
+- **[FEATURES.md](FEATURES.md)** - Liste des fonctionnalités
+
+### Mise en Route
 - **[SETUP-GUIDE.md](SETUP-GUIDE.md)** - Guide de configuration pas à pas
-- **[DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md)** - Guide de déploiement Supabase et Vercel
+- **[ENVIRONMENT-CONFIG.md](ENVIRONMENT-CONFIG.md)** - Variables d'environnement
+- **[DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md)** - Déploiement Supabase et Vercel
 
-### 📖 Fonctionnalités
-- **[FEATURES.md](FEATURES.md)** - Vue d'ensemble des fonctionnalités
-- **[LANDING-PAGE-INTEGRATION.md](LANDING-PAGE-INTEGRATION.md)** - Landing page et authentification (NOUVEAU ✨)
-- **[PROJECTS-SYSTEM.md](PROJECTS-SYSTEM.md)** - Système de gestion des projets (NOUVEAU ✨)
+### Base de Données
+- **[DATABASE-SCHEMA.md](DATABASE-SCHEMA.md)** - Schéma complet de la BDD
+- **[PROJECTS-SYSTEM.md](PROJECTS-SYSTEM.md)** - Système de gestion des projets
 
-### 🔗 Intégrations OAuth
-- **[OAUTH-SETUP.md](OAUTH-SETUP.md)** - Configuration OAuth pour chaque plateforme
-- **[OAUTH-IMPLEMENTATION.md](OAUTH-IMPLEMENTATION.md)** - Implémentation technique OAuth
-- **[INSTAGRAM-READY.md](INSTAGRAM-READY.md)** - Instagram prêt pour OAuth
-- **[INSTAGRAM-ERROR-FIX.md](INSTAGRAM-ERROR-FIX.md)** - Résolution des erreurs Instagram
+### Composants et Services
+- **[COMPONENTS-REFERENCE.md](COMPONENTS-REFERENCE.md)** - Référence des composants UI
+- **[SERVICES-API.md](SERVICES-API.md)** - Documentation des services et APIs
+- **[ROUTES-NAVIGATION.md](ROUTES-NAVIGATION.md)** - Routes et navigation
 
-### 🛠️ Développement
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Architecture technique de l'application
-- **[CODE-STANDARDS.md](CODE-STANDARDS.md)** - Standards de code et bonnes pratiques
-- **[GUIDELINES.md](GUIDELINES.md)** - Guidelines du projet
-- **[FEATURE-INLINE-CONNECT.md](FEATURE-INLINE-CONNECT.md)** - Connexion inline des comptes
+### Intégrations OAuth
+- **[OAUTH-SETUP.md](OAUTH-SETUP.md)** - Configuration OAuth globale
+- **[OAUTH-IMPLEMENTATION.md](OAUTH-IMPLEMENTATION.md)** - Implémentation technique
+- **[oauth-guides/](oauth-guides/)** - Guides par plateforme (12 guides)
 
-### 🔐 Sécurité
+### Internationalisation
+- **[INTERNATIONALIZATION.md](INTERNATIONALIZATION.md)** - Système i18n (9 langues)
+
+### Développement
+- **[CODE-STANDARDS.md](CODE-STANDARDS.md)** - Standards de code
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** - Guide de contribution
+- **[TESTING-GUIDE.md](TESTING-GUIDE.md)** - Guide de tests
+
+### Sécurité
 - **[SECURITY.md](SECURITY.md)** - Politiques de sécurité et RLS
 
-### 📝 Historique
+### Historique et Roadmap
 - **[CHANGELOG.md](CHANGELOG.md)** - Journal des modifications
-- **[NEXT-STEPS.md](NEXT-STEPS.md)** - Prochaines étapes du développement
+- **[NEXT-STEPS.md](NEXT-STEPS.md)** - Prochaines étapes
 - **[INTEGRATION-ROADMAP.md](INTEGRATION-ROADMAP.md)** - Roadmap d'intégration
 
-### 🐛 Résolution de Problèmes
-- **[VERCEL-FIX.md](VERCEL-FIX.md)** - Corrections liées à Vercel
+### Résolution de Problèmes
+- **[VERCEL-FIX.md](VERCEL-FIX.md)** - Corrections Vercel
+- **[INSTAGRAM-ERROR-FIX.md](INSTAGRAM-ERROR-FIX.md)** - Erreurs Instagram
+- **[FIX_RLS_INSTRUCTIONS.md](FIX_RLS_INSTRUCTIONS.md)** - Instructions RLS
 
-### 📜 Crédits
+### Crédits
 - **[ATTRIBUTIONS.md](ATTRIBUTIONS.md)** - Crédits et attributions
 
-## 🆕 Nouveautés Version 2.0 (2025-11-10)
+---
 
-### 🎨 Landing Page Complète
-Une landing page professionnelle avec :
-- Section Hero "1 publication = 12 plateformes"
-- Présentation des fonctionnalités
-- Visualisation multi-plateformes
-- Plans tarifaires (Gratuit, Premium, Entreprise)
-- Témoignages clients
-- FAQ
-- Authentification intégrée
+## Démarrage Rapide
 
-👉 [Lire la documentation complète](LANDING-PAGE-INTEGRATION.md)
-
-### 🔐 Authentification Supabase
-- Système de connexion/inscription
-- Routes protégées avec React Router
-- Gestion de session en temps réel
-- Résolution de l'erreur RLS ✅
-
-### 🗂️ Système de Projets
-Organisation des comptes sociaux par thématiques :
-- Créer des projets (ex: Parfums, Sport, Mode)
-- Assigner des comptes aux projets
-- Publier uniquement sur les comptes d'un projet
-- Gestion CRUD complète
-
-👉 [Lire la documentation complète](PROJECTS-SYSTEM.md)
-
-## 🎯 Démarrage Rapide
-
-### 1. Pour les Développeurs
+### Pour les Développeurs
 
 ```bash
 # Cloner le projet
-git clone https://github.com/saidousoule/BasiraPublishing.git
-cd BasiraPublishing
+git clone https://github.com/votre-org/basira-publishing.git
+cd basira-publishing
 
 # Installer les dépendances
 npm install
 
-# Configurer les variables d'environnement
-cp .env.example .env
+# Configurer l'environnement
+cp env.example .env
 # Éditer .env avec vos credentials Supabase
 
 # Lancer en développement
 npm run dev
 ```
 
-### 2. Pour les Utilisateurs
+### Pour les Utilisateurs
 
 1. **Visitez** [basirapublishing.com](https://basirapublishing.com)
 2. **Créez un compte** (Essai gratuit)
@@ -97,149 +86,166 @@ npm run dev
 4. **Créez vos projets** pour organiser vos comptes
 5. **Publiez** sur tous vos réseaux en un clic !
 
-## 📋 Documents par Catégorie
+---
 
-### Configuration
-- [SETUP.md](SETUP.md) - Architecture et configuration
-- [SETUP-GUIDE.md](SETUP-GUIDE.md) - Guide pas à pas
-- [OAUTH-SETUP.md](OAUTH-SETUP.md) - Configuration OAuth
-
-### Fonctionnalités Principales
-- [LANDING-PAGE-INTEGRATION.md](LANDING-PAGE-INTEGRATION.md) - Landing page et auth
-- [PROJECTS-SYSTEM.md](PROJECTS-SYSTEM.md) - Système de projets
-- [FEATURES.md](FEATURES.md) - Toutes les fonctionnalités
-
-### Technique
-- [ARCHITECTURE.md](ARCHITECTURE.md) - Architecture
-- [OAUTH-IMPLEMENTATION.md](OAUTH-IMPLEMENTATION.md) - OAuth technique
-- [CODE-STANDARDS.md](CODE-STANDARDS.md) - Standards de code
-
-### Référence
-- [CHANGELOG.md](CHANGELOG.md) - Historique des versions
-- [NEXT-STEPS.md](NEXT-STEPS.md) - Roadmap
-- [SECURITY.md](SECURITY.md) - Sécurité
-
-## 🔍 Recherche Rapide
-
-### Je veux...
-
-**Configurer l'application**
-→ [SETUP-GUIDE.md](SETUP-GUIDE.md)
-
-**Comprendre l'authentification**
-→ [LANDING-PAGE-INTEGRATION.md](LANDING-PAGE-INTEGRATION.md)
-
-**Utiliser les projets**
-→ [PROJECTS-SYSTEM.md](PROJECTS-SYSTEM.md)
-
-**Configurer Instagram/TikTok/etc.**
-→ [OAUTH-SETUP.md](OAUTH-SETUP.md)
-
-**Comprendre l'architecture**
-→ [ARCHITECTURE.md](ARCHITECTURE.md)
-
-**Voir l'historique des changements**
-→ [CHANGELOG.md](CHANGELOG.md)
-
-**Résoudre un problème**
-→ [INSTAGRAM-ERROR-FIX.md](INSTAGRAM-ERROR-FIX.md) ou [VERCEL-FIX.md](VERCEL-FIX.md)
-
-## 🌟 Plateformes Supportées
+## Plateformes Supportées
 
 BasiraPublishing supporte **12 plateformes sociales** :
 
-1. **Instagram** - Photos, Reels, Stories
-2. **TikTok** - Vidéos courtes
-3. **YouTube** - Vidéos longues, Shorts
-4. **Facebook** - Posts, Stories
-5. **Twitter/X** - Tweets, Threads
-6. **LinkedIn** - Posts professionnels
-7. **Pinterest** - Épingles
-8. **Telegram** - Messages
-9. **WhatsApp** - Messages
-10. **Snapchat** - Snaps, Stories
-11. **Reddit** - Posts
-12. **Threads** - Posts Meta
+| Plateforme | Statut | Documentation |
+|------------|--------|---------------|
+| Facebook | Fonctionnel | [Guide](oauth-guides/FACEBOOK.md) |
+| Instagram | Fonctionnel | [Guide](oauth-guides/INSTAGRAM.md) |
+| TikTok | Sandbox | [Guide](oauth-guides/TIKTOK.md) |
+| YouTube | Fonctionnel | [Guide](oauth-guides/YOUTUBE.md) |
+| Twitter/X | Fonctionnel | [Guide](oauth-guides/TWITTER.md) |
+| LinkedIn | Configuration | [Guide](oauth-guides/LINKEDIN.md) |
+| Pinterest | Configuration | [Guide](oauth-guides/PINTEREST.md) |
+| Telegram | Configuration | [Guide](oauth-guides/TELEGRAM.md) |
+| WhatsApp | Configuration | [Guide](oauth-guides/WHATSAPP.md) |
+| Snapchat | Configuration | [Guide](oauth-guides/SNAPCHAT.md) |
+| Reddit | Configuration | [Guide](oauth-guides/REDDIT.md) |
+| Threads | Configuration | [Guide](oauth-guides/THREADS.md) |
 
-## 💡 Fonctionnalités Clés
+---
 
-### ✅ Disponibles Maintenant
+## Fonctionnalités Clés
 
-- 🎨 **Landing Page Professionnelle**
-- 🔐 **Authentification Supabase**
-- 🗂️ **Gestion des Projets**
-- 📝 **Création de Publications**
-- 🖼️ **Bibliothèque Média**
-- 🔗 **Connexion des Comptes**
-- 📊 **Analytics** (interface prête)
-- 🔍 **Recherche de Mots-Clés** (interface prête)
-- ⚙️ **Paramètres**
+### Disponibles Maintenant
 
-### 🚧 En Développement
+- Landing Page Professionnelle
+- Authentification Supabase
+- Gestion des Projets (thématiques)
+- Création de Publications multi-plateformes
+- Bibliothèque Média
+- Connexion des Comptes Sociaux
+- Analytics (interface)
+- Recherche de Mots-Clés (interface)
+- Paramètres utilisateur
+- Internationalisation (9 langues)
 
-- 📅 **Planification** (Scheduler)
-- 🤖 **IA pour génération de contenu**
-- 📈 **Analytics en temps réel**
-- 👥 **Collaboration d'équipe**
-- 📱 **Application mobile**
+### En Développement
 
-## 🛠️ Stack Technique
+- Planification (Scheduler)
+- IA pour génération de contenu
+- Analytics en temps réel
+- Collaboration d'équipe
+- Application mobile
 
-- **Frontend** : React 18 + TypeScript + Vite
-- **UI** : Tailwind CSS + Radix UI + Framer Motion
-- **Backend** : Supabase (PostgreSQL + Auth + Storage)
-- **Routing** : React Router Dom v7
-- **Déploiement** : Vercel
-- **OAuth** : Intégrations natives pour chaque plateforme
+---
 
-## 📊 Architecture
+## Stack Technique
+
+| Catégorie | Technologies |
+|-----------|-------------|
+| **Frontend** | React 18, TypeScript, Vite |
+| **UI** | Tailwind CSS, Radix UI (49 composants), Lucide Icons |
+| **Backend** | Supabase (PostgreSQL, Auth, Storage) |
+| **Routing** | React Router v7 |
+| **i18n** | i18next (9 langues) |
+| **Charts** | Recharts |
+| **Déploiement** | Vercel |
+
+---
+
+## Architecture
 
 ```
 BasiraPublishing/
 ├── src/
-│   ├── components/          # Composants React
-│   │   ├── landing/        # Composants landing page
-│   │   ├── DashboardLayout.tsx
-│   │   ├── ProtectedRoute.tsx
-│   │   └── ...
-│   ├── pages/              # Pages principales
-│   │   └── LandingPage.tsx
-│   ├── api/                # API Supabase
-│   │   └── projectsApi.ts
+│   ├── api/                # Clients API (Supabase)
+│   ├── components/         # Composants React
+│   │   ├── landing/        # Landing page
+│   │   └── ui/             # 49 composants UI
+│   ├── config/             # Configuration (OAuth)
+│   ├── locales/            # Traductions (9 langues)
+│   ├── pages/              # Pages de l'application
+│   ├── services/           # Services métier
+│   │   ├── analytics/      # Facebook/Instagram analytics
+│   │   ├── keywords/       # Recherche mots-clés
+│   │   ├── oauth/          # Gestion OAuth
+│   │   └── publishers/     # Publication
 │   ├── types/              # Types TypeScript
-│   │   └── project.ts
-│   ├── lib/                # Utilitaires
-│   │   └── supabase.ts
-│   └── App.tsx             # Router principal
+│   └── App.tsx             # Routeur principal
 ├── supabase/
-│   └── migrations/         # Migrations SQL
-├── docs/                   # 📚 Vous êtes ici !
-└── public/
+│   └── migrations/         # Scripts SQL
+├── docs/                   # Documentation
+└── build/                  # Output de build
 ```
 
-## 🤝 Contribution
+---
+
+## Recherche Rapide
+
+### Je veux...
+
+| Objectif | Document |
+|----------|----------|
+| Comprendre le projet | [PROJECT-OVERVIEW.md](PROJECT-OVERVIEW.md) |
+| Installer le projet | [SETUP-GUIDE.md](SETUP-GUIDE.md) |
+| Configurer l'environnement | [ENVIRONMENT-CONFIG.md](ENVIRONMENT-CONFIG.md) |
+| Comprendre la BDD | [DATABASE-SCHEMA.md](DATABASE-SCHEMA.md) |
+| Utiliser les composants | [COMPONENTS-REFERENCE.md](COMPONENTS-REFERENCE.md) |
+| Utiliser les services | [SERVICES-API.md](SERVICES-API.md) |
+| Configurer OAuth | [oauth-guides/](oauth-guides/) |
+| Ajouter des traductions | [INTERNATIONALIZATION.md](INTERNATIONALIZATION.md) |
+| Contribuer au projet | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Tester l'application | [TESTING-GUIDE.md](TESTING-GUIDE.md) |
+| Déployer | [DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md) |
+| Résoudre un problème | [VERCEL-FIX.md](VERCEL-FIX.md) |
+
+---
+
+## Nouveautés Version 3.0
+
+### Documentation Complète
+
+Ajout de 8 nouveaux documents pour une couverture exhaustive :
+
+- **PROJECT-OVERVIEW.md** - Vue d'ensemble complète
+- **DATABASE-SCHEMA.md** - Schéma BDD détaillé
+- **COMPONENTS-REFERENCE.md** - Référence des 49+ composants
+- **SERVICES-API.md** - Documentation des services
+- **ROUTES-NAVIGATION.md** - Routes et navigation
+- **ENVIRONMENT-CONFIG.md** - Configuration environnement
+- **TESTING-GUIDE.md** - Guide de tests
+- **CONTRIBUTING.md** - Guide de contribution
+
+### Couverture Complète
+
+- Toutes les fonctionnalités documentées
+- Tous les fichiers de configuration expliqués
+- Tous les services et APIs documentés
+- Procédures de test détaillées
+
+---
+
+## Contribution
 
 Pour contribuer au projet :
 
-1. Lisez [CODE-STANDARDS.md](CODE-STANDARDS.md)
-2. Créez une branche pour votre feature
-3. Testez vos modifications
-4. Mettez à jour la documentation si nécessaire
-5. Créez une Pull Request
+1. Lisez [CONTRIBUTING.md](CONTRIBUTING.md)
+2. Consultez [CODE-STANDARDS.md](CODE-STANDARDS.md)
+3. Créez une branche pour votre feature
+4. Testez vos modifications
+5. Mettez à jour la documentation
+6. Créez une Pull Request
 
-## 📞 Support
+---
+
+## Support
 
 - **Documentation** : Vous êtes au bon endroit !
-- **Issues** : [GitHub Issues](https://github.com/saidousoule/BasiraPublishing/issues)
+- **Issues** : GitHub Issues
 - **Email** : contact@basirapublishing.com
 - **Site** : [basirapublishing.com](https://basirapublishing.com)
 
-## 📄 Licence
+---
+
+## Licence
 
 Ce projet est sous licence propriétaire. Tous droits réservés.
 
 ---
 
-**Dernière mise à jour** : 2025-11-10
-**Version** : 2.0
 **Auteur** : BasiraPublishing Team
