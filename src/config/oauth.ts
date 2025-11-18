@@ -32,10 +32,15 @@ const getRedirectUri = (platform: SocialPlatform): string => {
   return `${baseUrl}/auth/callback/${callbackPlatform}`;
 };
 
-// FORCE PRODUCTION CREDENTIALS - Define before use
 // Facebook and Instagram share the same App ID
-const FACEBOOK_APP_ID = '24854724030832799';
-const FACEBOOK_APP_SECRET = '0d17cb689894977544aa6a81161774f6';
+// IMPORTANT: Ces valeurs doivent être configurées dans les variables d'environnement
+const FACEBOOK_APP_ID = import.meta.env.VITE_FACEBOOK_APP_ID || '';
+const FACEBOOK_APP_SECRET = import.meta.env.VITE_FACEBOOK_APP_SECRET || '';
+
+// Vérification au chargement
+if (typeof window !== 'undefined' && (!FACEBOOK_APP_ID || !FACEBOOK_APP_SECRET)) {
+  console.warn('[OAuth] Facebook credentials not configured. Set VITE_FACEBOOK_APP_ID and VITE_FACEBOOK_APP_SECRET in .env');
+}
 
 // TikTok credentials - SANDBOX (Mode Développement)
 const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'sbawcwmqqdfczfstyo';
@@ -167,9 +172,17 @@ export const telegramConfig: OAuthConfig = {
 };
 
 /**
- * Configuration Facebook - PRODUCTION HARDCODED
+ * Configuration Facebook
  * Documentation: https://developers.facebook.com/docs/facebook-login/web
- * NOTE: Uses same credentials as Instagram (defined at top of file)
+ *
+ * CONFIGURATION REQUISE dans Meta Developer Portal:
+ * 1. Créer une app sur developers.facebook.com
+ * 2. Ajouter les Redirect URIs:
+ *    - http://localhost:3000/auth/callback/facebook (dev)
+ *    - http://localhost:5173/auth/callback/facebook (Vite dev)
+ *    - https://basirapublishing.com/auth/callback/facebook (prod)
+ * 3. Ajouter les comptes testeurs dans "Rôles" (mode développement)
+ * 4. Configurer VITE_FACEBOOK_APP_ID et VITE_FACEBOOK_APP_SECRET dans .env
  */
 
 export const facebookConfig: OAuthConfig = {
