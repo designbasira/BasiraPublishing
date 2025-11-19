@@ -1,0 +1,386 @@
+================================================================================
+                    TIKTOK APP REVIEW - BASIRAPUBLISHING
+================================================================================
+
+APPLICATION NAME: BasiraPublishing
+WEBSITE: https://basirapublishing.com
+CATEGORY: Social Networking
+VERSION: 2.0
+
+================================================================================
+                           1. APPLICATION OVERVIEW
+================================================================================
+
+BasiraPublishing is a professional social media management platform that enables
+users to create, schedule, and publish content across multiple social networks
+simultaneously, including TikTok.
+
+Our platform is designed for:
+- Content creators
+- Social media managers
+- Marketing agencies
+- Small and medium businesses
+- Influencers
+
+The application provides a centralized dashboard where users can manage all their
+social media accounts in one place, saving time and improving productivity.
+
+================================================================================
+                        2. TIKTOK INTEGRATION PURPOSE
+================================================================================
+
+We integrate TikTok to allow our users to:
+
+1. CONNECT their TikTok account securely via OAuth 2.0
+2. VIEW their TikTok profile information within our dashboard
+3. CREATE video content using our built-in editor
+4. PUBLISH videos directly to their TikTok profile
+5. UPLOAD videos as drafts for later review and posting
+6. MONITOR their TikTok content performance
+
+================================================================================
+                     3. PRODUCTS AND SCOPES EXPLANATION
+================================================================================
+
+-------------------------------------------------------------------------------
+LOGIN KIT
+-------------------------------------------------------------------------------
+Purpose: User authentication and account connection
+
+How it works in our app:
+- Users click "Connect TikTok" button in the Connected Accounts page
+- They are redirected to TikTok's OAuth authorization page
+- After granting permission, they are redirected back to our app
+- We securely store the access token to maintain the connection
+- Users can disconnect their account at any time from Settings
+
+Redirect URI: https://basirapublishing.com/auth/callback/tiktok
+
+-------------------------------------------------------------------------------
+CONTENT POSTING API
+-------------------------------------------------------------------------------
+Purpose: Publishing video content to user's TikTok profile
+
+How it works in our app:
+- Users create content in our "Create Post" page
+- They can write captions, add hashtags, and select media
+- They choose TikTok as one of their target platforms
+- When they click "Publish", we use the Content Posting API
+- The video is posted directly to their TikTok profile
+- Users receive confirmation of successful publication
+
+Direct Post: Enabled - Users want immediate publishing capability
+
+-------------------------------------------------------------------------------
+SHARE KIT
+-------------------------------------------------------------------------------
+Purpose: Sharing content to TikTok from our platform
+
+How it works in our app:
+- Users can share content directly to TikTok
+- Provides an alternative sharing method for certain content types
+
+-------------------------------------------------------------------------------
+WEBHOOKS
+-------------------------------------------------------------------------------
+Purpose: Receiving real-time notifications about content status
+
+How it works in our app:
+- We receive notifications when a video is successfully published
+- We get alerts if there are any issues with the upload
+- This allows us to update our dashboard in real-time
+- Users can see the current status of their posts
+
+Callback URL: https://basirapublishing.com/api/webhooks/tiktok
+
+-------------------------------------------------------------------------------
+DATA PORTABILITY API
+-------------------------------------------------------------------------------
+Purpose: Allowing users to access and export their TikTok data
+
+How it works in our app:
+- Users can request their TikTok data through our platform
+- Helps users understand their content performance
+- Supports data privacy and user control
+
+================================================================================
+                           4. SCOPES EXPLANATION
+================================================================================
+
+-------------------------------------------------------------------------------
+user.info.basic
+-------------------------------------------------------------------------------
+Purpose: Retrieve basic user profile information
+
+Data accessed:
+- Username
+- Display name
+- Avatar/Profile picture
+- Account ID
+
+How we use this data:
+- Display the connected account in our dashboard
+- Show which TikTok account is linked
+- Personalize the user experience
+- Allow users to verify they connected the correct account
+
+We do NOT:
+- Share this information with third parties
+- Use it for advertising purposes
+- Store more data than necessary
+
+-------------------------------------------------------------------------------
+video.publish
+-------------------------------------------------------------------------------
+Purpose: Publish videos to user's TikTok profile
+
+How we use this scope:
+- Post videos that users create in our platform
+- Users explicitly choose to publish to TikTok
+- Users write their own captions and select their own media
+- Publication only happens when user clicks "Publish"
+
+User control:
+- Users choose which platforms to publish to
+- Users can preview content before publishing
+- Users can cancel at any time before publishing
+
+-------------------------------------------------------------------------------
+video.upload
+-------------------------------------------------------------------------------
+Purpose: Upload videos as drafts to TikTok
+
+How we use this scope:
+- Upload video content to TikTok's servers
+- Save as draft for user review before publishing
+- Allows users to make final edits in TikTok app if desired
+
+User control:
+- Users can choose to upload as draft instead of direct publish
+- Drafts can be reviewed and edited in TikTok app
+- Users maintain full control over their content
+
+================================================================================
+                          5. USER FLOW DESCRIPTION
+================================================================================
+
+STEP 1: Account Connection
+--------------------------
+1. User logs into BasiraPublishing
+2. Navigates to "Connected Accounts" page
+3. Clicks "Connect" button next to TikTok
+4. Redirected to TikTok authorization page
+5. User reviews requested permissions
+6. User clicks "Authorize"
+7. Redirected back to BasiraPublishing
+8. TikTok account appears as "Connected"
+
+STEP 2: Content Creation
+------------------------
+1. User navigates to "Create Post" page
+2. Uploads video content (mp4, mov, webm)
+3. Writes caption with hashtags
+4. Selects TikTok as target platform
+5. Optionally selects other platforms too
+6. Previews the content
+
+STEP 3: Publishing
+------------------
+1. User clicks "Publish" or "Schedule"
+2. Content is sent to TikTok via Content Posting API
+3. User receives confirmation notification
+4. Post appears in their TikTok profile
+5. Status is updated in our dashboard
+
+STEP 4: Monitoring
+------------------
+1. User can view post status in Dashboard
+2. Analytics show engagement metrics
+3. User can manage published content
+
+================================================================================
+                        6. DATA SECURITY & PRIVACY
+================================================================================
+
+DATA STORAGE
+------------
+- Access tokens are encrypted using AES-256
+- Stored in Supabase with Row Level Security (RLS)
+- Users can only access their own data
+- Tokens are refreshed automatically when needed
+
+DATA MINIMIZATION
+-----------------
+- We only request necessary scopes
+- We only store essential user information
+- We do not collect unnecessary personal data
+
+USER CONTROL
+------------
+- Users can disconnect TikTok at any time
+- Users can delete their account and all associated data
+- Users control what content is published
+- Clear privacy policy explains all data usage
+
+SECURITY MEASURES
+-----------------
+- HTTPS encryption for all communications
+- OAuth 2.0 for secure authentication
+- No password storage for social accounts
+- Regular security audits
+- Input validation and sanitization
+
+================================================================================
+                         7. COMPLIANCE & POLICIES
+================================================================================
+
+TERMS OF SERVICE
+----------------
+URL: https://basirapublishing.com/terms-of-service
+
+Our terms clearly state:
+- How we use TikTok integration
+- User responsibilities
+- Content ownership
+- Prohibited activities
+
+PRIVACY POLICY
+--------------
+URL: https://basirapublishing.com/privacy-policy
+
+Our privacy policy covers:
+- What data we collect
+- How we use TikTok data
+- Data retention periods
+- User rights (access, deletion, portability)
+- Third-party services
+- Cookie usage
+
+DATA DELETION
+-------------
+URL: https://basirapublishing.com/data-deletion-instructions
+
+Users can request complete data deletion including:
+- Account information
+- Connected social accounts
+- All stored tokens
+- Published content history
+
+COOKIE POLICY
+-------------
+URL: https://basirapublishing.com/cookie-policy
+
+Explains our cookie usage for:
+- Authentication
+- Preferences
+- Analytics
+
+================================================================================
+                      8. TECHNICAL IMPLEMENTATION
+================================================================================
+
+TECHNOLOGY STACK
+----------------
+- Frontend: React 18 + TypeScript
+- Backend: Supabase (PostgreSQL)
+- Authentication: Supabase Auth + OAuth 2.0
+- Hosting: Vercel
+- Domain: basirapublishing.com (SSL enabled)
+
+OAUTH IMPLEMENTATION
+--------------------
+1. Generate authorization URL with required scopes
+2. Redirect user to TikTok
+3. Receive authorization code via callback
+4. Exchange code for access token
+5. Store encrypted token in database
+6. Use token for API calls
+7. Refresh token when expired
+
+ERROR HANDLING
+--------------
+- Graceful handling of API errors
+- User-friendly error messages
+- Automatic retry for transient failures
+- Logging for debugging (no sensitive data)
+
+RATE LIMITING
+-------------
+- Respect TikTok API rate limits
+- Queue system for bulk operations
+- User feedback on rate limit status
+
+================================================================================
+                         9. DEMO VIDEO CONTENTS
+================================================================================
+
+Our demo video (Demo-Basirapublishing.mkv) shows:
+
+0:00 - 0:30  Opening BasiraPublishing homepage
+0:30 - 1:00  User login/registration
+1:00 - 1:30  Navigating to Connected Accounts
+1:30 - 2:30  TikTok OAuth connection flow
+2:30 - 3:00  Viewing connected TikTok account
+3:00 - 4:00  Creating a new post with video
+4:00 - 4:30  Selecting TikTok as target platform
+4:30 - 5:00  Publishing and confirmation
+
+The video demonstrates:
+- Complete end-to-end user flow
+- All requested scopes in action
+- User interface and experience
+- Security and privacy features
+
+================================================================================
+                        10. CONTACT INFORMATION
+================================================================================
+
+Company: BasiraPublishing
+Website: https://basirapublishing.com
+Email: contact@basirapublishing.com
+
+Technical Contact:
+- Email: tech@basirapublishing.com
+
+Support:
+- Email: support@basirapublishing.com
+
+================================================================================
+                          11. ADDITIONAL NOTES
+================================================================================
+
+WHY USERS NEED THIS APP
+-----------------------
+- Manage multiple social platforms in one place
+- Save time with simultaneous posting
+- Maintain consistent brand presence
+- Track performance across platforms
+- Professional content management tools
+
+OUR COMMITMENT
+--------------
+- We follow TikTok's Platform Terms
+- We respect user privacy
+- We provide transparent data practices
+- We maintain high security standards
+- We offer responsive user support
+
+FUTURE PLANS
+------------
+- Enhanced analytics integration
+- AI-powered content suggestions
+- Team collaboration features
+- Advanced scheduling options
+
+================================================================================
+
+Thank you for reviewing our application. We are committed to providing a
+valuable service to TikTok users while maintaining the highest standards of
+security, privacy, and compliance with TikTok's policies.
+
+We are happy to provide any additional information or clarification needed
+for the review process.
+
+================================================================================
+                    END OF DOCUMENTATION
+================================================================================

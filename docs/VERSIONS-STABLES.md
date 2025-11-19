@@ -502,6 +502,205 @@ vercel --prod
 
 ---
 
+## OAUTH-FACEBOOK-YOUTUBE-FONCTIONNEL
+
+**Date:** 19 novembre 2025
+**Tag Git:** `OAUTH-FACEBOOK-YOUTUBE-FONCTIONNEL`
+**Commit:** À créer
+
+### Description
+Version stable majeure avec OAuth Facebook et YouTube entièrement fonctionnels, migration vers variables d'environnement, et documentation complète du projet (8 nouveaux documents).
+
+### Fonctionnalités incluses
+Toutes les fonctionnalités de `TIKTOK-META-BLOCKED` PLUS:
+- ✅ **OAuth Facebook fonctionnel** - Connexion complète avec Meta Developer Portal
+- ✅ **OAuth YouTube fonctionnel** - Connexion Google Cloud Console configurée
+- ✅ **Variables d'environnement** - Migration complète depuis credentials hardcodés
+- ✅ **Documentation exhaustive** - 8 nouveaux documents dans /docs
+- ✅ **Déblocage Instagram** - Maintenant connecté via Facebook OAuth
+- ✅ **Déblocage WhatsApp** - Configuration en cours
+- ✅ **Déblocage Threads** - Configuration en cours
+
+### Corrections OAuth effectuées
+
+#### Facebook OAuth
+1. **Migration vers variables d'environnement** - `src/config/oauth.ts` modifié pour utiliser:
+   ```typescript
+   const FACEBOOK_APP_ID = import.meta.env.VITE_FACEBOOK_APP_ID || '';
+   const FACEBOOK_APP_SECRET = import.meta.env.VITE_FACEBOOK_APP_SECRET || '';
+   ```
+2. **Nettoyage caractère `\n`** - Variable Vercel corrigée (retrait saut de ligne)
+3. **Ajout URI www** - Deux URIs configurées dans Meta Developer Portal:
+   - `https://basirapublishing.com/auth/callback/facebook`
+   - `https://www.basirapublishing.com/auth/callback/facebook`
+
+#### YouTube OAuth
+1. **URIs Google Cloud Console** - Configurées dans Credentials
+2. **Redirect URI Match** - Erreur `redirect_uri_mismatch` corrigée
+
+### Configuration requise
+
+#### Variables d'environnement Vercel
+```env
+# Facebook/Instagram
+VITE_FACEBOOK_APP_ID=24854724030832799
+VITE_FACEBOOK_APP_SECRET=0d17cb689894977544aa6a81161774f6
+
+# YouTube
+VITE_YOUTUBE_CLIENT_ID=320918778481-neebgd9a37fv5vuh4fb47krss54amjs3.apps.googleusercontent.com
+VITE_YOUTUBE_CLIENT_SECRET=<votre_secret>
+
+# TikTok
+VITE_TIKTOK_CLIENT_KEY=sbawcwmqqdfczfstyo
+VITE_TIKTOK_CLIENT_SECRET=XN4KEjiQSghhipMLkCZj5G1sJcNotV93
+VITE_TIKTOK_REDIRECT_URI=https://basirapublishing.com/auth/callback/tiktok
+```
+
+#### URIs Meta Developer Portal
+```
+https://basirapublishing.com/auth/callback/facebook
+https://www.basirapublishing.com/auth/callback/facebook
+http://localhost:3000/auth/callback/facebook
+http://localhost:5173/auth/callback/facebook
+```
+
+#### URIs Google Cloud Console
+```
+https://basirapublishing.com/auth/callback/youtube
+https://www.basirapublishing.com/auth/callback/youtube
+http://localhost:3000/auth/callback/youtube
+http://localhost:5173/auth/callback/youtube
+```
+
+### Nouvelle documentation créée
+
+8 documents ajoutés pour une couverture exhaustive:
+
+| Document | Description |
+|----------|-------------|
+| **PROJECT-OVERVIEW.md** | Vue d'ensemble complète du projet |
+| **DATABASE-SCHEMA.md** | Schéma BDD avec tables, RLS, migrations |
+| **COMPONENTS-REFERENCE.md** | Référence des 49+ composants UI |
+| **SERVICES-API.md** | Documentation des services et APIs |
+| **ROUTES-NAVIGATION.md** | Routes et navigation React Router |
+| **ENVIRONMENT-CONFIG.md** | Variables d'environnement (12 plateformes) |
+| **TESTING-GUIDE.md** | Guide de tests manuels |
+| **CONTRIBUTING.md** | Guide de contribution |
+| **README.md** | Mis à jour version 3.0 |
+
+### Plateformes disponibles
+
+| Plateforme | Statut | Description |
+|------------|--------|-------------|
+| TikTok | ✅ Fonctionnel | Connexion + Statistiques (Sandbox) |
+| Facebook | ✅ Fonctionnel | Connexion OAuth Meta complète |
+| Instagram | ✅ Fonctionnel | Via Facebook OAuth (même App) |
+| YouTube | ✅ Fonctionnel | Connexion Google OAuth configurée |
+| WhatsApp | ⚠️ Configuration | Nécessite Business Manager |
+| Threads | ⚠️ Configuration | Nécessite App Review |
+| Twitter/X | ⚠️ Non configuré | Credentials sauvegardés |
+| LinkedIn | ⚠️ Non configuré | À configurer |
+| Pinterest | ⚠️ Non configuré | À configurer |
+| Snapchat | ⚠️ Non configuré | À configurer |
+| Reddit | ⚠️ Non configuré | À configurer |
+| Telegram | ⚠️ Non configuré | À configurer |
+
+### Fichiers modifiés
+
+#### OAuth Configuration
+- `src/config/oauth.ts` - Migration vers variables d'environnement avec documentation
+
+#### Documentation
+- `docs/README.md` - Version 3.0 avec table des matières complète
+- `docs/PROJECT-OVERVIEW.md` - Vue d'ensemble
+- `docs/DATABASE-SCHEMA.md` - Schéma BDD
+- `docs/COMPONENTS-REFERENCE.md` - Composants UI
+- `docs/SERVICES-API.md` - Services API
+- `docs/ROUTES-NAVIGATION.md` - Routes
+- `docs/ENVIRONMENT-CONFIG.md` - Variables d'environnement
+- `docs/TESTING-GUIDE.md` - Tests
+- `docs/CONTRIBUTING.md` - Contribution
+
+### Comment revenir à cette version
+
+#### Option 1: Via le tag Git
+```bash
+git checkout OAUTH-FACEBOOK-YOUTUBE-FONCTIONNEL
+npm install
+npm run dev
+```
+
+#### Option 2: Créer une nouvelle branche depuis ce tag
+```bash
+git checkout -b restore-oauth-working OAUTH-FACEBOOK-YOUTUBE-FONCTIONNEL
+npm install
+npm run dev
+```
+
+### Déploiement Vercel
+Pour déployer cette version en production:
+```bash
+git checkout OAUTH-FACEBOOK-YOUTUBE-FONCTIONNEL
+
+# Vérifier les variables d'environnement Vercel
+# VITE_FACEBOOK_APP_ID, VITE_FACEBOOK_APP_SECRET
+# VITE_YOUTUBE_CLIENT_ID, VITE_YOUTUBE_CLIENT_SECRET
+# VITE_TIKTOK_CLIENT_KEY, VITE_TIKTOK_CLIENT_SECRET
+
+npx vercel --prod
+```
+
+### Tests effectués
+- ✅ Connexion Facebook avec compte "Harmonie Digitalweb"
+- ✅ Badge "Connecté" affiché pour Facebook
+- ✅ API Status "Active" pour Facebook
+- ✅ Connexion YouTube configurée et fonctionnelle
+- ✅ TikTok toujours fonctionnel
+- ✅ Navigation React Router intacte
+- ✅ Notifications toast fonctionnelles
+
+### Problèmes résolus
+
+| Problème | Cause | Solution |
+|----------|-------|----------|
+| "ID d'app non valide" | Credentials hardcodés | Variables d'environnement |
+| `clientId: '...\\n'` | Caractère `\n` dans Vercel | Re-édition variable sans Enter |
+| "URL bloquée" | URI www manquante | Ajout des deux URIs (avec/sans www) |
+| `redirect_uri_mismatch` YouTube | URIs non configurées | Ajout dans Google Cloud Console |
+| "No pages available" | Pas de Page Facebook | Normal - compte personnel |
+
+### Limitations connues
+- Sandbox TikTok uniquement
+- Facebook en mode Développement (App Review nécessaire pour production)
+- YouTube en mode Développement
+- WhatsApp nécessite Business Manager vérifié
+- Threads nécessite App Review
+
+### Prochaines étapes possibles
+1. **Facebook App Review** - Pour production
+2. **YouTube App Review** - Pour production
+3. **Configurer Twitter/X** - Avec credentials sauvegardés
+4. **Configurer LinkedIn** - OAuth professionnel
+5. **Configurer Pinterest, Snapchat, Reddit, Telegram**
+6. **Implémenter la publication** - Multi-plateformes
+7. **Analytics réels** - Récupérer vraies statistiques
+
+### Notes importantes
+
+✅ **Version majeure recommandée:** Cette version est la plus complète à ce jour avec:
+- 3 plateformes OAuth fonctionnelles (TikTok, Facebook, YouTube)
+- Documentation exhaustive (8 documents)
+- Configuration propre via variables d'environnement
+- Base solide pour continuer le développement
+
+⚠️ **Migration SQL requise:** Comme versions précédentes, nécessite migration `003_add_posts_count.sql`.
+
+📝 **Variables d'environnement:** Toujours configurer dans Vercel Project Settings > Environment Variables (pas Team Settings).
+
+🔒 **Sécurité:** Ne jamais committer les credentials dans le code - toujours utiliser les variables d'environnement.
+
+---
+
 ## Comment utiliser ce document
 
 Quand vous voulez revenir à une version stable:

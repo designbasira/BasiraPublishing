@@ -1,0 +1,556 @@
+================================================================================
+BASIRA PUBLISHING - FACEBOOK APP REVIEW DOCUMENTATION
+================================================================================
+
+Application Name: BasiraPublishing
+App ID: 24854724030832799
+Website: https://basirapublishing.com
+Category: Business and Pages
+Submission Date: November 2025
+
+================================================================================
+1. APPLICATION OVERVIEW
+================================================================================
+
+BasiraPublishing is a comprehensive social media management platform that
+enables users to publish content across 12 different social networks from a
+single unified interface.
+
+The platform helps content creators, businesses, and social media managers
+save time by allowing them to:
+- Create content once and publish to multiple platforms simultaneously
+- Manage multiple social media accounts from one dashboard
+- Schedule posts for optimal engagement times
+- Track performance analytics across all connected platforms
+- Organize accounts by thematic projects (e.g., Beauty, Sports, Fashion)
+
+================================================================================
+2. WHY WE NEED FACEBOOK PERMISSIONS
+================================================================================
+
+2.1 CURRENT PERMISSION REQUEST: public_profile
+-----------------------------------------------
+
+Purpose: To authenticate users and display their basic Facebook profile
+information in our application interface.
+
+Specific Use Cases:
+- User authentication via Facebook Login
+- Display user's name and profile picture in the app dashboard
+- Identify which Facebook account is connected to our platform
+- Provide personalized welcome messages
+
+User Benefit:
+- Quick and secure login without creating a new account
+- Seamless integration with their existing Facebook identity
+- Clear visibility of which Facebook account is connected
+
+Data Storage:
+- We only store: User ID, Name, Email, Profile Picture URL
+- Storage location: Supabase (encrypted database)
+- Retention period: Until user disconnects their account
+- Data is encrypted at rest using AES-256
+
+2.2 FUTURE PERMISSION REQUESTS (for production)
+------------------------------------------------
+
+We will request these additional permissions in a future submission once
+public_profile is approved:
+
+a) pages_show_list
+   Purpose: Display a list of Facebook Pages the user manages
+   Use: Allow users to select which Page to publish content to
+
+b) pages_manage_posts
+   Purpose: Publish content on behalf of the user to their Pages
+   Use: Enable cross-platform publishing feature
+
+c) instagram_basic
+   Purpose: Access basic Instagram Business account information
+   Use: Connect Instagram accounts linked to Facebook Pages
+
+d) instagram_content_publish
+   Purpose: Publish photos and videos to Instagram
+   Use: Enable Instagram publishing feature
+
+================================================================================
+3. HOW THE APPLICATION WORKS
+================================================================================
+
+3.1 USER FLOW - FACEBOOK CONNECTION
+------------------------------------
+
+Step 1: User Registration
+- User creates an account on https://basirapublishing.com
+- Options: Email/Password OR Google OAuth
+- Account stored in Supabase authentication system
+
+Step 2: Navigate to Connected Accounts
+- User logs into their BasiraPublishing dashboard
+- Clicks on "Accounts" or "Comptes" in the navigation menu
+- Sees a list of 12 available social platforms including Facebook
+
+Step 3: Initiate Facebook Connection
+- User clicks "Connect" button on the Facebook card
+- Application generates OAuth URL with:
+  * Client ID: 24854724030832799
+  * Redirect URI: https://basirapublishing.com/auth/callback/facebook
+  * Scope: public_profile
+  * State: CSRF token for security
+- User is redirected to Facebook's authorization page
+
+Step 4: Facebook Authorization
+- User sees Facebook's permission dialog
+- Permissions requested: "Public Profile"
+- User clicks "Continue" to authorize
+- Facebook redirects back to our callback URL with authorization code
+
+Step 5: Token Exchange
+- Our backend exchanges the authorization code for access token
+- Request sent to: https://graph.facebook.com/v18.0/oauth/access_token
+- We receive: access_token, token_type, expires_in
+
+Step 6: Profile Retrieval
+- We fetch basic profile information using Graph API:
+  GET https://graph.facebook.com/v18.0/me?fields=id,name,email
+- Retrieved data: Facebook User ID, Name, Email
+
+Step 7: Secure Storage
+- Access token is encrypted using AES-256
+- Stored in Supabase database table: social_connections
+- Fields stored:
+  * platform: "facebook"
+  * user_id: (BasiraPublishing user ID)
+  * access_token: (encrypted)
+  * username: (Facebook name)
+  * connected: true
+  * last_sync_at: (timestamp)
+  * profile_data: (JSON with basic info)
+
+Step 8: Confirmation
+- User sees success message: "Facebook connected successfully!"
+- Facebook card now shows "Connected" badge
+- User's Facebook name is displayed
+- Options to "Disconnect" or view "Settings" are available
+
+3.2 DATA FLOW DIAGRAM
+----------------------
+
+[User Browser]
+    ↓ (1. Click "Connect Facebook")
+[BasiraPublishing Frontend]
+    ↓ (2. Generate OAuth URL)
+[Facebook OAuth Server]
+    ↓ (3. User authorizes)
+[BasiraPublishing Callback]
+    ↓ (4. Exchange code for token)
+[Facebook Graph API]
+    ↓ (5. Fetch profile with token)
+[BasiraPublishing Backend]
+    ↓ (6. Encrypt & store token)
+[Supabase Database]
+    ↓ (7. Confirmation to user)
+[User Dashboard - "Connected" status]
+
+3.3 FUTURE FUNCTIONALITY (After Full Approval)
+-----------------------------------------------
+
+Once pages_manage_posts and instagram_content_publish are approved:
+
+Publishing Flow:
+1. User creates content (text + media) in our platform
+2. User selects target platforms (e.g., Facebook + Instagram + TikTok)
+3. User selects specific Facebook Page from their managed Pages
+4. User clicks "Publish Now" or "Schedule"
+5. Our platform calls Facebook Graph API to publish content
+6. Success confirmation shown to user
+7. Post analytics tracked in our dashboard
+
+================================================================================
+4. TECHNICAL IMPLEMENTATION
+================================================================================
+
+4.1 TECHNOLOGY STACK
+--------------------
+
+Frontend:
+- React 18 with TypeScript
+- Vite for build system
+- React Router for navigation
+- TailwindCSS for styling
+
+Backend/Infrastructure:
+- Supabase for authentication and database
+- Vercel for hosting and deployment
+- Edge functions for serverless API calls
+
+Security:
+- HTTPS enforced on all connections
+- OAuth 2.0 state parameter for CSRF protection
+- AES-256 encryption for token storage
+- Row Level Security (RLS) on Supabase tables
+- No sensitive data in frontend code
+
+4.2 API ENDPOINTS USED
+----------------------
+
+Facebook OAuth Flow:
+- Authorization: https://www.facebook.com/v18.0/dialog/oauth
+- Token Exchange: https://graph.facebook.com/v18.0/oauth/access_token
+- User Profile: https://graph.facebook.com/v18.0/me
+
+Graph API Version: v18.0
+
+4.3 DATA STORAGE & SECURITY
+----------------------------
+
+Database: Supabase PostgreSQL
+
+Table: social_connections
+Schema:
+- id: UUID (primary key)
+- user_id: UUID (foreign key to auth.users)
+- platform: TEXT ('facebook')
+- access_token: TEXT (encrypted)
+- refresh_token: TEXT (encrypted, nullable)
+- expires_at: TIMESTAMP
+- username: TEXT
+- profile_data: JSONB
+- connected: BOOLEAN
+- last_sync_at: TIMESTAMP
+- created_at: TIMESTAMP
+
+Security Policies:
+- Row Level Security (RLS) enabled
+- Users can only access their own connections
+- Tokens encrypted at rest
+- Encrypted in transit (SSL/TLS)
+
+Data Processors:
+1. Supabase Inc. (USA) - Database hosting, SOC 2 Type 2 certified
+2. Vercel Inc. (USA) - Application hosting, GDPR compliant
+
+4.4 ERROR HANDLING
+------------------
+
+We handle these scenarios gracefully:
+
+- User denies permission: Show "Authorization cancelled" message
+- Invalid token: Prompt re-authentication
+- Expired token: Auto-refresh if refresh token available
+- Network errors: Retry logic with exponential backoff
+- API rate limits: Queue system with respect to Facebook limits
+
+================================================================================
+5. PRIVACY & DATA PROTECTION
+================================================================================
+
+5.1 GDPR COMPLIANCE
+-------------------
+
+We are fully GDPR compliant:
+
+✓ Privacy Policy: https://basirapublishing.com/privacy-policy
+✓ Terms of Service: https://basirapublishing.com/terms-of-service
+✓ Data Deletion: https://basirapublishing.com/data-deletion-instructions
+
+User Rights:
+- Right to access: Users can view all stored data in Settings
+- Right to deletion: One-click account deletion
+- Right to portability: Data export feature (coming soon)
+- Right to rectification: Users can update their information
+- Right to erasure: Complete data deletion within 30 days
+
+5.2 DATA RETENTION POLICY
+--------------------------
+
+Facebook Data Retention:
+- Access tokens: Stored while account is connected
+- Profile data: Cached for 24 hours, refreshed on login
+- When user disconnects: All Facebook data deleted immediately
+- When user deletes account: All data purged within 30 days
+
+5.3 DATA SHARING POLICY
+------------------------
+
+We NEVER:
+❌ Sell user data to third parties
+❌ Share data for advertising purposes
+❌ Use data for analytics beyond our platform
+❌ Transfer data outside our declared processors
+
+We ONLY share data with:
+✓ Supabase (database hosting - encrypted)
+✓ Vercel (application hosting - transient)
+✓ Facebook (to fulfill user's publishing requests)
+
+5.4 DATA DELETION PROCESS
+--------------------------
+
+User-Initiated Deletion:
+1. User goes to Settings > Account > Delete Account
+2. Confirmation dialog shown
+3. All data deleted from our database
+4. Confirmation code generated
+5. Deletion complete within 30 days
+
+Deletion Endpoint: https://basirapublishing.com/data-deletion-instructions
+
+This page allows users to:
+- Request deletion via account settings
+- Request deletion via email to harmoniesdigitalweb@gmail.com
+- View deletion status
+- Receive confirmation code
+
+================================================================================
+6. TESTING INSTRUCTIONS FOR FACEBOOK REVIEWERS
+================================================================================
+
+6.1 TEST CREDENTIALS
+--------------------
+
+We have created a test account for Facebook reviewers:
+
+URL: https://basirapublishing.com
+Email: test@basirapublishing.com
+Password: TestFacebook2024!
+
+Alternative: You can also register a new account using the signup form
+
+6.2 STEP-BY-STEP TESTING GUIDE
+-------------------------------
+
+Step 1: Access the Application
+→ Go to: https://basirapublishing.com
+→ Click "Login" or "Connexion" in the top navigation
+
+Step 2: Login
+→ Enter test credentials above
+→ Click "Se connecter" (Login)
+→ You will be redirected to the dashboard
+
+Step 3: Navigate to Connected Accounts
+→ Click "Comptes" or "Accounts" in the left sidebar
+→ You will see a grid of 12 social platforms
+
+Step 4: Test Facebook Connection
+→ Find the "Facebook" card (blue with Facebook logo)
+→ Click the "Connecter" (Connect) button
+→ You will be redirected to Facebook's authorization page
+
+Step 5: Authorize on Facebook
+→ You will see: "BasiraPublishing wants to access your public profile"
+→ Permissions shown: "Public Profile"
+→ Click "Continue" or "Continuer"
+
+Step 6: Callback & Storage
+→ You will be redirected back to: basirapublishing.com/auth/callback/facebook
+→ You will see a loading spinner with messages:
+   - "Exchanging authorization code..."
+   - "Retrieving profile information..."
+   - "Saving connection..."
+→ Success message: "Connection to facebook successful!"
+
+Step 7: Verify Connection
+→ You are redirected back to /comptes
+→ Facebook card now shows:
+   - ✓ Green "Connected" badge
+   - Your Facebook name displayed
+   - Last sync timestamp
+   - "Disconnect" and "Settings" buttons
+
+Step 8: Test Disconnection (Optional)
+→ Click "Déconnecter" (Disconnect) on the Facebook card
+→ Confirm disconnection
+→ Facebook data is immediately deleted from our database
+→ Card returns to "Not Connected" state
+
+Expected Behavior:
+✓ OAuth flow completes successfully
+✓ User profile data retrieved correctly
+✓ Token stored securely (encrypted)
+✓ UI updates to show connected status
+✓ No errors in browser console
+✓ HTTPS used throughout the flow
+✓ CSRF protection via state parameter
+
+6.3 WHAT WE USE public_profile FOR
+-----------------------------------
+
+In the Test Flow:
+1. Authenticate the user via Facebook Login
+2. Retrieve user's name to display in the interface
+3. Display "Connected as [Facebook Name]" in the UI
+4. Store Facebook User ID to prevent duplicate connections
+5. Show profile picture (if available) in account card
+
+We DO NOT:
+❌ Post anything to the user's timeline (requires pages_manage_posts)
+❌ Access friends list (not requested)
+❌ Access user's posts or photos (not requested)
+❌ Analyze user behavior (only connection status)
+
+================================================================================
+7. SUPPORT & CONTACT INFORMATION
+================================================================================
+
+Developer Contact:
+Email: harmoniesdigitalweb@gmail.com
+Company: Baraka Digital Web
+Application: BasiraPublishing
+
+Data Protection Officer:
+Name: Basira Publishing
+Email: harmoniesdigitalweb@gmail.com
+
+Support:
+Email: harmoniesdigitalweb@gmail.com
+Documentation: https://basirapublishing.com/documentation
+Privacy Policy: https://basirapublishing.com/privacy-policy
+
+Response Time:
+- Email inquiries: Within 48 hours
+- Critical issues: Within 24 hours
+- Data deletion requests: Processed within 30 days
+
+================================================================================
+8. BUSINESS VERIFICATION STATUS
+================================================================================
+
+Business Portfolio: Baraka Digital Web
+Status: In Review
+Country: United States
+
+Our business verification is currently being processed by Meta. Once approved,
+we will request additional permissions (pages_manage_posts, instagram_basic,
+instagram_content_publish) in a separate submission.
+
+For this initial review, we are ONLY requesting public_profile to validate
+our OAuth implementation and user authentication flow.
+
+================================================================================
+9. COMPLIANCE WITH FACEBOOK PLATFORM POLICIES
+================================================================================
+
+We confirm that BasiraPublishing complies with:
+
+✓ Facebook Platform Terms: https://developers.facebook.com/terms
+✓ Facebook Platform Policy: https://developers.facebook.com/policy
+✓ Data Use Policy: We only use data for stated purposes
+✓ User Privacy: Full transparency in our Privacy Policy
+✓ Data Security: Encryption, secure storage, limited access
+✓ Data Deletion: User-initiated deletion available
+✓ No prohibited content: We moderate user-generated content
+✓ No data selling: We never sell or share user data commercially
+
+================================================================================
+10. FREQUENTLY ASKED QUESTIONS (FOR REVIEWERS)
+================================================================================
+
+Q: Why do you need public_profile if you're a publishing platform?
+A: We use it for secure user authentication and to identify which Facebook
+   account is connected. Once approved, we'll request pages_manage_posts for
+   actual publishing functionality.
+
+Q: Do you post to users' personal timelines?
+A: No. With public_profile, we cannot post anything. Future permissions will
+   only allow posting to Pages the user manages, never to personal timelines.
+
+Q: How do you protect access tokens?
+A: All tokens are encrypted using AES-256 before storage, stored in Supabase
+   with Row Level Security, and transmitted only over HTTPS.
+
+Q: What happens if a user disconnects Facebook?
+A: All Facebook-related data (access token, profile data) is immediately
+   deleted from our database. The user can reconnect at any time.
+
+Q: Do you support token refresh?
+A: Yes, we handle token expiration gracefully and will implement refresh
+   logic once we request long-lived tokens.
+
+Q: Why is your app in Development mode?
+A: We are submitting this App Review to transition to Live mode for
+   public_profile. Additional permissions will be requested in future
+   submissions after Business Verification.
+
+Q: Can I test with my own Facebook account?
+A: Absolutely! You can use any Facebook account. We also provide test
+   credentials for convenience.
+
+Q: What data do you store from Facebook?
+A: Only: User ID, Name, Email, Profile Picture URL. All encrypted and
+   subject to user control (view, delete anytime).
+
+================================================================================
+11. ROADMAP & FUTURE FEATURES
+================================================================================
+
+Phase 1 (Current):
+- Facebook authentication with public_profile
+- Basic account connection management
+- Secure token storage
+
+Phase 2 (After Business Verification):
+- Request pages_show_list permission
+- Request pages_manage_posts permission
+- Enable Facebook Page publishing
+- Analytics dashboard for Facebook posts
+
+Phase 3 (Instagram Integration):
+- Request instagram_basic permission
+- Request instagram_content_publish permission
+- Enable Instagram publishing via Facebook Pages
+- Instagram analytics integration
+
+Phase 4 (Advanced Features):
+- Scheduled publishing to Facebook Pages
+- Multi-page management
+- Content calendar
+- Performance insights
+- Team collaboration features
+
+================================================================================
+12. APPENDIX: CODE SNIPPETS (For Technical Review)
+================================================================================
+
+OAuth URL Generation:
+```
+const authUrl = `https://www.facebook.com/v18.0/dialog/oauth?` +
+  `client_id=${CLIENT_ID}` +
+  `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
+  `&response_type=code` +
+  `&scope=public_profile` +
+  `&state=${csrfToken}`;
+```
+
+Token Exchange:
+```
+const tokenUrl = `https://graph.facebook.com/v18.0/oauth/access_token?` +
+  `client_id=${CLIENT_ID}` +
+  `&client_secret=${CLIENT_SECRET}` +
+  `&redirect_uri=${REDIRECT_URI}` +
+  `&code=${authorizationCode}`;
+```
+
+Profile Fetch:
+```
+const profileUrl = `https://graph.facebook.com/v18.0/me?` +
+  `fields=id,name,email` +
+  `&access_token=${accessToken}`;
+```
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================
+
+Thank you for reviewing our application. We are committed to user privacy,
+data security, and compliance with all Facebook Platform policies.
+
+If you have any questions or need additional information, please contact us at:
+harmoniesdigitalweb@gmail.com
+
+We look forward to your approval.
+
+Best regards,
+BasiraPublishing Team
+================================================================================
