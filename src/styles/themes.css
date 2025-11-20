@@ -15,6 +15,12 @@
   --bg-elevated: #2a2a34;          /* Éléments surélevés */
   --bg-hover: #1f1f2a;             /* État hover */
 
+  /* Backgrounds avec alpha (transparence) */
+  --bg-primary-alpha: rgba(10, 10, 15, 0.8);
+  --bg-elevated-alpha: rgba(42, 42, 52, 0.8);
+  --bg-secondary-alpha: rgba(19, 19, 26, 0.5);
+  --accent-primary-alpha: rgba(255, 195, 39, 0.1);
+
   /* Text */
   --text-primary: #F5F5F7;         /* Texte principal */
   --text-secondary: #A0A0A8;       /* Texte secondaire */
@@ -56,6 +62,10 @@
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
   --shadow-accent: 0 0 20px rgba(255, 195, 39, 0.3);
 
+  /* Glow effects */
+  --glow-gold: 0 0 20px rgba(212, 175, 55, 0.5);
+  --glow-gold-lg: 0 0 30px rgba(212, 175, 55, 0.6);
+
   /* Effects */
   --blur-glass: blur(20px);
   --backdrop-opacity: 0.8;
@@ -72,12 +82,18 @@
 
 :root.light,
 .light {
-  /* Backgrounds - Inversion hiérarchique */
-  --bg-primary: #f9f6ef;           /* Fond très clair crème */
+  /* Backgrounds - Inversion hiérarchique (tons plus doux) */
+  --bg-primary: #f5f2ea;           /* Fond très clair crème doux */
   --bg-secondary: #ebe4d4;         /* Sections beige doux */
   --bg-tertiary: #d9cfbb;          /* Cartes, modales */
-  --bg-elevated: #ffffff;          /* Éléments surélevés (blanc pur) */
+  --bg-elevated: #fdfcf9;          /* Éléments surélevés (crème très pâle) */
   --bg-hover: #e5dcc9;             /* État hover beige */
+
+  /* Backgrounds avec alpha (transparence) - tons doux */
+  --bg-primary-alpha: rgba(245, 242, 234, 0.92);
+  --bg-elevated-alpha: rgba(253, 252, 249, 0.92);
+  --bg-secondary-alpha: rgba(235, 228, 212, 0.5);
+  --accent-primary-alpha: rgba(255, 195, 39, 0.1);
 
   /* Text - Anthracite et bruns */
   --text-primary: #2a1f12;         /* Texte principal anthracite profond */
@@ -119,6 +135,10 @@
   --shadow-lg: 0 10px 15px -3px rgba(60, 42, 24, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(60, 42, 24, 0.12);
   --shadow-accent: 0 0 20px rgba(255, 195, 39, 0.25);
+
+  /* Glow effects - Plus subtils en mode light */
+  --glow-gold: 0 0 15px rgba(212, 175, 55, 0.3);
+  --glow-gold-lg: 0 0 25px rgba(212, 175, 55, 0.4);
 
   /* Effects */
   --blur-glass: blur(20px);
