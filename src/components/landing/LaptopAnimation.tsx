@@ -1,0 +1,366 @@
+import { motion } from "motion/react";
+import {
+  Facebook,
+  Instagram,
+  Youtube,
+  Linkedin,
+  Send,
+  MessageCircle,
+  Twitter,
+  Hash,
+  TrendingUp,
+  BarChart3,
+  PieChart,
+  Activity
+} from "lucide-react";
+
+// Les 12 plateformes
+const platforms = [
+  { name: "Facebook", Icon: Facebook },
+  { name: "Instagram", Icon: Instagram },
+  { name: "TikTok", Icon: Hash },
+  { name: "LinkedIn", Icon: Linkedin },
+  { name: "YouTube", Icon: Youtube },
+  { name: "Pinterest", Icon: Hash },
+  { name: "Snapchat", Icon: MessageCircle },
+  { name: "Reddit", Icon: Hash },
+  { name: "WhatsApp", Icon: MessageCircle },
+  { name: "Telegram", Icon: Send },
+  { name: "X", Icon: Twitter },
+  { name: "Discord", Icon: Hash },
+];
+
+export function LaptopAnimation() {
+  return (
+    <div className="relative h-[500px] lg:h-[600px] flex items-center justify-center">
+      {/* Glow ambiant jaune */}
+      <motion.div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#ffc327]/10 rounded-full blur-[140px]"
+        animate={{
+          scale: [1, 1.3, 1],
+          opacity: [0.2, 0.5, 0.2],
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Laptop central */}
+      <div className="relative z-20">
+        <motion.div
+          initial={{ scale: 0.7, opacity: 0, rotateX: 30 }}
+          animate={{ scale: 1, opacity: 1, rotateX: 0 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          className="relative"
+          style={{ perspective: "1500px" }}
+        >
+          {/* Base du laptop */}
+          <div className="relative">
+            {/* Écran */}
+            <div className="relative w-[400px] h-[250px] bg-gradient-to-br from-[#1a1a24] via-[#0d0d12] to-[#1a1a24] rounded-t-2xl border-[8px] border-[#2a2a34] shadow-2xl overflow-hidden">
+              {/* Bezel (cadre de l'écran) */}
+              <div className="absolute inset-0 rounded-t-xl overflow-hidden">
+                {/* Fond de l'écran */}
+                <div className="absolute inset-2 bg-gradient-to-br from-[#0d0d12] via-[#13131A] to-[#0d0d12] rounded-lg overflow-hidden">
+
+                  {/* Contenu dashboard avec infographies animées */}
+                  <div className="relative h-full p-3">
+                    {/* Header mini */}
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-5 h-5 bg-gradient-to-br from-[#ffc327] to-[#d4af37] rounded-lg" />
+                        <div className="h-2 w-16 bg-[#ffc327]/20 rounded" />
+                      </div>
+                      <div className="flex gap-1">
+                        <div className="w-2 h-2 rounded-full bg-red-500/50" />
+                        <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
+                        <div className="w-2 h-2 rounded-full bg-green-500/50" />
+                      </div>
+                    </div>
+
+                    {/* Grid d'infographies */}
+                    <div className="grid grid-cols-2 gap-2 h-[calc(100%-2rem)]">
+                      {/* Chart 1 - Courbe d'audience */}
+                      <motion.div className="bg-[#1a1a24]/50 rounded-lg p-2 border border-[#ffc327]/20">
+                        <div className="flex items-center gap-1 mb-1">
+                          <TrendingUp className="w-3 h-3 text-[#ffc327]" />
+                          <div className="h-1.5 w-8 bg-[#ffc327]/30 rounded" />
+                        </div>
+                        <svg className="w-full h-12" viewBox="0 0 100 40">
+                          <motion.path
+                            d="M 0 35 Q 25 25 50 15 T 100 5"
+                            stroke="#ffc327"
+                            strokeWidth="2"
+                            fill="none"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
+                          />
+                          <motion.path
+                            d="M 0 35 Q 25 25 50 15 T 100 5 L 100 40 L 0 40 Z"
+                            fill="url(#gradient1)"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.3 }}
+                            transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
+                          />
+                          <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stopColor="#ffc327" stopOpacity="0.5" />
+                              <stop offset="100%" stopColor="#ffc327" stopOpacity="0" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                      </motion.div>
+
+                      {/* Chart 2 - Barres d'engagement */}
+                      <motion.div className="bg-[#1a1a24]/50 rounded-lg p-2 border border-[#ffc327]/20">
+                        <div className="flex items-center gap-1 mb-1">
+                          <BarChart3 className="w-3 h-3 text-[#ffc327]" />
+                          <div className="h-1.5 w-8 bg-[#ffc327]/30 rounded" />
+                        </div>
+                        <div className="flex items-end justify-around h-12 gap-1">
+                          {[60, 85, 70, 95, 75].map((height, i) => (
+                            <motion.div
+                              key={i}
+                              className="flex-1 bg-gradient-to-t from-[#ffc327] to-[#d4af37] rounded-t"
+                              initial={{ height: 0 }}
+                              animate={{ height: `${height}%` }}
+                              transition={{
+                                duration: 1,
+                                delay: i * 0.1,
+                                repeat: Infinity,
+                                repeatDelay: 2
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </motion.div>
+
+                      {/* Chart 3 - Camembert */}
+                      <motion.div className="bg-[#1a1a24]/50 rounded-lg p-2 border border-[#ffc327]/20">
+                        <div className="flex items-center gap-1 mb-1">
+                          <PieChart className="w-3 h-3 text-[#ffc327]" />
+                          <div className="h-1.5 w-8 bg-[#ffc327]/30 rounded" />
+                        </div>
+                        <div className="flex items-center justify-center h-12">
+                          <svg className="w-10 h-10" viewBox="0 0 100 100">
+                            <motion.circle
+                              cx="50"
+                              cy="50"
+                              r="40"
+                              fill="none"
+                              stroke="#ffc327"
+                              strokeWidth="20"
+                              strokeDasharray="251"
+                              strokeDashoffset="0"
+                              initial={{ strokeDashoffset: 251 }}
+                              animate={{ strokeDashoffset: [251, 0, 251] }}
+                              transition={{ duration: 3, repeat: Infinity }}
+                            />
+                            <circle cx="50" cy="50" r="25" fill="#ffc327" opacity="0.2" />
+                          </svg>
+                        </div>
+                      </motion.div>
+
+                      {/* Chart 4 - KPIs */}
+                      <motion.div className="bg-[#1a1a24]/50 rounded-lg p-2 border border-[#ffc327]/20">
+                        <div className="flex items-center gap-1 mb-1">
+                          <Activity className="w-3 h-3 text-[#ffc327]" />
+                          <div className="h-1.5 w-8 bg-[#ffc327]/30 rounded" />
+                        </div>
+                        <div className="space-y-1">
+                          <motion.div
+                            className="h-2 bg-[#ffc327]/30 rounded"
+                            animate={{ width: ["40%", "80%", "40%"] }}
+                            transition={{ duration: 2, repeat: Infinity }}
+                          />
+                          <motion.div
+                            className="h-2 bg-[#ffc327]/30 rounded"
+                            animate={{ width: ["60%", "90%", "60%"] }}
+                            transition={{ duration: 2, delay: 0.3, repeat: Infinity }}
+                          />
+                          <motion.div
+                            className="h-2 bg-[#ffc327]/30 rounded"
+                            animate={{ width: ["50%", "70%", "50%"] }}
+                            transition={{ duration: 2, delay: 0.6, repeat: Infinity }}
+                          />
+                        </div>
+                      </motion.div>
+                    </div>
+                  </div>
+
+                  {/* Grille pixelisée subtile */}
+                  <div
+                    className="absolute inset-0 opacity-[0.015] pointer-events-none"
+                    style={{
+                      backgroundImage: 'repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px)',
+                      backgroundSize: '2px 2px'
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Reflet sur l'écran */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+
+              {/* Webcam */}
+              <div className="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#1a1a24] rounded-full border border-[#2a2a34]" />
+
+              {/* Glow de l'écran */}
+              <motion.div
+                className="absolute inset-0 bg-[#ffc327] opacity-10 blur-2xl"
+                animate={{
+                  opacity: [0.1, 0.25, 0.1],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+            </div>
+
+            {/* Clavier/base */}
+            <div className="relative w-[420px] h-3 bg-gradient-to-b from-[#2a2a34] to-[#1a1a24] -mt-1"
+              style={{
+                clipPath: "polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%)",
+              }}
+            />
+
+            {/* Ombre du laptop */}
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-72 h-6 bg-black/50 rounded-full blur-2xl" />
+          </div>
+
+          {/* Glow jaune autour du laptop */}
+          <motion.div
+            className="absolute inset-0 bg-[#ffc327] rounded-2xl blur-3xl -z-10 opacity-30"
+            animate={{
+              opacity: [0.2, 0.4, 0.2],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </motion.div>
+      </div>
+
+      {/* Logos des plateformes - sortent/orbitent/rentrent */}
+      {platforms.map((platform, index) => {
+        const totalPlatforms = platforms.length;
+        const angleOffset = (index * 360) / totalPlatforms;
+        const orbitRadius = 280;
+
+        return (
+          <motion.div
+            key={platform.name}
+            className="absolute left-1/2 top-1/2"
+            style={{
+              width: "1px",
+              height: "1px",
+            }}
+            animate={{
+              rotate: 360,
+            }}
+            transition={{
+              duration: 30,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          >
+            {/* Animation sortie → orbite → rentrée */}
+            <motion.div
+              className="absolute"
+              style={{
+                left: "0",
+                top: "0",
+              }}
+              initial={{
+                x: 0,
+                y: 0,
+                scale: 0,
+                opacity: 0,
+              }}
+              animate={{
+                x: [
+                  0,
+                  Math.cos((angleOffset - 90) * Math.PI / 180) * orbitRadius,
+                  Math.cos((angleOffset - 90) * Math.PI / 180) * orbitRadius,
+                  0,
+                ],
+                y: [
+                  0,
+                  Math.sin((angleOffset - 90) * Math.PI / 180) * orbitRadius,
+                  Math.sin((angleOffset - 90) * Math.PI / 180) * orbitRadius,
+                  0,
+                ],
+                scale: [0, 1.2, 1, 0],
+                opacity: [0, 1, 1, 0],
+              }}
+              transition={{
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: index * 0.8,
+                times: [0, 0.25, 0.75, 1],
+              }}
+            >
+              {/* Icône plateforme */}
+              <motion.div
+                className="relative -translate-x-1/2 -translate-y-1/2"
+                animate={{
+                  rotate: -360,
+                }}
+                transition={{
+                  duration: 30,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              >
+                <div
+                  className="w-16 h-16 flex items-center justify-center rounded-2xl bg-[#1a1a24] border-2 border-[#ffc327] shadow-lg relative"
+                  style={{
+                    boxShadow: "0 0 30px rgba(255, 195, 39, 0.5)",
+                  }}
+                >
+                  <platform.Icon className="w-8 h-8 text-[#ffc327]" />
+
+                  {/* Glow de l'icône */}
+                  <div className="absolute inset-0 bg-[#ffc327] rounded-2xl blur-xl opacity-30 -z-10" />
+                </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        );
+      })}
+
+      {/* Texte "1 post = 12 platforms" */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-4 left-1/2 -translate-x-1/2"
+      >
+        <motion.div
+          animate={{
+            opacity: [0.6, 1, 0.6],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="rounded-lg border border-[#ffc327]/30 bg-[#13131A]/90 px-6 py-3 backdrop-blur-sm"
+        >
+          <p className="text-base md:text-lg font-bold bg-gradient-to-r from-[#FFD700] via-[#ffc327] to-[#d4af37] bg-clip-text text-transparent whitespace-nowrap">
+            1 post = 12 platforms
+          </p>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
