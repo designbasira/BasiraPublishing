@@ -50,11 +50,10 @@ export function LaptopAnimation() {
       {/* Laptop central */}
       <div className="relative z-50">
         <motion.div
-          initial={{ scale: 0.7, opacity: 0, rotateX: 30 }}
-          animate={{ scale: 1, opacity: 1, rotateX: 0 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
           className="relative"
-          style={{ perspective: "1500px" }}
         >
           {/* Base du laptop */}
           <div className="relative">
