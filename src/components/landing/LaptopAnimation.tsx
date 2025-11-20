@@ -48,7 +48,7 @@ export function LaptopAnimation() {
       />
 
       {/* Laptop central */}
-      <div className="relative z-20">
+      <div className="relative z-50">
         <motion.div
           initial={{ scale: 0.7, opacity: 0, rotateX: 30 }}
           animate={{ scale: 1, opacity: 1, rotateX: 0 }}
@@ -258,7 +258,7 @@ export function LaptopAnimation() {
         return (
           <motion.div
             key={platform.name}
-            className="absolute left-1/2 top-1/2"
+            className="absolute left-1/2 top-1/2 z-10"
             style={{
               width: "1px",
               height: "1px",
