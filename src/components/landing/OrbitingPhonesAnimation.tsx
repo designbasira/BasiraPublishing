@@ -6,156 +6,143 @@ import {
   Linkedin,
   Send,
   MessageCircle,
-  Twitter
+  Twitter,
+  Hash,
+  AtSign
 } from "lucide-react";
 
 // Les 12 plateformes avec leurs icônes
 const platforms = [
-  {
-    name: "Facebook",
-    icon: Facebook,
-    delay: 0
-  },
-  {
-    name: "Instagram",
-    icon: Instagram,
-    delay: 0.5
-  },
-  {
-    name: "TikTok",
-    icon: "TT", // Text fallback
-    delay: 1
-  },
-  {
-    name: "LinkedIn",
-    icon: Linkedin,
-    delay: 1.5
-  },
-  {
-    name: "YouTube",
-    icon: Youtube,
-    delay: 2
-  },
-  {
-    name: "Pinterest",
-    icon: "P",
-    delay: 2.5
-  },
-  {
-    name: "Snapchat",
-    icon: "S",
-    delay: 3
-  },
-  {
-    name: "Reddit",
-    icon: "R",
-    delay: 3.5
-  },
-  {
-    name: "WhatsApp",
-    icon: MessageCircle,
-    delay: 4
-  },
-  {
-    name: "Telegram",
-    icon: Send,
-    delay: 4.5
-  },
-  {
-    name: "X/Twitter",
-    icon: Twitter,
-    delay: 5
-  },
-  {
-    name: "Discord",
-    icon: "D",
-    delay: 5.5
-  },
+  { name: "Facebook", Icon: Facebook },
+  { name: "Instagram", Icon: Instagram },
+  { name: "TikTok", Icon: Hash },
+  { name: "LinkedIn", Icon: Linkedin },
+  { name: "YouTube", Icon: Youtube },
+  { name: "Pinterest", Icon: AtSign },
+  { name: "Snapchat", Icon: MessageCircle },
+  { name: "Reddit", Icon: Hash },
+  { name: "WhatsApp", Icon: MessageCircle },
+  { name: "Telegram", Icon: Send },
+  { name: "X", Icon: Twitter },
+  { name: "Discord", Icon: Hash },
 ];
 
 export function OrbitingPhonesAnimation() {
   return (
-    <div className="relative mx-auto h-[600px] md:h-[700px] max-w-4xl">
+    <div className="relative mx-auto h-[700px] md:h-[800px] max-w-5xl flex items-center justify-center">
       {/* Fond avec texture légère */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f14] via-[#13131A] to-[#0f0f14] rounded-3xl" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0F] via-[#13131A] to-[#0A0A0F] rounded-3xl opacity-50" />
 
-      {/* Glow ambiant jaune */}
+      {/* Glow ambiant jaune central */}
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#ffc327]/20 rounded-full blur-[100px]"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#ffc327]/10 rounded-full blur-[120px]"
         animate={{
-          scale: [1, 1.3, 1],
-          opacity: [0.3, 0.5, 0.3],
+          scale: [1, 1.4, 1],
+          opacity: [0.2, 0.4, 0.2],
         }}
         transition={{
-          duration: 4,
+          duration: 5,
           repeat: Infinity,
           ease: "easeInOut",
         }}
       />
 
       {/* Smartphone central */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30">
+      <div className="relative z-30">
         <motion.div
-          initial={{ scale: 0, opacity: 0 }}
+          initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
           className="relative"
         >
-          {/* Corps du téléphone */}
-          <div className="relative w-[180px] h-[360px] bg-gradient-to-br from-[#1a1a24] to-[#0d0d12] rounded-[40px] border-4 border-[#2a2a34] shadow-2xl overflow-hidden">
-            {/* Écran */}
-            <div className="absolute inset-3 bg-gradient-to-br from-[#13131A] via-[#1a1a24] to-[#13131A] rounded-[32px] overflow-hidden">
-              {/* Barre de statut */}
-              <div className="h-8 bg-[#0d0d12]/50 backdrop-blur-sm flex items-center justify-between px-4">
-                <span className="text-[8px] text-[#ffc327]">9:41</span>
-                <div className="flex gap-1">
-                  <div className="w-3 h-3 bg-[#ffc327]/30 rounded-sm" />
-                  <div className="w-3 h-3 bg-[#ffc327]/30 rounded-sm" />
-                </div>
-              </div>
+          {/* Corps du téléphone - design moderne iPhone-like */}
+          <div className="relative w-[220px] h-[450px] bg-gradient-to-br from-[#1a1a24] via-[#13131A] to-[#0d0d12] rounded-[50px] border-[6px] border-[#2a2a34] shadow-2xl overflow-hidden">
 
-              {/* Contenu de l'écran avec icône */}
-              <div className="flex items-center justify-center h-[calc(100%-2rem)]">
+            {/* Encoche/Dynamic Island */}
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-7 bg-black rounded-full z-20" />
+
+            {/* Écran */}
+            <div className="absolute inset-4 bg-gradient-to-br from-[#1a1a28] via-[#0d0d12] to-[#13131A] rounded-[42px] overflow-hidden">
+
+              {/* Contenu de l'écran - Interface app */}
+              <div className="relative h-full p-4 flex flex-col">
+                {/* Header de l'app */}
+                <div className="flex items-center justify-between mb-4 mt-6">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 bg-gradient-to-br from-[#ffc327] to-[#d4af37] rounded-xl flex items-center justify-center">
+                      <svg className="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                      </svg>
+                    </div>
+                    <div className="h-3 w-20 bg-[#ffc327]/20 rounded" />
+                  </div>
+                  <div className="w-6 h-6 border-2 border-[#ffc327]/30 rounded-lg" />
+                </div>
+
+                {/* Zone de contenu - post preview */}
+                <div className="flex-1 flex items-center justify-center">
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.05, 1],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="w-32 h-32 bg-gradient-to-br from-[#ffc327]/20 to-[#d4af37]/10 rounded-3xl border border-[#ffc327]/30 flex items-center justify-center"
+                  >
+                    <svg className="w-12 h-12 text-[#ffc327]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </motion.div>
+                </div>
+
+                {/* Bouton de publication */}
                 <motion.div
                   animate={{
-                    scale: [1, 1.1, 1],
+                    boxShadow: [
+                      "0 0 20px rgba(255, 195, 39, 0.3)",
+                      "0 0 40px rgba(255, 195, 39, 0.5)",
+                      "0 0 20px rgba(255, 195, 39, 0.3)",
+                    ],
                   }}
                   transition={{
                     duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
+                  className="w-full h-12 bg-gradient-to-r from-[#ffc327] to-[#d4af37] rounded-2xl flex items-center justify-center"
                 >
-                  <svg
-                    className="w-16 h-16 text-[#ffc327]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                    />
-                  </svg>
+                  <span className="text-black font-semibold text-sm">Publish to 12 platforms</span>
                 </motion.div>
               </div>
+
+              {/* Grille subtile sur l'écran */}
+              <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
+                style={{
+                  backgroundImage: 'repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px)',
+                  backgroundSize: '2px 2px'
+                }}
+              />
             </div>
 
-            {/* Bouton home */}
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-[#ffc327]/40 rounded-full" />
+            {/* Reflet sur le verre */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-[50px] pointer-events-none" />
 
-            {/* Reflet sur l'écran */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-[40px] pointer-events-none" />
+            {/* Bouton power (côté) */}
+            <div className="absolute -right-1 top-24 w-1 h-14 bg-[#2a2a34] rounded-l" />
+            {/* Boutons volume */}
+            <div className="absolute -left-1 top-20 w-1 h-8 bg-[#2a2a34] rounded-r" />
+            <div className="absolute -left-1 top-32 w-1 h-8 bg-[#2a2a34] rounded-r" />
           </div>
 
           {/* Glow jaune du téléphone */}
           <motion.div
-            className="absolute inset-0 bg-[#ffc327] rounded-[40px] blur-2xl -z-10"
+            className="absolute inset-0 bg-[#ffc327] rounded-[50px] blur-3xl -z-10 opacity-40"
             animate={{
-              opacity: [0.2, 0.4, 0.2],
-              scale: [1, 1.1, 1],
+              opacity: [0.3, 0.6, 0.3],
+              scale: [1, 1.15, 1],
             }}
             transition={{
               duration: 3,
@@ -163,117 +150,130 @@ export function OrbitingPhonesAnimation() {
               ease: "easeInOut",
             }}
           />
+
+          {/* Ombre du téléphone */}
+          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-40 h-8 bg-black/40 rounded-full blur-2xl -z-20" />
         </motion.div>
       </div>
 
-      {/* Cercle d'orbite (guide visuel subtil) */}
-      <svg className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[600px] md:h-[600px]">
-        <motion.circle
-          cx="50%"
-          cy="50%"
-          r="45%"
-          fill="none"
-          stroke="#ffc327"
-          strokeWidth="1"
-          strokeDasharray="8 8"
-          opacity="0.1"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2, ease: "easeInOut" }}
-        />
-      </svg>
-
-      {/* Logos des plateformes en orbite */}
+      {/* Logos des plateformes - Animation d'orbite avec entrée/sortie */}
       {platforms.map((platform, index) => {
         const totalPlatforms = platforms.length;
-        const angle = (index * 360) / totalPlatforms;
+        const angleOffset = (index * 360) / totalPlatforms;
 
         return (
           <motion.div
             key={platform.name}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-            initial={{ opacity: 0 }}
+            className="absolute left-1/2 top-1/2"
+            style={{
+              width: "1px",
+              height: "1px",
+            }}
             animate={{
-              opacity: 1,
               rotate: 360,
             }}
             transition={{
-              opacity: { delay: platform.delay * 0.1, duration: 0.5 },
-              rotate: {
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-              },
-            }}
-            style={{
-              width: "500px",
-              height: "500px",
+              duration: 25,
+              repeat: Infinity,
+              ease: "linear",
+              delay: 0,
             }}
           >
+            {/* Container pour positionner l'icône sur l'orbite */}
             <motion.div
               className="absolute"
               style={{
-                left: "50%",
-                top: "0%",
-                transform: `rotate(${angle}deg) translateX(-50%)`,
+                left: "0",
+                top: "0",
+              }}
+              initial={{
+                x: 0,
+                y: 0,
+                scale: 0,
+                opacity: 0,
               }}
               animate={{
-                scale: [1, 1.2, 1],
+                x: [
+                  0,
+                  Math.cos((angleOffset - 90) * Math.PI / 180) * 320,
+                  Math.cos((angleOffset - 90) * Math.PI / 180) * 320,
+                  0,
+                ],
+                y: [
+                  0,
+                  Math.sin((angleOffset - 90) * Math.PI / 180) * 320,
+                  Math.sin((angleOffset - 90) * Math.PI / 180) * 320,
+                  0,
+                ],
+                scale: [0, 1, 1, 0],
+                opacity: [0, 1, 1, 0],
               }}
               transition={{
-                scale: {
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: index * 0.2,
-                },
+                duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: index * 0.6,
+                times: [0, 0.3, 0.7, 1],
               }}
             >
+              {/* L'icône elle-même */}
               <motion.div
-                className="relative w-14 h-14 md:w-16 md:h-16 flex items-center justify-center rounded-2xl bg-[#1a1a24] border-2 border-[#ffc327] shadow-lg"
-                style={{
-                  transform: `rotate(-${angle}deg)`,
-                  boxShadow: "0 0 20px rgba(255, 195, 39, 0.3)",
+                className="relative -translate-x-1/2 -translate-y-1/2"
+                animate={{
+                  rotate: -360,
+                  scale: [1, 1.15, 1],
                 }}
-                whileHover={{ scale: 1.3 }}
+                transition={{
+                  rotate: {
+                    duration: 25,
+                    repeat: Infinity,
+                    ease: "linear",
+                  },
+                  scale: {
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: index * 0.2,
+                  },
+                }}
               >
-                {/* Icône */}
-                {typeof platform.icon === "string" ? (
-                  <span className="text-[#ffc327] font-bold text-xl">
-                    {platform.icon}
-                  </span>
-                ) : (
-                  <platform.icon className="w-7 h-7 md:w-8 md:h-8 text-[#ffc327]" />
-                )}
+                <div
+                  className="w-14 h-14 md:w-16 md:h-16 flex items-center justify-center rounded-2xl bg-[#1a1a24] border-2 border-[#ffc327] shadow-lg relative"
+                  style={{
+                    boxShadow: "0 0 25px rgba(255, 195, 39, 0.4)",
+                  }}
+                >
+                  <platform.Icon className="w-7 h-7 md:w-8 md:h-8 text-[#ffc327]" />
 
-                {/* Glow de l'icône */}
-                <div className="absolute inset-0 bg-[#ffc327] rounded-2xl blur-md opacity-20 -z-10" />
+                  {/* Glow de l'icône */}
+                  <div className="absolute inset-0 bg-[#ffc327] rounded-2xl blur-lg opacity-20 -z-10" />
+                </div>
               </motion.div>
             </motion.div>
           </motion.div>
         );
       })}
 
-      {/* Texte "1 Host" */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2 }}
-        className="absolute left-1/2 bottom-20 -translate-x-1/2 text-center"
-      >
-        <p className="text-sm text-[#ffc327]/60 font-medium">1 Host</p>
-      </motion.div>
-
       {/* Texte "1 post = 12 platforms" */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.3 }}
-        className="absolute left-1/2 bottom-8 -translate-x-1/2 text-center"
+        transition={{ delay: 2, duration: 1 }}
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 text-center"
       >
-        <p className="text-base md:text-lg font-semibold bg-gradient-to-r from-[#FFD700] via-[#ffc327] to-[#d4af37] bg-clip-text text-transparent">
+        <motion.p
+          animate={{
+            opacity: [0.7, 1, 0.7],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="text-lg md:text-xl font-bold bg-gradient-to-r from-[#FFD700] via-[#ffc327] to-[#d4af37] bg-clip-text text-transparent"
+        >
           1 post = 12 platforms
-        </p>
+        </motion.p>
       </motion.div>
     </div>
   );
