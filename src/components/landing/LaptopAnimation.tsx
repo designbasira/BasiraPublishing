@@ -57,8 +57,8 @@ export function LaptopAnimation() {
         >
           {/* Base du laptop */}
           <div className="relative">
-            {/* Écran */}
-            <div className="relative w-[400px] h-[250px] bg-gradient-to-br from-[#1a1a24] via-[#0d0d12] to-[#1a1a24] rounded-t-2xl border-[8px] border-[#2a2a34] shadow-2xl overflow-hidden">
+            {/* Écran - Bordure jaune pour visibilité */}
+            <div className="relative w-[400px] h-[250px] bg-gradient-to-br from-[#2a2a34] via-[#1a1a24] to-[#2a2a34] rounded-t-2xl border-[6px] border-[#ffc327] shadow-2xl overflow-hidden">
               {/* Bezel (cadre de l'écran) */}
               <div className="absolute inset-0 rounded-t-xl overflow-hidden">
                 {/* Fond de l'écran */}
