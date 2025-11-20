@@ -107,7 +107,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-8 max-w-xl mx-auto lg:mx-0"
-              style={{ color: 'var(--text-secondary)' }}
+              style={{ color: 'var(--text-primary)' }}
             >
               {t("landing.hero.subtitle")}
             </motion.p>
