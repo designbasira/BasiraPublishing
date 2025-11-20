@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { Button } from "../ui/button";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../contexts/ThemeContext";
 import { LaptopAnimation } from "./LaptopAnimation";
 
 interface HeroSectionProps {
@@ -26,21 +27,38 @@ const socialPlatforms = [
 
 export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
+      style={{ backgroundColor: 'var(--bg-primary)' }}
+    >
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-radial from-[#d4af37]/5 via-transparent to-transparent" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `radial-gradient(circle at center, ${
+            theme === 'light'
+              ? 'rgba(255, 195, 39, 0.08)'
+              : 'rgba(212, 175, 55, 0.05)'
+          } 0%, transparent 70%)`,
+        }}
+      />
       <div className="absolute inset-0">
         {[...Array(3)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute rounded-full bg-[#d4af37]/10 blur-3xl"
+            className="absolute rounded-full blur-3xl"
             style={{
               width: 400 + i * 200,
               height: 400 + i * 200,
               left: `${20 + i * 20}%`,
               top: `${10 + i * 15}%`,
+              backgroundColor: theme === 'light'
+                ? 'rgba(255, 195, 39, 0.1)'
+                : 'rgba(212, 175, 55, 0.1)',
             }}
             animate={{
               scale: [1, 1.2, 1],
@@ -65,10 +83,20 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               transition={{ duration: 0.6 }}
             >
               <h1 className="mb-6">
-                <span className="block mb-2 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
+                <span
+                  className="block mb-2 bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
+                  }}
+                >
                   {t("landing.hero.title_line1")}
                 </span>
-                <span className="block bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
+                <span
+                  className="block bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
+                  }}
+                >
                   {t("landing.hero.title_line2")}
                 </span>
               </h1>
@@ -78,7 +106,8 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-8 text-[#F5F5F7]/70 max-w-xl mx-auto lg:mx-0"
+              className="mb-8 max-w-xl mx-auto lg:mx-0"
+              style={{ color: 'var(--text-secondary)' }}
             >
               {t("landing.hero.subtitle")}
             </motion.p>
@@ -89,28 +118,46 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
-              <Button
-                size="lg"
+              <button
                 onClick={() => onOpenAuthModal("signup")}
-                className="bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)] transition-shadow"
+                className="px-6 py-3 rounded-md font-medium text-lg transition-all"
+                style={{
+                  background: 'linear-gradient(to right, var(--gold-medium), var(--gold-light))',
+                  color: 'var(--bg-primary)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.boxShadow = 'var(--glow-gold-lg)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
               >
                 {t("landing.hero.cta_trial")}
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="gap-2 border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10"
+              </button>
+              <button
+                className="px-6 py-3 rounded-md font-medium text-lg gap-2 flex items-center justify-center transition-all"
+                style={{
+                  border: '1px solid var(--accent-primary)',
+                  color: 'var(--accent-primary)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--accent-primary-alpha)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                }}
               >
                 <Play className="h-4 w-4" />
                 {t("landing.hero.cta_demo")}
-              </Button>
+              </button>
             </motion.div>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="mt-6 text-sm text-[#F5F5F7]/50"
+              className="mt-6 text-sm"
+              style={{ color: 'var(--text-tertiary)' }}
             >
               {t("landing.hero.no_credit_card")}
             </motion.p>

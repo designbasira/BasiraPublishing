@@ -19,16 +19,10 @@ interface LandingPageProps {
 export function LandingPage({ onEnterApp }: LandingPageProps) {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   const handleOpenAuthModal = (mode: "login" | "signup") => {
     setAuthMode(mode);
     setAuthModalOpen(true);
-  };
-
-  const handleToggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-    // In a real app, you would apply the theme change to the document
   };
 
   const handleAuthSuccess = () => {
@@ -39,12 +33,8 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F5F5F7]">
-      <Header
-        onOpenAuthModal={handleOpenAuthModal}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-      />
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+      <Header onOpenAuthModal={handleOpenAuthModal} />
       
       <main>
         <HeroSection onOpenAuthModal={handleOpenAuthModal} />
@@ -59,7 +49,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
         <CTASection onOpenAuthModal={handleOpenAuthModal} />
       </main>
 
-      <Footer theme={theme} onToggleTheme={handleToggleTheme} />
+      <Footer />
 
       <AuthModal
         isOpen={authModalOpen}

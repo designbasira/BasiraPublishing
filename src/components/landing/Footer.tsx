@@ -1,4 +1,4 @@
-import { Sparkles, Facebook, Twitter, Instagram, Linkedin, Youtube, Globe, Moon, Sun } from "lucide-react";
+import { Sparkles, Facebook, Twitter, Instagram, Linkedin, Youtube, Globe } from "lucide-react";
 import { Button } from "../ui/button";
 import {
   DropdownMenu,
@@ -6,15 +6,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
+import { ThemeToggle } from "../ThemeToggle";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-interface FooterProps {
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
-}
-
-export function Footer({ theme, onToggleTheme }: FooterProps) {
+export function Footer() {
   const { t, i18n } = useTranslation();
 
   const footerLinks = {
@@ -45,21 +41,38 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
   ];
 
   return (
-    <footer className="relative border-t border-[#d4af37]/20 bg-[#0A0A0F]">
+    <footer
+      className="relative"
+      style={{
+        borderTop: '1px solid var(--border-primary)',
+        backgroundColor: 'var(--bg-primary)',
+      }}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         {/* Main Footer Content */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_20px_rgba(212,175,55,0.5)]">
-                <Sparkles className="h-5 w-5 text-[#0A0A0F]" />
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-lg"
+                style={{
+                  background: 'linear-gradient(to bottom right, var(--gold-medium), var(--gold-light))',
+                  boxShadow: 'var(--glow-gold)',
+                }}
+              >
+                <Sparkles className="h-5 w-5" style={{ color: 'var(--bg-primary)' }} />
               </div>
-              <span className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium))',
+                }}
+              >
                 BasiraPublishing
               </span>
             </div>
-            <p className="text-sm text-[#F5F5F7]/70 mb-6">
+            <p className="text-sm mb-6" style={{ color: 'var(--text-secondary)' }}>
               {t("landing.footer.tagline")}
             </p>
             {/* Social Links */}
@@ -70,12 +83,21 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
                   <a
                     key={index}
                     href={social.href}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#d4af37]/20 bg-[#13131A]/50 transition-all hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg transition-all"
                     style={{
-                      ['--hover-color' as string]: social.color,
+                      border: '1px solid var(--border-primary)',
+                      backgroundColor: 'var(--bg-secondary-alpha)',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--accent-primary)';
+                      e.currentTarget.style.backgroundColor = 'var(--accent-primary-alpha)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--border-primary)';
+                      e.currentTarget.style.backgroundColor = 'var(--bg-secondary-alpha)';
                     }}
                   >
-                    <Icon className="h-4 w-4 text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]" />
+                    <Icon className="h-4 w-4" style={{ color: 'var(--text-secondary)' }} />
                   </a>
                 );
               })}
@@ -84,21 +106,29 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Product */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.product")}</h4>
+            <h4 className="mb-4 text-sm" style={{ color: 'var(--accent-primary)' }}>
+              {t("landing.footer.product")}
+            </h4>
             <ul className="space-y-3">
               {footerLinks.product.map((link, index) => (
                 <li key={index}>
                   {link.href.startsWith('#') ? (
                     <a
                       href={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </a>
                   ) : (
                     <Link
                       to={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </Link>
@@ -110,21 +140,29 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Resources */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.resources")}</h4>
+            <h4 className="mb-4 text-sm" style={{ color: 'var(--accent-primary)' }}>
+              {t("landing.footer.resources")}
+            </h4>
             <ul className="space-y-3">
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
                   {link.href.startsWith('#') ? (
                     <a
                       href={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </a>
                   ) : (
                     <Link
                       to={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </Link>
@@ -136,21 +174,29 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* À propos */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.about")}</h4>
+            <h4 className="mb-4 text-sm" style={{ color: 'var(--accent-primary)' }}>
+              {t("landing.footer.about")}
+            </h4>
             <ul className="space-y-3">
               {footerLinks.about.map((link, index) => (
                 <li key={index}>
                   {link.href.startsWith('#') || link.href.startsWith('mailto:') ? (
                     <a
                       href={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </a>
                   ) : (
                     <Link
                       to={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </Link>
@@ -162,21 +208,29 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
           {/* Legal */}
           <div>
-            <h4 className="mb-4 text-sm text-[#d4af37]">{t("landing.footer.legal")}</h4>
+            <h4 className="mb-4 text-sm" style={{ color: 'var(--accent-primary)' }}>
+              {t("landing.footer.legal")}
+            </h4>
             <ul className="space-y-3">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
                   {link.href.startsWith('#') || link.href.startsWith('mailto:') ? (
                     <a
                       href={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </a>
                   ) : (
                     <Link
                       to={link.href}
-                      className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                      className="text-sm transition-colors"
+                      style={{ color: 'var(--text-secondary)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     >
                       {link.label}
                     </Link>
@@ -188,8 +242,11 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-[#d4af37]/10">
-          <p className="text-sm text-[#F5F5F7]/50">
+        <div
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8"
+          style={{ borderTop: '1px solid var(--border-secondary)' }}
+        >
+          <p className="text-sm" style={{ color: 'var(--text-tertiary)' }}>
             {t("landing.footer.copyright")}
           </p>
 
@@ -200,7 +257,10 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="gap-2 border-[#d4af37]/20 hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
+                  className="gap-2"
+                  style={{
+                    border: '1px solid var(--border-primary)',
+                  }}
                 >
                   <Globe className="h-4 w-4" />
                   <span className="text-sm">
@@ -208,12 +268,18 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
                   </span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-[#13131A] border-[#d4af37]/20">
+              <DropdownMenuContent
+                style={{
+                  backgroundColor: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-primary)',
+                }}
+              >
                 {languages.map((lang) => (
                   <DropdownMenuItem
                     key={lang.code}
                     onClick={() => i18n.changeLanguage(lang.code)}
-                    className="text-[#F5F5F7] hover:bg-[#d4af37]/10 hover:text-[#d4af37] cursor-pointer flex items-center gap-2"
+                    className="cursor-pointer flex items-center gap-2"
+                    style={{ color: 'var(--text-primary)' }}
                   >
                     <span className="text-lg">{lang.flag}</span>
                     <span>{lang.name}</span>
@@ -223,18 +289,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             </DropdownMenu>
 
             {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onToggleTheme}
-              className="border-[#d4af37]/20 hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </Button>
+            <ThemeToggle />
           </div>
         </div>
       </div>

@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, Moon, Sun, X, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 import { Button } from "../ui/button";
 import { LanguageSelector } from "../LanguageSelector";
+import { ThemeToggle } from "../ThemeToggle";
 import { useTranslation } from "react-i18next";
 
 interface HeaderProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
 }
 
-export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
+export function Header({ onOpenAuthModal }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
 
@@ -26,16 +25,31 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-[#d4af37]/20 bg-[#0A0A0F]/80 backdrop-blur-xl"
+      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl"
+      style={{
+        borderBottom: '1px solid var(--border-primary)',
+        backgroundColor: 'var(--bg-elevated-alpha)',
+      }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_20px_rgba(212,175,55,0.5)]">
-              <Sparkles className="h-5 w-5 text-[#0A0A0F]" />
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded-lg"
+              style={{
+                background: 'linear-gradient(to bottom right, var(--gold-medium), var(--gold-light))',
+                boxShadow: 'var(--glow-gold)',
+              }}
+            >
+              <Sparkles className="h-5 w-5" style={{ color: 'var(--bg-primary)' }} />
             </div>
-            <span className="bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent font-bold text-xl">
+            <span
+              className="bg-clip-text text-transparent font-bold text-xl"
+              style={{
+                backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium))',
+              }}
+            >
               BasiraPublishing
             </span>
           </div>
@@ -46,7 +60,12 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-[#F5F5F7]/70 transition-colors hover:text-[#d4af37]"
+                className="text-sm transition-colors"
+                style={{
+                  color: 'var(--text-secondary)',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
                 {link.label}
               </a>
@@ -59,33 +78,41 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
             <LanguageSelector />
 
             {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onToggleTheme}
-              className="border-[#d4af37]/20 hover:border-[#d4af37]/40 hover:bg-[#d4af37]/10"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </Button>
+            <ThemeToggle />
 
             {/* Auth Buttons */}
             <Button
               variant="outline"
               onClick={() => onOpenAuthModal("login")}
-              className="border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10"
+              style={{
+                borderColor: 'var(--accent-primary)',
+                color: 'var(--accent-primary)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = 'var(--accent-primary-alpha)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+              }}
             >
               {t("landing.nav.login")}
             </Button>
-            <Button
+            <button
               onClick={() => onOpenAuthModal("signup")}
-              className="bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] transition-shadow"
+              className="px-4 py-2 rounded-md font-medium transition-all"
+              style={{
+                background: 'linear-gradient(to right, var(--gold-medium), var(--gold-light))',
+                color: 'var(--bg-primary)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = 'var(--glow-gold-lg)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = 'none';
+              }}
             >
               {t("landing.nav.signup")}
-            </Button>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -111,14 +138,21 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-[#d4af37]/20 bg-[#0A0A0F]/95 backdrop-blur-xl"
+            className="lg:hidden backdrop-blur-xl"
+            style={{
+              borderTop: '1px solid var(--border-primary)',
+              backgroundColor: 'var(--bg-elevated-alpha)',
+            }}
           >
             <div className="px-4 py-4 space-y-3">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="block py-2 text-sm text-[#F5F5F7]/70 hover:text-[#d4af37]"
+                  className="block py-2 text-sm transition-colors"
+                  style={{ color: 'var(--text-secondary)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}
@@ -134,19 +168,39 @@ export function Header({ onOpenAuthModal, theme, onToggleTheme }: HeaderProps) {
                     onOpenAuthModal("login");
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10"
+                  className="w-full"
+                  style={{
+                    borderColor: 'var(--accent-primary)',
+                    color: 'var(--accent-primary)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'var(--accent-primary-alpha)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                  }}
                 >
                   {t("landing.nav.login")}
                 </Button>
-                <Button
+                <button
                   onClick={() => {
                     onOpenAuthModal("signup");
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F]"
+                  className="w-full px-4 py-2 rounded-md font-medium transition-all"
+                  style={{
+                    background: 'linear-gradient(to right, var(--gold-medium), var(--gold-light))',
+                    color: 'var(--bg-primary)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.boxShadow = 'var(--glow-gold-lg)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
                 >
                   {t("landing.nav.signup")}
-                </Button>
+                </button>
               </div>
             </div>
           </motion.div>
