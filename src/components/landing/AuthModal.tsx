@@ -101,6 +101,9 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
         provider: "google",
         options: {
           redirectTo: `${productionUrl}/dashboard`,
+          queryParams: {
+            prompt: 'select_account', // Force Google à afficher le sélecteur de compte
+          },
         },
       });
 
