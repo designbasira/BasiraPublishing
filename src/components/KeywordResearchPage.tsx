@@ -32,6 +32,7 @@ import {
 import { keywordService } from "../services/keywords/KeywordService";
 import { supabase } from "../lib/supabase";
 import { toast } from "sonner";
+import { useTheme } from "../contexts/ThemeContext";
 
 // Icônes de plateformes
 const platformIcons: Record<SocialPlatform, string> = {
@@ -66,6 +67,7 @@ const platformColors: Record<SocialPlatform, string> = {
 
 export function KeywordResearchPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   // États de recherche
   const [searchQuery, setSearchQuery] = useState("");
@@ -289,10 +291,10 @@ export function KeywordResearchPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">
+        <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-heading)' }}>
           {t("keywords.title", "Recherche de Mots-Clés")}
         </h1>
-        <p className="text-muted-foreground">
+        <p style={{ color: 'var(--text-secondary)' }}>
           {t(
             "keywords.description",
             "Découvrez les tendances, mots-clés et hashtags populaires par plateforme"
@@ -307,7 +309,14 @@ export function KeywordResearchPage() {
         transition={{ delay: 0.1 }}
         className="mb-6"
       >
-        <Card className="p-6 card-luxury">
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
           <div className="flex gap-4 flex-wrap">
             {/* Input recherche */}
             <div className="flex-1 min-w-[300px]">
@@ -502,7 +511,14 @@ export function KeywordResearchPage() {
             exit={{ opacity: 0, y: -20 }}
             className="mb-6"
           >
-            <Card className="p-6 card-luxury">
+            <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
               <h3 className="text-gold mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5" />
                 Historique des recherches
@@ -562,7 +578,14 @@ export function KeywordResearchPage() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-6"
         >
-          <Card className="p-6 card-luxury">
+          <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-gold flex items-center gap-2">
                 <BarChart3 className="w-5 h-5" />
@@ -665,7 +688,14 @@ export function KeywordResearchPage() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-6"
         >
-          <Card className="p-6 card-luxury">
+          <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
             <h3 className="text-gold mb-4 flex items-center gap-2">
               <TrendingUp className="w-5 h-5" />
               Hashtags Tendance
