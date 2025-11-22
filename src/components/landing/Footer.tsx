@@ -1,12 +1,6 @@
-import { Sparkles, Facebook, Twitter, Instagram, Linkedin, Youtube, Globe } from "lucide-react";
-import { Button } from "../ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
+import { Sparkles, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
 import { ThemeToggle } from "../ThemeToggle";
+import { LanguageSelector } from "../LanguageSelector";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
@@ -26,18 +20,6 @@ export function Footer() {
     { icon: Instagram, href: "#", color: "#E1306C" },
     { icon: Linkedin, href: "#", color: "#0A66C2" },
     { icon: Youtube, href: "#", color: "#FF0000" },
-  ];
-
-  const languages = [
-    { code: "fr", name: "Français", flag: "🇫🇷" },
-    { code: "en", name: "English", flag: "🇬🇧" },
-    { code: "es", name: "Español", flag: "🇪🇸" },
-    { code: "it", name: "Italiano", flag: "🇮🇹" },
-    { code: "pt-BR", name: "Português", flag: "🇧🇷" },
-    { code: "zh", name: "中文", flag: "🇨🇳" },
-    { code: "ja", name: "日本語", flag: "🇯🇵" },
-    { code: "ko", name: "한국어", flag: "🇰🇷" },
-    { code: "id", name: "Bahasa Indonesia", flag: "🇮🇩" },
   ];
 
   return (
@@ -252,41 +234,7 @@ export function Footer() {
 
           <div className="flex items-center gap-4">
             {/* Language Selector */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="gap-2"
-                  style={{
-                    border: '1px solid var(--border-primary)',
-                  }}
-                >
-                  <Globe className="h-4 w-4" />
-                  <span className="text-sm">
-                    {languages.find(l => l.code === i18n.language)?.flag || languages[0].flag} {i18n.language.toUpperCase()}
-                  </span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                style={{
-                  backgroundColor: 'var(--bg-secondary)',
-                  border: '1px solid var(--border-primary)',
-                }}
-              >
-                {languages.map((lang) => (
-                  <DropdownMenuItem
-                    key={lang.code}
-                    onClick={() => i18n.changeLanguage(lang.code)}
-                    className="cursor-pointer flex items-center gap-2"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    <span className="text-lg">{lang.flag}</span>
-                    <span>{lang.name}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <LanguageSelector direction="up" />
 
             {/* Theme Toggle */}
             <ThemeToggle />

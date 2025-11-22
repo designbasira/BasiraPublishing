@@ -10,7 +10,9 @@
       "Bash(npm run build)",
       "Bash(git pull:*)",
       "Bash(git merge:*)",
-      "Bash(npm run dev)"
+      "Bash(npm run dev)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)"
     ],
     "deny": [],
     "ask": []

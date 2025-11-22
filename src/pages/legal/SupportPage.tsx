@@ -161,16 +161,6 @@ export function SupportPage() {
           </Button>
         </form>
       </LegalCard>
-
-      {/* Company Info */}
-      <LegalCard variant="highlight" icon={Building} title={t("legal.support.company_info.title")} delay={0.4}>
-        <div className="space-y-2 opacity-80">
-          <p className="font-semibold">{t("legal.support.company_info.company")}</p>
-          <p>{t("legal.support.company_info.address")}</p>
-          <p>{t("legal.support.company_info.business_number")}</p>
-          <p>{t("legal.support.company_info.representative")}</p>
-        </div>
-      </LegalCard>
     </LegalPageLayout>
   );
 }

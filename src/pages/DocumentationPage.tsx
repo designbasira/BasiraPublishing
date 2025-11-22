@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Card } from "../components/ui/card";
 import { Book, Rocket, Share2, BarChart3, Settings, Lightbulb, ArrowLeft } from "lucide-react";
@@ -8,6 +9,10 @@ import { Link } from "react-router-dom";
 export function DocumentationPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -133,10 +138,11 @@ export function DocumentationPage() {
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-32 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all hover:scale-110"
+        className="fixed top-32 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all hover:scale-110"
         style={{
+          left: '2rem',
           background: theme === 'light'
-            ? 'var(--accent-primary)'
+            ? '#ffc327'
             : 'linear-gradient(to bottom right, #d4af37, #FFD700)',
           boxShadow: theme === 'light'
             ? 'var(--shadow-md)'
@@ -151,7 +157,7 @@ export function DocumentationPage() {
       >
         <ArrowLeft
           className="h-6 w-6"
-          style={{ color: theme === 'light' ? 'var(--text-primary)' : '#0A0A0F' }}
+          style={{ color: theme === 'light' ? '#3a3a3a' : '#0A0A0F' }}
         />
       </Link>
 
@@ -160,9 +166,9 @@ export function DocumentationPage() {
         className="relative border-b py-16 lg:py-24"
         style={{
           background: theme === 'light'
-            ? 'var(--bg-secondary)'
+            ? 'var(--bg-primary)'
             : 'linear-gradient(to bottom, #0A0A0F, #13131A)',
-          borderBottomColor: theme === 'light' ? 'var(--border-primary)' : 'rgba(212, 175, 55, 0.2)',
+          borderBottomColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
         }}
       >
         <div

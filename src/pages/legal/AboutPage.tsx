@@ -33,7 +33,7 @@ export function AboutPage() {
 
       {/* Fonctionnalités */}
       <LegalCard delay={0.4}>
-        <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--accent-primary)' }}>
+        <h2 className="text-2xl font-bold mb-6" style={{ color: '#d19c05' }}>
           {t("legal.about.features.title")}
         </h2>
         <div className="grid md:grid-cols-2 gap-3">
@@ -54,14 +54,14 @@ export function AboutPage() {
 
       {/* Valeurs - Grid 2x2 */}
       <div className="mb-8">
-        <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" style={{ color: 'var(--accent-primary)' }}>
-          <Heart className="w-6 h-6" />
+        <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" style={{ color: '#d19c05' }}>
+          <Heart className="w-6 h-6" style={{ color: '#ffc327' }} />
           {t("legal.about.values.title")}
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           {t("legal.about.values.items", { returnObjects: true }).map((value: any, i: number) => (
             <LegalCard key={i} delay={0.7 + i * 0.05}>
-              <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--accent-primary)' }}>
+              <h3 className="text-lg font-semibold mb-2" style={{ color: '#d19c05' }}>
                 {value.name}
               </h3>
               <p>{value.description}</p>
@@ -73,15 +73,15 @@ export function AboutPage() {
       {/* Stats */}
       <LegalCard delay={0.8}>
         <div className="flex items-center gap-2 mb-6">
-          <TrendingUp className="w-6 h-6" style={{ color: 'var(--accent-primary)' }} />
-          <h2 className="text-2xl font-bold" style={{ color: 'var(--accent-primary)' }}>
+          <TrendingUp className="w-6 h-6" style={{ color: '#ffc327' }} />
+          <h2 className="text-2xl font-bold" style={{ color: '#d19c05' }}>
             {t("legal.about.stats.title")}
           </h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {t("legal.about.stats.items", { returnObjects: true }).map((stat: any, i: number) => (
             <div key={i} className="text-center">
-              <div className="text-3xl font-bold mb-2" style={{ color: 'var(--accent-primary)' }}>
+              <div className="text-3xl font-bold mb-2" style={{ color: '#d19c05' }}>
                 {stat.value}
               </div>
               <div className="text-sm opacity-70">{stat.label}</div>
@@ -92,7 +92,7 @@ export function AboutPage() {
 
       {/* Équipe */}
       <LegalCard delay={0.9}>
-        <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--accent-primary)' }}>
+        <h2 className="text-2xl font-bold mb-6" style={{ color: '#d19c05' }}>
           {t("legal.about.team.title")}
         </h2>
         <div className="flex items-start gap-6">
@@ -100,11 +100,11 @@ export function AboutPage() {
             className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0"
             style={{ backgroundColor: 'rgba(255, 195, 39, 0.1)' }}
           >
-            <Users className="w-10 h-10" style={{ color: 'var(--accent-primary)' }} />
+            <Users className="w-10 h-10" style={{ color: '#ffc327' }} />
           </div>
           <div>
             <h3 className="text-xl font-semibold">{t("legal.about.team.founder.name")}</h3>
-            <p className="mb-3" style={{ color: 'var(--accent-primary)' }}>
+            <p className="mb-3" style={{ color: '#d19c05' }}>
               {t("legal.about.team.founder.role")}
             </p>
             <p className="opacity-80">{t("legal.about.team.founder.bio")}</p>
@@ -115,7 +115,7 @@ export function AboutPage() {
       {/* CTA Contact */}
       <LegalCard variant="highlight" delay={1.0}>
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4" style={{ color: 'var(--accent-primary)' }}>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: '#d19c05' }}>
             {t("legal.about.contact_cta.title")}
           </h2>
           <Button className="gold-gradient" asChild>
