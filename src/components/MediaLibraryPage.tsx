@@ -6,9 +6,11 @@ import { useState, useEffect, useRef } from "react";
 import { Image, Video, Grid3x3, List, Upload, Search, Filter, MoreVertical, Play, Trash2, Edit2, Loader2, X, Check } from "lucide-react";
 import { MediaService, MediaFile } from "../services/MediaService";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../contexts/ThemeContext";
 
 export function MediaLibraryPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
@@ -153,8 +155,10 @@ export function MediaLibraryPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.media_library.title')}</h1>
-          <p className="text-muted-foreground text-sm sm:text-base">
+          <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-heading)' }}>
+            {t('dashboard.pages.media_library.title')}
+          </h1>
+          <p className="text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
             {t('dashboard.pages.media_library.file_count', { count: mediaFiles.length, size: mediaService.formatSize(totalSize) })}
           </p>
         </div>
@@ -194,14 +198,26 @@ export function MediaLibraryPage() {
         transition={{ delay: 0.1 }}
         className="mb-4 sm:mb-6"
       >
-        <Card className="p-3 sm:p-4 card-luxury">
+        <Card
+          className="p-3 sm:p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
             <div className="flex-1 w-full sm:w-auto sm:min-w-[200px]">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4" style={{ color: 'var(--text-tertiary)' }} />
                 <Input
                   placeholder={t('dashboard.pages.media_library.search_placeholder')}
-                  className="pl-10 bg-secondary/50 border-border"
+                  className="pl-10"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-primary)',
+                    color: 'var(--text-primary)',
+                  }}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -273,10 +289,19 @@ export function MediaLibraryPage() {
           <Loader2 className="w-8 h-8 animate-spin text-gold" />
         </div>
       ) : filteredItems.length === 0 ? (
-        <Card className="p-12 card-luxury text-center">
-          <Upload className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <p className="text-muted-foreground mb-2">{t('dashboard.pages.media_library.no_media_found')}</p>
-          <p className="text-sm text-muted-foreground">
+        <Card
+          className="p-12 text-center"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <Upload className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--text-secondary)' }} />
+          <p className="mb-2" style={{ color: 'var(--text-secondary)' }}>
+            {t('dashboard.pages.media_library.no_media_found')}
+          </p>
+          <p className="text-sm" style={{ color: 'var(--text-tertiary)' }}>
             {searchQuery ? t('dashboard.pages.media_library.try_another_search') : t('dashboard.pages.media_library.upload_first_media')}
           </p>
         </Card>
@@ -289,7 +314,14 @@ export function MediaLibraryPage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.05 }}
             >
-              <Card className="overflow-hidden card-luxury hover:gold-border-glow transition-all duration-300 group">
+              <Card
+                className="overflow-hidden transition-all duration-300 group"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
                 <div className="aspect-square bg-accent/10 relative overflow-hidden">
                   {item.type === "video" ? (
                     <video
@@ -366,8 +398,15 @@ export function MediaLibraryPage() {
           ))}
         </div>
       ) : (
-        <Card className="card-luxury overflow-hidden">
-          <div className="divide-y divide-border">
+        <Card
+          className="overflow-hidden"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <div style={{ borderColor: 'var(--border-primary)' }} className="divide-y">
             {filteredItems.map((item, index) => (
               <motion.div
                 key={item.id}
@@ -407,7 +446,11 @@ export function MediaLibraryPage() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.8)' : 'rgba(0, 0, 0, 0.8)',
+            backdropFilter: 'blur(8px)',
+          }}
           onClick={() => setSelectedFile(null)}
         >
           <motion.div
@@ -416,9 +459,18 @@ export function MediaLibraryPage() {
             className="max-w-4xl w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-gold text-xl">{selectedFile.name}</h3>
+                <h3 className="text-xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                  {selectedFile.name}
+                </h3>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -448,21 +500,33 @@ export function MediaLibraryPage() {
 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.type')}</p>
-                  <p className="text-gold capitalize">{selectedFile.type}</p>
+                  <p style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.media_library.preview.type')}
+                  </p>
+                  <p className="capitalize" style={{ color: 'var(--text-heading)' }}>
+                    {selectedFile.type}
+                  </p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.size')}</p>
-                  <p className="text-gold">{mediaService.formatSize(selectedFile.size)}</p>
+                  <p style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.media_library.preview.size')}
+                  </p>
+                  <p style={{ color: 'var(--text-heading)' }}>
+                    {mediaService.formatSize(selectedFile.size)}
+                  </p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.created_on')}</p>
-                  <p className="text-gold">
+                  <p style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.media_library.preview.created_on')}
+                  </p>
+                  <p style={{ color: 'var(--text-heading)' }}>
                     {new Date(selectedFile.created_at).toLocaleString('fr-FR')}
                   </p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground">{t('dashboard.pages.media_library.preview.actions')}</p>
+                  <p style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.media_library.preview.actions')}
+                  </p>
                   <div className="flex gap-2 mt-1">
                     <Button size="sm" variant="outline" onClick={() => {
                       setSelectedFile(null);
