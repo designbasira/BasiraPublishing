@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { Button } from "../ui/button";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface CTASectionProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
@@ -9,6 +10,7 @@ interface CTASectionProps {
 
 export function CTASection({ onOpenAuthModal }: CTASectionProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   return (
     <section className="relative py-24 overflow-hidden">
@@ -53,7 +55,14 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="mb-6 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent"
+            className="mb-6"
+            style={{
+              color: theme === 'light' ? '#111111' : 'transparent',
+              backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
+              backgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+            }}
           >
             {t("landing.cta.title")}
           </motion.h2>
@@ -64,7 +73,8 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="mb-8 text-lg text-[#F5F5F7]/70"
+            className="mb-8 text-lg"
+            style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}
           >
             {t("landing.cta.subtitle")}
           </motion.p>

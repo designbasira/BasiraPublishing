@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Check, Star, Clock } from "lucide-react";
 import { Button } from "../ui/button";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface PricingSectionProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
@@ -9,6 +10,7 @@ interface PricingSectionProps {
 
 export function PricingSection({ onOpenAuthModal }: PricingSectionProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const plans = [
     {
@@ -38,10 +40,19 @@ export function PricingSection({ onOpenAuthModal }: PricingSectionProps) {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
+          <h2
+            className="mb-4"
+            style={{
+              color: theme === 'light' ? '#111111' : 'transparent',
+              backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
+              backgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+            }}
+          >
             {t("landing.pricing.section_title")}
           </h2>
-          <p className="text-[#F5F5F7]/70">
+          <p style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}>
             {t("landing.pricing.section_subtitle")}
           </p>
         </motion.div>
@@ -58,9 +69,18 @@ export function PricingSection({ onOpenAuthModal }: PricingSectionProps) {
               whileHover={{ y: -10 }}
               className={`relative rounded-3xl border p-8 backdrop-blur-sm transition-all ${
                 plan.highlighted
-                  ? "border-[#d4af37] bg-gradient-to-b from-[#d4af37]/10 to-[#13131A]/50 shadow-[0_0_60px_rgba(212,175,55,0.3)] scale-105 md:scale-110"
-                  : "border-[#d4af37]/20 bg-[#13131A]/50 hover:border-[#d4af37]/40"
+                  ? "border-[#d4af37] shadow-[0_0_60px_rgba(212,175,55,0.3)] scale-105 md:scale-110"
+                  : "border-[#d4af37]/20 hover:border-[#d4af37]/40"
               }`}
+              style={{
+                background: plan.highlighted && theme === 'light'
+                  ? 'linear-gradient(180deg, #0c0c0c 0%, #4a4a4a 100%)'
+                  : plan.highlighted
+                  ? 'linear-gradient(to bottom, rgba(212, 175, 55, 0.1), rgba(19, 19, 26, 0.5))'
+                  : theme === 'light'
+                  ? 'rgba(255, 255, 255, 0.5)'
+                  : 'rgba(19, 19, 26, 0.5)',
+              }}
             >
               {/* Badge */}
               {t(`landing.pricing.${plan.key}.badge`, { defaultValue: "" }) && (
@@ -76,10 +96,20 @@ export function PricingSection({ onOpenAuthModal }: PricingSectionProps) {
 
               {/* Header */}
               <div className="mb-6">
-                <h3 className="mb-2 text-[#F5F5F7]">
+                <h3
+                  className="mb-2"
+                  style={{
+                    color: plan.highlighted && theme === 'light' ? '#ffffff' : theme === 'light' ? '#111111' : '#F5F5F7',
+                  }}
+                >
                   {t(`landing.pricing.${plan.key}.name`)}
                 </h3>
-                <p className="text-sm text-[#F5F5F7]/70">
+                <p
+                  className="text-sm"
+                  style={{
+                    color: plan.highlighted && theme === 'light' ? 'rgba(255, 255, 255, 0.9)' : theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)',
+                  }}
+                >
                   {t(`landing.pricing.${plan.key}.description`)}
                 </p>
               </div>
@@ -88,15 +118,22 @@ export function PricingSection({ onOpenAuthModal }: PricingSectionProps) {
               <div className="mb-6">
                 <div className="flex items-baseline gap-1">
                   <span
-                    className={`${
-                      plan.highlighted
-                        ? "bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent"
-                        : "text-[#F5F5F7]"
-                    }`}
+                    style={{
+                      color: plan.highlighted && theme === 'light' ? '#ffffff' : theme === 'light' ? '#111111' : plan.highlighted ? 'transparent' : '#F5F5F7',
+                      backgroundImage: plan.highlighted && theme === 'dark' ? 'linear-gradient(to right, #FFD700, #d4af37)' : 'none',
+                      backgroundClip: plan.highlighted && theme === 'dark' ? 'text' : 'unset',
+                      WebkitBackgroundClip: plan.highlighted && theme === 'dark' ? 'text' : 'unset',
+                      WebkitTextFillColor: plan.highlighted && theme === 'dark' ? 'transparent' : 'unset',
+                    }}
                   >
                     {t(`landing.pricing.${plan.key}.price`)}
                   </span>
-                  <span className="text-sm text-[#F5F5F7]/50">
+                  <span
+                    className="text-sm"
+                    style={{
+                      color: plan.highlighted && theme === 'light' ? 'rgba(255, 255, 255, 0.7)' : theme === 'light' ? 'rgba(17, 17, 17, 0.6)' : 'rgba(245, 245, 247, 0.5)',
+                    }}
+                  >
                     {t(`landing.pricing.${plan.key}.period`)}
                   </span>
                 </div>
@@ -113,7 +150,14 @@ export function PricingSection({ onOpenAuthModal }: PricingSectionProps) {
                     >
                       <Check className={`h-3 w-3 ${plan.highlighted ? "text-[#0A0A0F]" : "text-[#d4af37]"}`} />
                     </div>
-                    <span className="text-sm text-[#F5F5F7]/70">{feature}</span>
+                    <span
+                      className="text-sm"
+                      style={{
+                        color: plan.highlighted && theme === 'light' ? 'rgba(255, 255, 255, 0.9)' : theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)',
+                      }}
+                    >
+                      {feature}
+                    </span>
                   </li>
                 ))}
               </ul>

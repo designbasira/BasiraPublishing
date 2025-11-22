@@ -1,9 +1,11 @@
 import { motion } from "motion/react";
 import { PenSquare, Folder, Image, BarChart3, Search, Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../contexts/ThemeContext";
 
 export function FeaturesSection() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const features = [
     {
@@ -46,10 +48,22 @@ export function FeaturesSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
+          <h2
+            className="mb-4"
+            style={{
+              color: theme === 'light' ? '#111111' : 'transparent',
+              backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
+              backgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+            }}
+          >
             {t("landing.features.section_title")}
           </h2>
-          <p className="text-[#F5F5F7]/70 max-w-2xl mx-auto">
+          <p
+            className="max-w-2xl mx-auto"
+            style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}
+          >
             {t("landing.features.section_subtitle")}
           </p>
         </motion.div>
