@@ -8,6 +8,7 @@ import { supabase } from "../lib/supabase";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface ConnectedAccount {
   id: string;
@@ -50,6 +51,7 @@ interface AccountAnalytics {
 
 export function AnalyticsPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [loading, setLoading] = useState(true);
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
   const [accountsAnalytics, setAccountsAnalytics] = useState<AccountAnalytics[]>([]);
@@ -337,8 +339,12 @@ export function AnalyticsPage() {
         className="flex items-center justify-between mb-8"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.analytics.title')}</h1>
-          <p className="text-muted-foreground">{t('dashboard.pages.analytics.subtitle')}</p>
+          <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-heading)' }}>
+            {t('dashboard.pages.analytics.title')}
+          </h1>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            {t('dashboard.pages.analytics.subtitle')}
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" className="border-gold/30 hover:bg-gold/10" onClick={loadAnalyticsData}>
@@ -357,9 +363,20 @@ export function AnalyticsPage() {
           <Loader2 className="w-8 h-8 animate-spin text-gold" />
         </div>
       ) : connectedAccounts.length === 0 ? (
-        <Card className="p-12 card-luxury text-center">
-          <p className="text-muted-foreground mb-4">{t('dashboard.pages.analytics.no_accounts_title')}</p>
-          <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.no_accounts_message')}</p>
+        <Card
+          className="p-12 text-center"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
+            {t('dashboard.pages.analytics.no_accounts_title')}
+          </p>
+          <p className="text-sm" style={{ color: 'var(--text-tertiary)' }}>
+            {t('dashboard.pages.analytics.no_accounts_message')}
+          </p>
         </Card>
       ) : (
         <>
@@ -370,12 +387,21 @@ export function AnalyticsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="p-6 card-luxury">
+              <Card
+                className="p-6"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.total_followers')}</p>
-                  <Users className="w-5 h-5 text-gold" />
+                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.analytics.kpis.total_followers')}
+                  </p>
+                  <Users className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
                 </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
+                <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.followers.toLocaleString()}
                 </p>
                 <div className="flex items-center gap-1 text-sm text-green-400">
