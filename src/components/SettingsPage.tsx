@@ -11,6 +11,7 @@ import { User, Bell, Shield, CreditCard, Key, Loader2, Upload, Check } from "luc
 import { getSupabaseClient } from "../api/supabaseClient";
 import { useTranslation } from "react-i18next";
 import { changeLanguage } from "../lib/i18n";
+import { useTheme } from "../contexts/ThemeContext";
 
 // Types
 interface UserProfile {
@@ -52,6 +53,7 @@ const AVAILABLE_LANGUAGES = [
 
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
+  const { theme } = useTheme();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -384,8 +386,10 @@ export function SettingsPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">{t('dashboard.settings.title')}</h1>
-        <p className="text-muted-foreground">{t('dashboard.settings.subtitle')}</p>
+        <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-heading)' }}>
+          {t('dashboard.settings.title')}
+        </h1>
+        <p style={{ color: 'var(--text-secondary)' }}>{t('dashboard.settings.subtitle')}</p>
       </motion.div>
 
       {/* Message de feedback */}
@@ -433,7 +437,14 @@ export function SettingsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-6"
           >
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold">{t('dashboard.settings.profile.title')}</h3>
 
               <div className="flex items-center gap-6 mb-6">
@@ -539,7 +550,14 @@ export function SettingsPage() {
               </div>
             </Card>
 
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold">{t('dashboard.settings.preferences.title')}</h3>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -599,7 +617,14 @@ export function SettingsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold">{t('dashboard.settings.notifications.title')}</h3>
               <div className="space-y-6">
                 <div>
@@ -686,7 +711,14 @@ export function SettingsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-6"
           >
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold">{t('dashboard.settings.security.password_title')}</h3>
               <div className="space-y-4">
                 <div>
@@ -736,7 +768,14 @@ export function SettingsPage() {
               </div>
             </Card>
 
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold">{t('dashboard.settings.security.2fa_title')}</h3>
               <div className="flex items-center justify-between">
                 <div>
@@ -748,7 +787,14 @@ export function SettingsPage() {
               <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
             </Card>
 
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold flex items-center gap-2">
                 <Key className="w-5 h-5" />
                 {t('dashboard.settings.security.api_keys')}
@@ -791,7 +837,14 @@ export function SettingsPage() {
               <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
             </Card>
 
-            <Card className="p-6 card-luxury">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <h3 className="mb-6 text-gold">{t('dashboard.settings.billing.history_title')}</h3>
               <div className="space-y-3">
                 {[
