@@ -33,9 +33,11 @@ import { getAllConnectedAccounts } from '../api/socialConnectionsApi';
 import { ProjectWithStats, ProjectWithAccounts, PROJECT_COLORS } from '../types/project';
 import { SocialAccount } from '../types/social';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '../contexts/ThemeContext';
 
 export function ProjectManager() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [projects, setProjects] = useState<ProjectWithStats[]>([]);
   const [allAccounts, setAllAccounts] = useState<SocialAccount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -218,9 +220,16 @@ export function ProjectManager() {
 
       {/* Projects List */}
       {projects.length === 0 ? (
-        <Card className="p-8 text-center">
-          <FolderOpen className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
-          <p className="text-muted-foreground mb-4">
+        <Card
+          className="p-8 text-center"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <FolderOpen className="w-12 h-12 mx-auto mb-3" style={{ color: 'var(--text-secondary)' }} />
+          <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
             {t('dashboard.project_manager.no_projects_message')}
           </p>
           <Button
@@ -255,7 +264,11 @@ export function ProjectManager() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            style={{
+              backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+              backdropFilter: 'blur(8px)',
+            }}
             onClick={() => {
               setShowCreateDialog(false);
               cancelEdit();
@@ -266,36 +279,50 @@ export function ProjectManager() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-background border border-gold/20 rounded-xl p-6 max-w-md w-full"
+              className="rounded-xl p-6 max-w-md w-full"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                border: '1px solid',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
             >
-              <h3 className="text-xl font-semibold text-gold mb-4">
+              <h3 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
                 {editingProject ? t('dashboard.project_manager.dialog.edit_title') : t('dashboard.project_manager.dialog.create_title')}
               </h3>
 
               <div className="space-y-4">
                 {/* Name */}
                 <div>
-                  <label className="text-sm font-medium mb-2 block">
+                  <label className="text-sm font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
                     {t('dashboard.project_manager.dialog.name_label')}
                   </label>
                   <Input
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder={t('dashboard.project_manager.dialog.name_placeholder')}
-                    className="border-gold/30"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-primary)',
+                      color: 'var(--text-primary)',
+                    }}
                   />
                 </div>
 
                 {/* Description */}
                 <div>
-                  <label className="text-sm font-medium mb-2 block">
+                  <label className="text-sm font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
                     {t('dashboard.project_manager.dialog.description_label')}
                   </label>
                   <Input
                     value={formDescription}
                     onChange={(e) => setFormDescription(e.target.value)}
                     placeholder={t('dashboard.project_manager.dialog.description_placeholder')}
-                    className="border-gold/30"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-primary)',
+                      color: 'var(--text-primary)',
+                    }}
                   />
                 </div>
 
@@ -369,6 +396,7 @@ function ProjectCard({
   onToggleAccount,
 }: ProjectCardProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [projectAccounts, setProjectAccounts] = useState<SocialAccount[]>([]);
   const [loadingAccounts, setLoadingAccounts] = useState(false);
 
@@ -388,7 +416,14 @@ function ProjectCard({
   };
 
   return (
-    <Card className="p-4 card-luxury hover:gold-border-glow transition-all">
+    <Card
+      className="p-4 transition-all"
+      style={{
+        backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+        borderColor: 'var(--border-primary)',
+        backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+      }}
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3 flex-1" onClick={onExpand} role="button">
           <div
@@ -396,9 +431,13 @@ function ProjectCard({
             style={{ backgroundColor: project.color }}
           />
           <div>
-            <h3 className="font-semibold">{project.name}</h3>
+            <h3 className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+              {project.name}
+            </h3>
             {project.description && (
-              <p className="text-sm text-muted-foreground">{project.description}</p>
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                {project.description}
+              </p>
             )}
           </div>
           <Badge className="bg-gold/20 text-gold border-gold/30">
@@ -432,25 +471,38 @@ function ProjectCard({
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          className="mt-4 pt-4 border-t border-border"
+          className="mt-4 pt-4"
+          style={{ borderTop: '1px solid var(--border-primary)' }}
         >
           {loadingAccounts ? (
             <div className="text-center py-4">
-              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold mx-auto"></div>
+              <div
+                className="animate-spin rounded-full h-6 w-6 border-b-2 mx-auto"
+                style={{ borderColor: 'var(--accent-primary)' }}
+              ></div>
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-sm font-medium mb-3">{t('dashboard.project_manager.associated_accounts')}</p>
+              <p className="text-sm font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
+                {t('dashboard.project_manager.associated_accounts')}
+              </p>
               {allAccounts.map((account) => {
                 const isInProject = projectAccounts.some((pa) => pa.id === account.id);
                 return (
                   <div
                     key={account.id}
-                    className="flex items-center justify-between p-2 rounded-lg hover:bg-accent/5"
+                    className="flex items-center justify-between p-2 rounded-lg"
+                    style={{
+                      backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
+                    }}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-sm">{account.platform}</span>
-                      <span className="text-xs text-muted-foreground">@{account.username}</span>
+                      <span className="text-sm" style={{ color: 'var(--text-primary)' }}>
+                        {account.platform}
+                      </span>
+                      <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        @{account.username}
+                      </span>
                     </div>
                     <Button
                       size="sm"
