@@ -84,17 +84,25 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
             >
               <h1 className="mb-6">
                 <span
-                  className="block mb-2 bg-clip-text text-transparent"
+                  className="block mb-2"
                   style={{
-                    backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
+                    color: theme === 'light' ? '#111111' : 'transparent',
+                    backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
+                    backgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
                   }}
                 >
                   {t("landing.hero.title_line1")}
                 </span>
                 <span
-                  className="block bg-clip-text text-transparent"
+                  className="block"
                   style={{
-                    backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
+                    color: theme === 'light' ? '#111111' : 'transparent',
+                    backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
+                    backgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
                   }}
                 >
                   {t("landing.hero.title_line2")}
@@ -107,7 +115,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-8 max-w-xl mx-auto lg:mx-0"
-              style={{ color: 'var(--text-primary)' }}
+              style={{ color: theme === 'light' ? '#111111' : 'var(--text-primary)' }}
             >
               {t("landing.hero.subtitle")}
             </motion.p>
@@ -157,7 +165,7 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.6 }}
               className="mt-6 text-sm"
-              style={{ color: 'var(--text-tertiary)' }}
+              style={{ color: theme === 'light' ? '#111111' : 'var(--text-tertiary)' }}
             >
               {t("landing.hero.no_credit_card")}
             </motion.p>

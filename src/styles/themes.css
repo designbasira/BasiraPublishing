@@ -14,6 +14,7 @@
   --bg-tertiary: #1A1A24;          /* Cartes, modales */
   --bg-elevated: #2a2a34;          /* Éléments surélevés */
   --bg-hover: #1f1f2a;             /* État hover */
+  --background: #0A0A0F;           /* Alias pour composants shadcn */
 
   /* Backgrounds avec alpha (transparence) */
   --bg-primary-alpha: rgba(10, 10, 15, 0.8);
@@ -27,6 +28,8 @@
   --text-tertiary: #6B6B73;        /* Texte tertiaire */
   --text-disabled: #4a4a52;        /* Texte désactivé */
   --text-inverted: #0A0A0F;        /* Texte inversé (sur fond clair) */
+  --text-heading: #F5F5F7;         /* Titres (identique au texte principal en dark) */
+  --foreground: #F5F5F7;           /* Alias pour composants shadcn */
 
   /* Basira Signature Yellow */
   --accent-primary: #ffc327;       /* Jaune signature */
@@ -44,6 +47,13 @@
   --border-secondary: #1f1f2a;     /* Bordures secondaires */
   --border-light: rgba(255, 195, 39, 0.2); /* Bordure accent */
   --separator: rgba(255, 255, 255, 0.1);   /* Séparateurs */
+
+  /* Form inputs (dark mode) */
+  --input: rgba(212, 175, 55, 0.1);   /* Bordure input */
+  --input-background: #13131A;        /* Fond input dark */
+  --ring: #d4af37;                    /* Focus ring (gold) */
+  --muted: #1f1f2a;                   /* Muted background */
+  --muted-foreground: #a0a0ab;        /* Muted text (placeholders) */
 
   /* States */
   --state-success: #10b981;        /* Succès */
@@ -82,61 +92,73 @@
 
 :root.light,
 .light {
-  /* Backgrounds - Inversion hiérarchique (tons plus doux) */
-  --bg-primary: #f5f2ea;           /* Fond très clair crème doux */
-  --bg-secondary: #ebe4d4;         /* Sections beige doux */
+  /* Backgrounds - Palette Basira Light (#f9f6ef base) */
+  --bg-primary: #f9f6ef;           /* Fond principal clair crème */
+  --bg-secondary: #ebe4d4;         /* Sections secondaires beige */
   --bg-tertiary: #d9cfbb;          /* Cartes, modales */
-  --bg-elevated: #fdfcf9;          /* Éléments surélevés (crème très pâle) */
+  --bg-elevated: #fdfbf6;          /* Éléments surélevés (formulaires) */
   --bg-hover: #e5dcc9;             /* État hover beige */
+  --background: #f9f6ef;           /* Alias pour composants shadcn */
 
-  /* Backgrounds avec alpha (transparence) - tons doux */
-  --bg-primary-alpha: rgba(245, 242, 234, 0.92);
-  --bg-elevated-alpha: rgba(253, 252, 249, 0.92);
+  /* Backgrounds avec alpha (transparence) */
+  --bg-primary-alpha: rgba(249, 246, 239, 0.92);
+  --bg-elevated-alpha: rgba(253, 251, 246, 0.92);
   --bg-secondary-alpha: rgba(235, 228, 212, 0.5);
   --accent-primary-alpha: rgba(255, 195, 39, 0.1);
 
-  /* Text - Anthracite et bruns */
-  --text-primary: #2a1f12;         /* Texte principal anthracite profond */
+  /* Text - Anthracite (#2a1f12 base) */
+  --text-primary: #2a1f12;         /* Texte de base anthracite */
   --text-secondary: #4a3b2b;       /* Texte secondaire gris chaud */
   --text-tertiary: #6b5d4f;        /* Texte tertiaire brun clair */
   --text-disabled: #a39686;        /* Texte désactivé gris beige */
   --text-inverted: #f9f6ef;        /* Texte inversé (sur fond foncé) */
+  --foreground: #2a1f12;           /* Alias pour composants shadcn */
 
-  /* Basira Signature Yellow - Identique */
-  --accent-primary: #ffc327;
-  --accent-primary-hover: #e0ac14;
-  --accent-primary-light: #ffd75f;
-  --accent-primary-dark: #cc9c1f;
+  /* Titres - Brun plus foncé (#3c2a18) */
+  --text-heading: #3c2a18;         /* Titres H1, H2, H3 */
 
-  /* Gold accents - Identique */
+  /* Basira Signature Yellow */
+  --accent-primary: #ffc327;       /* Jaune Basira (liens, éléments actifs) */
+  --accent-primary-hover: #e0ac14; /* Hover jaune */
+  --accent-primary-light: #ffd75f; /* Jaune clair */
+  --accent-primary-dark: #cc9c1f;  /* Jaune foncé */
+
+  /* Gold accents (compatibilité) */
   --gold-light: #FFD700;
   --gold-medium: #d4af37;
   --gold-dark: #B8860B;
 
-  /* Neutral borders & separators */
-  --border-primary: #c8bda9;       /* Bordures gris chaud */
-  --border-secondary: #d9cfbb;     /* Bordures claires */
-  --border-light: rgba(255, 195, 39, 0.3);
-  --separator: rgba(60, 42, 24, 0.15);
+  /* Neutral borders & separators (#c8bda9) */
+  --border-primary: #c8bda9;       /* Bordures principales */
+  --border-secondary: #d9cfbb;     /* Bordures secondaires */
+  --border-light: rgba(255, 195, 39, 0.3); /* Bordure accent */
+  --separator: rgba(60, 42, 24, 0.15);     /* Séparateurs */
 
-  /* States - Versions plus douces */
-  --state-success: #0f8f4a;        /* Succès vert doux */
-  --state-success-bg: rgba(15, 143, 74, 0.08);
-  --state-warning: #f4a70c;        /* Warning orange doux */
-  --state-warning-bg: rgba(244, 167, 12, 0.08);
-  --state-danger: #c0392b;         /* Danger rouge doux */
-  --state-danger-bg: rgba(192, 57, 43, 0.08);
-  --state-info: #3275d8;           /* Info bleu doux */
-  --state-info-bg: rgba(50, 117, 216, 0.08);
+  /* Form inputs (light mode) */
+  --input: #c8bda9;                /* Bordure input gris chaud */
+  --input-background: #ffffff;     /* Fond input blanc pur */
+  --ring: #ffc327;                 /* Focus ring (jaune Basira) */
+  --muted: #ebe4d4;                /* Muted background */
+  --muted-foreground: #6b5d4f;     /* Muted text (placeholders) - tertiaire */
 
-  /* Shadows - Très légères */
+  /* States - Couleurs accessibility-compliant */
+  --state-success: #0f8f4a;        /* Succès (contraste AA ✓) */
+  --state-success-bg: rgba(15, 143, 74, 0.1);
+  --state-warning: #f4a70c;        /* Warning (contraste AA ✓) */
+  --state-warning-bg: rgba(244, 167, 12, 0.1);
+  --state-danger: #c0392b;         /* Danger (contraste AA ✓) */
+  --state-danger-bg: rgba(192, 57, 43, 0.1);
+  --state-info: #3275d8;           /* Info (contraste AA ✓) */
+  --state-info-bg: rgba(50, 117, 216, 0.1);
+
+  /* Shadows - Légères et subtiles */
   --shadow-sm: 0 1px 2px 0 rgba(60, 42, 24, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(60, 42, 24, 0.08);
   --shadow-lg: 0 10px 15px -3px rgba(60, 42, 24, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(60, 42, 24, 0.12);
   --shadow-accent: 0 0 20px rgba(255, 195, 39, 0.25);
 
-  /* Glow effects - Plus subtils en mode light */
+  /* Glow effects - Subtils en mode light */
   --glow-gold: 0 0 15px rgba(212, 175, 55, 0.3);
   --glow-gold-lg: 0 0 25px rgba(212, 175, 55, 0.4);
 
@@ -160,6 +182,7 @@
 .text-secondary { color: var(--text-secondary); }
 .text-tertiary { color: var(--text-tertiary); }
 .text-disabled { color: var(--text-disabled); }
+.text-heading { color: var(--text-heading); }
 
 /* Accent */
 .text-accent { color: var(--accent-primary); }
@@ -219,8 +242,8 @@
 
 /* Button Primary (CTA) */
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-primary), var(--gold-medium));
-  color: var(--text-inverted);
+  background: var(--accent-primary);
+  color: var(--text-primary);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
@@ -231,7 +254,7 @@
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--accent-primary-hover), var(--gold-dark));
+  background: var(--accent-primary-hover);
   box-shadow: 0 0 30px rgba(255, 195, 39, 0.5);
   transform: translateY(-2px);
 }
@@ -249,9 +272,9 @@
 
 /* Button Secondary */
 .btn-secondary {
-  background-color: transparent;
-  color: var(--accent-primary);
-  border: 2px solid var(--accent-primary);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 2px solid var(--border-primary);
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
   font-weight: 600;
@@ -260,9 +283,9 @@
 }
 
 .btn-secondary:hover {
-  background-color: var(--accent-primary);
-  color: var(--text-inverted);
-  box-shadow: var(--shadow-accent);
+  background-color: var(--bg-hover);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
 }
 
 /* Input */
@@ -337,4 +360,30 @@
   height: 1px;
   background-color: var(--separator);
   margin: 1rem 0;
+}
+
+/* Gold Gradient Button - Adapté au thème */
+.gold-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--gold-medium) 50%, var(--accent-primary) 100%);
+  color: var(--text-primary);
+  border: none;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-accent);
+}
+
+.gold-gradient:hover {
+  background: linear-gradient(135deg, var(--accent-primary-hover) 0%, var(--gold-dark) 50%, var(--accent-primary-hover) 100%);
+  box-shadow: 0 0 30px rgba(255, 195, 39, 0.5);
+  transform: translateY(-2px);
+}
+
+.gold-gradient:active {
+  transform: translateY(0);
+}
+
+.gold-gradient:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }

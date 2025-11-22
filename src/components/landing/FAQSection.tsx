@@ -6,9 +6,11 @@ import {
   AccordionTrigger,
 } from "../ui/accordion";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../contexts/ThemeContext";
 
 export function FAQSection() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const faqs = t("landing.faq.items", { returnObjects: true }) as Array<{
     question: string;
@@ -25,10 +27,19 @@ export function FAQSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
+          <h2
+            className="mb-4"
+            style={{
+              color: theme === 'light' ? '#111111' : 'transparent',
+              backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
+              backgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+            }}
+          >
             {t("landing.faq.title")}
           </h2>
-          <p className="text-[#F5F5F7]/70">
+          <p style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}>
             {t("landing.faq.subtitle")}
           </p>
         </motion.div>
@@ -40,20 +51,37 @@ export function FAQSection() {
           viewport={{ once: true }}
           className="rounded-2xl border border-[#d4af37]/20 bg-[#13131A]/50 p-6 backdrop-blur-sm"
         >
-          <Accordion type="single" collapsible className="space-y-4">
+          <Accordion type="single" collapsible className="space-y-0">
             {faqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`item-${index}`}
-                className="border-b border-[#d4af37]/10 last:border-0"
-              >
-                <AccordionTrigger className="text-left text-[#F5F5F7] hover:text-[#d4af37] transition-colors">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm text-[#F5F5F7]/70 leading-relaxed">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+              <>
+                <AccordionItem
+                  key={index}
+                  value={`item-${index}`}
+                  className="border-0 py-4"
+                  style={{
+                    borderBottom: index < faqs.length - 1 && theme === 'light' ? '2px solid #ffffff' : index < faqs.length - 1 ? '1px solid rgba(212, 175, 55, 0.1)' : 'none',
+                  }}
+                >
+                  <AccordionTrigger
+                    className="text-left transition-colors"
+                    style={{
+                      color: theme === 'light' ? '#ffc327' : '#F5F5F7',
+                      textShadow: theme === 'light' ? '0 1px 2px rgba(0, 0, 0, 0.2)' : 'none',
+                    }}
+                  >
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent
+                    className="text-sm leading-relaxed"
+                    style={{
+                      color: theme === 'light' ? '#ffffff' : 'rgba(245, 245, 247, 0.7)',
+                      textShadow: theme === 'light' ? '0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.2)' : 'none',
+                    }}
+                  >
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              </>
             ))}
           </Accordion>
         </motion.div>
@@ -65,7 +93,10 @@ export function FAQSection() {
           viewport={{ once: true }}
           className="mt-12 text-center"
         >
-          <p className="text-sm text-[#F5F5F7]/70">
+          <p
+            className="text-sm"
+            style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}
+          >
             {t("landing.faq.contact_prefix")}{" "}
             <a
               href="#contact"

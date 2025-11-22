@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { TrendingUp, TrendingDown, Users, Eye, Heart, Share2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../../contexts/ThemeContext";
 import {
   LineChart,
   Line,
@@ -40,6 +41,7 @@ const platformData = [
 
 export function DashboardMockup() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const projectData = [
     { name: t('landing.visuals.dashboard.projects.perfumes'), value: 45, color: "#d4af37" },
@@ -99,7 +101,7 @@ export function DashboardMockup() {
           <h2 className="mb-4 bg-gradient-to-r from-[#FFD700] via-[#d4af37] to-[#B8860B] bg-clip-text text-transparent">
             {t('landing.visuals.dashboard.title')}
           </h2>
-          <p className="text-[#F5F5F7]/70">
+          <p style={{ color: theme === 'light' ? '#4a4a4a' : 'rgba(245, 245, 247, 0.7)' }}>
             {t('landing.visuals.dashboard.subtitle')}
           </p>
         </motion.div>
