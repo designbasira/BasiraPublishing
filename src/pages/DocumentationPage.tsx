@@ -133,7 +133,7 @@ export function DocumentationPage() {
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all hover:scale-110"
+        className="fixed top-32 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all hover:scale-110"
         style={{
           background: theme === 'light'
             ? 'var(--accent-primary)'
@@ -181,32 +181,36 @@ export function DocumentationPage() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <div className="mb-8 flex justify-center">
+            <div className="mb-8 mt-4 flex justify-center">
               <div
                 className="flex h-16 w-16 items-center justify-center rounded-2xl shadow-[0_0_30px_rgba(212,175,55,0.3)]"
                 style={{
                   background: theme === 'light'
-                    ? 'var(--accent-primary)'
+                    ? '#ffc327'
                     : 'linear-gradient(to bottom right, #d4af37, #FFD700)',
+                  margin: '0 1rem',
                 }}
               >
                 <Book
                   className="h-8 w-8"
-                  style={{ color: theme === 'light' ? 'var(--text-primary)' : '#0A0A0F' }}
+                  style={{ color: theme === 'light' ? '#3a3a3a' : '#0A0A0F' }}
                 />
               </div>
             </div>
 
             <h1
               className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-              style={{ color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7' }}
+              style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}
             >
               Documentation
             </h1>
 
             <p
               className="text-lg max-w-3xl mx-auto"
-              style={{ color: theme === 'light' ? 'var(--text-primary)' : 'rgba(245, 245, 247, 0.7)' }}
+              style={{
+                color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                marginBottom: '1.5rem'
+              }}
             >
               Everything you need to know about BasiraPublishing. Comprehensive guides, tutorials, and references to help you master social media publishing.
             </p>
@@ -224,15 +228,15 @@ export function DocumentationPage() {
         >
           {documentationSections.map((section, index) => (
             <motion.div key={index} variants={itemVariants}>
-              <div className="mb-6">
-                <div className="flex items-center gap-3">
+              <div className="mb-6" style={{ marginTop: index > 0 ? '3rem' : '0' }}>
+                <div className="flex items-center" style={{ gap: '0.75rem' }}>
                   <section.icon
                     className="w-6 h-6"
-                    style={{ color: theme === 'light' ? 'var(--accent-primary)' : '#d4af37' }}
+                    style={{ color: theme === 'light' ? '#ffc327' : '#d4af37' }}
                   />
                   <h2
                     className="text-3xl font-bold"
-                    style={{ color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7' }}
+                    style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}
                   >
                     {section.title}
                   </h2>
@@ -243,34 +247,37 @@ export function DocumentationPage() {
                 {section.items.map((item, itemIndex) => (
                   <Card
                     key={itemIndex}
-                    className="p-6 card-luxury transition-all cursor-pointer group"
+                    className="p-6 transition-all cursor-pointer group"
                     style={{
-                      borderColor: theme === 'light' ? 'var(--border)' : 'rgba(212, 175, 55, 0.1)',
+                      background: theme === 'light' ? '#EBE3D0' : 'linear-gradient(135deg, rgba(26, 26, 36, 0.6) 0%, rgba(19, 19, 26, 0.8) 100%)',
+                      backdropFilter: 'blur(12px)',
+                      border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.1)',
+                      borderColor: theme === 'light' ? 'rgba(255, 195, 39, 0.3)' : 'rgba(212, 175, 55, 0.1)',
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(255, 195, 39, 0.5)' : 'rgba(212, 175, 55, 0.4)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = theme === 'light' ? 'var(--border)' : 'rgba(212, 175, 55, 0.1)';
+                      e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(255, 195, 39, 0.3)' : 'rgba(212, 175, 55, 0.1)';
                     }}
                   >
                     <h3
                       className="text-xl font-semibold mb-3 transition-colors"
                       style={{
-                        color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7',
+                        color: theme === 'light' ? '#d19c05' : '#F5F5F7',
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.color = theme === 'light' ? 'var(--accent-primary)' : '#d4af37';
+                        e.currentTarget.style.color = theme === 'light' ? '#ffc327' : '#d4af37';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.color = theme === 'light' ? 'var(--text-heading)' : '#F5F5F7';
+                        e.currentTarget.style.color = theme === 'light' ? '#d19c05' : '#F5F5F7';
                       }}
                     >
                       {item.title}
                     </h3>
                     <p
                       className="leading-relaxed"
-                      style={{ color: theme === 'light' ? 'var(--text-primary)' : 'rgba(245, 245, 247, 0.7)' }}
+                      style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
                     >
                       {item.description}
                     </p>
@@ -289,27 +296,26 @@ export function DocumentationPage() {
           className="mt-16"
         >
           <Card
-            className="p-8 card-luxury text-center"
+            className="p-8 text-center"
             style={{
-              background: theme === 'light'
-                ? 'var(--card)'
-                : 'linear-gradient(to bottom right, rgba(212, 175, 55, 0.05), transparent)',
-              borderColor: theme === 'light' ? 'var(--border)' : 'rgba(212, 175, 55, 0.2)',
+              background: theme === 'light' ? '#EBE3D0' : 'linear-gradient(135deg, rgba(26, 26, 36, 0.6) 0%, rgba(19, 19, 26, 0.8) 100%)',
+              backdropFilter: 'blur(12px)',
+              border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.2)',
             }}
           >
             <Book
               className="w-12 h-12 mx-auto mb-4"
-              style={{ color: theme === 'light' ? 'var(--accent-primary)' : '#d4af37' }}
+              style={{ color: theme === 'light' ? '#ffc327' : '#d4af37' }}
             />
             <h2
               className="text-2xl font-bold mb-4"
-              style={{ color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7' }}
+              style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}
             >
               Need More Help?
             </h2>
             <p
               className="mb-6 max-w-2xl mx-auto"
-              style={{ color: theme === 'light' ? 'var(--text-primary)' : 'rgba(245, 245, 247, 0.7)' }}
+              style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
             >
               Can't find what you're looking for? Our support team is here to help you with any questions or issues.
             </p>
@@ -318,9 +324,9 @@ export function DocumentationPage() {
               className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all"
               style={{
                 background: theme === 'light'
-                  ? 'linear-gradient(to right, var(--gold-medium), var(--gold-light))'
+                  ? 'linear-gradient(to right, #d19c05, #ffc327)'
                   : 'linear-gradient(to right, #d4af37, #FFD700)',
-                color: theme === 'light' ? 'var(--primary-foreground)' : '#0A0A0F',
+                color: '#ffffff',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.3)';

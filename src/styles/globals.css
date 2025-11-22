@@ -47,9 +47,9 @@
 .light {
   --background: #f9f6ef;
   --foreground: #3a3a3a;
-  --card: rgba(217, 207, 187, 0.65);
+  --card: #EBE3D0;
   --card-foreground: #3a3a3a;
-  --popover: rgba(217, 207, 187, 0.65);
+  --popover: #EBE3D0;
   --popover-foreground: #3a3a3a;
   --primary: #d19c05;
   --primary-foreground: #ffffff;

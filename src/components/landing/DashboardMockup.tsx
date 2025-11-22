@@ -112,15 +112,38 @@ export function DashboardMockup() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="rounded-3xl border border-[#d4af37]/20 bg-[#13131A]/80 p-4 md:p-8 backdrop-blur-sm shadow-[0_0_60px_rgba(212,175,55,0.1)]"
+          className="rounded-3xl border p-4 md:p-8"
+          style={{
+            background: theme === 'light'
+              ? 'rgba(217, 207, 187, 0.65)'
+              : 'rgba(19, 19, 26, 0.8)',
+            backdropFilter: 'blur(18px)',
+            border: theme === 'light'
+              ? '1px solid rgba(244, 175, 55, 0.35)'
+              : '1px solid rgba(212, 175, 55, 0.2)',
+            boxShadow: theme === 'light'
+              ? '0 20px 45px rgba(33, 24, 14, 0.18)'
+              : '0 0 60px rgba(212, 175, 55, 0.1)',
+          }}
         >
           {/* Dashboard Header */}
           <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h3 className="mb-1 text-[#F5F5F7]">{t('landing.visuals.dashboard.header_title')}</h3>
-              <p className="text-sm text-[#F5F5F7]/50">{t('landing.visuals.dashboard.header_subtitle')}</p>
+              <h3 className="mb-1" style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}>
+                {t('landing.visuals.dashboard.header_title')}
+              </h3>
+              <p className="text-sm" style={{ color: theme === 'light' ? '#2d2d2d' : 'rgba(245, 245, 247, 0.5)' }}>
+                {t('landing.visuals.dashboard.header_subtitle')}
+              </p>
             </div>
-            <select className="rounded-lg border border-[#d4af37]/20 bg-[#1A1A24] px-4 py-2 text-sm text-[#F5F5F7] outline-none focus:border-[#d4af37]/40">
+            <select
+              className="rounded-lg border px-4 py-2 text-sm outline-none focus:border-[#d4af37]/40"
+              style={{
+                backgroundColor: theme === 'light' ? '#EBE3D0' : '#1A1A24',
+                borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                color: theme === 'light' ? '#2d2d2d' : '#F5F5F7',
+              }}
+            >
               <option>{t('landing.visuals.dashboard.all_projects')}</option>
               <option>{t('landing.visuals.dashboard.projects.perfumes')}</option>
               <option>{t('landing.visuals.dashboard.projects.sport')}</option>
@@ -140,11 +163,32 @@ export function DashboardMockup() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ y: -5 }}
-                  className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-4 backdrop-blur-sm transition-all hover:border-[#d4af37]/40 hover:shadow-[0_0_30px_rgba(212,175,55,0.1)]"
+                  className="rounded-2xl border p-4 backdrop-blur-sm transition-all"
+                  style={{
+                    background: theme === 'light'
+                      ? 'rgba(235, 227, 208, 0.5)'
+                      : 'rgba(26, 26, 36, 0.5)',
+                    borderColor: theme === 'light'
+                      ? 'rgba(244, 175, 55, 0.35)'
+                      : 'rgba(212, 175, 55, 0.2)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.4)';
+                    e.currentTarget.style.boxShadow = '0 0 30px rgba(212, 175, 55, 0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
                 >
                   <div className="flex items-start justify-between mb-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d4af37]/20">
-                      <Icon className="h-5 w-5 text-[#d4af37]" />
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-lg"
+                      style={{
+                        backgroundColor: theme === 'light' ? 'rgba(255, 195, 39, 0.2)' : 'rgba(212, 175, 55, 0.2)',
+                      }}
+                    >
+                      <Icon className="h-5 w-5" style={{ color: theme === 'light' ? '#ffc327' : '#d4af37' }} />
                     </div>
                     <div
                       className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs ${
@@ -161,8 +205,10 @@ export function DashboardMockup() {
                       {kpi.change}
                     </div>
                   </div>
-                  <p className="text-sm text-[#F5F5F7]/70 mb-1">{kpi.label}</p>
-                  <p className="text-[#F5F5F7]">{kpi.value}</p>
+                  <p className="text-sm mb-1" style={{ color: theme === 'light' ? '#2d2d2d' : 'rgba(245, 245, 247, 0.7)' }}>
+                    {kpi.label}
+                  </p>
+                  <p style={{ color: theme === 'light' ? '#2d2d2d' : '#F5F5F7' }}>{kpi.value}</p>
                 </motion.div>
               );
             })}
@@ -175,37 +221,47 @@ export function DashboardMockup() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
+              className="rounded-2xl border p-6"
+              style={{
+                background: theme === 'light'
+                  ? 'rgba(235, 227, 208, 0.5)'
+                  : 'rgba(26, 26, 36, 0.5)',
+                borderColor: theme === 'light'
+                  ? 'rgba(244, 175, 55, 0.35)'
+                  : 'rgba(212, 175, 55, 0.2)',
+              }}
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.engagement_evolution')}</h4>
+              <h4 className="mb-4 text-sm" style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}>
+                {t('landing.visuals.dashboard.charts.engagement_evolution')}
+              </h4>
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={engagementData}>
                   <XAxis
                     dataKey="date"
-                    stroke="#F5F5F7"
+                    stroke={theme === 'light' ? '#2d2d2d' : '#F5F5F7'}
                     opacity={0.3}
-                    tick={{ fill: "#F5F5F7", fontSize: 12 }}
+                    tick={{ fill: theme === 'light' ? '#2d2d2d' : '#F5F5F7', fontSize: 12 }}
                   />
                   <YAxis
-                    stroke="#F5F5F7"
+                    stroke={theme === 'light' ? '#2d2d2d' : '#F5F5F7'}
                     opacity={0.3}
-                    tick={{ fill: "#F5F5F7", fontSize: 12 }}
+                    tick={{ fill: theme === 'light' ? '#2d2d2d' : '#F5F5F7', fontSize: 12 }}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#1A1A24",
-                      border: "1px solid rgba(212, 175, 55, 0.2)",
+                      backgroundColor: theme === 'light' ? '#ffffff' : '#1A1A24',
+                      border: theme === 'light' ? '1px solid rgba(244, 175, 55, 0.35)' : '1px solid rgba(212, 175, 55, 0.2)',
                       borderRadius: "8px",
-                      color: "#F5F5F7",
+                      color: theme === 'light' ? '#2d2d2d' : '#F5F5F7',
                     }}
                   />
                   <Line
                     type="monotone"
                     dataKey="value"
-                    stroke="#d4af37"
+                    stroke="#ffc327"
                     strokeWidth={3}
-                    dot={{ fill: "#d4af37", r: 4 }}
-                    activeDot={{ r: 6, fill: "#FFD700" }}
+                    dot={{ fill: "#ffc327", r: 4 }}
+                    activeDot={{ r: 6, fill: "#d19c05" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -216,31 +272,41 @@ export function DashboardMockup() {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
+              className="rounded-2xl border p-6"
+              style={{
+                background: theme === 'light'
+                  ? 'rgba(235, 227, 208, 0.5)'
+                  : 'rgba(26, 26, 36, 0.5)',
+                borderColor: theme === 'light'
+                  ? 'rgba(244, 175, 55, 0.35)'
+                  : 'rgba(212, 175, 55, 0.2)',
+              }}
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.platform_performance')}</h4>
+              <h4 className="mb-4 text-sm" style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}>
+                {t('landing.visuals.dashboard.charts.platform_performance')}
+              </h4>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={platformData}>
                   <XAxis
                     dataKey="name"
-                    stroke="#F5F5F7"
+                    stroke={theme === 'light' ? '#2d2d2d' : '#F5F5F7'}
                     opacity={0.3}
-                    tick={{ fill: "#F5F5F7", fontSize: 10 }}
+                    tick={{ fill: theme === 'light' ? '#2d2d2d' : '#F5F5F7', fontSize: 10 }}
                     angle={-45}
                     textAnchor="end"
                     height={60}
                   />
                   <YAxis
-                    stroke="#F5F5F7"
+                    stroke={theme === 'light' ? '#2d2d2d' : '#F5F5F7'}
                     opacity={0.3}
-                    tick={{ fill: "#F5F5F7", fontSize: 12 }}
+                    tick={{ fill: theme === 'light' ? '#2d2d2d' : '#F5F5F7', fontSize: 12 }}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#1A1A24",
-                      border: "1px solid rgba(212, 175, 55, 0.2)",
+                      backgroundColor: theme === 'light' ? '#ffffff' : '#1A1A24',
+                      border: theme === 'light' ? '1px solid rgba(244, 175, 55, 0.35)' : '1px solid rgba(212, 175, 55, 0.2)',
                       borderRadius: "8px",
-                      color: "#F5F5F7",
+                      color: theme === 'light' ? '#2d2d2d' : '#F5F5F7',
                     }}
                   />
                   <Bar dataKey="value" radius={[8, 8, 0, 0]}>
@@ -257,9 +323,19 @@ export function DashboardMockup() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
+              className="rounded-2xl border p-6"
+              style={{
+                background: theme === 'light'
+                  ? 'rgba(235, 227, 208, 0.5)'
+                  : 'rgba(26, 26, 36, 0.5)',
+                borderColor: theme === 'light'
+                  ? 'rgba(244, 175, 55, 0.35)'
+                  : 'rgba(212, 175, 55, 0.2)',
+              }}
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.accounts_distribution')}</h4>
+              <h4 className="mb-4 text-sm" style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}>
+                {t('landing.visuals.dashboard.charts.accounts_distribution')}
+              </h4>
               <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie
@@ -277,10 +353,10 @@ export function DashboardMockup() {
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#1A1A24",
-                      border: "1px solid rgba(212, 175, 55, 0.2)",
+                      backgroundColor: theme === 'light' ? '#ffffff' : '#1A1A24',
+                      border: theme === 'light' ? '1px solid rgba(244, 175, 55, 0.35)' : '1px solid rgba(212, 175, 55, 0.2)',
                       borderRadius: "8px",
-                      color: "#F5F5F7",
+                      color: theme === 'light' ? '#2d2d2d' : '#F5F5F7',
                     }}
                   />
                 </PieChart>
@@ -292,7 +368,9 @@ export function DashboardMockup() {
                       className="h-3 w-3 rounded-full"
                       style={{ backgroundColor: project.color }}
                     />
-                    <span className="text-xs text-[#F5F5F7]/70">{project.name}</span>
+                    <span className="text-xs" style={{ color: theme === 'light' ? '#2d2d2d' : 'rgba(245, 245, 247, 0.7)' }}>
+                      {project.name}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -303,29 +381,39 @@ export function DashboardMockup() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl border border-[#d4af37]/20 bg-[#1A1A24]/50 p-6"
+              className="rounded-2xl border p-6"
+              style={{
+                background: theme === 'light'
+                  ? 'rgba(235, 227, 208, 0.5)'
+                  : 'rgba(26, 26, 36, 0.5)',
+                borderColor: theme === 'light'
+                  ? 'rgba(244, 175, 55, 0.35)'
+                  : 'rgba(212, 175, 55, 0.2)',
+              }}
             >
-              <h4 className="mb-4 text-sm text-[#F5F5F7]">{t('landing.visuals.dashboard.charts.global_performance')}</h4>
+              <h4 className="mb-4 text-sm" style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}>
+                {t('landing.visuals.dashboard.charts.global_performance')}
+              </h4>
               <ResponsiveContainer width="100%" height={200}>
                 <RadarChart data={radarData}>
-                  <PolarGrid stroke="#d4af37" opacity={0.2} />
+                  <PolarGrid stroke="#ffc327" opacity={0.2} />
                   <PolarAngleAxis
                     dataKey="metric"
-                    tick={{ fill: "#F5F5F7", fontSize: 12 }}
+                    tick={{ fill: theme === 'light' ? '#2d2d2d' : '#F5F5F7', fontSize: 12 }}
                   />
                   <Radar
                     dataKey="value"
-                    stroke="#d4af37"
-                    fill="#d4af37"
+                    stroke="#ffc327"
+                    fill="#ffc327"
                     fillOpacity={0.3}
                     strokeWidth={2}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#1A1A24",
-                      border: "1px solid rgba(212, 175, 55, 0.2)",
+                      backgroundColor: theme === 'light' ? '#ffffff' : '#1A1A24',
+                      border: theme === 'light' ? '1px solid rgba(244, 175, 55, 0.35)' : '1px solid rgba(212, 175, 55, 0.2)',
                       borderRadius: "8px",
-                      color: "#F5F5F7",
+                      color: theme === 'light' ? '#2d2d2d' : '#F5F5F7',
                     }}
                   />
                 </RadarChart>
