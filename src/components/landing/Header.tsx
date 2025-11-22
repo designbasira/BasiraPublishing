@@ -25,10 +25,10 @@ export function Header({ onOpenAuthModal }: HeaderProps) {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl"
+      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm"
       style={{
-        borderBottom: '1px solid var(--border-primary)',
-        backgroundColor: 'var(--bg-elevated-alpha)',
+        borderBottom: '1px solid rgba(212, 175, 55, 0.3)',
+        backgroundColor: 'transparent',
       }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -138,10 +138,9 @@ export function Header({ onOpenAuthModal }: HeaderProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden backdrop-blur-xl"
+            className="lg:hidden backdrop-blur-sm bg-background/95"
             style={{
-              borderTop: '1px solid var(--border-primary)',
-              backgroundColor: 'var(--bg-elevated-alpha)',
+              borderTop: '1px solid rgba(212, 175, 55, 0.3)',
             }}
           >
             <div className="px-4 py-4 space-y-3">
