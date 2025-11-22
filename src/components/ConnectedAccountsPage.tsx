@@ -12,6 +12,7 @@ import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 import { ProjectManager } from "./ProjectManager";
 import { useTranslation } from "react-i18next";
 import { useToast, ToastContainer } from "./ui/toast";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface SocialAccount {
   id: number;
@@ -46,6 +47,7 @@ const socialAccounts: SocialAccount[] = [
 
 export function ConnectedAccountsPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
@@ -472,8 +474,12 @@ export function ConnectedAccountsPage() {
           className="flex items-center justify-between mb-8"
         >
         <div>
-          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.connected_accounts.title')}</h1>
-          <p className="text-muted-foreground">{t('dashboard.pages.connected_accounts.subtitle')}</p>
+          <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-heading)' }}>
+            {t('dashboard.pages.connected_accounts.title')}
+          </h1>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            {t('dashboard.pages.connected_accounts.subtitle')}
+          </p>
         </div>
         <Button
           className="gold-gradient hover:gold-glow"
@@ -496,7 +502,9 @@ export function ConnectedAccountsPage() {
 
       {/* Connected Accounts List */}
       <div>
-        <h2 className="text-2xl font-semibold text-gold mb-4">{t('dashboard.pages.connected_accounts.all_accounts')}</h2>
+        <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
+          {t('dashboard.pages.connected_accounts.all_accounts')}
+        </h2>
       </div>
 
       <div className="space-y-4">
@@ -510,10 +518,23 @@ export function ConnectedAccountsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card className="p-6 card-luxury hover:gold-border-glow transition-all duration-300">
+              <Card
+                className="p-6 transition-all duration-300"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
                 <div className="flex items-center gap-6">
                   {/* Platform Icon */}
-                  <div className="p-4 rounded-xl bg-accent/10" style={{ boxShadow: `0 0 20px ${account.color}20` }}>
+                  <div
+                    className="p-4 rounded-xl"
+                    style={{
+                      backgroundColor: 'var(--accent-primary-alpha)',
+                      boxShadow: `0 0 20px ${account.color}20`,
+                    }}
+                  >
                     <Icon className="w-8 h-8" style={{ color: account.color }} />
                   </div>
 
@@ -533,9 +554,11 @@ export function ConnectedAccountsPage() {
                         </Badge>
                       )}
                     </div>
-                    <p className="text-muted-foreground">{account.username}</p>
+                    <p style={{ color: 'var(--text-secondary)' }}>{account.username}</p>
                     {account.connected && (
-                      <p className="text-sm text-gold mt-1">{t('dashboard.pages.connected_accounts.followers_count', { count: account.followers })}</p>
+                      <p className="text-sm mt-1" style={{ color: 'var(--text-heading)' }}>
+                        {t('dashboard.pages.connected_accounts.followers_count', { count: account.followers })}
+                      </p>
                     )}
                   </div>
 
@@ -580,12 +603,15 @@ export function ConnectedAccountsPage() {
                   <motion.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
-                    className="mt-4 pt-4 border-t border-border"
+                    className="mt-4 pt-4"
+                    style={{ borderTop: '1px solid var(--border-primary)' }}
                   >
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
-                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.connected_accounts.info.last_connection')}</p>
-                        <p>
+                        <p className="mb-1" style={{ color: 'var(--text-secondary)' }}>
+                          {t('dashboard.pages.connected_accounts.info.last_connection')}
+                        </p>
+                        <p style={{ color: 'var(--text-primary)' }}>
                           {account.lastSync
                             ? new Date(account.lastSync).toLocaleDateString('fr-FR', {
                                 day: 'numeric',
@@ -597,12 +623,20 @@ export function ConnectedAccountsPage() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.connected_accounts.info.posts')}</p>
-                        <p>{account.postsCount !== undefined ? account.postsCount : '...'}</p>
+                        <p className="mb-1" style={{ color: 'var(--text-secondary)' }}>
+                          {t('dashboard.pages.connected_accounts.info.posts')}
+                        </p>
+                        <p style={{ color: 'var(--text-primary)' }}>
+                          {account.postsCount !== undefined ? account.postsCount : '...'}
+                        </p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground mb-1">{t('dashboard.pages.connected_accounts.info.api_status')}</p>
-                        <p className="text-green-400">{t('dashboard.pages.connected_accounts.info.active')}</p>
+                        <p className="mb-1" style={{ color: 'var(--text-secondary)' }}>
+                          {t('dashboard.pages.connected_accounts.info.api_status')}
+                        </p>
+                        <p className="text-green-400">
+                          {t('dashboard.pages.connected_accounts.info.active')}
+                        </p>
                       </div>
                     </div>
                   </motion.div>
@@ -620,9 +654,18 @@ export function ConnectedAccountsPage() {
         transition={{ delay: 0.5 }}
         className="mt-8"
       >
-        <Card className="p-6 card-luxury border-gold/20">
-          <h3 className="text-gold mb-3">{t('dashboard.pages.connected_accounts.help.title')}</h3>
-          <p className="text-muted-foreground mb-4">
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <h3 className="mb-3 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+            {t('dashboard.pages.connected_accounts.help.title')}
+          </h3>
+          <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
             {t('dashboard.pages.connected_accounts.help.description')}
           </p>
           <Button variant="outline" className="border-gold/30 hover:bg-gold/10">
@@ -636,17 +679,29 @@ export function ConnectedAccountsPage() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(8px)',
+          }}
           onClick={() => setShowAddAccountDialog(false)}
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-background border border-gold/20 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+            className="rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+            style={{
+              backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+              borderColor: 'var(--border-primary)',
+              border: '1px solid',
+              backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+            }}
           >
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-gold-gradient">{t('dashboard.pages.connected_accounts.add_dialog.title')}</h2>
+              <h2 className="text-2xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.connected_accounts.add_dialog.title')}
+              </h2>
               <Button
                 variant="ghost"
                 size="sm"
@@ -657,7 +712,7 @@ export function ConnectedAccountsPage() {
               </Button>
             </div>
 
-            <p className="text-muted-foreground mb-6">
+            <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
               {t('dashboard.pages.connected_accounts.add_dialog.description')}
             </p>
 
@@ -705,9 +760,17 @@ export function ConnectedAccountsPage() {
               })}
             </div>
 
-            <div className="mt-6 p-4 bg-accent/5 rounded-lg border border-border">
-              <p className="text-sm text-muted-foreground">
-                <strong className="text-gold">{t('dashboard.pages.connected_accounts.add_dialog.note_label')}</strong> {t('dashboard.pages.connected_accounts.add_dialog.note_text')}
+            <div
+              className="mt-6 p-4 rounded-lg"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                border: '1px solid var(--border-primary)',
+              }}
+            >
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <strong style={{ color: 'var(--text-heading)' }}>
+                  {t('dashboard.pages.connected_accounts.add_dialog.note_label')}
+                </strong> {t('dashboard.pages.connected_accounts.add_dialog.note_text')}
               </p>
             </div>
           </motion.div>
