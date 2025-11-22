@@ -111,7 +111,7 @@ export function LegalCard({ icon: Icon, title, children, delay = 0, variant = 'd
       className="mb-8"
     >
       <div
-        className="rounded-2xl p-8 backdrop-blur-sm"
+        className="rounded-2xl p-8"
         style={{
           backgroundColor: theme === 'light'
             ? variant === 'highlight' ? 'var(--bg-elevated)' : 'var(--bg-tertiary)'
@@ -120,6 +120,7 @@ export function LegalCard({ icon: Icon, title, children, delay = 0, variant = 'd
             ? `1px solid var(--border-primary)`
             : variant === 'highlight' ? '1px solid rgba(212, 175, 55, 0.3)' : '1px solid rgba(212, 175, 55, 0.1)',
           boxShadow: theme === 'light' ? 'var(--shadow-sm)' : 'none',
+          backdropFilter: theme === 'light' ? 'blur(12px)' : 'none',
         }}
       >
         {(Icon || title) && (

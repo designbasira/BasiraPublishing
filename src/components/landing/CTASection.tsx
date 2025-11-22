@@ -36,7 +36,12 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl border border-[#d4af37]/30 bg-gradient-to-b from-[#13131A]/80 to-[#1A1A24]/80 p-12 md:p-16 backdrop-blur-xl shadow-[0_0_80px_rgba(212,175,55,0.2)]"
+          className="rounded-3xl border p-12 md:p-16 shadow-[0_0_80px_rgba(212,175,55,0.2)]"
+          style={{
+            border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.3)',
+            background: theme === 'light' ? 'rgba(217, 207, 187, 0.65)' : 'linear-gradient(to bottom, rgba(19, 19, 26, 0.8), rgba(26, 26, 36, 0.8))',
+            backdropFilter: 'blur(12px)',
+          }}
         >
           {/* Icon */}
           <motion.div
@@ -76,8 +81,7 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             transition={{ delay: 0.3 }}
             className="mb-8 text-lg"
             style={{
-              color: theme === 'light' ? '#ffffff' : 'rgba(245, 245, 247, 0.7)',
-              textShadow: theme === 'light' ? '0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.2)' : 'none',
+              color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
             }}
           >
             {t("landing.cta.subtitle")}
@@ -106,11 +110,15 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-4 text-sm text-[#F5F5F7]/50"
+            className="flex flex-wrap items-center justify-center gap-4 text-sm"
+            style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)' }}
           >
             {(t("landing.cta.features", { returnObjects: true }) as string[]).map((feature, index) => (
               <div key={index} className="flex items-center gap-2">
-                <div className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
+                <div
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: theme === 'light' ? '#d19c05' : '#d4af37' }}
+                />
                 <span>{feature}</span>
               </div>
             ))}
@@ -122,17 +130,34 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
-            className="mt-12 grid grid-cols-3 gap-8 pt-8 border-t border-[#d4af37]/20"
+            className="mt-12 grid grid-cols-3 gap-8 pt-8"
+            style={{
+              borderTop: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.2)',
+            }}
           >
             {(t("landing.cta.stats", { returnObjects: true }) as Array<{
               value: string;
               label: string;
             }>).map((stat, index) => (
               <div key={index}>
-                <p className="mb-1 bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
+                <p
+                  className="mb-1"
+                  style={{
+                    color: theme === 'light' ? '#d19c05' : 'transparent',
+                    backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37)',
+                    backgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
+                  }}
+                >
                   {stat.value}
                 </p>
-                <p className="text-xs text-[#F5F5F7]/50">{stat.label}</p>
+                <p
+                  className="text-xs"
+                  style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)' }}
+                >
+                  {stat.label}
+                </p>
               </div>
             ))}
           </motion.div>

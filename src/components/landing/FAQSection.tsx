@@ -30,11 +30,11 @@ export function FAQSection() {
           <h2
             className="mb-4"
             style={{
-              color: theme === 'light' ? '#111111' : 'transparent',
+              color: theme === 'light' ? '#d19c05' : 'transparent',
               backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
               backgroundClip: theme === 'light' ? 'unset' : 'text',
               WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
-              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+              WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
             }}
           >
             {t("landing.faq.title")}
@@ -49,7 +49,12 @@ export function FAQSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-2xl border border-[#d4af37]/20 bg-[#13131A]/50 p-6 backdrop-blur-sm"
+          className="rounded-2xl border p-6"
+          style={{
+            border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.2)',
+            backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.65)' : 'rgba(19, 19, 26, 0.5)',
+            backdropFilter: 'blur(12px)',
+          }}
         >
           <Accordion type="single" collapsible className="space-y-0">
             {faqs.map((faq, index) => (
@@ -65,8 +70,7 @@ export function FAQSection() {
                   <AccordionTrigger
                     className="text-left transition-colors"
                     style={{
-                      color: theme === 'light' ? '#ffc327' : '#F5F5F7',
-                      textShadow: theme === 'light' ? '0 1px 2px rgba(0, 0, 0, 0.2)' : 'none',
+                      color: theme === 'light' ? '#111111' : '#F5F5F7',
                     }}
                   >
                     {faq.question}
@@ -74,8 +78,7 @@ export function FAQSection() {
                   <AccordionContent
                     className="text-sm leading-relaxed"
                     style={{
-                      color: theme === 'light' ? '#ffffff' : 'rgba(245, 245, 247, 0.7)',
-                      textShadow: theme === 'light' ? '0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.2)' : 'none',
+                      color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)',
                     }}
                   >
                     {faq.answer}

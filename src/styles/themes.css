@@ -95,7 +95,7 @@
   /* Backgrounds - Palette Basira Light (#f9f6ef base) */
   --bg-primary: #f9f6ef;           /* Fond principal clair crème */
   --bg-secondary: #ebe4d4;         /* Sections secondaires beige */
-  --bg-tertiary: #d9cfbb;          /* Cartes, modales */
+  --bg-tertiary: rgba(217, 207, 187, 0.65);  /* Cartes, modales (glassmorphism) */
   --bg-elevated: #fdfbf6;          /* Éléments surélevés (formulaires) */
   --bg-hover: #e5dcc9;             /* État hover beige */
   --background: #f9f6ef;           /* Alias pour composants shadcn */
@@ -106,16 +106,16 @@
   --bg-secondary-alpha: rgba(235, 228, 212, 0.5);
   --accent-primary-alpha: rgba(255, 195, 39, 0.1);
 
-  /* Text - Anthracite (#2a1f12 base) */
-  --text-primary: #2a1f12;         /* Texte de base anthracite */
+  /* Text - Gris foncé (#3a3a3a base) */
+  --text-primary: #3a3a3a;         /* Texte de base gris foncé */
   --text-secondary: #4a3b2b;       /* Texte secondaire gris chaud */
   --text-tertiary: #6b5d4f;        /* Texte tertiaire brun clair */
   --text-disabled: #a39686;        /* Texte désactivé gris beige */
   --text-inverted: #f9f6ef;        /* Texte inversé (sur fond foncé) */
-  --foreground: #2a1f12;           /* Alias pour composants shadcn */
+  --foreground: #3a3a3a;           /* Alias pour composants shadcn */
 
-  /* Titres - Brun plus foncé (#3c2a18) */
-  --text-heading: #3c2a18;         /* Titres H1, H2, H3 */
+  /* Titres - Jaune foncé (#d19c05) */
+  --text-heading: #d19c05;         /* Titres H1, H2, H3 */
 
   /* Basira Signature Yellow */
   --accent-primary: #ffc327;       /* Jaune Basira (liens, éléments actifs) */

@@ -86,11 +86,11 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
                 <span
                   className="block mb-2"
                   style={{
-                    color: theme === 'light' ? '#111111' : 'transparent',
+                    color: theme === 'light' ? '#d19c05' : 'transparent',
                     backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
                     backgroundClip: theme === 'light' ? 'unset' : 'text',
                     WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
-                    WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+                    WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
                   }}
                 >
                   {t("landing.hero.title_line1")}
@@ -98,11 +98,11 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
                 <span
                   className="block"
                   style={{
-                    color: theme === 'light' ? '#111111' : 'transparent',
+                    color: theme === 'light' ? '#d19c05' : 'transparent',
                     backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, var(--gold-light), var(--gold-medium), var(--gold-dark))',
                     backgroundClip: theme === 'light' ? 'unset' : 'text',
                     WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
-                    WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+                    WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
                   }}
                 >
                   {t("landing.hero.title_line2")}

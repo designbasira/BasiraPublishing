@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../contexts/ThemeContext";
 import { Card } from "../components/ui/card";
 import { BookOpen, GraduationCap, Send, BarChart, Users, HelpCircle, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function GuidesPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -145,20 +147,59 @@ export function GuidesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0A0A0F] via-[#13131A] to-[#0A0A0F] pt-20">
+    <div
+      className="min-h-screen pt-20"
+      style={{
+        background: theme === 'light'
+          ? 'var(--bg-primary)'
+          : 'linear-gradient(to bottom, #0A0A0F, #13131A, #0A0A0F)',
+      }}
+    >
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all hover:scale-110"
+        style={{
+          background: theme === 'light'
+            ? 'var(--accent-primary)'
+            : 'linear-gradient(to bottom right, #d4af37, #FFD700)',
+          boxShadow: theme === 'light'
+            ? 'var(--shadow-md)'
+            : '0 10px 15px -3px rgba(0, 0, 0, 0.5)',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.5)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.boxShadow = theme === 'light' ? 'var(--shadow-md)' : '0 10px 15px -3px rgba(0, 0, 0, 0.5)';
+        }}
       >
-        <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
+        <ArrowLeft
+          className="h-6 w-6"
+          style={{ color: theme === 'light' ? 'var(--text-primary)' : '#0A0A0F' }}
+        />
       </Link>
 
       {/* Hero Section */}
-      <div className="relative border-b border-[#d4af37]/20 bg-gradient-to-b from-[#0A0A0F] to-[#13131A]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#d4af37]/5 via-transparent to-transparent" />
+      <div
+        className="relative border-b py-16 lg:py-24"
+        style={{
+          background: theme === 'light'
+            ? 'var(--bg-secondary)'
+            : 'linear-gradient(to bottom, #0A0A0F, #13131A)',
+          borderBottomColor: theme === 'light' ? 'var(--border-primary)' : 'rgba(212, 175, 55, 0.2)',
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background: theme === 'light'
+              ? 'radial-gradient(circle at center, rgba(255, 195, 39, 0.05), transparent)'
+              : 'radial-gradient(circle at center, rgba(212, 175, 55, 0.05), transparent)',
+          }}
+        />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -166,16 +207,32 @@ export function GuidesPage() {
             className="text-center"
           >
             <div className="mb-8 flex justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_30px_rgba(212,175,55,0.3)]">
-                <BookOpen className="h-8 w-8 text-[#0A0A0F]" />
+              <div
+                className="flex h-16 w-16 items-center justify-center rounded-2xl shadow-[0_0_30px_rgba(212,175,55,0.3)]"
+                style={{
+                  background: theme === 'light'
+                    ? 'var(--accent-primary)'
+                    : 'linear-gradient(to bottom right, #d4af37, #FFD700)',
+                }}
+              >
+                <BookOpen
+                  className="h-8 w-8"
+                  style={{ color: theme === 'light' ? 'var(--text-primary)' : '#0A0A0F' }}
+                />
               </div>
             </div>
 
-            <h1 className="mb-4 text-4xl font-bold tracking-tight text-[#F5F5F7] sm:text-5xl lg:text-6xl">
+            <h1
+              className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+              style={{ color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7' }}
+            >
               Guides & Tutorials
             </h1>
 
-            <p className="text-lg text-[#F5F5F7]/70 max-w-3xl mx-auto">
+            <p
+              className="text-lg max-w-3xl mx-auto"
+              style={{ color: theme === 'light' ? 'var(--text-primary)' : 'rgba(245, 245, 247, 0.7)' }}
+            >
               Step-by-step tutorials and practical guides to help you master BasiraPublishing and grow your social media presence.
             </p>
           </motion.div>
@@ -194,8 +251,16 @@ export function GuidesPage() {
             <motion.div key={index} variants={itemVariants}>
               <div className="mb-6">
                 <div className="flex items-center gap-3">
-                  <category.icon className="w-6 h-6 text-[#d4af37]" />
-                  <h2 className="text-3xl font-bold text-[#F5F5F7]">{category.category}</h2>
+                  <category.icon
+                    className="w-6 h-6"
+                    style={{ color: theme === 'light' ? 'var(--accent-primary)' : '#d4af37' }}
+                  />
+                  <h2
+                    className="text-3xl font-bold"
+                    style={{ color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7' }}
+                  >
+                    {category.category}
+                  </h2>
                 </div>
               </div>
 
@@ -203,18 +268,63 @@ export function GuidesPage() {
                 {category.guides.map((guide, guideIndex) => (
                   <Card
                     key={guideIndex}
-                    className={`p-6 card-luxury bg-gradient-to-br ${category.color} border ${category.borderColor} hover:border-[#d4af37]/40 transition-all cursor-pointer group`}
+                    className="p-6 card-luxury transition-all cursor-pointer group"
+                    style={{
+                      background: theme === 'light' ? 'var(--card)' : undefined,
+                      borderColor: theme === 'light' ? 'var(--border)' : undefined,
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(255, 195, 39, 0.5)' : 'rgba(212, 175, 55, 0.4)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = theme === 'light' ? 'var(--border)' : undefined;
+                    }}
                   >
                     <div className="flex flex-col h-full">
-                      <h3 className="text-xl font-semibold text-[#F5F5F7] mb-3 group-hover:text-[#d4af37] transition-colors">
+                      <h3
+                        className="text-xl font-semibold mb-3 transition-colors"
+                        style={{
+                          color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.color = theme === 'light' ? 'var(--accent-primary)' : '#d4af37';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.color = theme === 'light' ? 'var(--text-heading)' : '#F5F5F7';
+                        }}
+                      >
                         {guide.title}
                       </h3>
-                      <p className="text-[#F5F5F7]/70 leading-relaxed mb-4 flex-1">
+                      <p
+                        className="leading-relaxed mb-4 flex-1"
+                        style={{ color: theme === 'light' ? 'var(--text-primary)' : 'rgba(245, 245, 247, 0.7)' }}
+                      >
                         {guide.description}
                       </p>
-                      <div className="flex items-center justify-between pt-4 border-t border-[#d4af37]/10">
-                        <span className="text-sm text-[#d4af37]">{guide.readTime}</span>
-                        <span className="text-sm text-[#F5F5F7]/50 group-hover:text-[#d4af37] transition-colors">
+                      <div
+                        className="flex items-center justify-between pt-4 border-t"
+                        style={{
+                          borderTopColor: theme === 'light' ? 'rgba(255, 195, 39, 0.2)' : 'rgba(212, 175, 55, 0.1)',
+                        }}
+                      >
+                        <span
+                          className="text-sm"
+                          style={{ color: theme === 'light' ? 'var(--accent-primary)' : '#d4af37' }}
+                        >
+                          {guide.readTime}
+                        </span>
+                        <span
+                          className="text-sm transition-colors"
+                          style={{
+                            color: theme === 'light' ? 'var(--text-secondary)' : 'rgba(245, 245, 247, 0.5)',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.color = theme === 'light' ? 'var(--accent-primary)' : '#d4af37';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.color = theme === 'light' ? 'var(--text-secondary)' : 'rgba(245, 245, 247, 0.5)';
+                          }}
+                        >
                           Read guide →
                         </span>
                       </div>
@@ -233,17 +343,46 @@ export function GuidesPage() {
           transition={{ delay: 0.6 }}
           className="mt-16"
         >
-          <Card className="p-8 card-luxury bg-gradient-to-br from-[#d4af37]/5 to-transparent border-[#d4af37]/20 text-center">
-            <BookOpen className="w-12 h-12 text-[#d4af37] mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-[#F5F5F7] mb-4">
+          <Card
+            className="p-8 card-luxury text-center"
+            style={{
+              background: theme === 'light'
+                ? 'var(--card)'
+                : 'linear-gradient(to bottom right, rgba(212, 175, 55, 0.05), transparent)',
+              borderColor: theme === 'light' ? 'var(--border)' : 'rgba(212, 175, 55, 0.2)',
+            }}
+          >
+            <BookOpen
+              className="w-12 h-12 mx-auto mb-4"
+              style={{ color: theme === 'light' ? 'var(--accent-primary)' : '#d4af37' }}
+            />
+            <h2
+              className="text-2xl font-bold mb-4"
+              style={{ color: theme === 'light' ? 'var(--text-heading)' : '#F5F5F7' }}
+            >
               Can't Find What You Need?
             </h2>
-            <p className="text-[#F5F5F7]/70 mb-6 max-w-2xl mx-auto">
+            <p
+              className="mb-6 max-w-2xl mx-auto"
+              style={{ color: theme === 'light' ? 'var(--text-primary)' : 'rgba(245, 245, 247, 0.7)' }}
+            >
               Request a new guide or tutorial topic. We're constantly adding new content based on user feedback.
             </p>
             <a
               href="mailto:guides@basirapublishing.com?subject=Guide Request"
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#d4af37] to-[#FFD700] px-6 py-3 font-semibold text-[#0A0A0F] transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]"
+              className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all"
+              style={{
+                background: theme === 'light'
+                  ? 'linear-gradient(to right, var(--gold-medium), var(--gold-light))'
+                  : 'linear-gradient(to right, #d4af37, #FFD700)',
+                color: theme === 'light' ? 'var(--primary-foreground)' : '#0A0A0F',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.3)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = 'none';
+              }}
             >
               Request a Guide
             </a>

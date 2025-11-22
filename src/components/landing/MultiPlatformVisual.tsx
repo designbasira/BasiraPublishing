@@ -38,11 +38,11 @@ export function MultiPlatformVisual() {
           <h2
             className="mb-4"
             style={{
-              color: theme === 'light' ? '#0f0f0f' : 'transparent',
+              color: theme === 'light' ? '#d19c05' : 'transparent',
               backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
               backgroundClip: theme === 'light' ? 'unset' : 'text',
               WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
-              WebkitTextFillColor: theme === 'light' ? '#0f0f0f' : 'transparent',
+              WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
             }}
           >
             {t('landing.visuals.multi_platform.title')}
@@ -64,7 +64,7 @@ export function MultiPlatformVisual() {
             transition={{ delay: 1.5 }}
             className="rounded-2xl p-6 backdrop-blur-sm"
             style={{
-              border: theme === 'light' ? '2px solid #0f0f0f' : '1px solid rgba(212, 175, 55, 0.2)',
+              border: theme === 'light' ? '2px solid #ffc327' : '1px solid rgba(212, 175, 55, 0.2)',
               backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(19, 19, 26, 0.5)',
             }}
           >
@@ -112,7 +112,7 @@ export function MultiPlatformVisual() {
             transition={{ delay: 1.7 }}
             className="rounded-2xl p-6 backdrop-blur-sm"
             style={{
-              border: theme === 'light' ? '2px solid #0f0f0f' : '1px solid rgba(212, 175, 55, 0.2)',
+              border: theme === 'light' ? '2px solid #ffc327' : '1px solid rgba(212, 175, 55, 0.2)',
               backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(19, 19, 26, 0.5)',
             }}
           >

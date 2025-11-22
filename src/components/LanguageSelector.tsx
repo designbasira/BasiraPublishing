@@ -3,6 +3,7 @@ import { Globe } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { changeLanguage as changeLanguageCentralized } from "../lib/i18n";
+import { useTheme } from "../contexts/ThemeContext";
 
 const languages = [
   { code: "fr", name: "Français", flag: "🇫🇷" },
@@ -19,6 +20,7 @@ const languages = [
 export function LanguageSelector() {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const { theme } = useTheme();
 
   const currentLanguage = languages.find((lang) => lang.code === i18n.language) || languages[0];
 
@@ -51,21 +53,51 @@ export function LanguageSelector() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute right-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-lg z-50 overflow-hidden"
+            className="absolute right-0 mt-2 w-48 rounded-lg shadow-lg z-50 overflow-hidden"
+            style={{
+              backgroundColor: theme === 'light' ? '#ffffff' : 'var(--card)',
+              border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid var(--border)',
+              backdropFilter: theme === 'light' ? 'blur(12px)' : 'none',
+            }}
           >
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => handleChangeLanguage(lang.code)}
-                className={`w-full px-4 py-2 text-left hover:bg-secondary transition-colors flex items-center gap-3 ${
-                  i18n.language === lang.code
-                    ? "bg-gold/10 text-gold"
-                    : "text-foreground"
-                }`}
-              >
-                <span className="text-lg">{lang.flag}</span>
-                <span className="text-sm">{lang.name}</span>
-              </button>
+            {languages.map((lang, index) => (
+              <div key={lang.code}>
+                <button
+                  onClick={() => handleChangeLanguage(lang.code)}
+                  className="w-full px-4 py-2 text-left transition-colors flex items-center gap-3"
+                  style={{
+                    backgroundColor: i18n.language === lang.code
+                      ? theme === 'light' ? 'rgba(255, 195, 39, 0.1)' : 'rgba(212, 175, 55, 0.1)'
+                      : 'transparent',
+                    color: i18n.language === lang.code
+                      ? theme === 'light' ? '#ffc327' : 'var(--gold-medium)'
+                      : theme === 'light' ? '#4a4a4a' : 'var(--foreground)',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (i18n.language !== lang.code) {
+                      e.currentTarget.style.backgroundColor = theme === 'light' ? 'rgba(255, 195, 39, 0.05)' : 'rgba(255, 255, 255, 0.05)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (i18n.language !== lang.code) {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                    }
+                  }}
+                >
+                  <span className="text-lg">{lang.flag}</span>
+                  <span className="text-sm">{lang.name}</span>
+                </button>
+                {index < languages.length - 1 && (
+                  <div
+                    style={{
+                      height: '1px',
+                      backgroundColor: theme === 'light' ? '#ffc327' : 'rgba(212, 175, 55, 0.2)',
+                      marginLeft: '1rem',
+                      marginRight: '1rem',
+                    }}
+                  />
+                )}
+              </div>
             ))}
           </motion.div>
         </>
