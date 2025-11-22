@@ -294,11 +294,11 @@
       "legal": "Légal",
       "legal_links": [
         {
-          "label": "Privacy",
+          "label": "Confidentialité",
           "href": "/privacy-policy"
         },
         {
-          "label": "Terms",
+          "label": "Conditions",
           "href": "/terms-of-service"
         },
         {
@@ -306,7 +306,7 @@
           "href": "/cookies"
         },
         {
-          "label": "Data deletion",
+          "label": "Suppression de données",
           "href": "/data-deletion-instructions"
         }
       ],

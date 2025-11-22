@@ -6,6 +6,7 @@ import { Input } from "../ui/input";
 import { Checkbox } from "../ui/checkbox";
 import { useTranslation } from "react-i18next";
 import { getSupabaseClient } from "../../api/supabaseClient";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ interface AuthModalProps {
 
 export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: AuthModalProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -130,7 +132,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-[#0A0A0F]/80 backdrop-blur-sm"
+            className="fixed inset-0 z-50 backdrop-blur-sm"
+            style={{
+              backgroundColor: theme === 'light'
+                ? 'rgba(217, 207, 187, 0.8)'
+                : 'rgba(10, 10, 15, 0.8)',
+            }}
           />
 
           {/* Modal */}
@@ -139,22 +146,58 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-md rounded-2xl border border-[#d4af37]/30 bg-[#13131A] p-8 shadow-[0_0_60px_rgba(212,175,55,0.2)]"
+              className="relative w-full max-w-md rounded-2xl p-8"
+              style={{
+                border: theme === 'light'
+                  ? '1px solid rgba(244, 175, 55, 0.35)'
+                  : '1px solid rgba(212, 175, 55, 0.3)',
+                background: theme === 'light'
+                  ? 'rgba(217, 207, 187, 0.95)'
+                  : '#13131A',
+                backdropFilter: theme === 'light' ? 'blur(18px)' : 'none',
+                boxShadow: theme === 'light'
+                  ? '0 20px 45px rgba(33, 24, 14, 0.18)'
+                  : '0 0 60px rgba(212, 175, 55, 0.2)',
+              }}
             >
               {/* Close Button */}
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-[#F5F5F7]/50 transition-colors hover:bg-[#d4af37]/10 hover:text-[#d4af37]"
+                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg transition-colors"
+                style={{
+                  color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = theme === 'light' ? 'rgba(244, 175, 55, 0.2)' : 'rgba(212, 175, 55, 0.1)';
+                  e.currentTarget.style.color = theme === 'light' ? '#d19c05' : '#d4af37';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)';
+                }}
               >
                 <X className="h-5 w-5" />
               </button>
 
               {/* Header */}
               <div className="mb-8">
-                <h2 className="mb-2 bg-gradient-to-r from-[#FFD700] to-[#d4af37] bg-clip-text text-transparent">
+                <h2
+                  className="mb-2 text-3xl font-bold"
+                  style={{
+                    color: theme === 'light' ? '#d19c05' : 'transparent',
+                    backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37)',
+                    backgroundClip: theme === 'light' ? 'unset' : 'text',
+                    WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
+                  }}
+                >
                   {t(`landing.auth.${mode}.title`)}
                 </h2>
-                <p className="text-sm text-[#F5F5F7]/70">
+                <p
+                  className="text-sm"
+                  style={{
+                    color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                  }}
+                >
                   {t(`landing.auth.${mode}.subtitle`)}
                 </p>
               </div>
@@ -175,7 +218,10 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 onClick={handleGoogleSignIn}
                 disabled={loading}
                 variant="outline"
-                className="w-full mb-6 border-[#d4af37]/20 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50"
+                className="w-full mb-6 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50"
+                style={{
+                  borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                }}
               >
                 <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
                   <path
@@ -201,10 +247,23 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
               {/* Separator */}
               <div className="relative mb-6">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#d4af37]/20" />
+                  <div
+                    className="w-full border-t"
+                    style={{
+                      borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                    }}
+                  />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="bg-[#13131A] px-4 text-[#F5F5F7]/50">{t("landing.auth.separator")}</span>
+                  <span
+                    className="px-4"
+                    style={{
+                      backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.95)' : '#13131A',
+                      color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                    }}
+                  >
+                    {t("landing.auth.separator")}
+                  </span>
                 </div>
               </div>
 
@@ -213,9 +272,21 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 {mode === "signup" && (
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.first_name")}</label>
+                      <label
+                        className="text-sm"
+                        style={{
+                          color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                        }}
+                      >
+                        {t("landing.auth.fields.first_name")}
+                      </label>
                       <div className="relative">
-                        <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
+                        <User
+                          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                          style={{
+                            color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                          }}
+                        />
                         <Input
                           type="text"
                           placeholder={t("landing.auth.fields.first_name_placeholder")}
@@ -223,14 +294,31 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                           onChange={(e) =>
                             setFormData({ ...formData, firstName: e.target.value })
                           }
-                          className="pl-10 border-[#d4af37]/20 bg-[#1A1A24] text-[#F5F5F7] focus:border-[#d4af37]/40"
+                          className="pl-10"
+                          style={{
+                            borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                            backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.7)' : '#1A1A24',
+                            color: theme === 'light' ? '#3a3a3a' : '#F5F5F7',
+                          }}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.last_name")}</label>
+                      <label
+                        className="text-sm"
+                        style={{
+                          color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                        }}
+                      >
+                        {t("landing.auth.fields.last_name")}
+                      </label>
                       <div className="relative">
-                        <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
+                        <User
+                          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                          style={{
+                            color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                          }}
+                        />
                         <Input
                           type="text"
                           placeholder={t("landing.auth.fields.last_name_placeholder")}
@@ -238,7 +326,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                           onChange={(e) =>
                             setFormData({ ...formData, lastName: e.target.value })
                           }
-                          className="pl-10 border-[#d4af37]/20 bg-[#1A1A24] text-[#F5F5F7] focus:border-[#d4af37]/40"
+                          className="pl-10"
+                          style={{
+                            borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                            backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.7)' : '#1A1A24',
+                            color: theme === 'light' ? '#3a3a3a' : '#F5F5F7',
+                          }}
                         />
                       </div>
                     </div>
@@ -246,9 +339,21 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 )}
 
                 <div className="space-y-2">
-                  <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.email")}</label>
+                  <label
+                    className="text-sm"
+                    style={{
+                      color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                    }}
+                  >
+                    {t("landing.auth.fields.email")}
+                  </label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
+                    <Mail
+                      className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                      style={{
+                        color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                      }}
+                    />
                     <Input
                       type="email"
                       placeholder={t("landing.auth.fields.email_placeholder")}
@@ -256,15 +361,32 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="pl-10 border-[#d4af37]/20 bg-[#1A1A24] text-[#F5F5F7] focus:border-[#d4af37]/40"
+                      className="pl-10"
+                      style={{
+                        borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                        backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.7)' : '#1A1A24',
+                        color: theme === 'light' ? '#3a3a3a' : '#F5F5F7',
+                      }}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm text-[#F5F5F7]/70">{t("landing.auth.fields.password")}</label>
+                  <label
+                    className="text-sm"
+                    style={{
+                      color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                    }}
+                  >
+                    {t("landing.auth.fields.password")}
+                  </label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F5F5F7]/50" />
+                    <Lock
+                      className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                      style={{
+                        color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                      }}
+                    />
                     <Input
                       type={showPassword ? "text" : "password"}
                       placeholder={t("landing.auth.fields.password_placeholder")}
@@ -272,12 +394,26 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                       onChange={(e) =>
                         setFormData({ ...formData, password: e.target.value })
                       }
-                      className="pl-10 pr-10 border-[#d4af37]/20 bg-[#1A1A24] text-[#F5F5F7] focus:border-[#d4af37]/40"
+                      className="pl-10 pr-10"
+                      style={{
+                        borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
+                        backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.7)' : '#1A1A24',
+                        color: theme === 'light' ? '#3a3a3a' : '#F5F5F7',
+                      }}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#F5F5F7]/50 hover:text-[#d4af37]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
+                      style={{
+                        color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.color = theme === 'light' ? '#d19c05' : '#d4af37';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.5)';
+                      }}
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -290,7 +426,13 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
                 {mode === "login" && (
                   <div className="flex justify-end">
-                    <a href="#" className="text-sm text-[#d4af37] hover:underline">
+                    <a
+                      href="#"
+                      className="text-sm hover:underline"
+                      style={{
+                        color: theme === 'light' ? '#d19c05' : '#d4af37',
+                      }}
+                    >
                       {t("landing.auth.forgot_password")}
                     </a>
                   </div>
@@ -304,15 +446,36 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                       onCheckedChange={(checked) =>
                         setFormData({ ...formData, acceptTerms: checked as boolean })
                       }
-                      className="border-[#d4af37]/40 data-[state=checked]:bg-[#d4af37] data-[state=checked]:border-[#d4af37] mt-1"
+                      className="mt-1 data-[state=checked]:bg-[#d4af37] data-[state=checked]:border-[#d4af37]"
+                      style={{
+                        borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.4)' : 'rgba(212, 175, 55, 0.4)',
+                      }}
                     />
-                    <label htmlFor="terms" className="text-sm text-[#F5F5F7]/70">
+                    <label
+                      htmlFor="terms"
+                      className="text-sm"
+                      style={{
+                        color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                      }}
+                    >
                       {t("landing.auth.accept_terms")}{" "}
-                      <a href="#" className="text-[#d4af37] hover:underline">
+                      <a
+                        href="#"
+                        className="hover:underline"
+                        style={{
+                          color: theme === 'light' ? '#d19c05' : '#d4af37',
+                        }}
+                      >
                         {t("landing.auth.terms")}
                       </a>{" "}
                       {t("landing.auth.and")}{" "}
-                      <a href="#" className="text-[#d4af37] hover:underline">
+                      <a
+                        href="#"
+                        className="hover:underline"
+                        style={{
+                          color: theme === 'light' ? '#d19c05' : '#d4af37',
+                        }}
+                      >
                         {t("landing.auth.privacy")}
                       </a>
                     </label>
@@ -322,20 +485,44 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#d4af37] to-[#FFD700] text-[#0A0A0F] hover:shadow-[0_0_40px_rgba(212,175,55,0.8)] disabled:opacity-50"
+                  className="w-full text-[#0A0A0F] disabled:opacity-50 transition-all"
+                  style={{
+                    background: 'linear-gradient(to right, #d4af37, #FFD700)',
+                    boxShadow: theme === 'light'
+                      ? '0 4px 12px rgba(244, 175, 55, 0.4)'
+                      : 'none',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.boxShadow = theme === 'light'
+                      ? '0 8px 24px rgba(244, 175, 55, 0.6)'
+                      : '0 0 40px rgba(212, 175, 55, 0.8)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.boxShadow = theme === 'light'
+                      ? '0 4px 12px rgba(244, 175, 55, 0.4)'
+                      : 'none';
+                  }}
                 >
                   {loading ? "Chargement..." : t(`landing.auth.${mode}_button`)}
                 </Button>
               </form>
 
               {/* Switch Mode */}
-              <div className="mt-6 text-center text-sm text-[#F5F5F7]/70">
+              <div
+                className="mt-6 text-center text-sm"
+                style={{
+                  color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)',
+                }}
+              >
                 {mode === "login" ? (
                   <>
                     {t("landing.auth.no_account")}{" "}
                     <button
                       onClick={() => onSwitchMode("signup")}
-                      className="text-[#d4af37] hover:underline"
+                      className="hover:underline"
+                      style={{
+                        color: theme === 'light' ? '#d19c05' : '#d4af37',
+                      }}
                     >
                       {t("landing.auth.signup_link")}
                     </button>
@@ -345,7 +532,10 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                     {t("landing.auth.have_account")}{" "}
                     <button
                       onClick={() => onSwitchMode("login")}
-                      className="text-[#d4af37] hover:underline"
+                      className="hover:underline"
+                      style={{
+                        color: theme === 'light' ? '#d19c05' : '#d4af37',
+                      }}
                     >
                       {t("landing.auth.login_link")}
                     </button>
