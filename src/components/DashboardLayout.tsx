@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getSupabaseClient } from "../api/supabaseClient";
+import { useTheme } from "../contexts/ThemeContext";
+import { ThemeToggle } from "./ThemeToggle";
 import { DashboardPage } from "./DashboardPage";
 import { CreatePostPage } from "./CreatePostPage";
 import { MediaLibraryPage } from "./MediaLibraryPage";
@@ -43,6 +45,7 @@ type Page =
 
 export default function App() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -216,7 +219,7 @@ export default function App() {
                       !path.includes('/data-deletion');
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Mobile Backdrop */}
       {showSidebar && (
         <AnimatePresence>
@@ -226,7 +229,12 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 backdrop-blur-sm z-40 lg:hidden"
+              style={{
+                backgroundColor: theme === 'light'
+                  ? 'rgba(60, 42, 24, 0.6)'
+                  : 'rgba(0, 0, 0, 0.6)',
+              }}
             />
           )}
         </AnimatePresence>
@@ -241,25 +249,47 @@ export default function App() {
             animate={{ x: 0 }}
             exit={{ x: -280 }}
             transition={{ type: "spring", damping: 20 }}
-            className={`w-[280px] bg-card border-r border-border flex flex-col ${
+            className={`w-[280px] flex flex-col ${
               isMobile ? "fixed inset-y-0 left-0 z-50" : "relative"
             }`}
+            style={{
+              backgroundColor: theme === 'light'
+                ? 'var(--bg-tertiary)'
+                : 'var(--bg-secondary)',
+              borderRight: `1px solid var(--border-primary)`,
+              backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+            }}
           >
-            {/* Logo */}
-            <div className="p-6 border-b border-border">
+            {/* Logo + Theme Toggle */}
+            <div className="p-6 flex items-center justify-between" style={{ borderBottom: `1px solid var(--border-primary)` }}>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-background" />
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{
+                    background: 'linear-gradient(to bottom right, var(--gold-medium), var(--gold-light))',
+                    boxShadow: 'var(--glow-gold)',
+                  }}
+                >
+                  <Sparkles className="w-6 h-6" style={{ color: 'var(--bg-primary)' }} />
                 </div>
                 <div>
-                  <h2 className="text-gold-gradient">
+                  <h2
+                    className="font-bold text-xl"
+                    style={{
+                      backgroundImage: 'linear-gradient(to right, var(--gold-light), var(--gold-medium))',
+                      backgroundClip: 'text',
+                      WebkitBackgroundClip: 'text',
+                      color: 'transparent',
+                    }}
+                  >
                     BasiraPublishing
                   </h2>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>
                     {t('dashboard.layout.pro_edition')}
                   </p>
                 </div>
               </div>
+              <ThemeToggle />
             </div>
 
             {/* Navigation */}
@@ -271,11 +301,33 @@ export default function App() {
                   <motion.button
                     key={item.id}
                     onClick={() => handleNavClick(item.path)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                    className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all"
+                    style={
                       isActive
-                        ? "bg-gold/10 text-gold border border-gold/30 gold-glow"
-                        : "hover:bg-secondary text-muted-foreground hover:text-foreground"
-                    }`}
+                        ? {
+                            backgroundColor: 'var(--accent-primary-alpha)',
+                            color: 'var(--accent-primary)',
+                            border: '1px solid var(--accent-secondary)',
+                            boxShadow: 'var(--glow-gold)',
+                          }
+                        : {
+                            backgroundColor: 'transparent',
+                            color: 'var(--text-secondary)',
+                            border: '1px solid transparent',
+                          }
+                    }
+                    onMouseEnter={(e) => {
+                      if (!isActive) {
+                        e.currentTarget.style.backgroundColor = 'var(--bg-elevated)';
+                        e.currentTarget.style.color = 'var(--text-primary)';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isActive) {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                        e.currentTarget.style.color = 'var(--text-secondary)';
+                      }
+                    }}
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -287,20 +339,41 @@ export default function App() {
             </nav>
 
             {/* User Profile */}
-            <div className="p-4 border-t border-border">
+            <div className="p-4" style={{ borderTop: '1px solid var(--border-primary)' }}>
               {userLoading ? (
                 <div className="flex items-center justify-center p-3">
-                  <div className="w-5 h-5 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+                  <div
+                    className="w-5 h-5 border-2 rounded-full animate-spin"
+                    style={{
+                      borderColor: 'var(--accent-primary)',
+                      borderTopColor: 'transparent',
+                    }}
+                  />
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
-                    <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-semibold">
+                  <div
+                    className="flex items-center gap-3 p-3 rounded-lg"
+                    style={{
+                      backgroundColor: theme === 'light'
+                        ? 'rgba(217, 207, 187, 0.4)'
+                        : 'var(--bg-elevated)',
+                    }}
+                  >
+                    <div
+                      className="w-10 h-10 rounded-full flex items-center justify-center font-semibold"
+                      style={{
+                        backgroundColor: 'var(--accent-primary-alpha)',
+                        color: 'var(--accent-primary)',
+                      }}
+                    >
                       {getUserInitials()}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="truncate">{getUserFullName()}</h4>
-                      <p className="text-xs text-muted-foreground truncate">
+                      <h4 className="truncate" style={{ color: 'var(--text-primary)' }}>
+                        {getUserFullName()}
+                      </h4>
+                      <p className="text-xs truncate" style={{ color: 'var(--text-tertiary)' }}>
                         {user?.email || t('dashboard.layout.no_email')}
                       </p>
                     </div>
@@ -309,7 +382,18 @@ export default function App() {
                     onClick={handleLogout}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-500 border border-red-500/30 hover:bg-red-500/20 transition-all"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg transition-all"
+                    style={{
+                      backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                      color: '#ef4444',
+                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
+                    }}
                   >
                     <LogOut className="w-4 h-4" />
                     <span className="text-sm font-medium">{t('dashboard.layout.logout')}</span>
@@ -326,10 +410,26 @@ export default function App() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Bar */}
         {showSidebar && (
-          <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm flex items-center px-4 sm:px-6 gap-2 sm:gap-4">
+          <header
+            className="h-16 flex items-center px-4 sm:px-6 gap-2 sm:gap-4"
+            style={{
+              borderBottom: '1px solid var(--border-primary)',
+              backgroundColor: theme === 'light'
+                ? 'rgba(217, 207, 187, 0.3)'
+                : 'var(--bg-secondary)',
+              backdropFilter: 'var(--blur-glass)',
+            }}
+          >
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+            className="p-2 rounded-lg transition-colors"
+            style={{ color: 'var(--text-primary)' }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-elevated)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+            }}
           >
             {sidebarOpen && !isMobile ? (
               <X className="w-5 h-5" />
@@ -345,7 +445,18 @@ export default function App() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-3 sm:px-4 py-2 rounded-lg bg-gold/10 text-gold border border-gold/30 hover:gold-glow transition-all"
+              className="px-3 sm:px-4 py-2 rounded-lg transition-all"
+              style={{
+                backgroundColor: 'var(--accent-primary-alpha)',
+                color: 'var(--accent-primary)',
+                border: '1px solid var(--accent-secondary)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = 'var(--glow-gold)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = 'none';
+              }}
               onClick={() => handleNavClick("/creer")}
             >
               <PenSquare className="w-4 h-4 sm:inline sm:mr-2" />
@@ -381,7 +492,14 @@ export default function App() {
         <motion.div
           initial={{ y: 100 }}
           animate={{ y: 0 }}
-          className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-30 lg:hidden"
+          className="fixed bottom-0 left-0 right-0 z-30 lg:hidden"
+          style={{
+            backgroundColor: theme === 'light'
+              ? 'rgba(217, 207, 187, 0.95)'
+              : 'var(--bg-secondary)',
+            borderTop: '1px solid var(--border-primary)',
+            backdropFilter: 'var(--blur-glass)',
+          }}
         >
           <nav className="flex items-center justify-around p-2">
             {navItems.slice(0, 5).map((item) => {
@@ -391,11 +509,10 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.path)}
-                  className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-all ${
-                    isActive
-                      ? "text-gold"
-                      : "text-muted-foreground"
-                  }`}
+                  className="flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-all"
+                  style={{
+                    color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                  }}
                 >
                   <Icon className="w-5 h-5" />
                   <span className="text-xs">{item.label}</span>
