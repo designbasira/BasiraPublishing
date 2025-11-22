@@ -13,6 +13,7 @@ import { MediaFile } from "../services/MediaService";
 import { ProjectSelector } from "./ProjectSelector";
 import { getProjectWithAccounts } from "../api/projectsApi";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../contexts/ThemeContext";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -38,6 +39,7 @@ interface ConnectedAccount {
 
 export function CreatePostPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [content, setContent] = useState("");
@@ -467,8 +469,12 @@ export function CreatePostPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-6 sm:mb-8"
       >
-        <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.create_post.title')}</h1>
-        <p className="text-muted-foreground text-sm sm:text-base">{t('dashboard.pages.create_post.subtitle')}</p>
+        <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-heading)' }}>
+          {t('dashboard.pages.create_post.title')}
+        </h1>
+        <p className="text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+          {t('dashboard.pages.create_post.subtitle')}
+        </p>
       </motion.div>
 
       {/* Project Selector */}
@@ -478,10 +484,19 @@ export function CreatePostPage() {
         transition={{ delay: 0.1 }}
         className="mb-6"
       >
-        <Card className="p-4 card-luxury">
+        <Card
+          className="p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-gold">{t('dashboard.pages.create_post.project.title')}</h3>
-            <p className="text-xs text-muted-foreground">
+            <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+              {t('dashboard.pages.create_post.project.title')}
+            </h3>
+            <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>
               {selectedProjectId ? t('dashboard.pages.create_post.project.targeted') : t('dashboard.pages.create_post.project.all_accounts')}
             </p>
           </div>
@@ -495,7 +510,7 @@ export function CreatePostPage() {
             allOptionLabel={t('dashboard.pages.create_post.project.all_my_accounts')}
           />
           {selectedProjectId && (
-            <p className="text-xs text-muted-foreground mt-2">
+            <p className="text-xs mt-2" style={{ color: 'var(--text-tertiary)' }}>
               {t('dashboard.pages.create_post.project.only_project_accounts')}
             </p>
           )}
@@ -510,13 +525,27 @@ export function CreatePostPage() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.content.title')}</h3>
+            <Card
+              className="p-4 sm:p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
+              <h3 className="mb-4 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.create_post.content.title')}
+              </h3>
               <Textarea
                 placeholder={t('dashboard.pages.create_post.content.placeholder')}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="min-h-[150px] sm:min-h-[200px] bg-secondary/50 border-border resize-none mb-4"
+                className="min-h-[150px] sm:min-h-[200px] resize-none mb-4"
+                style={{
+                  backgroundColor: 'var(--bg-elevated)',
+                  borderColor: 'var(--border-primary)',
+                  color: 'var(--text-primary)',
+                }}
               />
 
               {/* Single Image Preview */}
@@ -590,7 +619,9 @@ export function CreatePostPage() {
               />
 
               <div className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t('dashboard.pages.create_post.content.upload_from_computer')}</p>
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {t('dashboard.pages.create_post.content.upload_from_computer')}
+                </p>
                 <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                   <Button
                     variant="outline"
@@ -624,7 +655,9 @@ export function CreatePostPage() {
                   </Button>
                 </div>
 
-                <p className="text-sm text-muted-foreground">{t('dashboard.pages.create_post.content.or_choose_from_library')}</p>
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {t('dashboard.pages.create_post.content.or_choose_from_library')}
+                </p>
                 <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                   <Button
                     variant="outline"
@@ -672,9 +705,18 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.platforms.title')}</h3>
-              <p className="text-sm text-muted-foreground mb-4">
+            <Card
+              className="p-4 sm:p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
+              <h3 className="mb-4 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.create_post.platforms.title')}
+              </h3>
+              <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
                 {t('dashboard.pages.create_post.platforms.only_connected')}
               </p>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
@@ -737,15 +779,28 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.draft.title')}</h3>
+            <Card
+              className="p-4 sm:p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
+              <h3 className="mb-4 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.create_post.draft.title')}
+              </h3>
               <div className="space-y-3">
                 <Input
                   type="text"
                   placeholder={t('dashboard.pages.create_post.draft.name_placeholder')}
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
-                  className="bg-secondary/50 border-border"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-primary)',
+                    color: 'var(--text-primary)',
+                  }}
                 />
                 <Button
                   variant="outline"
@@ -775,26 +830,47 @@ export function CreatePostPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <Card className="p-4 sm:p-6 card-luxury">
-              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.scheduling.title')}</h3>
+            <Card
+              className="p-4 sm:p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
+              <h3 className="mb-4 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.create_post.scheduling.title')}
+              </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block">{t('dashboard.pages.create_post.scheduling.date_label')}</label>
+                  <label className="text-sm mb-2 block" style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.create_post.scheduling.date_label')}
+                  </label>
                   <Input
                     type="date"
                     value={scheduledDate}
                     onChange={(e) => setScheduledDate(e.target.value)}
                     min={new Date().toISOString().split('T')[0]}
-                    className="bg-secondary/50 border-border"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-primary)',
+                      color: 'var(--text-primary)',
+                    }}
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-muted-foreground mb-2 block">{t('dashboard.pages.create_post.scheduling.time_label')}</label>
+                  <label className="text-sm mb-2 block" style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.create_post.scheduling.time_label')}
+                  </label>
                   <Input
                     type="time"
                     value={scheduledTime}
                     onChange={(e) => setScheduledTime(e.target.value)}
-                    className="bg-secondary/50 border-border"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-primary)',
+                      color: 'var(--text-primary)',
+                    }}
                   />
                 </div>
               </div>
@@ -839,7 +915,9 @@ export function CreatePostPage() {
               {/* Publish Results */}
               {Object.keys(publishResults).length > 0 && (
                 <div className="mt-4 space-y-2">
-                  <h4 className="text-sm text-gold">{t('dashboard.pages.create_post.scheduling.results')}</h4>
+                  <h4 className="text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
+                    {t('dashboard.pages.create_post.scheduling.results')}
+                  </h4>
                   {Object.entries(publishResults).map(([platform, result]) => (
                     <div
                       key={platform}
@@ -870,8 +948,17 @@ export function CreatePostPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <Card className="p-4 sm:p-6 card-luxury xl:sticky xl:top-6">
-              <h3 className="mb-4 text-gold">{t('dashboard.pages.create_post.preview.title')}</h3>
+            <Card
+              className="p-4 sm:p-6 xl:sticky xl:top-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
+              <h3 className="mb-4 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.create_post.preview.title')}
+              </h3>
 
               {selectedPlatforms.map((platformId, index) => {
                 const platform = socialPlatforms.find(p => p.id === platformId);
@@ -909,7 +996,7 @@ export function CreatePostPage() {
               })}
 
               {selectedPlatforms.length === 0 && (
-                <div className="text-center py-8 text-muted-foreground">
+                <div className="text-center py-8" style={{ color: 'var(--text-secondary)' }}>
                   <p>{t('dashboard.pages.create_post.preview.select_platform')}</p>
                 </div>
               )}
@@ -923,7 +1010,11 @@ export function CreatePostPage() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(8px)',
+          }}
           onClick={() => setShowAIDialog(false)}
         >
           <motion.div
@@ -932,17 +1023,33 @@ export function CreatePostPage() {
             transition={{ type: "spring", duration: 0.3 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <Card className="p-6 max-w-md w-full card-luxury">
+            <Card
+              className="p-6 max-w-md w-full"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              }}
+            >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-gold-gradient text-xl">{t('dashboard.pages.create_post.ai.title')}</h3>
+                <h3 className="text-xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                  {t('dashboard.pages.create_post.ai.title')}
+                </h3>
                 <button
                   onClick={() => setShowAIDialog(false)}
-                  className="p-2 hover:bg-secondary/50 rounded-full transition-colors"
+                  className="p-2 rounded-full transition-colors"
+                  style={{ color: 'var(--text-secondary)' }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'var(--bg-elevated)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                  }}
                 >
-                  <X className="w-5 h-5 text-muted-foreground" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-muted-foreground mb-6">
+              <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
                 {t('dashboard.pages.create_post.ai.description')}
               </p>
               <Button
