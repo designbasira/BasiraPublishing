@@ -4,6 +4,7 @@ import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, Arr
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../contexts/ThemeContext";
 import { supabase } from "../lib/supabase";
 import { MediaService } from "../services/MediaService";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
@@ -50,6 +51,7 @@ const StatCard = ({ title, value, change, icon: Icon, trend }: any) => (
 
 export function DashboardPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DashboardStats>({
     totalEngagement: 0,
@@ -286,21 +288,22 @@ export function DashboardPage() {
               <AreaChart data={engagementData}>
                 <defs>
                   <linearGradient id="colorLikes" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#d4af37" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#d4af37" stopOpacity={0}/>
+                    <stop offset="5%" stopColor={theme === 'light' ? '#d19c05' : '#d4af37'} stopOpacity={theme === 'light' ? 0.2 : 0.3}/>
+                    <stop offset="95%" stopColor={theme === 'light' ? '#d19c05' : '#d4af37'} stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(212, 175, 55, 0.1)" />
-                <XAxis dataKey="name" stroke="#a0a0ab" />
-                <YAxis stroke="#a0a0ab" />
+                <CartesianGrid strokeDasharray="3 3" stroke={theme === 'light' ? 'rgba(200, 189, 169, 0.3)' : 'rgba(212, 175, 55, 0.1)'} />
+                <XAxis dataKey="name" stroke={theme === 'light' ? '#3a3a3a' : '#a0a0ab'} />
+                <YAxis stroke={theme === 'light' ? '#3a3a3a' : '#a0a0ab'} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#13131a",
-                    border: "1px solid rgba(212, 175, 55, 0.2)",
-                    borderRadius: "0.5rem",
+                    backgroundColor: theme === 'light' ? '#ffffff' : '#13131a',
+                    border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.2)',
+                    borderRadius: '0.5rem',
+                    color: theme === 'light' ? '#3a3a3a' : '#f5f5f7',
                   }}
                 />
-                <Area type="monotone" dataKey="likes" stroke="#d4af37" fillOpacity={1} fill="url(#colorLikes)" strokeWidth={2} />
+                <Area type="monotone" dataKey="likes" stroke={theme === 'light' ? '#d19c05' : '#d4af37'} fillOpacity={1} fill="url(#colorLikes)" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </Card>
@@ -333,9 +336,10 @@ export function DashboardPage() {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#13131a",
-                        border: "1px solid rgba(212, 175, 55, 0.2)",
-                        borderRadius: "0.5rem",
+                        backgroundColor: theme === 'light' ? '#ffffff' : '#13131a',
+                        border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.2)',
+                        borderRadius: '0.5rem',
+                        color: theme === 'light' ? '#3a3a3a' : '#f5f5f7',
                       }}
                     />
                   </PieChart>

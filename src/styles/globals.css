@@ -4,7 +4,7 @@
   --font-size: 16px;
   --background: #0a0a0f;
   --foreground: #f5f5f7;
-  --card: #13131a;
+  --card: rgba(19, 19, 26, 0.8);
   --card-foreground: #f5f5f7;
   --popover: #13131a;
   --popover-foreground: #f5f5f7;
@@ -44,10 +44,50 @@
   --gold-dark: #b8860b;
 }
 
+.light {
+  --background: #f9f6ef;
+  --foreground: #3a3a3a;
+  --card: rgba(217, 207, 187, 0.65);
+  --card-foreground: #3a3a3a;
+  --popover: rgba(217, 207, 187, 0.65);
+  --popover-foreground: #3a3a3a;
+  --primary: #d19c05;
+  --primary-foreground: #ffffff;
+  --secondary: #ebe4d4;
+  --secondary-foreground: #3a3a3a;
+  --muted: #d9cfbb;
+  --muted-foreground: #6b5d4f;
+  --accent: #ffc327;
+  --accent-foreground: #111111;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 195, 39, 0.3);
+  --input: #c8bda9;
+  --input-background: #ffffff;
+  --switch-background: #e5dcc9;
+  --ring: #ffc327;
+  --chart-1: #d19c05;
+  --chart-2: #ffc327;
+  --chart-3: #e0ac14;
+  --chart-4: #f4e6c8;
+  --chart-5: #9d8044;
+  --sidebar: #f9f6ef;
+  --sidebar-foreground: #3a3a3a;
+  --sidebar-primary: #d19c05;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ebe4d4;
+  --sidebar-accent-foreground: #3a3a3a;
+  --sidebar-border: rgba(255, 195, 39, 0.3);
+  --sidebar-ring: #ffc327;
+  --gold: #d19c05;
+  --gold-light: #ffc327;
+  --gold-dark: #e0ac14;
+}
+
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
+  --card: rgba(19, 19, 26, 0.8);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
   --popover-foreground: oklch(0.985 0 0);
@@ -147,20 +187,31 @@
   }
   
   .card-luxury {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+  }
+
+  .dark .card-luxury {
     background: linear-gradient(135deg, rgba(26, 26, 36, 0.6) 0%, rgba(19, 19, 26, 0.8) 100%);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(212, 175, 55, 0.1);
   }
   
   .text-gold {
-    color: #d4af37;
+    color: var(--gold);
   }
-  
+
   .text-gold-gradient {
+    color: var(--primary);
+  }
+
+  .dark .text-gold-gradient {
     background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    color: transparent;
   }
 }
 

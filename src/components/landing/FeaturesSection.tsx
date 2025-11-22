@@ -51,11 +51,11 @@ export function FeaturesSection() {
           <h2
             className="mb-4"
             style={{
-              color: theme === 'light' ? '#111111' : 'transparent',
+              color: theme === 'light' ? '#d19c05' : 'transparent',
               backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
               backgroundClip: theme === 'light' ? 'unset' : 'text',
               WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
-              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+              WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
             }}
           >
             {t("landing.features.section_title")}
@@ -82,7 +82,22 @@ export function FeaturesSection() {
                 whileHover={{ y: -5 }}
                 className="group relative"
               >
-                <div className="relative h-full rounded-2xl border border-[#d4af37]/20 bg-[#13131A]/50 p-8 backdrop-blur-sm transition-all hover:border-[#d4af37]/40 hover:shadow-[0_0_40px_rgba(212,175,55,0.15)]">
+                <div
+                  className="relative h-full rounded-2xl border p-8 transition-all"
+                  style={{
+                    border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.2)',
+                    backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.65)' : 'rgba(19, 19, 26, 0.5)',
+                    backdropFilter: 'blur(12px)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(255, 195, 39, 0.5)' : 'rgba(212, 175, 55, 0.4)';
+                    e.currentTarget.style.boxShadow = '0 0 40px rgba(212, 175, 55, 0.15)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(255, 195, 39, 0.3)' : 'rgba(212, 175, 55, 0.2)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
                   {/* Icon */}
                   <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-[#d4af37]/20 to-[#FFD700]/20 transition-shadow group-hover:shadow-[0_0_30px_rgba(212,175,55,0.4)]">
                     <Icon className="h-7 w-7 text-[#d4af37]" />
@@ -91,13 +106,13 @@ export function FeaturesSection() {
                   {/* Content */}
                   <h3
                     className="mb-3"
-                    style={{ color: theme === 'light' ? '#0f0f0f' : '#F5F5F7' }}
+                    style={{ color: theme === 'light' ? '#ffffff' : '#F5F5F7' }}
                   >
                     {t(`landing.features.${feature.key}.title`)}
                   </h3>
                   <p
                     className="mb-4 text-sm"
-                    style={{ color: theme === 'light' ? '#ffffff' : 'rgba(245, 245, 247, 0.7)' }}
+                    style={{ color: theme === 'light' ? '#4a4a4a' : 'rgba(245, 245, 247, 0.7)' }}
                   >
                     {t(`landing.features.${feature.key}.description`)}
                   </p>
