@@ -65,7 +65,8 @@ export function FAQSection() {
                   <AccordionTrigger
                     className="text-left transition-colors"
                     style={{
-                      color: theme === 'light' ? '#111111' : '#F5F5F7',
+                      color: theme === 'light' ? '#ffc327' : '#F5F5F7',
+                      textShadow: theme === 'light' ? '0 1px 2px rgba(0, 0, 0, 0.2)' : 'none',
                     }}
                   >
                     {faq.question}
@@ -73,7 +74,8 @@ export function FAQSection() {
                   <AccordionContent
                     className="text-sm leading-relaxed"
                     style={{
-                      color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)',
+                      color: theme === 'light' ? '#ffffff' : 'rgba(245, 245, 247, 0.7)',
+                      textShadow: theme === 'light' ? '0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.2)' : 'none',
                     }}
                   >
                     {faq.answer}

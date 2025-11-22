@@ -57,11 +57,12 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             transition={{ delay: 0.2 }}
             className="mb-6"
             style={{
-              color: theme === 'light' ? '#111111' : 'transparent',
+              color: theme === 'light' ? '#ffffff' : 'transparent',
               backgroundImage: theme === 'light' ? 'none' : 'linear-gradient(to right, #FFD700, #d4af37, #B8860B)',
               backgroundClip: theme === 'light' ? 'unset' : 'text',
               WebkitBackgroundClip: theme === 'light' ? 'unset' : 'text',
-              WebkitTextFillColor: theme === 'light' ? '#111111' : 'transparent',
+              WebkitTextFillColor: theme === 'light' ? '#ffffff' : 'transparent',
+              textShadow: theme === 'light' ? '0 2px 4px rgba(0, 0, 0, 0.3), 0 0 12px rgba(0, 0, 0, 0.2)' : 'none',
             }}
           >
             {t("landing.cta.title")}
@@ -74,7 +75,10 @@ export function CTASection({ onOpenAuthModal }: CTASectionProps) {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
             className="mb-8 text-lg"
-            style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}
+            style={{
+              color: theme === 'light' ? '#ffffff' : 'rgba(245, 245, 247, 0.7)',
+              textShadow: theme === 'light' ? '0 1px 3px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.2)' : 'none',
+            }}
           >
             {t("landing.cta.subtitle")}
           </motion.p>

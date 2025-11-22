@@ -62,7 +62,7 @@ export function FeaturesSection() {
           </h2>
           <p
             className="max-w-2xl mx-auto"
-            style={{ color: theme === 'light' ? '#111111' : 'rgba(245, 245, 247, 0.7)' }}
+            style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
           >
             {t("landing.features.section_subtitle")}
           </p>
@@ -89,10 +89,16 @@ export function FeaturesSection() {
                   </div>
 
                   {/* Content */}
-                  <h3 className="mb-3 text-[#F5F5F7]">
+                  <h3
+                    className="mb-3"
+                    style={{ color: theme === 'light' ? '#3a3a3a' : '#F5F5F7' }}
+                  >
                     {t(`landing.features.${feature.key}.title`)}
                   </h3>
-                  <p className="mb-4 text-sm text-[#F5F5F7]/70">
+                  <p
+                    className="mb-4 text-sm"
+                    style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
+                  >
                     {t(`landing.features.${feature.key}.description`)}
                   </p>
 
