@@ -19,7 +19,7 @@ interface DashboardStats {
   totalMedia: number;
 }
 
-const StatCard = ({ title, value, change, icon: Icon, trend }: any) => (
+const StatCard = ({ title, value, change, icon: Icon, trend, theme }: any) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
@@ -28,8 +28,26 @@ const StatCard = ({ title, value, change, icon: Icon, trend }: any) => (
     <Card className="p-6 card-luxury hover:gold-border-glow transition-all duration-300 cursor-pointer group">
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-muted-foreground mb-2">{title}</p>
-          <h3 className="text-gold-gradient mb-3">{value}</h3>
+          <p
+            className="mb-2"
+            style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+          >
+            {title}
+          </p>
+          <h3
+            className="mb-3"
+            style={{
+              color: theme === 'light' ? '#d19c05' : 'transparent',
+              background: theme === 'light' ? 'transparent' : 'linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%)',
+              WebkitBackgroundClip: theme === 'light' ? 'initial' : 'text',
+              WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
+              backgroundClip: theme === 'light' ? 'initial' : 'text',
+              fontSize: '1.5rem',
+              fontWeight: '600',
+            }}
+          >
+            {value}
+          </h3>
           <div className="flex items-center gap-2">
             {trend === "up" ? (
               <ArrowUpRight className="w-4 h-4 text-green-400" />
@@ -228,13 +246,36 @@ export function DashboardPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-gold-gradient mb-2">{t('dashboard.pages.dashboard.title')}</h1>
-          <p className="text-muted-foreground text-sm sm:text-base">
+          <h1
+            className="mb-2"
+            style={{
+              color: theme === 'light' ? '#d19c05' : 'transparent',
+              background: theme === 'light' ? 'transparent' : 'linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%)',
+              WebkitBackgroundClip: theme === 'light' ? 'initial' : 'text',
+              WebkitTextFillColor: theme === 'light' ? '#d19c05' : 'transparent',
+              backgroundClip: theme === 'light' ? 'initial' : 'text',
+              fontSize: '2rem',
+              fontWeight: '600',
+            }}
+          >
+            {t('dashboard.pages.dashboard.title')}
+          </h1>
+          <p
+            className="text-sm sm:text-base"
+            style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+          >
             {stats.connectedAccounts} {t('dashboard.pages.dashboard.accounts_connected')} · {stats.totalMedia} {t('dashboard.pages.dashboard.media_count')}
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <select className="px-3 sm:px-4 py-2 rounded-lg bg-card border border-border text-foreground text-sm sm:text-base w-full sm:w-auto">
+          <select
+            className="px-3 sm:px-4 py-2 rounded-lg border text-sm sm:text-base w-full sm:w-auto"
+            style={{
+              backgroundColor: theme === 'light' ? '#EBE3D0' : 'var(--card)',
+              borderColor: theme === 'light' ? 'rgba(255, 195, 39, 0.3)' : 'var(--border)',
+              color: theme === 'light' ? '#3a3a3a' : 'var(--foreground)',
+            }}
+          >
             <option>{t('dashboard.pages.dashboard.period_7days')}</option>
             <option>{t('dashboard.pages.dashboard.period_30days')}</option>
             <option>{t('dashboard.pages.dashboard.period_3months')}</option>
@@ -250,6 +291,7 @@ export function DashboardPage() {
           change="+12.5%"
           icon={Heart}
           trend="up"
+          theme={theme}
         />
         <StatCard
           title={t('dashboard.pages.dashboard.stats.total_reach')}
@@ -257,6 +299,7 @@ export function DashboardPage() {
           change="+8.2%"
           icon={Eye}
           trend="up"
+          theme={theme}
         />
         <StatCard
           title={t('dashboard.pages.dashboard.stats.total_followers')}
@@ -264,6 +307,7 @@ export function DashboardPage() {
           change="+23.1%"
           icon={Users}
           trend="up"
+          theme={theme}
         />
         <StatCard
           title={t('dashboard.pages.dashboard.stats.engagement_rate')}
@@ -271,6 +315,7 @@ export function DashboardPage() {
           change="-2.3%"
           icon={TrendingUp}
           trend="down"
+          theme={theme}
         />
       </div>
 
@@ -283,7 +328,12 @@ export function DashboardPage() {
           transition={{ delay: 0.2 }}
         >
           <Card className="p-4 sm:p-6 card-luxury">
-            <h3 className="mb-4 sm:mb-6 text-gold">{t('dashboard.pages.dashboard.charts.engagement_7days')}</h3>
+            <h3
+              className="mb-4 sm:mb-6"
+              style={{ color: theme === 'light' ? '#d19c05' : 'var(--gold)' }}
+            >
+              {t('dashboard.pages.dashboard.charts.engagement_7days')}
+            </h3>
             <ResponsiveContainer width="100%" height={250}>
               <AreaChart data={engagementData}>
                 <defs>
@@ -316,7 +366,12 @@ export function DashboardPage() {
           transition={{ delay: 0.3 }}
         >
           <Card className="p-4 sm:p-6 card-luxury">
-            <h3 className="mb-4 sm:mb-6 text-gold">{t('dashboard.pages.dashboard.charts.platform_distribution')}</h3>
+            <h3
+              className="mb-4 sm:mb-6"
+              style={{ color: theme === 'light' ? '#d19c05' : 'var(--gold)' }}
+            >
+              {t('dashboard.pages.dashboard.charts.platform_distribution')}
+            </h3>
             {platformDistribution.length > 0 ? (
               <>
                 <ResponsiveContainer width="100%" height={250}>
@@ -351,14 +406,27 @@ export function DashboardPage() {
                         className="w-3 h-3 rounded-full"
                         style={{ backgroundColor: platform.color }}
                       />
-                      <span className="text-sm text-muted-foreground">{platform.name}</span>
-                      <span className="text-sm ml-auto">{platform.value}%</span>
+                      <span
+                        className="text-sm"
+                        style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+                      >
+                        {platform.name}
+                      </span>
+                      <span
+                        className="text-sm ml-auto"
+                        style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--foreground)' }}
+                      >
+                        {platform.value}%
+                      </span>
                     </div>
                   ))}
                 </div>
               </>
             ) : (
-              <div className="flex items-center justify-center h-[250px] text-muted-foreground">
+              <div
+                className="flex items-center justify-center h-[250px]"
+                style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+              >
                 {t('dashboard.pages.dashboard.charts.no_platform')}
               </div>
             )}
@@ -373,13 +441,21 @@ export function DashboardPage() {
         transition={{ delay: 0.4 }}
       >
         <Card className="p-4 sm:p-6 card-luxury">
-          <h3 className="mb-4 sm:mb-6 text-gold">{t('dashboard.pages.dashboard.recent_media.title')}</h3>
+          <h3
+            className="mb-4 sm:mb-6"
+            style={{ color: theme === 'light' ? '#d19c05' : 'var(--gold)' }}
+          >
+            {t('dashboard.pages.dashboard.recent_media.title')}
+          </h3>
           {recentMedia.length > 0 ? (
             <div className="space-y-3 sm:space-y-4">
               {recentMedia.map((media) => (
                 <div
                   key={media.id}
-                  className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg bg-secondary/50 hover:bg-secondary transition-all cursor-pointer group"
+                  className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg transition-all cursor-pointer group"
+                  style={{
+                    backgroundColor: theme === 'light' ? 'rgba(235, 227, 208, 0.6)' : 'rgba(26, 26, 36, 0.5)',
+                  }}
                 >
                   <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg overflow-hidden flex-shrink-0 bg-accent/20">
                     {media.type === 'video' ? (
@@ -397,13 +473,24 @@ export function DashboardPage() {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="truncate">{media.name}</h4>
-                    <p className="text-muted-foreground text-sm">
+                    <h4
+                      className="truncate"
+                      style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--foreground)' }}
+                    >
+                      {media.name}
+                    </h4>
+                    <p
+                      className="text-sm"
+                      style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+                    >
                       {media.type === 'video' ? t('dashboard.pages.dashboard.recent_media.video') : t('dashboard.pages.dashboard.recent_media.image')} · {media.size}
                     </p>
                   </div>
                   <div className="hidden sm:flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground">
+                    <span
+                      className="text-xs"
+                      style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+                    >
                       {new Date(media.created_at).toLocaleDateString('fr-FR')}
                     </span>
                   </div>
@@ -411,7 +498,10 @@ export function DashboardPage() {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
+            <div
+              className="flex flex-col items-center justify-center py-12"
+              style={{ color: theme === 'light' ? '#3a3a3a' : 'var(--muted-foreground)' }}
+            >
               <Share2 className="w-12 h-12 mb-3 opacity-50" />
               <p>{t('dashboard.pages.dashboard.recent_media.no_media')}</p>
               <p className="text-sm">{t('dashboard.pages.dashboard.recent_media.upload_first')}</p>

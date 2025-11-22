@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Card } from "../components/ui/card";
 import { Code, Key, Zap, Shield, Clock, Terminal, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTheme } from "../contexts/ThemeContext";
 
 export function APIPage() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -140,18 +142,57 @@ export function APIPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0A0A0F] via-[#13131A] to-[#0A0A0F] pt-20">
+    <div
+      className="min-h-screen pt-20"
+      style={{
+        background: theme === 'light'
+          ? 'var(--bg-primary)'
+          : 'linear-gradient(to bottom, #0A0A0F, #13131A, #0A0A0F)',
+      }}
+    >
       {/* Back to Home Button */}
       <Link
         to="/"
-        className="fixed top-28 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-lg transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110"
+        className="fixed top-32 left-8 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all hover:scale-110"
+        style={{
+          background: theme === 'light'
+            ? '#ffc327'
+            : 'linear-gradient(to bottom right, #d4af37, #FFD700)',
+          boxShadow: theme === 'light'
+            ? 'var(--shadow-md)'
+            : '0 10px 15px -3px rgba(0, 0, 0, 0.5)',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.5)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.boxShadow = theme === 'light' ? 'var(--shadow-md)' : '0 10px 15px -3px rgba(0, 0, 0, 0.5)';
+        }}
       >
-        <ArrowLeft className="h-6 w-6 text-[#0A0A0F]" />
+        <ArrowLeft
+          className="h-6 w-6"
+          style={{ color: theme === 'light' ? '#3a3a3a' : '#0A0A0F' }}
+        />
       </Link>
 
       {/* Hero Section */}
-      <div className="relative border-b border-[#d4af37]/20 bg-gradient-to-b from-[#0A0A0F] to-[#13131A]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#d4af37]/5 via-transparent to-transparent" />
+      <div
+        className="relative border-b py-16 lg:py-24"
+        style={{
+          background: theme === 'light'
+            ? 'var(--bg-secondary)'
+            : 'linear-gradient(to bottom, #0A0A0F, #13131A)',
+          borderBottomColor: theme === 'light' ? 'var(--border-primary)' : 'rgba(212, 175, 55, 0.2)',
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background: theme === 'light'
+              ? 'radial-gradient(circle at center, rgba(255, 195, 39, 0.05), transparent)'
+              : 'radial-gradient(circle at center, rgba(212, 175, 55, 0.05), transparent)',
+          }}
+        />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <motion.div
@@ -160,17 +201,29 @@ export function APIPage() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <div className="mb-8 flex justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#FFD700] shadow-[0_0_30px_rgba(212,175,55,0.3)]">
-                <Code className="h-8 w-8 text-[#0A0A0F]" />
+            <div className="mb-8 mt-4 flex justify-center">
+              <div
+                className="flex h-16 w-16 items-center justify-center rounded-2xl shadow-[0_0_30px_rgba(212,175,55,0.3)]"
+                style={{
+                  background: theme === 'light' ? '#ffc327' : 'linear-gradient(135deg, #d4af37, #FFD700)',
+                  margin: '0 1rem'
+                }}
+              >
+                <Code className="h-8 w-8" style={{ color: theme === 'light' ? '#3a3a3a' : '#0A0A0F' }} />
               </div>
             </div>
 
-            <h1 className="mb-4 text-4xl font-bold tracking-tight text-[#F5F5F7] sm:text-5xl lg:text-6xl">
+            <h1
+              className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+              style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}
+            >
               API Documentation
             </h1>
 
-            <p className="text-lg text-[#F5F5F7]/70 max-w-3xl mx-auto">
+            <p
+              className="text-lg max-w-3xl mx-auto"
+              style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
+            >
               Build powerful integrations with the BasiraPublishing API. Access all platform features programmatically with our RESTful API.
             </p>
           </motion.div>
@@ -187,28 +240,69 @@ export function APIPage() {
         >
           {apiSections.map((section, index) => (
             <motion.div key={index} variants={itemVariants}>
-              <div className="mb-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <section.icon className="w-6 h-6 text-[#d4af37]" />
-                  <h2 className="text-3xl font-bold text-[#F5F5F7]">{section.title}</h2>
+              <div className="mb-6" style={{ marginTop: index > 0 ? '3rem' : '0' }}>
+                <div className="flex items-center gap-3 mb-3" style={{ gap: '0.75rem' }}>
+                  <section.icon
+                    className="w-6 h-6"
+                    style={{ color: theme === 'light' ? '#ffc327' : '#d4af37' }}
+                  />
+                  <h2
+                    className="text-3xl font-bold"
+                    style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}
+                  >
+                    {section.title}
+                  </h2>
                 </div>
-                <p className="text-[#F5F5F7]/70 ml-9">{section.description}</p>
+                <p
+                  className="ml-9"
+                  style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
+                >
+                  {section.description}
+                </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {section.items.map((item, itemIndex) => (
                   <Card
                     key={itemIndex}
-                    className="p-6 card-luxury bg-[#0A0A0F]/50 border-[#d4af37]/20 hover:border-[#d4af37]/40 transition-all group"
+                    className="p-6 transition-all group cursor-pointer"
+                    style={{
+                      background: theme === 'light' ? '#EBE3D0' : 'linear-gradient(135deg, rgba(26, 26, 36, 0.6) 0%, rgba(19, 19, 26, 0.8) 100%)',
+                      backdropFilter: 'blur(12px)',
+                      border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.1)',
+                    }}
                   >
-                    <h3 className="text-lg font-semibold text-[#F5F5F7] mb-3 group-hover:text-[#d4af37] transition-colors">
+                    <h3
+                      className="text-lg font-semibold mb-3 transition-colors"
+                      style={{
+                        color: theme === 'light' ? '#d19c05' : '#F5F5F7',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.color = theme === 'light' ? '#ffc327' : '#d4af37';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = theme === 'light' ? '#d19c05' : '#F5F5F7';
+                      }}
+                    >
                       {item.title}
                     </h3>
-                    <p className="text-[#F5F5F7]/70 leading-relaxed mb-4 text-sm">
+                    <p
+                      className="leading-relaxed mb-4 text-sm"
+                      style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
+                    >
                       {item.description}
                     </p>
-                    <div className="bg-[#13131A] border border-[#d4af37]/10 rounded-lg p-3 mt-auto">
-                      <code className="text-sm text-[#d4af37] font-mono break-all">
+                    <div
+                      className="rounded-lg p-3 mt-auto"
+                      style={{
+                        backgroundColor: theme === 'light' ? 'rgba(235, 227, 208, 0.5)' : '#13131A',
+                        border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.2)' : '1px solid rgba(212, 175, 55, 0.1)',
+                      }}
+                    >
+                      <code
+                        className="text-sm font-mono break-all"
+                        style={{ color: theme === 'light' ? '#d19c05' : '#d4af37' }}
+                      >
                         {item.code}
                       </code>
                     </div>
@@ -226,17 +320,37 @@ export function APIPage() {
           transition={{ delay: 0.6 }}
           className="mt-16"
         >
-          <Card className="p-8 card-luxury bg-gradient-to-br from-[#d4af37]/5 to-transparent border-[#d4af37]/20 text-center">
-            <Shield className="w-12 h-12 text-[#d4af37] mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-[#F5F5F7] mb-4">
+          <Card
+            className="p-8 text-center"
+            style={{
+              background: theme === 'light' ? '#EBE3D0' : 'linear-gradient(135deg, rgba(26, 26, 36, 0.6) 0%, rgba(19, 19, 26, 0.8) 100%)',
+              backdropFilter: 'blur(12px)',
+              border: theme === 'light' ? '1px solid rgba(255, 195, 39, 0.3)' : '1px solid rgba(212, 175, 55, 0.1)',
+            }}
+          >
+            <Shield
+              className="w-12 h-12 mx-auto mb-4"
+              style={{ color: theme === 'light' ? '#ffc327' : '#d4af37' }}
+            />
+            <h2
+              className="text-2xl font-bold mb-4"
+              style={{ color: theme === 'light' ? '#d19c05' : '#F5F5F7' }}
+            >
               Get Your API Key
             </h2>
-            <p className="text-[#F5F5F7]/70 mb-6 max-w-2xl mx-auto">
+            <p
+              className="mb-6 max-w-2xl mx-auto"
+              style={{ color: theme === 'light' ? '#3a3a3a' : 'rgba(245, 245, 247, 0.7)' }}
+            >
               Start building with the BasiraPublishing API. Generate your API key from the dashboard to begin integration.
             </p>
             <a
               href="/dashboard/settings/api"
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#d4af37] to-[#FFD700] px-6 py-3 font-semibold text-[#0A0A0F] transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]"
+              className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]"
+              style={{
+                background: theme === 'light' ? 'linear-gradient(to right, #d19c05, #ffc327)' : 'linear-gradient(to right, #d4af37, #FFD700)',
+                color: '#ffffff',
+              }}
             >
               Generate API Key
             </a>
