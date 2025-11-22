@@ -416,12 +416,21 @@ export function AnalyticsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
             >
-              <Card className="p-6 card-luxury">
+              <Card
+                className="p-6"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.engagement_rate')}</p>
-                  <Heart className="w-5 h-5 text-gold" />
+                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.analytics.kpis.engagement_rate')}
+                  </p>
+                  <Heart className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
                 </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
+                <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.engagement.toFixed(1)}%
                 </p>
                 <div className="flex items-center gap-1 text-sm text-green-400">
@@ -436,12 +445,21 @@ export function AnalyticsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              <Card className="p-6 card-luxury">
+              <Card
+                className="p-6"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.total_reach')}</p>
-                  <Eye className="w-5 h-5 text-gold" />
+                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.analytics.kpis.total_reach')}
+                  </p>
+                  <Eye className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
                 </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
+                <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.reach.toLocaleString()}
                 </p>
                 <div className="flex items-center gap-1 text-sm text-green-400">
@@ -456,12 +474,21 @@ export function AnalyticsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}
             >
-              <Card className="p-6 card-luxury">
+              <Card
+                className="p-6"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm text-muted-foreground">{t('dashboard.pages.analytics.kpis.impressions')}</p>
-                  <BarChart3 className="w-5 h-5 text-gold" />
+                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    {t('dashboard.pages.analytics.kpis.impressions')}
+                  </p>
+                  <BarChart3 className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
                 </div>
-                <p className="text-3xl font-bold text-gold-gradient mb-1">
+                <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.impressions.toLocaleString()}
                 </p>
                 <div className="flex items-center gap-1 text-sm text-green-400">
@@ -475,7 +502,9 @@ export function AnalyticsPage() {
           {/* Individual Account Analytics */}
           {accountsAnalytics.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-2xl text-gold mb-4">{t('dashboard.pages.analytics.account_stats_title')}</h2>
+              <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
+                {t('dashboard.pages.analytics.account_stats_title')}
+              </h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {accountsAnalytics.map((account, index) => (
                   <motion.div
@@ -484,11 +513,22 @@ export function AnalyticsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + index * 0.1 }}
                   >
-                    <Card className="p-6 card-luxury">
+                    <Card
+                      className="p-6"
+                      style={{
+                        backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                        borderColor: 'var(--border-primary)',
+                        backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                      }}
+                    >
                       <div className="flex items-center justify-between mb-4">
                         <div>
-                          <h3 className="text-xl text-gold capitalize">{account.platform}</h3>
-                          <p className="text-muted-foreground text-sm">@{account.username}</p>
+                          <h3 className="text-xl capitalize font-semibold" style={{ color: 'var(--text-heading)' }}>
+                            {account.platform}
+                          </h3>
+                          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                            @{account.username}
+                          </p>
                         </div>
                         <div className={`px-4 py-2 rounded-full ${
                           account.platform === 'instagram' ? 'bg-purple-500/20 text-purple-400' :
@@ -502,21 +542,49 @@ export function AnalyticsPage() {
 
                       {/* Account KPIs */}
                       <div className="grid grid-cols-2 gap-4 mb-4">
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.followers')}</p>
-                          <p className="text-2xl font-bold text-gold">{account.followers.toLocaleString()}</p>
+                        <div
+                          className="p-4 rounded-lg"
+                          style={{ backgroundColor: 'var(--bg-elevated)' }}
+                        >
+                          <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
+                            {t('dashboard.pages.analytics.account_kpis.followers')}
+                          </p>
+                          <p className="text-2xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                            {account.followers.toLocaleString()}
+                          </p>
                         </div>
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.engagement')}</p>
-                          <p className="text-2xl font-bold text-gold">{account.engagement.toFixed(2)}%</p>
+                        <div
+                          className="p-4 rounded-lg"
+                          style={{ backgroundColor: 'var(--bg-elevated)' }}
+                        >
+                          <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
+                            {t('dashboard.pages.analytics.account_kpis.engagement')}
+                          </p>
+                          <p className="text-2xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                            {account.engagement.toFixed(2)}%
+                          </p>
                         </div>
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.reach')}</p>
-                          <p className="text-2xl font-bold text-gold">{account.reach.toLocaleString()}</p>
+                        <div
+                          className="p-4 rounded-lg"
+                          style={{ backgroundColor: 'var(--bg-elevated)' }}
+                        >
+                          <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
+                            {t('dashboard.pages.analytics.account_kpis.reach')}
+                          </p>
+                          <p className="text-2xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                            {account.reach.toLocaleString()}
+                          </p>
                         </div>
-                        <div className="bg-secondary/30 p-4 rounded-lg">
-                          <p className="text-xs text-muted-foreground mb-1">{t('dashboard.pages.analytics.account_kpis.posts')}</p>
-                          <p className="text-2xl font-bold text-gold">{account.postsCount.toLocaleString()}</p>
+                        <div
+                          className="p-4 rounded-lg"
+                          style={{ backgroundColor: 'var(--bg-elevated)' }}
+                        >
+                          <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
+                            {t('dashboard.pages.analytics.account_kpis.posts')}
+                          </p>
+                          <p className="text-2xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                            {account.postsCount.toLocaleString()}
+                          </p>
                         </div>
                       </div>
 
@@ -557,8 +625,17 @@ export function AnalyticsPage() {
         transition={{ delay: 0.1 }}
         className="mb-6"
       >
-        <Card className="p-6 card-luxury">
-          <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.platform_performance')}</h3>
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <h3 className="mb-6 text-xl font-semibold" style={{ color: 'var(--text-heading)' }}>
+            {t('dashboard.pages.analytics.charts.platform_performance')}
+          </h3>
           <ResponsiveContainer width="100%" height={400}>
             <LineChart data={performanceData}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(212, 175, 55, 0.1)" />
@@ -597,8 +674,17 @@ export function AnalyticsPage() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <Card className="p-6 card-luxury">
-            <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.engagement_comparison')}</h3>
+          <Card
+            className="p-6"
+            style={{
+              backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+              borderColor: 'var(--border-primary)',
+              backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+            }}
+          >
+            <h3 className="mb-6 text-xl font-semibold" style={{ color: 'var(--text-heading)' }}>
+              {t('dashboard.pages.analytics.charts.engagement_comparison')}
+            </h3>
             <ResponsiveContainer width="100%" height={300}>
               <RadarChart data={engagementData}>
                 <PolarGrid stroke="rgba(212, 175, 55, 0.2)" />
@@ -618,8 +704,17 @@ export function AnalyticsPage() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <Card className="p-6 card-luxury">
-            <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.monthly_growth')}</h3>
+          <Card
+            className="p-6"
+            style={{
+              backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+              borderColor: 'var(--border-primary)',
+              backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+            }}
+          >
+            <h3 className="mb-6 text-xl font-semibold" style={{ color: 'var(--text-heading)' }}>
+              {t('dashboard.pages.analytics.charts.monthly_growth')}
+            </h3>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={performanceData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(212, 175, 55, 0.1)" />
@@ -649,8 +744,17 @@ export function AnalyticsPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        <Card className="p-6 card-luxury">
-          <h3 className="mb-6 text-gold">{t('dashboard.pages.analytics.charts.top_posts')}</h3>
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <h3 className="mb-6 text-xl font-semibold" style={{ color: 'var(--text-heading)' }}>
+            {t('dashboard.pages.analytics.charts.top_posts')}
+          </h3>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
