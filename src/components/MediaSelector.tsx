@@ -136,10 +136,14 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
 
           {/* Search */}
           <div className="relative mb-4">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4" style={{ color: '#6B5A48' }} />
             <Input
               placeholder="Rechercher des médias..."
-              className="pl-10 bg-secondary/50 border-border"
+              className="pl-10 border-border"
+              style={{
+                backgroundColor: '#FFFFFF',
+                color: '#2A1F12',
+              }}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -148,7 +152,7 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2"
               >
-                <X className="w-4 h-4 text-muted-foreground hover:text-white" />
+                <X className="w-4 h-4 hover:text-[#2A1F12]" style={{ color: '#6B5A48' }} />
               </button>
             )}
           </div>
