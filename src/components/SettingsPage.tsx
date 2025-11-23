@@ -863,20 +863,21 @@ export function SettingsPage() {
             <Card
               className="p-6"
               style={{
-                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                backgroundColor: theme === 'light' ? '#FFFFFF' : '#3A3A3A',
                 borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-primary)',
-                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                backdropFilter: theme === 'light' ? 'blur(10px)' : 'none',
                 border: '1px solid',
+                boxShadow: theme === 'light' ? '0 4px 12px rgba(0, 0, 0, 0.08)' : 'none',
               }}
             >
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="mb-2" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.billing.plan')}</h3>
-                  <p style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>{t('dashboard.settings.billing.plan_desc')}</p>
+                  <p style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>{t('dashboard.settings.billing.plan_desc')}</p>
                 </div>
                 <div className="text-right">
                   <p style={{ color: 'var(--text-heading)', fontSize: '1.5rem', fontWeight: 'bold' }}>{t('dashboard.settings.billing.price')}</p>
-                  <p className="text-sm" style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>{t('dashboard.settings.billing.billing_period')}</p>
+                  <p className="text-sm" style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>{t('dashboard.settings.billing.billing_period')}</p>
                 </div>
               </div>
               <div className="flex gap-3">
@@ -884,7 +885,7 @@ export function SettingsPage() {
                   variant="outline"
                   className="flex-1"
                   style={{
-                    backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                    backgroundColor: theme === 'light' ? '#F5F0F8' : undefined,
                     borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-gold)',
                     color: theme === 'light' ? '#2A1F12' : undefined,
                   }}
@@ -892,7 +893,21 @@ export function SettingsPage() {
                 >
                   {t('dashboard.settings.billing.change_plan')}
                 </Button>
-                <Button className="flex-1 gold-gradient hover:gold-glow" disabled>
+                <Button
+                  className="flex-1"
+                  disabled
+                  style={{
+                    background: theme === 'light'
+                      ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
+                      : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
+                    color: theme === 'light' ? '#1A1406' : '#000000',
+                    fontWeight: '600',
+                    boxShadow: theme === 'light'
+                      ? '0 4px 12px rgba(255, 195, 39, 0.3)'
+                      : '0 4px 12px rgba(212, 175, 55, 0.3)',
+                    border: 'none',
+                  }}
+                >
                   {t('dashboard.settings.billing.manage_subscription')}
                 </Button>
               </div>
@@ -918,21 +933,22 @@ export function SettingsPage() {
                     key={index}
                     className="flex items-center justify-between p-4 rounded-lg"
                     style={{
-                      backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.6)' : 'var(--bg-secondary)',
-                      backdropFilter: theme === 'light' ? 'blur(10px)' : 'none',
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : '#4A4A4A',
+                      border: theme === 'light' ? '1px solid #E5DDD1' : 'none',
+                      boxShadow: theme === 'light' ? '0 2px 8px rgba(0, 0, 0, 0.06)' : 'none',
                     }}
                   >
                     <div>
-                      <h4 style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>{invoice.date}</h4>
+                      <h4 style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)', fontWeight: '600' }}>{invoice.date}</h4>
                       <p className="text-sm" style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>{invoice.status}</p>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span style={{ color: 'var(--text-heading)', fontWeight: '600' }}>{invoice.amount}</span>
+                      <span style={{ color: 'var(--text-heading)', fontWeight: '600', fontSize: '1.1rem' }}>{invoice.amount}</span>
                       <Button
                         variant="outline"
                         size="sm"
                         style={{
-                          backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                          backgroundColor: theme === 'light' ? '#F5F0F8' : undefined,
                           borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-gold)',
                           color: theme === 'light' ? '#2A1F12' : undefined,
                         }}
