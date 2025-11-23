@@ -426,7 +426,7 @@ export function SettingsPage() {
               color: theme === 'light' ? '#6B5A48' : undefined,
             }}
           >
-            <User className="w-4 h-4 mr-2" />
+            <User className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
             {t('dashboard.settings.tabs.profile')}
           </TabsTrigger>
           <TabsTrigger
@@ -436,7 +436,7 @@ export function SettingsPage() {
               color: theme === 'light' ? '#6B5A48' : undefined,
             }}
           >
-            <Bell className="w-4 h-4 mr-2" />
+            <Bell className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
             {t('dashboard.settings.tabs.notifications')}
           </TabsTrigger>
           <TabsTrigger
@@ -446,7 +446,7 @@ export function SettingsPage() {
               color: theme === 'light' ? '#6B5A48' : undefined,
             }}
           >
-            <Shield className="w-4 h-4 mr-2" />
+            <Shield className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
             {t('dashboard.settings.tabs.security')}
           </TabsTrigger>
           <TabsTrigger
@@ -456,7 +456,7 @@ export function SettingsPage() {
               color: theme === 'light' ? '#6B5A48' : undefined,
             }}
           >
-            <CreditCard className="w-4 h-4 mr-2" />
+            <CreditCard className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
             {t('dashboard.settings.tabs.billing')}
           </TabsTrigger>
         </TabsList>
@@ -801,7 +801,11 @@ export function SettingsPage() {
                     type="password"
                     value={passwordData.currentPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
-                    className="bg-secondary/50 border-border mt-2"
+                    className="border-border mt-2"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                 </div>
                 <div>
@@ -811,7 +815,11 @@ export function SettingsPage() {
                     type="password"
                     value={passwordData.newPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
-                    className="bg-secondary/50 border-border mt-2"
+                    className="border-border mt-2"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                 </div>
                 <div>
@@ -821,7 +829,11 @@ export function SettingsPage() {
                     type="password"
                     value={passwordData.confirmPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                    className="bg-secondary/50 border-border mt-2"
+                    className="border-border mt-2"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                 </div>
                 <Button
