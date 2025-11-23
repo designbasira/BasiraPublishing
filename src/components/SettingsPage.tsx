@@ -53,7 +53,7 @@ const AVAILABLE_LANGUAGES = [
 
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
-  const { theme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -419,19 +419,43 @@ export function SettingsPage() {
           }}
           className="border"
         >
-          <TabsTrigger value="profile" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
+          <TabsTrigger
+            value="profile"
+            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
+            style={{
+              color: theme === 'light' ? '#6B5A48' : undefined,
+            }}
+          >
             <User className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.profile')}
           </TabsTrigger>
-          <TabsTrigger value="notifications" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
+          <TabsTrigger
+            value="notifications"
+            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
+            style={{
+              color: theme === 'light' ? '#6B5A48' : undefined,
+            }}
+          >
             <Bell className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.notifications')}
           </TabsTrigger>
-          <TabsTrigger value="security" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
+          <TabsTrigger
+            value="security"
+            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
+            style={{
+              color: theme === 'light' ? '#6B5A48' : undefined,
+            }}
+          >
             <Shield className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.security')}
           </TabsTrigger>
-          <TabsTrigger value="billing" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
+          <TabsTrigger
+            value="billing"
+            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
+            style={{
+              color: theme === 'light' ? '#6B5A48' : undefined,
+            }}
+          >
             <CreditCard className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.billing')}
           </TabsTrigger>
@@ -492,7 +516,7 @@ export function SettingsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="firstName">{t('dashboard.settings.profile.first_name')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="firstName">{t('dashboard.settings.profile.first_name')}</Label>
                   <Input
                     id="firstName"
                     value={profile.first_name}
@@ -501,7 +525,7 @@ export function SettingsPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="lastName">{t('dashboard.settings.profile.last_name')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="lastName">{t('dashboard.settings.profile.last_name')}</Label>
                   <Input
                     id="lastName"
                     value={profile.last_name}
@@ -510,7 +534,7 @@ export function SettingsPage() {
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <Label htmlFor="email">{t('dashboard.settings.profile.email')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="email">{t('dashboard.settings.profile.email')}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -521,7 +545,7 @@ export function SettingsPage() {
                   <p className="text-xs text-muted-foreground mt-1">{t('dashboard.settings.profile.email_readonly')}</p>
                 </div>
                 <div className="md:col-span-2">
-                  <Label htmlFor="company">{t('dashboard.settings.profile.company')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="company">{t('dashboard.settings.profile.company')}</Label>
                   <Input
                     id="company"
                     value={profile.company}
@@ -566,23 +590,32 @@ export function SettingsPage() {
               }}
             >
               <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.title')}</h3>
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.dark_mode')}</h4>
-                    <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.dark_mode_desc')}</p>
+                    <h4 style={{ color: '#2A1F12', marginBottom: '8px' }}>
+                      {theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
+                    </h4>
+                    <p className="text-sm" style={{ color: '#2A1F12' }}>
+                      {t('dashboard.settings.preferences.dark_mode_desc')}
+                    </p>
                   </div>
                   <Switch
-                    checked={preferences.darkMode}
-                    onCheckedChange={(checked) =>
-                      setPreferences({ ...preferences, darkMode: checked })
-                    }
+                    checked={theme === 'dark'}
+                    onCheckedChange={(checked) => {
+                      setTheme(checked ? 'dark' : 'light');
+                      setPreferences({ ...preferences, darkMode: checked });
+                    }}
                   />
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.language')}</h4>
-                    <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.language_desc')}</p>
+                    <h4 style={{ color: '#2A1F12', marginBottom: '8px' }}>
+                      {t('dashboard.settings.preferences.language')}
+                    </h4>
+                    <p className="text-sm" style={{ color: '#2A1F12' }}>
+                      {t('dashboard.settings.preferences.language_desc')}
+                    </p>
                   </div>
                   <select
                     value={preferences.language}
@@ -729,7 +762,7 @@ export function SettingsPage() {
               <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.security.password_title')}</h3>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="currentPassword">{t('dashboard.settings.security.current_password')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="currentPassword">{t('dashboard.settings.security.current_password')}</Label>
                   <Input
                     id="currentPassword"
                     type="password"
@@ -739,7 +772,7 @@ export function SettingsPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="newPassword">{t('dashboard.settings.security.new_password')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="newPassword">{t('dashboard.settings.security.new_password')}</Label>
                   <Input
                     id="newPassword"
                     type="password"
@@ -749,7 +782,7 @@ export function SettingsPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="confirmPassword">{t('dashboard.settings.security.confirm_password')}</Label>
+                  <Label style={{ color: '#2A1F12' }} htmlFor="confirmPassword">{t('dashboard.settings.security.confirm_password')}</Label>
                   <Input
                     id="confirmPassword"
                     type="password"
