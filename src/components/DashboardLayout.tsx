@@ -305,14 +305,14 @@ export default function App() {
                     style={
                       isActive
                         ? {
-                            backgroundColor: 'var(--accent-primary-alpha)',
-                            color: 'var(--accent-primary)',
-                            border: '1px solid var(--accent-secondary)',
-                            boxShadow: 'var(--glow-gold)',
+                            backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--accent-primary-alpha)',
+                            color: '#D19C05',
+                            border: theme === 'light' ? '1px solid transparent' : '1px solid var(--accent-secondary)',
+                            boxShadow: '0 0 12px rgba(209, 156, 5, 0.45)',
                           }
                         : {
                             backgroundColor: 'transparent',
-                            color: 'var(--text-secondary)',
+                            color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)',
                             border: '1px solid transparent',
                           }
                     }
@@ -325,7 +325,7 @@ export default function App() {
                     onMouseLeave={(e) => {
                       if (!isActive) {
                         e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.color = 'var(--text-secondary)';
+                        e.currentTarget.style.color = theme === 'light' ? '#6B5A48' : 'var(--text-secondary)';
                       }
                     }}
                     whileHover={{ x: 4 }}
@@ -447,15 +447,29 @@ export default function App() {
               whileTap={{ scale: 0.95 }}
               className="px-3 sm:px-4 py-2 rounded-lg transition-all"
               style={{
-                backgroundColor: 'var(--accent-primary-alpha)',
-                color: 'var(--accent-primary)',
-                border: '1px solid var(--accent-secondary)',
+                backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--accent-primary-alpha)',
+                color: theme === 'light' ? '#2A1F12' : 'var(--accent-primary)',
+                border: theme === 'light' ? '1px solid #C8BDA9' : '1px solid var(--accent-secondary)',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = 'var(--glow-gold)';
+                if (theme === 'light') {
+                  e.currentTarget.style.backgroundColor = '#F4EAD5';
+                } else {
+                  e.currentTarget.style.boxShadow = 'var(--glow-gold)';
+                }
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = 'none';
+                if (theme === 'light') {
+                  e.currentTarget.style.backgroundColor = '#FFFFFF';
+                } else {
+                  e.currentTarget.style.boxShadow = 'none';
+                }
+              }}
+              onFocus={(e) => {
+                e.currentTarget.style.outline = theme === 'light' ? '2px solid rgba(209,156,5,0.35)' : 'none';
+              }}
+              onBlur={(e) => {
+                e.currentTarget.style.outline = 'none';
               }}
               onClick={() => handleNavClick("/creer")}
             >
