@@ -362,27 +362,27 @@
   margin: 1rem 0;
 }
 
-/* Gold Gradient Button - Style menu latéral actif */
+/* Gold Gradient Button - Style menu latéral inactif */
 .gold-gradient {
   background-color: #FFFFFF;
-  color: #D19C05;
+  color: #6B5A48;
   border: 1px solid transparent;
   font-weight: 600;
   transition: all var(--transition-normal);
-  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
+  box-shadow: 0 0 12px rgba(107, 90, 72, 0.25);
 }
 
 .gold-gradient:hover {
   background-color: #FFFFFF;
-  color: #D19C05;
+  color: #4A3B2B;
   border-color: transparent;
-  box-shadow: 0 0 16px rgba(209, 156, 5, 0.6);
+  box-shadow: 0 0 16px rgba(107, 90, 72, 0.35);
   transform: translateY(-2px);
 }
 
 .gold-gradient:active {
   transform: translateY(0);
-  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
+  box-shadow: 0 0 12px rgba(107, 90, 72, 0.25);
 }
 
 .gold-gradient:disabled {
@@ -394,16 +394,17 @@
 /* Mode sombre */
 .dark .gold-gradient {
   background-color: var(--accent-primary-alpha);
-  color: #D19C05;
+  color: var(--text-secondary);
   border: 1px solid var(--accent-secondary);
-  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
+  box-shadow: 0 0 12px rgba(160, 160, 168, 0.25);
 }
 
 .dark .gold-gradient:hover {
   background-color: var(--accent-primary-alpha);
-  box-shadow: 0 0 16px rgba(209, 156, 5, 0.6);
+  color: var(--text-primary);
+  box-shadow: 0 0 16px rgba(160, 160, 168, 0.35);
 }
 
 .dark .gold-gradient:active {
-  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
+  box-shadow: 0 0 12px rgba(160, 160, 168, 0.25);
 }
