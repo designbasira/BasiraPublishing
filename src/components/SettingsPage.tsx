@@ -421,42 +421,30 @@ export function SettingsPage() {
         >
           <TabsTrigger
             value="profile"
-            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
-            style={{
-              color: theme === 'light' ? '#6B5A48' : undefined,
-            }}
+            className="data-[state=active]:bg-gold/10 data-[state=active]:!text-[#D19C05]"
           >
-            <User className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
+            <User className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.profile')}
           </TabsTrigger>
           <TabsTrigger
             value="notifications"
-            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
-            style={{
-              color: theme === 'light' ? '#6B5A48' : undefined,
-            }}
+            className="data-[state=active]:bg-gold/10 data-[state=active]:!text-[#D19C05]"
           >
-            <Bell className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
+            <Bell className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.notifications')}
           </TabsTrigger>
           <TabsTrigger
             value="security"
-            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
-            style={{
-              color: theme === 'light' ? '#6B5A48' : undefined,
-            }}
+            className="data-[state=active]:bg-gold/10 data-[state=active]:!text-[#D19C05]"
           >
-            <Shield className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
+            <Shield className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.security')}
           </TabsTrigger>
           <TabsTrigger
             value="billing"
-            className="data-[state=active]:bg-gold/10 data-[state=active]:text-[#D19C05]"
-            style={{
-              color: theme === 'light' ? '#6B5A48' : undefined,
-            }}
+            className="data-[state=active]:bg-gold/10 data-[state=active]:!text-[#D19C05]"
           >
-            <CreditCard className="w-4 h-4 mr-2" style={{ color: 'inherit' }} />
+            <CreditCard className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.billing')}
           </TabsTrigger>
         </TabsList>
@@ -521,7 +509,11 @@ export function SettingsPage() {
                     id="firstName"
                     value={profile.first_name}
                     onChange={(e) => setProfile({ ...profile, first_name: e.target.value })}
-                    className="bg-secondary/50 border-border mt-2"
+                    className="border-border mt-2"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                 </div>
                 <div>
@@ -530,7 +522,11 @@ export function SettingsPage() {
                     id="lastName"
                     value={profile.last_name}
                     onChange={(e) => setProfile({ ...profile, last_name: e.target.value })}
-                    className="bg-secondary/50 border-border mt-2"
+                    className="border-border mt-2"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                 </div>
                 <div className="md:col-span-2">
@@ -540,7 +536,11 @@ export function SettingsPage() {
                     type="email"
                     value={profile.email}
                     disabled
-                    className="bg-secondary/50 border-border mt-2 opacity-60 cursor-not-allowed"
+                    className="border-border mt-2 opacity-60 cursor-not-allowed"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t('dashboard.settings.profile.email_readonly')}</p>
                 </div>
@@ -550,7 +550,11 @@ export function SettingsPage() {
                     id="company"
                     value={profile.company}
                     onChange={(e) => setProfile({ ...profile, company: e.target.value })}
-                    className="bg-secondary/50 border-border mt-2"
+                    className="border-border mt-2"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                      color: theme === 'light' ? '#2A1F12' : undefined,
+                    }}
                   />
                 </div>
               </div>
