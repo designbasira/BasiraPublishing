@@ -601,7 +601,7 @@ export function SettingsPage() {
                       {theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
                     </h4>
                     <p className="text-sm" style={{ color: theme === 'dark' ? '#FFFFFF' : '#2A1F12' }}>
-                      {t('dashboard.settings.preferences.dark_mode_desc')}
+                      {theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
                     </p>
                   </div>
                   <Switch
