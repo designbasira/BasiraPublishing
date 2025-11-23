@@ -860,26 +860,43 @@ export function SettingsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-6"
           >
-            <Card className="p-6 card-luxury border-gold/30 gold-glow">
+            <Card
+              className="p-6"
+              style={{
+                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                border: '1px solid',
+              }}
+            >
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-gold mb-2">{t('dashboard.settings.billing.plan')}</h3>
-                  <p className="text-muted-foreground">{t('dashboard.settings.billing.plan_desc')}</p>
+                  <h3 className="mb-2" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.billing.plan')}</h3>
+                  <p style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>{t('dashboard.settings.billing.plan_desc')}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-gold-gradient">{t('dashboard.settings.billing.price')}</p>
-                  <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.billing.billing_period')}</p>
+                  <p style={{ color: 'var(--text-heading)', fontSize: '1.5rem', fontWeight: 'bold' }}>{t('dashboard.settings.billing.price')}</p>
+                  <p className="text-sm" style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>{t('dashboard.settings.billing.billing_period')}</p>
                 </div>
               </div>
               <div className="flex gap-3">
-                <Button variant="outline" className="flex-1 border-gold/30" disabled>
+                <Button
+                  variant="outline"
+                  className="flex-1"
+                  style={{
+                    backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                    borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-gold)',
+                    color: theme === 'light' ? '#2A1F12' : undefined,
+                  }}
+                  disabled
+                >
                   {t('dashboard.settings.billing.change_plan')}
                 </Button>
                 <Button className="flex-1 gold-gradient hover:gold-glow" disabled>
                   {t('dashboard.settings.billing.manage_subscription')}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
+              <p className="text-xs mt-4" style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>{t('dashboard.settings.security.coming_soon')}</p>
             </Card>
 
             <Card
@@ -899,15 +916,28 @@ export function SettingsPage() {
                 ].map((invoice, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between p-4 rounded-lg bg-secondary/50"
+                    className="flex items-center justify-between p-4 rounded-lg"
+                    style={{
+                      backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.6)' : 'var(--bg-secondary)',
+                      backdropFilter: theme === 'light' ? 'blur(10px)' : 'none',
+                    }}
                   >
                     <div>
-                      <h4 style={{ color: 'var(--text-heading)' }}>{invoice.date}</h4>
-                      <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{invoice.status}</p>
+                      <h4 style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>{invoice.date}</h4>
+                      <p className="text-sm" style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>{invoice.status}</p>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="text-gold">{invoice.amount}</span>
-                      <Button variant="outline" size="sm" className="border-gold/30" disabled>
+                      <span style={{ color: 'var(--text-heading)', fontWeight: '600' }}>{invoice.amount}</span>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        style={{
+                          backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                          borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-gold)',
+                          color: theme === 'light' ? '#2A1F12' : undefined,
+                        }}
+                        disabled
+                      >
                         {t('dashboard.settings.billing.download')}
                       </Button>
                     </div>
