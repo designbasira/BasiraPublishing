@@ -362,29 +362,42 @@
   margin: 1rem 0;
 }
 
-/* Gold Gradient Button - Modern & Clean */
+/* Gold Gradient Button - Modern Glassmorphism */
 .gold-gradient {
-  background: linear-gradient(135deg, #FFC327 0%, #FFB800 100%);
+  background: linear-gradient(135deg, rgba(255, 195, 39, 0.9) 0%, rgba(255, 184, 0, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #1A1406;
-  border: none;
+  border: 1px solid rgba(255, 195, 39, 0.3);
   font-weight: 600;
   transition: all var(--transition-normal);
-  box-shadow: 0 4px 12px rgba(255, 195, 39, 0.3);
+  box-shadow: 0 4px 16px rgba(255, 195, 39, 0.25),
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 .gold-gradient:hover {
-  background: linear-gradient(135deg, #FFD04D 0%, #FFC327 100%);
-  box-shadow: 0 6px 20px rgba(255, 195, 39, 0.4);
+  background: linear-gradient(135deg, rgba(255, 208, 77, 0.95) 0%, rgba(255, 195, 39, 0.95) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(255, 195, 39, 0.5);
+  box-shadow: 0 6px 24px rgba(255, 195, 39, 0.35),
+              0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+              0 0 30px rgba(255, 195, 39, 0.2);
   transform: translateY(-2px);
 }
 
 .gold-gradient:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(255, 195, 39, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(255, 195, 39, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 .gold-gradient:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
