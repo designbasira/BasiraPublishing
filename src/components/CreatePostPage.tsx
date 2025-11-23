@@ -760,7 +760,10 @@ export function CreatePostPage() {
                             {platform.name}
                           </div>
                           {isConnected && account && (
-                            <div className="text-xs text-muted-foreground truncate max-w-[100px]">
+                            <div
+                              className="text-xs truncate max-w-[100px]"
+                              style={{ color: theme === 'light' ? '#FFFFFF' : undefined }}
+                            >
                               {account.username}
                             </div>
                           )}
