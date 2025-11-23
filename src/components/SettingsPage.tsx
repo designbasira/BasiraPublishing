@@ -611,9 +611,9 @@ export function SettingsPage() {
                       setPreferences({ ...preferences, darkMode: checked });
                     }}
                     style={{
-                      backgroundColor: theme === 'light' ? '#FFC327' : 'rgba(24,20,28,0.85)',
+                      backgroundColor: theme === 'light' ? '#FFC327' : '#4A4A4A',
                     }}
-                    className={theme === 'light' ? 'data-[state=checked]:bg-[#E0AC14] data-[state=unchecked]:bg-[#FFC327]' : ''}
+                    className={theme === 'light' ? 'data-[state=checked]:bg-[#E0AC14] data-[state=unchecked]:bg-[#FFC327]' : 'data-[state=checked]:bg-[#6B6B6B] data-[state=unchecked]:bg-[#4A4A4A]'}
                     aria-label={theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
                   />
                 </div>
