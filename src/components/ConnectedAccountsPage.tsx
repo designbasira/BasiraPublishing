@@ -541,7 +541,7 @@ export function ConnectedAccountsPage() {
                   {/* Account Info */}
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-1">
-                      <h3>{account.platform}</h3>
+                      <h3 style={{ color: '#FFFFFF' }}>{account.platform}</h3>
                       {account.connected ? (
                         <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
                           <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -554,9 +554,9 @@ export function ConnectedAccountsPage() {
                         </Badge>
                       )}
                     </div>
-                    <p style={{ color: 'var(--text-secondary)' }}>{account.username}</p>
+                    <p style={{ color: '#FFFFFF' }}>{account.username}</p>
                     {account.connected && (
-                      <p className="text-sm mt-1" style={{ color: 'var(--text-heading)' }}>
+                      <p className="text-sm mt-1" style={{ color: '#F5F0F8' }}>
                         {t('dashboard.pages.connected_accounts.followers_count', { count: account.followers })}
                       </p>
                     )}
@@ -608,10 +608,10 @@ export function ConnectedAccountsPage() {
                   >
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
-                        <p className="mb-1" style={{ color: 'var(--text-secondary)' }}>
+                        <p className="mb-1" style={{ color: '#F5F0F8' }}>
                           {t('dashboard.pages.connected_accounts.info.last_connection')}
                         </p>
-                        <p style={{ color: 'var(--text-primary)' }}>
+                        <p style={{ color: '#FFFFFF' }}>
                           {account.lastSync
                             ? new Date(account.lastSync).toLocaleDateString('fr-FR', {
                                 day: 'numeric',
@@ -623,15 +623,15 @@ export function ConnectedAccountsPage() {
                         </p>
                       </div>
                       <div>
-                        <p className="mb-1" style={{ color: 'var(--text-secondary)' }}>
+                        <p className="mb-1" style={{ color: '#F5F0F8' }}>
                           {t('dashboard.pages.connected_accounts.info.posts')}
                         </p>
-                        <p style={{ color: 'var(--text-primary)' }}>
+                        <p style={{ color: '#FFFFFF' }}>
                           {account.postsCount !== undefined ? account.postsCount : '...'}
                         </p>
                       </div>
                       <div>
-                        <p className="mb-1" style={{ color: 'var(--text-secondary)' }}>
+                        <p className="mb-1" style={{ color: '#F5F0F8' }}>
                           {t('dashboard.pages.connected_accounts.info.api_status')}
                         </p>
                         <p className="text-green-400">

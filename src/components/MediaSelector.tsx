@@ -10,6 +10,7 @@ import { Input } from "./ui/input";
 import { useState, useEffect } from "react";
 import { X, Search, Image as ImageIcon, Video as VideoIcon, Check, Loader2 } from "lucide-react";
 import { MediaService, MediaFile } from "../services/MediaService";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface MediaSelectorProps {
   onSelect: (media: MediaFile | MediaFile[]) => void;
@@ -19,6 +20,7 @@ interface MediaSelectorProps {
 }
 
 export function MediaSelector({ onSelect, onClose, multiSelect = false, filterType = 'all' }: MediaSelectorProps) {
+  const { theme } = useTheme();
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
   const [filteredItems, setFilteredItems] = useState<MediaFile[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -98,21 +100,32 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{
+        backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.8)',
+        backdropFilter: 'blur(8px)',
+      }}
       onClick={onClose}
     >
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="max-w-5xl w-full max-h-[90vh] overflow-hidden"
+        className="max-w-5xl w-full max-h-[90vh] overflow-hidden rounded-[18px]"
+        style={{
+          backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.85)' : 'var(--bg-secondary)',
+          border: '1px solid #C8BDA9',
+          backdropFilter: theme === 'light' ? 'blur(22px)' : 'none',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
-        <Card className="p-6 card-luxury flex flex-col max-h-[90vh]">
+        <div className="p-6 flex flex-col max-h-[90vh]">
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-gold text-xl">Bibliothèque Média</h3>
-              <p className="text-sm text-muted-foreground">
+              <h3 className="text-xl" style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>
+                Bibliothèque Média
+              </h3>
+              <p className="text-sm" style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>
                 {multiSelect ? 'Sélectionnez un ou plusieurs médias' : 'Sélectionnez un média'}
               </p>
             </div>
@@ -209,23 +222,44 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
 
           {/* Footer */}
           <div className="flex items-center justify-between pt-4 border-t border-border">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm" style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>
               {selectedIds.size} média(s) sélectionné(s)
             </p>
             <div className="flex gap-3">
-              <Button variant="outline" onClick={onClose}>
+              <Button
+                variant="outline"
+                onClick={onClose}
+                style={{
+                  backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                  color: theme === 'light' ? '#2A1F12' : undefined,
+                }}
+              >
                 Annuler
               </Button>
               <Button
-                className="gold-gradient hover:gold-glow"
                 onClick={handleSelect}
                 disabled={selectedIds.size === 0}
+                style={{
+                  backgroundColor: theme === 'dark' ? '#FFC327' : undefined,
+                  color: theme === 'dark' ? '#1A1406' : undefined,
+                  boxShadow: theme === 'dark' ? '0 0 12px rgba(255, 195, 39, 0.45)' : undefined,
+                }}
+                className={theme === 'light' ? 'gold-gradient hover:gold-glow' : 'hover:bg-[#E0AC14]'}
+                onFocus={(e) => {
+                  if (theme === 'dark') {
+                    e.currentTarget.style.outline = '3px solid rgba(255, 195, 39, 0.35)';
+                    e.currentTarget.style.outlineOffset = '0px';
+                  }
+                }}
+                onBlur={(e) => {
+                  e.currentTarget.style.outline = 'none';
+                }}
               >
                 Sélectionner
               </Button>
             </div>
           </div>
-        </Card>
+        </div>
       </motion.div>
     </motion.div>
   );
