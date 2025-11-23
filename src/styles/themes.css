@@ -362,24 +362,25 @@
   margin: 1rem 0;
 }
 
-/* Gold Gradient Button - Adapté au thème */
+/* Gold Gradient Button - Modern & Clean */
 .gold-gradient {
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--gold-medium) 50%, var(--accent-primary) 100%);
-  color: var(--text-primary);
+  background: linear-gradient(135deg, #FFC327 0%, #FFB800 100%);
+  color: #1A1406;
   border: none;
   font-weight: 600;
   transition: all var(--transition-normal);
-  box-shadow: var(--shadow-accent);
+  box-shadow: 0 4px 12px rgba(255, 195, 39, 0.3);
 }
 
 .gold-gradient:hover {
-  background: linear-gradient(135deg, var(--accent-primary-hover) 0%, var(--gold-dark) 50%, var(--accent-primary-hover) 100%);
-  box-shadow: 0 0 30px rgba(255, 195, 39, 0.5);
+  background: linear-gradient(135deg, #FFD04D 0%, #FFC327 100%);
+  box-shadow: 0 6px 20px rgba(255, 195, 39, 0.4);
   transform: translateY(-2px);
 }
 
 .gold-gradient:active {
   transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 195, 39, 0.3);
 }
 
 .gold-gradient:disabled {
