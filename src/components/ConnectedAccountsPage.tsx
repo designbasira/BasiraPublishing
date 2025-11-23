@@ -483,30 +483,7 @@ export function ConnectedAccountsPage() {
         </div>
         <Button
           onClick={() => setShowAddAccountDialog(true)}
-          style={{
-            background: theme === 'light'
-              ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
-              : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
-            color: theme === 'light' ? '#1A1406' : '#000000',
-            fontWeight: '600',
-            boxShadow: theme === 'light'
-              ? '0 4px 12px rgba(255, 195, 39, 0.3)'
-              : '0 4px 12px rgba(212, 175, 55, 0.3)',
-            border: 'none',
-            transition: 'all 0.3s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-2px)';
-            e.currentTarget.style.boxShadow = theme === 'light'
-              ? '0 6px 20px rgba(255, 195, 39, 0.4)'
-              : '0 6px 20px rgba(212, 175, 55, 0.4)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = theme === 'light'
-              ? '0 4px 12px rgba(255, 195, 39, 0.3)'
-              : '0 4px 12px rgba(212, 175, 55, 0.3)';
-          }}
+          className="gold-gradient"
         >
           <Plus className="w-4 h-4 mr-2" />
           {t('dashboard.pages.connected_accounts.add_account_button')}
@@ -613,32 +590,7 @@ export function ConnectedAccountsPage() {
                       <Button
                         onClick={() => handleConnect(account)}
                         disabled={isLoading}
-                        style={{
-                          background: theme === 'light'
-                            ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
-                            : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
-                          color: theme === 'light' ? '#1A1406' : '#000000',
-                          fontWeight: '600',
-                          boxShadow: theme === 'light'
-                            ? '0 4px 12px rgba(255, 195, 39, 0.3)'
-                            : '0 4px 12px rgba(212, 175, 55, 0.3)',
-                          border: 'none',
-                          transition: 'all 0.3s ease',
-                        }}
-                        onMouseEnter={(e) => {
-                          if (!isLoading) {
-                            e.currentTarget.style.transform = 'translateY(-2px)';
-                            e.currentTarget.style.boxShadow = theme === 'light'
-                              ? '0 6px 20px rgba(255, 195, 39, 0.4)'
-                              : '0 6px 20px rgba(212, 175, 55, 0.4)';
-                          }
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.transform = 'translateY(0)';
-                          e.currentTarget.style.boxShadow = theme === 'light'
-                            ? '0 4px 12px rgba(255, 195, 39, 0.3)'
-                            : '0 4px 12px rgba(212, 175, 55, 0.3)';
-                        }}
+                        className="gold-gradient"
                       >
                         {isLoading ? t('dashboard.pages.connected_accounts.actions.connecting') : t('dashboard.pages.connected_accounts.actions.connect')}
                       </Button>
