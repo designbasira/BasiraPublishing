@@ -665,9 +665,11 @@ export function SettingsPage() {
             <Card
               className="p-6"
               style={{
-                backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
-                borderColor: 'var(--border-primary)',
-                backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--bg-secondary)',
+                borderColor: theme === 'light' ? '#C8BDA9' : 'var(--border-primary)',
+                backdropFilter: theme === 'light' ? 'blur(10px)' : 'none',
+                border: '1px solid',
+                boxShadow: theme === 'light' ? '0 4px 12px rgba(0, 0, 0, 0.08)' : 'none',
               }}
             >
               <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.notifications.title')}</h3>
@@ -682,8 +684,16 @@ export function SettingsPage() {
                       { key: "weeklyReports", label: t('dashboard.settings.notifications.weekly_reports') },
                       { key: "appUpdates", label: t('dashboard.settings.notifications.app_updates') },
                     ].map((item) => (
-                      <div key={item.key} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span style={{ color: 'var(--text-heading)' }}>{item.label}</span>
+                      <div
+                        key={item.key}
+                        className="flex items-center justify-between p-3 rounded-lg"
+                        style={{
+                          backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--bg-secondary)',
+                          border: theme === 'light' ? '1px solid #E5DDD1' : 'none',
+                          boxShadow: theme === 'light' ? '0 2px 6px rgba(0, 0, 0, 0.05)' : 'none',
+                        }}
+                      >
+                        <span style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>{item.label}</span>
                         <Switch
                           checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
                           onCheckedChange={(checked) =>
@@ -709,8 +719,16 @@ export function SettingsPage() {
                       { key: "importantStats", label: t('dashboard.settings.notifications.important_stats') },
                       { key: "publicationReminders", label: t('dashboard.settings.notifications.publication_reminders') },
                     ].map((item) => (
-                      <div key={item.key} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span style={{ color: 'var(--text-heading)' }}>{item.label}</span>
+                      <div
+                        key={item.key}
+                        className="flex items-center justify-between p-3 rounded-lg"
+                        style={{
+                          backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--bg-secondary)',
+                          border: theme === 'light' ? '1px solid #E5DDD1' : 'none',
+                          boxShadow: theme === 'light' ? '0 2px 6px rgba(0, 0, 0, 0.05)' : 'none',
+                        }}
+                      >
+                        <span style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>{item.label}</span>
                         <Switch
                           checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
                           onCheckedChange={(checked) =>
@@ -731,9 +749,19 @@ export function SettingsPage() {
 
               <div className="flex justify-end gap-3 mt-6">
                 <Button
-                  className="gold-gradient hover:gold-glow"
                   onClick={handleSavePreferences}
                   disabled={saving}
+                  style={{
+                    background: theme === 'light'
+                      ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
+                      : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
+                    color: theme === 'light' ? '#1A1406' : '#000000',
+                    fontWeight: '600',
+                    boxShadow: theme === 'light'
+                      ? '0 4px 12px rgba(255, 195, 39, 0.3)'
+                      : '0 4px 12px rgba(212, 175, 55, 0.3)',
+                    border: 'none',
+                  }}
                 >
                   {saving ? (
                     <>
