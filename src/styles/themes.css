@@ -362,44 +362,48 @@
   margin: 1rem 0;
 }
 
-/* Gold Gradient Button - Transparent avec bordure rgb(246,206,12) */
+/* Gold Gradient Button - Style menu latéral actif */
 .gold-gradient {
-  background: transparent;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: rgb(246, 206, 12);
-  border: 2px solid rgb(246, 206, 12);
+  background-color: #FFFFFF;
+  color: #D19C05;
+  border: 1px solid transparent;
   font-weight: 600;
   transition: all var(--transition-normal);
-  box-shadow: 0 4px 16px rgba(246, 206, 12, 0.25),
-              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
 }
 
 .gold-gradient:hover {
-  background: rgba(246, 206, 12, 0.1);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: rgb(246, 206, 12);
-  color: rgb(246, 206, 12);
-  box-shadow: 0 6px 24px rgba(246, 206, 12, 0.4),
-              0 0 0 1px rgba(255, 255, 255, 0.1) inset,
-              0 0 30px rgba(246, 206, 12, 0.3);
+  background-color: #FFFFFF;
+  color: #D19C05;
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(209, 156, 5, 0.6);
   transform: translateY(-2px);
 }
 
 .gold-gradient:active {
   transform: translateY(0);
-  background: rgba(246, 206, 12, 0.15);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgba(246, 206, 12, 0.3),
-              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
 }
 
 .gold-gradient:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Mode sombre */
+.dark .gold-gradient {
+  background-color: var(--accent-primary-alpha);
+  color: #D19C05;
+  border: 1px solid var(--accent-secondary);
+  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
+}
+
+.dark .gold-gradient:hover {
+  background-color: var(--accent-primary-alpha);
+  box-shadow: 0 0 16px rgba(209, 156, 5, 0.6);
+}
+
+.dark .gold-gradient:active {
+  box-shadow: 0 0 12px rgba(209, 156, 5, 0.45);
 }
