@@ -482,8 +482,31 @@ export function ConnectedAccountsPage() {
           </p>
         </div>
         <Button
-          className="gold-gradient hover:gold-glow"
           onClick={() => setShowAddAccountDialog(true)}
+          style={{
+            background: theme === 'light'
+              ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
+              : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
+            color: theme === 'light' ? '#1A1406' : '#000000',
+            fontWeight: '600',
+            boxShadow: theme === 'light'
+              ? '0 4px 12px rgba(255, 195, 39, 0.3)'
+              : '0 4px 12px rgba(212, 175, 55, 0.3)',
+            border: 'none',
+            transition: 'all 0.3s ease',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.boxShadow = theme === 'light'
+              ? '0 6px 20px rgba(255, 195, 39, 0.4)'
+              : '0 6px 20px rgba(212, 175, 55, 0.4)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = theme === 'light'
+              ? '0 4px 12px rgba(255, 195, 39, 0.3)'
+              : '0 4px 12px rgba(212, 175, 55, 0.3)';
+          }}
         >
           <Plus className="w-4 h-4 mr-2" />
           {t('dashboard.pages.connected_accounts.add_account_button')}
@@ -541,7 +564,7 @@ export function ConnectedAccountsPage() {
                   {/* Account Info */}
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-1">
-                      <h3 style={{ color: '#FFFFFF' }}>{account.platform}</h3>
+                      <h3 style={{ color: theme === 'light' ? '#2A1F12' : '#FFFFFF' }}>{account.platform}</h3>
                       {account.connected ? (
                         <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
                           <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -554,9 +577,9 @@ export function ConnectedAccountsPage() {
                         </Badge>
                       )}
                     </div>
-                    <p style={{ color: '#FFFFFF' }}>{account.username}</p>
+                    <p style={{ color: theme === 'light' ? '#4A3B2B' : '#FFFFFF' }}>{account.username}</p>
                     {account.connected && (
-                      <p className="text-sm mt-1" style={{ color: '#F5F0F8' }}>
+                      <p className="text-sm mt-1" style={{ color: theme === 'light' ? '#6B5A48' : '#F5F0F8' }}>
                         {t('dashboard.pages.connected_accounts.followers_count', { count: account.followers })}
                       </p>
                     )}
@@ -588,9 +611,34 @@ export function ConnectedAccountsPage() {
                       </>
                     ) : (
                       <Button
-                        className="gold-gradient hover:gold-glow"
                         onClick={() => handleConnect(account)}
                         disabled={isLoading}
+                        style={{
+                          background: theme === 'light'
+                            ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
+                            : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
+                          color: theme === 'light' ? '#1A1406' : '#000000',
+                          fontWeight: '600',
+                          boxShadow: theme === 'light'
+                            ? '0 4px 12px rgba(255, 195, 39, 0.3)'
+                            : '0 4px 12px rgba(212, 175, 55, 0.3)',
+                          border: 'none',
+                          transition: 'all 0.3s ease',
+                        }}
+                        onMouseEnter={(e) => {
+                          if (!isLoading) {
+                            e.currentTarget.style.transform = 'translateY(-2px)';
+                            e.currentTarget.style.boxShadow = theme === 'light'
+                              ? '0 6px 20px rgba(255, 195, 39, 0.4)'
+                              : '0 6px 20px rgba(212, 175, 55, 0.4)';
+                          }
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.transform = 'translateY(0)';
+                          e.currentTarget.style.boxShadow = theme === 'light'
+                            ? '0 4px 12px rgba(255, 195, 39, 0.3)'
+                            : '0 4px 12px rgba(212, 175, 55, 0.3)';
+                        }}
                       >
                         {isLoading ? t('dashboard.pages.connected_accounts.actions.connecting') : t('dashboard.pages.connected_accounts.actions.connect')}
                       </Button>
@@ -608,10 +656,10 @@ export function ConnectedAccountsPage() {
                   >
                     <div className="grid grid-cols-3 gap-4 text-sm">
                       <div>
-                        <p className="mb-1" style={{ color: '#F5F0F8' }}>
+                        <p className="mb-1" style={{ color: theme === 'light' ? '#6B5A48' : '#F5F0F8' }}>
                           {t('dashboard.pages.connected_accounts.info.last_connection')}
                         </p>
-                        <p style={{ color: '#FFFFFF' }}>
+                        <p style={{ color: theme === 'light' ? '#2A1F12' : '#FFFFFF' }}>
                           {account.lastSync
                             ? new Date(account.lastSync).toLocaleDateString('fr-FR', {
                                 day: 'numeric',
@@ -623,15 +671,15 @@ export function ConnectedAccountsPage() {
                         </p>
                       </div>
                       <div>
-                        <p className="mb-1" style={{ color: '#F5F0F8' }}>
+                        <p className="mb-1" style={{ color: theme === 'light' ? '#6B5A48' : '#F5F0F8' }}>
                           {t('dashboard.pages.connected_accounts.info.posts')}
                         </p>
-                        <p style={{ color: '#FFFFFF' }}>
+                        <p style={{ color: theme === 'light' ? '#2A1F12' : '#FFFFFF' }}>
                           {account.postsCount !== undefined ? account.postsCount : '...'}
                         </p>
                       </div>
                       <div>
-                        <p className="mb-1" style={{ color: '#F5F0F8' }}>
+                        <p className="mb-1" style={{ color: theme === 'light' ? '#6B5A48' : '#F5F0F8' }}>
                           {t('dashboard.pages.connected_accounts.info.api_status')}
                         </p>
                         <p className="text-green-400">
