@@ -411,7 +411,14 @@ export function SettingsPage() {
       )}
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-card border border-border">
+        <TabsList
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+          className="border"
+        >
           <TabsTrigger value="profile" className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold">
             <User className="w-4 h-4 mr-2" />
             {t('dashboard.settings.tabs.profile')}
@@ -445,7 +452,7 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold">{t('dashboard.settings.profile.title')}</h3>
+              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.profile.title')}</h3>
 
               <div className="flex items-center gap-6 mb-6">
                 <Avatar className="w-24 h-24 border-2 border-gold">
@@ -479,7 +486,7 @@ export function SettingsPage() {
                       </>
                     )}
                   </Button>
-                  <p className="text-sm text-muted-foreground">{t('dashboard.settings.profile.photo_instructions')}</p>
+                  <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.profile.photo_instructions')}</p>
                 </div>
               </div>
 
@@ -558,12 +565,12 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold">{t('dashboard.settings.preferences.title')}</h3>
+              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.title')}</h3>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4>{t('dashboard.settings.preferences.dark_mode')}</h4>
-                    <p className="text-sm text-muted-foreground">{t('dashboard.settings.preferences.dark_mode_desc')}</p>
+                    <h4 style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.dark_mode')}</h4>
+                    <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.dark_mode_desc')}</p>
                   </div>
                   <Switch
                     checked={preferences.darkMode}
@@ -574,8 +581,8 @@ export function SettingsPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4>{t('dashboard.settings.preferences.language')}</h4>
-                    <p className="text-sm text-muted-foreground">{t('dashboard.settings.preferences.language_desc')}</p>
+                    <h4 style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.language')}</h4>
+                    <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.preferences.language_desc')}</p>
                   </div>
                   <select
                     value={preferences.language}
@@ -625,10 +632,10 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold">{t('dashboard.settings.notifications.title')}</h3>
+              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.notifications.title')}</h3>
               <div className="space-y-6">
                 <div>
-                  <h4 className="mb-4">{t('dashboard.settings.notifications.email_title')}</h4>
+                  <h4 className="mb-4" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.notifications.email_title')}</h4>
                   <div className="space-y-3">
                     {[
                       { key: "scheduledPosts", label: t('dashboard.settings.notifications.scheduled_posts') },
@@ -638,7 +645,7 @@ export function SettingsPage() {
                       { key: "appUpdates", label: t('dashboard.settings.notifications.app_updates') },
                     ].map((item) => (
                       <div key={item.key} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span>{item.label}</span>
+                        <span style={{ color: 'var(--text-heading)' }}>{item.label}</span>
                         <Switch
                           checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
                           onCheckedChange={(checked) =>
@@ -657,7 +664,7 @@ export function SettingsPage() {
                 </div>
 
                 <div>
-                  <h4 className="mb-4">{t('dashboard.settings.notifications.push_title')}</h4>
+                  <h4 className="mb-4" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.notifications.push_title')}</h4>
                   <div className="space-y-3">
                     {[
                       { key: "realtimeAlerts", label: t('dashboard.settings.notifications.realtime_alerts') },
@@ -665,7 +672,7 @@ export function SettingsPage() {
                       { key: "publicationReminders", label: t('dashboard.settings.notifications.publication_reminders') },
                     ].map((item) => (
                       <div key={item.key} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                        <span>{item.label}</span>
+                        <span style={{ color: 'var(--text-heading)' }}>{item.label}</span>
                         <Switch
                           checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
                           onCheckedChange={(checked) =>
@@ -719,7 +726,7 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold">{t('dashboard.settings.security.password_title')}</h3>
+              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.security.password_title')}</h3>
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="currentPassword">{t('dashboard.settings.security.current_password')}</Label>
@@ -776,11 +783,11 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold">{t('dashboard.settings.security.2fa_title')}</h3>
+              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.security.2fa_title')}</h3>
               <div className="flex items-center justify-between">
                 <div>
                   <h4>{t('dashboard.settings.security.enable_2fa')}</h4>
-                  <p className="text-sm text-muted-foreground">{t('dashboard.settings.security.2fa_desc')}</p>
+                  <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.security.2fa_desc')}</p>
                 </div>
                 <Switch disabled />
               </div>
@@ -823,7 +830,7 @@ export function SettingsPage() {
                 </div>
                 <div className="text-right">
                   <p className="text-gold-gradient">{t('dashboard.settings.billing.price')}</p>
-                  <p className="text-sm text-muted-foreground">{t('dashboard.settings.billing.billing_period')}</p>
+                  <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.billing.billing_period')}</p>
                 </div>
               </div>
               <div className="flex gap-3">
@@ -845,7 +852,7 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold">{t('dashboard.settings.billing.history_title')}</h3>
+              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.billing.history_title')}</h3>
               <div className="space-y-3">
                 {[
                   { date: "Nov 2025", amount: "49€", status: t('dashboard.settings.billing.paid') },
@@ -857,8 +864,8 @@ export function SettingsPage() {
                     className="flex items-center justify-between p-4 rounded-lg bg-secondary/50"
                   >
                     <div>
-                      <h4>{invoice.date}</h4>
-                      <p className="text-sm text-muted-foreground">{invoice.status}</p>
+                      <h4 style={{ color: 'var(--text-heading)' }}>{invoice.date}</h4>
+                      <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{invoice.status}</p>
                     </div>
                     <div className="flex items-center gap-4">
                       <span className="text-gold">{invoice.amount}</span>
