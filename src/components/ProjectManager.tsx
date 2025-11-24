@@ -781,7 +781,6 @@ function ProjectDetailView({
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto pr-2">
                 {availableSocialAccounts
-                  .filter(acc => !acc.connected) // Only show platforms NOT yet connected
                   .sort((a, b) => a.platform.localeCompare(b.platform))
                   .map((account) => {
                     const Icon = account.icon;
