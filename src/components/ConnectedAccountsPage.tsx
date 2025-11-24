@@ -52,6 +52,7 @@ export function ConnectedAccountsPage() {
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<SocialAccount | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const { toasts, showToast, removeToast } = useToast();
 
   // Load connections from Supabase on mount and check for OAuth success
@@ -497,17 +498,22 @@ export function ConnectedAccountsPage() {
         transition={{ delay: 0.2 }}
         className="mb-8"
       >
-        <ProjectManager />
+        <ProjectManager
+          onProjectSelect={(projectId) => setSelectedProjectId(projectId)}
+          selectedProjectId={selectedProjectId}
+        />
       </motion.div>
 
-      {/* Connected Accounts List */}
-      <div>
-        <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
-          {t('dashboard.pages.connected_accounts.all_accounts')}
-        </h2>
-      </div>
+      {/* Connected Accounts List - Only show when no project is selected */}
+      {!selectedProjectId && (
+        <>
+          <div>
+            <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
+              {t('dashboard.pages.connected_accounts.all_accounts')}
+            </h2>
+          </div>
 
-      <div className="space-y-4">
+          <div className="space-y-4">
         {accounts.map((account, index) => {
           const Icon = account.icon;
           const isLoading = loading[account.id];
@@ -673,6 +679,8 @@ export function ConnectedAccountsPage() {
           </Button>
         </Card>
       </motion.div>
+        </>
+      )}
 
       {/* Add Account Dialog */}
       {showAddAccountDialog && (
