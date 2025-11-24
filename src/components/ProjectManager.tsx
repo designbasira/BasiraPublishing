@@ -818,7 +818,7 @@ function ProjectDetailView({
         </motion.div>
       )}
 
-      {/* All Social Networks - Sorted by name */}
+      {/* Connected Accounts in This Project */}
       <Card
         className="p-6"
         style={{
@@ -828,17 +828,24 @@ function ProjectDetailView({
         }}
       >
         <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
-          R\u00e9seaux sociaux ({availableSocialAccounts.length})
+          Comptes dans ce projet ({sortedProjectAccounts.length})
         </h3>
 
-        <div className="space-y-3">
-          {availableSocialAccounts
-            .sort((a, b) => a.platform.localeCompare(b.platform))
-            .map((account) => {
-              const Icon = account.icon;
-              const isLoading = loading[account.id];
-              const isInProject = sortedProjectAccounts.some(pa => pa.platform.toLowerCase() === account.platform.toLowerCase());
-              const projectAccount = sortedProjectAccounts.find(pa => pa.platform.toLowerCase() === account.platform.toLowerCase());
+        {sortedProjectAccounts.length === 0 ? (
+          <div className="text-center py-8">
+            <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
+              Aucun compte dans ce projet. Cliquez sur "Add an account" pour en ajouter.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {sortedProjectAccounts.map((account) => {
+              // Find matching account in availableSocialAccounts to get icon and color
+              const matchingAccount = availableSocialAccounts.find(
+                a => a.platform.toLowerCase() === account.platform.toLowerCase()
+              );
+              const Icon = matchingAccount?.icon;
+              const accountColor = matchingAccount?.color || project.color;
 
               return (
                 <motion.div
@@ -848,7 +855,7 @@ function ProjectDetailView({
                   className="flex items-center justify-between p-4 rounded-lg"
                   style={{
                     backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
-                    borderLeft: isInProject ? `4px solid ${project.color}` : 'none',
+                    borderLeft: `4px solid ${project.color}`,
                   }}
                 >
                   <div className="flex items-center gap-4 flex-1">
@@ -856,84 +863,54 @@ function ProjectDetailView({
                       className="p-3 rounded-lg"
                       style={{
                         backgroundColor: 'var(--accent-primary-alpha)',
-                        boxShadow: `0 0 15px ${account.color}30`,
+                        boxShadow: `0 0 15px ${accountColor}30`,
                       }}
                     >
-                      <Icon className="w-6 h-6" style={{ color: account.color }} />
+                      {Icon && <Icon className="w-6 h-6" style={{ color: accountColor }} />}
                     </div>
                     <div className="flex-1">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 mb-1">
                         <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
                           {account.platform}
                         </p>
-                        {account.connected && (
-                          <Badge className="bg-green-500/20 text-green-400 border-green-500/30 text-xs">
-                            Connect\u00e9
-                          </Badge>
-                        )}
-                        {isInProject && (
-                          <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
-                            Dans le projet
-                          </Badge>
-                        )}
+                        <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
+                          Connecté
+                        </Badge>
                       </div>
-                      {account.connected && account.username && (
-                        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                      {account.username && (
+                        <p className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>
                           @{account.username}
                         </p>
                       )}
+                      {/* Stats: Followers and Posts */}
+                      <div className="flex items-center gap-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        {account.followers_count !== undefined && account.followers_count !== null && (
+                          <span>👥 {account.followers_count.toLocaleString()} abonnés</span>
+                        )}
+                        {account.posts_count !== undefined && account.posts_count !== null && (
+                          <span>📝 {account.posts_count} posts</span>
+                        )}
+                      </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {account.connected ? (
-                      <>
-                        {isInProject ? (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => projectAccount && onRemoveAccount(project.id, projectAccount.id)}
-                            className="hover:bg-red-500/10 text-red-400"
-                            title="Retirer du projet"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        ) : (
-                          <Button
-                            size="sm"
-                            onClick={() => account.dbId && onToggleAccount(project.id, account.dbId, false)}
-                            className="gold-gradient"
-                            title="Ajouter au projet"
-                          >
-                            <Plus className="w-4 h-4 mr-1" />
-                            Ajouter
-                          </Button>
-                        )}
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="border-gold/30 hover:bg-gold/10"
-                          onClick={() => onRefreshAccount?.(account)}
-                          disabled={isLoading}
-                          title="Actualiser"
-                        >
-                          <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-                        </Button>
-                      </>
-                    ) : (
-                      <Button
-                        onClick={() => onConnectAccount?.(account)}
-                        disabled={isLoading}
-                        className="gold-gradient"
-                      >
-                        {isLoading ? 'Connexion...' : 'Connecter'}
-                      </Button>
-                    )}
+                    {/* Remove from project button */}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => onRemoveAccount(project.id, account.id)}
+                      className="hover:bg-red-500/10 text-red-400"
+                      title="Retirer du projet"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
                   </div>
                 </motion.div>
               );
             })}
-        </div>
+          </div>
+        )}
       </Card>
     </div>
   );
