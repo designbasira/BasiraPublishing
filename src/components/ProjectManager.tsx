@@ -197,6 +197,14 @@ export function ProjectManager({
   };
 
   const handleToggleAccount = async (projectId: string, accountId: string, isCurrentlyInProject: boolean) => {
+    console.log('[ProjectManager] handleToggleAccount called:', {
+      projectId,
+      accountId,
+      isCurrentlyInProject,
+      accountIdType: typeof accountId,
+      accountIdLength: accountId?.length,
+    });
+
     if (isCurrentlyInProject) {
       const result = await removeAccountFromProject(projectId, accountId);
       if (!result.success) {
@@ -204,7 +212,12 @@ export function ProjectManager({
         return;
       }
     } else {
+      console.log('[ProjectManager] Adding account to project...', {
+        projectId,
+        accountId,
+      });
       const result = await addAccountToProject(projectId, accountId);
+      console.log('[ProjectManager] Add account result:', result);
       if (!result.success) {
         alert(result.error || t('dashboard.project_manager.alerts.add_account_error'));
         return;
@@ -669,6 +682,19 @@ function ProjectDetailView({
   const connectedAccountsNotInProject = availableSocialAccounts.filter(
     acc => acc.connected && !projectAccountIds.includes(acc.dbId || '')
   );
+
+  // Debug logging
+  console.log('[ProjectDetailView] Project accounts IDs:', projectAccountIds);
+  console.log('[ProjectDetailView] Available social accounts:', availableSocialAccounts.map(a => ({
+    platform: a.platform,
+    connected: a.connected,
+    dbId: a.dbId,
+    dbIdType: typeof a.dbId,
+  })));
+  console.log('[ProjectDetailView] Connected accounts not in project:', connectedAccountsNotInProject.map(a => ({
+    platform: a.platform,
+    dbId: a.dbId,
+  })));
 
   return (
     <div className="space-y-6">
