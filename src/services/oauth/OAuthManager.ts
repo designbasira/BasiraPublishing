@@ -10,9 +10,11 @@ export class OAuthManager {
   /**
    * Initie le flux OAuth pour une plateforme donnée
    * Redirige l'utilisateur vers la page d'autorisation de la plateforme
+   * @param platform - La plateforme sociale à connecter
+   * @param projectId - ID du projet auquel ajouter le compte après connexion (optionnel)
    */
-  async initiateOAuth(platform: SocialPlatform): Promise<void> {
-    console.log(`Initiating OAuth for ${platform}`);
+  async initiateOAuth(platform: SocialPlatform, projectId?: string): Promise<void> {
+    console.log(`Initiating OAuth for ${platform}`, { projectId });
 
     // Générer l'URL d'autorisation
     const authUrl = generateAuthUrl(platform);
@@ -27,6 +29,15 @@ export class OAuthManager {
 
     // Sauvegarder la plateforme dans sessionStorage pour le callback
     sessionStorage.setItem('oauth_platform', platform);
+
+    // Sauvegarder le projectId si fourni (pour l'ajouter automatiquement après OAuth)
+    if (projectId) {
+      sessionStorage.setItem('oauth_target_project', projectId);
+      console.log(`[OAuth] Target project saved: ${projectId}`);
+    } else {
+      // S'assurer qu'il n'y a pas de projectId obsolète
+      sessionStorage.removeItem('oauth_target_project');
+    }
 
     console.log(`Redirecting to: ${authUrl}`);
 

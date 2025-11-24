@@ -55,7 +55,7 @@ interface ProjectManagerProps {
   onProjectSelect?: (projectId: string | null) => void;
   selectedProjectId?: string | null;
   availableSocialAccounts?: SocialAccountFromParent[];
-  onConnectAccount?: (account: SocialAccountFromParent) => Promise<void>;
+  onConnectAccount?: (account: SocialAccountFromParent, projectId?: string) => Promise<void>;
   onRefreshAccount?: (account: SocialAccountFromParent) => Promise<void>;
 }
 
@@ -652,7 +652,7 @@ interface ProjectDetailViewProps {
   onBack: () => void;
   onRemoveAccount: (projectId: string, accountId: string) => void;
   onToggleAccount: (projectId: string, accountId: string, isInProject: boolean) => void;
-  onConnectAccount?: (account: SocialAccountFromParent) => Promise<void>;
+  onConnectAccount?: (account: SocialAccountFromParent, projectId?: string) => Promise<void>;
   onRefreshAccount?: (account: SocialAccountFromParent) => Promise<void>;
   theme: string;
 }
@@ -882,7 +882,7 @@ function ProjectDetailView({
                       <motion.button
                         key={account.id}
                         onClick={() => {
-                          onConnectAccount?.(account);
+                          onConnectAccount?.(account, project.id);
                           setShowAddAccountDialog(false);
                         }}
                         whileHover={{ scale: 1.03 }}

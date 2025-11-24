@@ -180,8 +180,37 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       // Stocker le platform pour la notification de succès
       sessionStorage.setItem('oauth_success_platform', savedPlatform);
 
+      // Vérifier s'il y a un projet cible pour ajouter automatiquement le compte
+      const targetProjectId = sessionStorage.getItem('oauth_target_project');
+
+      if (targetProjectId && account?.id) {
+        console.log(`[OAuth Callback] Adding account ${account.id} to project ${targetProjectId}...`);
+        setMessage(`Ajout du compte au projet...`);
+
+        // Importer dynamiquement l'API des projets pour ajouter le compte
+        try {
+          const { addAccountToProject } = await import('../api/projectsApi');
+          const addResult = await addAccountToProject(targetProjectId, account.id);
+
+          if (addResult.success) {
+            console.log('[OAuth Callback] Account added to project successfully');
+            setMessage(`Compte ajouté au projet avec succès !`);
+
+            // Sauvegarder le projectId pour rediriger vers ce projet
+            sessionStorage.setItem('oauth_redirect_to_project', targetProjectId);
+          } else {
+            console.error('[OAuth Callback] Failed to add account to project:', addResult.error);
+            // Continuer quand même, l'utilisateur peut l'ajouter manuellement
+          }
+        } catch (err) {
+          console.error('[OAuth Callback] Error adding account to project:', err);
+          // Continuer quand même, l'utilisateur peut l'ajouter manuellement
+        }
+      }
+
       // Nettoyer le sessionStorage OAuth
       sessionStorage.removeItem('oauth_platform');
+      sessionStorage.removeItem('oauth_target_project');
 
       // Callback de succès
       console.log('[OAuth Callback] Success! Redirecting to accounts page in 2.5s...');
@@ -190,10 +219,20 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           console.log('[OAuth Callback] Calling onComplete callback');
           onComplete();
         } else {
-          // Rediriger vers la page des comptes après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
-          const redirectUrl = '/comptes';
-          console.log('[OAuth Callback] Redirecting to:', redirectUrl);
-          window.location.replace(redirectUrl);
+          // Vérifier s'il faut rediriger vers un projet spécifique
+          const redirectToProject = sessionStorage.getItem('oauth_redirect_to_project');
+          if (redirectToProject) {
+            sessionStorage.removeItem('oauth_redirect_to_project');
+            // Rediriger vers la page des comptes avec le projet sélectionné
+            const redirectUrl = `/comptes?project=${redirectToProject}`;
+            console.log('[OAuth Callback] Redirecting to project:', redirectUrl);
+            window.location.replace(redirectUrl);
+          } else {
+            // Rediriger vers la page des comptes après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
+            const redirectUrl = '/comptes';
+            console.log('[OAuth Callback] Redirecting to:', redirectUrl);
+            window.location.replace(redirectUrl);
+          }
         }
       }, 2500);
     } catch (err: any) {

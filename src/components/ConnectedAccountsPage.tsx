@@ -70,6 +70,17 @@ export function ConnectedAccountsPage() {
         loadConnections();
       }, 500);
     }
+
+    // Check if we should auto-select a project from URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectParam = urlParams.get('project');
+    if (projectParam) {
+      console.log('[ConnectedAccountsPage] Auto-selecting project from URL:', projectParam);
+      setSelectedProjectId(projectParam);
+
+      // Clean URL without reloading the page
+      window.history.replaceState({}, '', '/comptes');
+    }
   }, []);
 
   // Reload connections when page becomes visible (after OAuth redirect)
@@ -202,7 +213,7 @@ export function ConnectedAccountsPage() {
     }
   };
 
-  const handleConnect = async (account: SocialAccount) => {
+  const handleConnect = async (account: SocialAccount, projectId?: string) => {
     setLoading({ ...loading, [account.id]: true });
 
     try {
@@ -326,10 +337,11 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      console.log(`Initiating OAuth for ${platform}`);
+      console.log(`Initiating OAuth for ${platform}`, { projectId });
 
       // Initiate OAuth flow - this will redirect the user
-      await oauthManager.initiateOAuth(platform);
+      // Pass projectId if provided to automatically add account to project after OAuth
+      await oauthManager.initiateOAuth(platform, projectId);
 
     } catch (err: any) {
       console.error('Error in handleConnect:', err);
