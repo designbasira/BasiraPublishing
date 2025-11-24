@@ -779,7 +779,7 @@ function ProjectDetailView({
               <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
                 {t('dashboard.project_manager.add_account_dialog.connect_new_account')}
               </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto p-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto p-6">
                 {availableSocialAccounts
                   .sort((a, b) => a.platform.localeCompare(b.platform))
                   .map((account) => {
