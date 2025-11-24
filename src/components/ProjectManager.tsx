@@ -7,6 +7,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -68,6 +69,7 @@ export function ProjectManager({
 }: ProjectManagerProps = {}) {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const navigate = useNavigate();
   const [projects, setProjects] = useState<ProjectWithStats[]>([]);
   const [allAccounts, setAllAccounts] = useState<SocialAccount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -240,6 +242,10 @@ export function ProjectManager({
   };
 
   const handleSelectProject = (projectId: string) => {
+    // Navigate to /comptes/:projectId
+    navigate(`/comptes/${projectId}`);
+
+    // Also call the callback if provided (for backward compatibility)
     if (onProjectSelect) {
       onProjectSelect(projectId);
     }

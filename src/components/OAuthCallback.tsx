@@ -226,8 +226,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           const redirectToProject = sessionStorage.getItem('oauth_redirect_to_project');
           if (redirectToProject) {
             sessionStorage.removeItem('oauth_redirect_to_project');
-            // Rediriger vers la page des comptes avec le projet sélectionné
-            const redirectUrl = `/comptes?project=${redirectToProject}`;
+            // Rediriger vers la page des comptes avec le projet dans l'URL
+            const redirectUrl = `/comptes/${redirectToProject}`;
             console.log('[OAuth Callback] Redirecting to project:', redirectUrl);
             window.location.replace(redirectUrl);
           } else {

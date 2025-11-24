@@ -15,7 +15,10 @@
       "Bash(findstr:*)",
       "Bash(supabase projects:*)",
       "Bash(npx tsc:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(vercel --version:*)",
+      "Bash(vercel:*)",
+      "Bash(timeout 120 vercel inspect:*)"
     ],
     "deny": [],
     "ask": []

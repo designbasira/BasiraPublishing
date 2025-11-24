@@ -136,6 +136,11 @@ export default function App() {
     }
 
     // Handle dashboard pages
+    // Check for /comptes/:projectId route first
+    if (path.startsWith('/comptes/')) {
+      return <ConnectedAccountsPage />;
+    }
+
     switch (path) {
       case "/dashboard":
         return <DashboardPage />;

@@ -17,6 +17,7 @@
     { "source": "/guides", "destination": "/index.html" },
     { "source": "/api", "destination": "/index.html" },
     { "source": "/auth/callback/:platform", "destination": "/index.html" },
+    { "source": "/comptes/:projectId", "destination": "/index.html" },
     {
       "source": "/((?!tiktok.*\\.txt$|.*\\.txt$|.*\\.json$|.*\\.xml$).*)",
       "destination": "/index.html"

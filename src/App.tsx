@@ -102,6 +102,14 @@ function App() {
           }
         />
         <Route
+          path="/comptes/:projectId"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/analytics"
           element={
             <ProtectedRoute>

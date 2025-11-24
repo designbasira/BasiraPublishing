@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
+import { useParams, useNavigate } from "react-router-dom";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -48,12 +49,24 @@ const socialAccounts: SocialAccount[] = [
 export function ConnectedAccountsPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const navigate = useNavigate();
+  const { projectId } = useParams<{ projectId?: string }>();
   const [accounts, setAccounts] = useState<SocialAccount[]>(socialAccounts);
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<SocialAccount | null>(null);
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(projectId || null);
   const { toasts, showToast, removeToast } = useToast();
+
+  // Update selectedProjectId when URL param changes
+  useEffect(() => {
+    if (projectId) {
+      console.log('[ConnectedAccountsPage] Project from URL:', projectId);
+      setSelectedProjectId(projectId);
+    } else {
+      setSelectedProjectId(null);
+    }
+  }, [projectId]);
 
   // Load connections from Supabase on mount and check for OAuth success
   useEffect(() => {
@@ -69,17 +82,6 @@ export function ConnectedAccountsPage() {
       setTimeout(() => {
         loadConnections();
       }, 500);
-    }
-
-    // Check if we should auto-select a project from URL params
-    const urlParams = new URLSearchParams(window.location.search);
-    const projectParam = urlParams.get('project');
-    if (projectParam) {
-      console.log('[ConnectedAccountsPage] Auto-selecting project from URL:', projectParam);
-      setSelectedProjectId(projectParam);
-
-      // Clean URL without reloading the page
-      window.history.replaceState({}, '', '/comptes');
     }
   }, []);
 
