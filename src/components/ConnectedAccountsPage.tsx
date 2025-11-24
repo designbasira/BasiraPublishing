@@ -141,6 +141,12 @@ export function ConnectedAccountsPage() {
         console.log(`[ConnectedAccountsPage] Template: ${template.platform}, Found connection:`, connection ? `YES (${connection.platform})` : 'NO');
 
         if (connection) {
+          console.log(`[ConnectedAccountsPage] Connection details for ${template.platform}:`, {
+            id: connection.id,
+            platform: connection.platform,
+            username: connection.username,
+            connected: connection.connected,
+          });
           let postsCount = 0;
           let lastSync = connection.last_sync_at;
 
