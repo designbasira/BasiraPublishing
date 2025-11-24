@@ -705,7 +705,7 @@ function ProjectDetailView({
           animate={{ opacity: 1 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{
-            backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+            backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.7)' : 'rgba(0, 0, 0, 0.6)',
             backdropFilter: 'blur(8px)',
           }}
           onClick={() => setShowAddAccountDialog(false)}
@@ -714,9 +714,9 @@ function ProjectDetailView({
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
-            className="rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+            className="rounded-xl p-6 max-w-2xl w-full max-h-[75vh] overflow-y-auto"
             style={{
-              backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+              backgroundColor: theme === 'light' ? '#F5F0E8' : 'var(--bg-secondary)',
               borderColor: 'var(--border-primary)',
               border: '1px solid',
             }}
@@ -750,16 +750,15 @@ function ProjectDetailView({
                     return (
                       <div
                         key={`${account.platform}-${account.dbId}`}
-                        className="flex items-center justify-between p-3 rounded-lg hover:bg-gold/10 cursor-pointer"
-                        onClick={() => {
-                          if (account.dbId) {
-                            onToggleAccount(project.id, account.dbId, false);
-                            setShowAddAccountDialog(false);
-                          }
+                        className="flex items-center justify-between p-3 rounded-lg transition-all"
+                        style={{
+                          backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
                         }}
                       >
                         <div className="flex items-center gap-3">
-                          <Icon className="w-5 h-5" style={{ color: account.color }} />
+                          <div className="p-2 rounded-lg" style={{ backgroundColor: `${account.color}20` }}>
+                            <Icon className="w-5 h-5" style={{ color: account.color }} />
+                          </div>
                           <div>
                             <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
                               {account.platform}
@@ -769,10 +768,33 @@ function ProjectDetailView({
                             </p>
                           </div>
                         </div>
-                        <Button size="sm" className="gold-gradient">
-                          <Plus className="w-4 h-4 mr-1" />
-                          Add
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            className="gold-gradient"
+                            onClick={() => {
+                              if (account.dbId) {
+                                onToggleAccount(project.id, account.dbId, false);
+                                setShowAddAccountDialog(false);
+                              }
+                            }}
+                          >
+                            <Plus className="w-4 h-4 mr-1" />
+                            Add
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="hover:bg-red-500/10 text-red-400"
+                            onClick={() => {
+                              // TODO: Implement disconnect functionality
+                              alert('Déconnexion à implémenter');
+                            }}
+                            title="Disconnect this account"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
                     );
                   })}
@@ -785,22 +807,40 @@ function ProjectDetailView({
               <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
                 Connect a new account
               </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto pr-2">
                 {availableSocialAccounts
                   .sort((a, b) => a.platform.localeCompare(b.platform))
                   .map((account) => {
                     const Icon = account.icon;
                     return (
-                      <button
+                      <motion.button
                         key={account.id}
                         onClick={() => {
                           onConnectAccount?.(account);
                           setShowAddAccountDialog(false);
                         }}
-                        className="p-4 rounded-lg border transition-all hover:border-gold hover:bg-gold/10"
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="p-4 rounded-lg border transition-all duration-200"
                         style={{
-                          borderColor: 'var(--border-primary)',
+                          borderColor: theme === 'light' ? 'rgba(212, 175, 55, 0.3)' : 'var(--border-primary)',
                           backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.2)' : 'rgba(255, 255, 255, 0.03)',
+                          '--hover-bg': theme === 'light' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.1)',
+                          '--hover-shadow': theme === 'light'
+                            ? '0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.2)'
+                            : '0 0 20px rgba(212, 175, 55, 0.3)',
+                        } as any}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = theme === 'light' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.1)';
+                          e.currentTarget.style.boxShadow = theme === 'light'
+                            ? '0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.2)'
+                            : '0 0 20px rgba(212, 175, 55, 0.3)';
+                          e.currentTarget.style.borderColor = 'rgb(212, 175, 55)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = theme === 'light' ? 'rgba(217, 207, 187, 0.2)' : 'rgba(255, 255, 255, 0.03)';
+                          e.currentTarget.style.boxShadow = 'none';
+                          e.currentTarget.style.borderColor = theme === 'light' ? 'rgba(212, 175, 55, 0.3)' : 'var(--border-primary)';
                         }}
                       >
                         <div className="flex flex-col items-center gap-2">
@@ -809,7 +849,7 @@ function ProjectDetailView({
                             {account.platform}
                           </p>
                         </div>
-                      </button>
+                      </motion.button>
                     );
                   })}
               </div>
