@@ -337,7 +337,7 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      console.log(`Initiating OAuth for ${platform}`, { projectId });
+      console.log(`[ConnectedAccountsPage] Initiating OAuth for ${platform}`, { projectId, hasProjectId: !!projectId });
 
       // Initiate OAuth flow - this will redirect the user
       // Pass projectId if provided to automatically add account to project after OAuth

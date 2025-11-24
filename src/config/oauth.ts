@@ -376,6 +376,9 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
     const state = generateRandomState();
     saveOAuthState(platform, state);
     params.append('state', state);
+    // Force Facebook to ask for account selection even if already logged in
+    // auth_type=rerequest forces re-authorization flow
+    params.append('auth_type', 'rerequest');
   }
 
   if (platform === 'pinterest') {
