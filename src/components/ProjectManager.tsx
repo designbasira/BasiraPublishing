@@ -271,11 +271,14 @@ export function ProjectManager({
 
   if (loading) {
     return (
-      <Card className="p-6">
-        <div className="flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold"></div>
+      <div className="flex items-center justify-center py-12">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-gold border-t-transparent mx-auto mb-3"></div>
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Chargement des projets...
+          </p>
         </div>
-      </Card>
+      </div>
     );
   }
 
@@ -809,6 +812,7 @@ function ProjectDetailView({
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto pr-2">
                 {availableSocialAccounts
+                  .filter(acc => !acc.connected) // Only show platforms NOT yet connected
                   .sort((a, b) => a.platform.localeCompare(b.platform))
                   .map((account) => {
                     const Icon = account.icon;
