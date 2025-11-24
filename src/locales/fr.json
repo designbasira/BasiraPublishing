@@ -753,6 +753,19 @@
         "create_button": "Créer",
         "save_button": "Enregistrer"
       },
+      "add_account_dialog": {
+        "title": "Ajouter un compte à ce projet",
+        "description": "Connectez un nouveau réseau social ou ajoutez un compte existant à ce projet.",
+        "your_connected_accounts": "Vos comptes connectés ({{count}})",
+        "connect_new_account": "Connecter un nouveau compte",
+        "add_button": "Ajouter",
+        "disconnect_button": "Déconnecter",
+        "remove_button": "Retirer",
+        "add_tooltip": "Ajouter ce compte au projet",
+        "disconnect_tooltip": "Déconnecter complètement ce compte (suppression globale)",
+        "remove_tooltip": "Retirer de cette liste (visible uniquement)",
+        "confirm_disconnect": "Voulez-vous vraiment déconnecter {{platform}} ? Cette action supprimera complètement le compte de votre tableau de bord."
+      },
       "alerts": {
         "name_required": "Le nom du projet est requis",
         "create_error": "Erreur lors de la création du projet",
@@ -760,7 +773,9 @@
         "delete_error": "Erreur lors de la suppression",
         "confirm_delete": "Êtes-vous sûr de vouloir supprimer le projet \"{{name}}\" ?",
         "add_account_error": "Erreur lors de l'ajout du compte",
-        "remove_account_error": "Erreur lors du retrait du compte"
+        "remove_account_error": "Erreur lors du retrait du compte",
+        "disconnect_not_implemented": "Fonctionnalité de déconnexion à implémenter dans l'API",
+        "account_no_dbid": "Erreur: Le compte {{platform}} n'a pas d'ID de base de données. Veuillez reconnecter ce compte."
       }
     }
   },

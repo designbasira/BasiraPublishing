@@ -760,7 +760,22 @@
         "delete_error": "削除中にエラーが発生しました",
         "confirm_delete": "プロジェクト \"{{name}}\" を削除してもよろしいですか？",
         "add_account_error": "アカウント追加中にエラーが発生しました",
-        "remove_account_error": "アカウント削除中にエラーが発生しました"
+        "remove_account_error": "アカウント削除中にエラーが発生しました",
+        "disconnect_not_implemented": "切断機能はAPIで実装予定です",
+        "account_no_dbid": "エラー：{{platform}}アカウントにデータベースIDがありません。このアカウントを再接続してください。"
+      },
+      "add_account_dialog": {
+        "title": "このプロジェクトにアカウントを追加",
+        "description": "新しいソーシャルメディアアカウントを接続するか、既存のアカウントをこのプロジェクトに追加します。",
+        "your_connected_accounts": "接続済みアカウント（{{count}}）",
+        "connect_new_account": "新しいアカウントを接続",
+        "add_button": "追加",
+        "disconnect_button": "切断",
+        "remove_button": "削除",
+        "add_tooltip": "このアカウントをプロジェクトに追加",
+        "disconnect_tooltip": "このアカウントを完全に切断（グローバル削除）",
+        "remove_tooltip": "このリストから削除（表示のみ）",
+        "confirm_disconnect": "本当に{{platform}}を切断しますか？この操作により、ダッシュボードからアカウントが完全に削除されます。"
       }
     }
   },

@@ -760,7 +760,22 @@
         "delete_error": "删除时出错",
         "confirm_delete": "您确定要删除项目 \"{{name}}\" 吗？",
         "add_account_error": "添加账户时出错",
-        "remove_account_error": "移除账户时出错"
+        "remove_account_error": "移除账户时出错",
+        "disconnect_not_implemented": "断开连接功能将在API中实现",
+        "account_no_dbid": "错误：{{platform}}账户没有数据库ID。请重新连接此账户。"
+      },
+      "add_account_dialog": {
+        "title": "将账户添加到此项目",
+        "description": "连接新的社交媒体账户或将现有账户添加到此项目。",
+        "your_connected_accounts": "您已连接的账户（{{count}}个）",
+        "connect_new_account": "连接新账户",
+        "add_button": "添加",
+        "disconnect_button": "断开连接",
+        "remove_button": "移除",
+        "add_tooltip": "将此账户添加到项目",
+        "disconnect_tooltip": "完全断开此账户的连接（全局删除）",
+        "remove_tooltip": "从此列表中删除（仅可见）",
+        "confirm_disconnect": "您确定要断开{{platform}}的连接吗？此操作将从您的仪表板中完全删除该账户。"
       }
     }
   },

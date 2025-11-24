@@ -753,6 +753,19 @@
         "create_button": "Create",
         "save_button": "Save"
       },
+      "add_account_dialog": {
+        "title": "Add an account to this project",
+        "description": "Connect a new social media account or add an existing one to this project.",
+        "your_connected_accounts": "Your connected accounts ({{count}})",
+        "connect_new_account": "Connect a new account",
+        "add_button": "Add",
+        "disconnect_button": "Disconnect",
+        "remove_button": "Remove",
+        "add_tooltip": "Add this account to the project",
+        "disconnect_tooltip": "Completely disconnect this account (global removal)",
+        "remove_tooltip": "Remove from this list (visible only)",
+        "confirm_disconnect": "Do you really want to disconnect {{platform}}? This action will completely remove the account from your dashboard."
+      },
       "alerts": {
         "name_required": "Project name is required",
         "create_error": "Error creating project",
@@ -760,7 +773,9 @@
         "delete_error": "Error deleting project",
         "confirm_delete": "Are you sure you want to delete the project \"{{name}}\"?",
         "add_account_error": "Error adding account",
-        "remove_account_error": "Error removing account"
+        "remove_account_error": "Error removing account",
+        "disconnect_not_implemented": "Disconnect functionality to be implemented in the API",
+        "account_no_dbid": "Error: The {{platform}} account has no database ID. Please reconnect this account."
       }
     }
   },

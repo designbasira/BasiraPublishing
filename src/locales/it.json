@@ -760,7 +760,22 @@
         "delete_error": "Errore durante l'eliminazione",
         "confirm_delete": "Sei sicuro di voler eliminare il progetto \"{{name}}\"?",
         "add_account_error": "Errore durante l'aggiunta dell'account",
-        "remove_account_error": "Errore durante la rimozione dell'account"
+        "remove_account_error": "Errore durante la rimozione dell'account",
+        "disconnect_not_implemented": "Funzionalità di disconnessione da implementare nell'API",
+        "account_no_dbid": "Errore: L'account {{platform}} non ha un ID database. Ricollegare questo account."
+      },
+      "add_account_dialog": {
+        "title": "Aggiungi un account a questo progetto",
+        "description": "Collega un nuovo account social o aggiungi un account esistente a questo progetto.",
+        "your_connected_accounts": "I tuoi account collegati ({{count}})",
+        "connect_new_account": "Collega un nuovo account",
+        "add_button": "Aggiungi",
+        "disconnect_button": "Disconnetti",
+        "remove_button": "Rimuovi",
+        "add_tooltip": "Aggiungi questo account al progetto",
+        "disconnect_tooltip": "Disconnetti completamente questo account (rimozione globale)",
+        "remove_tooltip": "Rimuovi da questa lista (visibile solo)",
+        "confirm_disconnect": "Vuoi davvero disconnettere {{platform}}? Questa azione rimuoverà completamente l'account dalla tua dashboard."
       }
     }
   },

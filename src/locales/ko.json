@@ -760,7 +760,22 @@
         "delete_error": "삭제 중 오류 발생",
         "confirm_delete": "프로젝트 \"{{name}}\"을(를) 삭제하시겠습니까?",
         "add_account_error": "계정 추가 중 오류 발생",
-        "remove_account_error": "계정 제거 중 오류 발생"
+        "remove_account_error": "계정 제거 중 오류 발생",
+        "disconnect_not_implemented": "연결 해제 기능은 API에서 구현 예정입니다",
+        "account_no_dbid": "오류: {{platform}} 계정에 데이터베이스 ID가 없습니다. 이 계정을 다시 연결하세요."
+      },
+      "add_account_dialog": {
+        "title": "이 프로젝트에 계정 추가",
+        "description": "새 소셜 미디어 계정을 연결하거나 기존 계정을 이 프로젝트에 추가하세요.",
+        "your_connected_accounts": "연결된 계정 ({{count}}개)",
+        "connect_new_account": "새 계정 연결",
+        "add_button": "추가",
+        "disconnect_button": "연결 해제",
+        "remove_button": "제거",
+        "add_tooltip": "이 계정을 프로젝트에 추가",
+        "disconnect_tooltip": "이 계정을 완전히 연결 해제 (전역 삭제)",
+        "remove_tooltip": "이 목록에서 제거 (표시만)",
+        "confirm_disconnect": "정말로 {{platform}}을(를) 연결 해제하시겠습니까? 이 작업은 대시보드에서 계정을 완전히 제거합니다."
       }
     }
   },

@@ -725,7 +725,7 @@ function ProjectDetailView({
           className="gold-gradient"
         >
           <Plus className="w-4 h-4 mr-2" />
-          Add an account
+          {t('dashboard.project_manager.add_button')}
         </Button>
       </div>
 
@@ -759,7 +759,7 @@ function ProjectDetailView({
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-semibold" style={{ color: 'var(--text-heading)' }}>
-                Add an account to this project
+                {t('dashboard.project_manager.add_account_dialog.title')}
               </h3>
               <Button
                 variant="ghost"
@@ -771,14 +771,14 @@ function ProjectDetailView({
             </div>
 
             <p className="mb-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Connect a new social media account or add an existing one to this project.
+              {t('dashboard.project_manager.add_account_dialog.description')}
             </p>
 
             {/* Connected accounts available to add */}
             {connectedAccountsNotInProject.length > 0 && (
               <div className="mb-6">
                 <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
-                  Your connected accounts ({connectedAccountsNotInProject.length})
+                  {t('dashboard.project_manager.add_account_dialog.your_connected_accounts', { count: connectedAccountsNotInProject.length })}
                 </h4>
                 <div className="space-y-2">
                   {connectedAccountsNotInProject
@@ -820,32 +820,32 @@ function ProjectDetailView({
                                 });
 
                                 if (!account.dbId) {
-                                  alert(`Erreur: Le compte ${account.platform} n'a pas d'ID de base de données. Veuillez reconnecter ce compte.`);
+                                  alert(t('dashboard.project_manager.alerts.account_no_dbid', { platform: account.platform }));
                                   return;
                                 }
 
                                 onToggleAccount(project.id, account.dbId, false);
                                 setShowAddAccountDialog(false);
                               }}
-                              title="Ajouter ce compte au projet"
+                              title={t('dashboard.project_manager.add_account_dialog.add_tooltip')}
                             >
                               <Plus className="w-4 h-4 mr-1" />
-                              Add
+                              {t('dashboard.project_manager.add_account_dialog.add_button')}
                             </Button>
                             <Button
                               size="sm"
                               variant="ghost"
                               className="hover:bg-orange-500/10 text-orange-400"
                               onClick={async () => {
-                                if (confirm(`Voulez-vous vraiment déconnecter ${account.platform} ? Cette action supprimera complètement le compte de votre tableau de bord.`)) {
+                                if (confirm(t('dashboard.project_manager.add_account_dialog.confirm_disconnect', { platform: account.platform }))) {
                                   // TODO: Call disconnect API function
-                                  alert('Fonctionnalité de déconnexion à implémenter dans l\'API');
+                                  alert(t('dashboard.project_manager.alerts.disconnect_not_implemented'));
                                 }
                               }}
-                              title="Déconnecter complètement ce compte (suppression globale)"
+                              title={t('dashboard.project_manager.add_account_dialog.disconnect_tooltip')}
                             >
                               <XCircle className="w-4 h-4 mr-1" />
-                              Disconnect
+                              {t('dashboard.project_manager.add_account_dialog.disconnect_button')}
                             </Button>
                             <Button
                               size="sm"
@@ -855,7 +855,7 @@ function ProjectDetailView({
                                 // Hide from visible list only (cosmetic removal)
                                 setHiddenAccountIds(prev => new Set([...prev, account.dbId || '']));
                               }}
-                              title="Retirer de cette liste (visible uniquement)"
+                              title={t('dashboard.project_manager.add_account_dialog.remove_tooltip')}
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
@@ -870,7 +870,7 @@ function ProjectDetailView({
             {/* All platforms to connect */}
             <div>
               <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
-                Connect a new account
+                {t('dashboard.project_manager.add_account_dialog.connect_new_account')}
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto pr-2">
                 {availableSocialAccounts

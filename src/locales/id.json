@@ -760,7 +760,22 @@
         "delete_error": "Kesalahan saat menghapus",
         "confirm_delete": "Apakah Anda yakin ingin menghapus proyek \"{{name}}\"?",
         "add_account_error": "Kesalahan saat menambah akun",
-        "remove_account_error": "Kesalahan saat menghapus akun"
+        "remove_account_error": "Kesalahan saat menghapus akun",
+        "disconnect_not_implemented": "Fungsi pemutusan koneksi akan diimplementasikan di API",
+        "account_no_dbid": "Kesalahan: Akun {{platform}} tidak memiliki ID database. Harap hubungkan kembali akun ini."
+      },
+      "add_account_dialog": {
+        "title": "Tambahkan akun ke proyek ini",
+        "description": "Hubungkan akun media sosial baru atau tambahkan akun yang sudah ada ke proyek ini.",
+        "your_connected_accounts": "Akun terhubung Anda ({{count}})",
+        "connect_new_account": "Hubungkan akun baru",
+        "add_button": "Tambah",
+        "disconnect_button": "Putuskan",
+        "remove_button": "Hapus",
+        "add_tooltip": "Tambahkan akun ini ke proyek",
+        "disconnect_tooltip": "Putuskan koneksi akun ini sepenuhnya (penghapusan global)",
+        "remove_tooltip": "Hapus dari daftar ini (hanya terlihat)",
+        "confirm_disconnect": "Apakah Anda benar-benar ingin memutuskan koneksi {{platform}}? Tindakan ini akan menghapus akun sepenuhnya dari dasbor Anda."
       }
     }
   },
