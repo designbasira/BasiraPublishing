@@ -7,6 +7,7 @@ import { oauthManager } from '../services/oauth/OAuthManager';
 import { validateOAuthState } from '../config/oauth';
 import { SocialPlatform } from '../types/social';
 import { supabase } from '../lib/supabase';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface OAuthCallbackProps {
   onComplete?: () => void;
@@ -14,6 +15,7 @@ interface OAuthCallbackProps {
 }
 
 export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
+  const { theme } = useTheme();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [message, setMessage] = useState('Connexion en cours...');
   const [platform, setPlatform] = useState<SocialPlatform | null>(null);
@@ -213,18 +215,34 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+    <div
+      className="min-h-screen flex items-center justify-center p-4"
+      style={{
+        backgroundColor: theme === 'light' ? '#F5F0E8' : 'var(--bg-primary)',
+      }}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
       >
-        <Card className="p-8 card-luxury max-w-md w-full text-center">
+        <Card
+          className="p-8 max-w-md w-full text-center"
+          style={{
+            backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            boxShadow: theme === 'light'
+              ? '0 4px 20px rgba(212, 175, 55, 0.15)'
+              : '0 4px 20px rgba(0, 0, 0, 0.3)',
+          }}
+        >
           {status === 'loading' && (
             <>
               <Loader2 className="w-16 h-16 mx-auto mb-4 text-gold animate-spin" />
-              <h2 className="text-2xl mb-2 text-gold-gradient">Authentification</h2>
-              <p className="text-muted-foreground">{message}</p>
+              <h2 className="text-2xl mb-2 font-bold" style={{ color: 'var(--text-heading)' }}>
+                Authentification
+              </h2>
+              <p style={{ color: 'var(--text-secondary)' }}>{message}</p>
             </>
           )}
 
@@ -237,9 +255,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
               >
                 <CheckCircle2 className="w-16 h-16 mx-auto mb-4 text-green-500" />
               </motion.div>
-              <h2 className="text-2xl mb-2 text-green-400">Connexion réussie !</h2>
-              <p className="text-muted-foreground">{message}</p>
-              <p className="text-sm text-muted-foreground mt-2">
+              <h2 className="text-2xl mb-2 font-bold text-green-500">Connexion réussie !</h2>
+              <p style={{ color: 'var(--text-secondary)' }}>{message}</p>
+              <p className="text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>
                 Redirection en cours...
               </p>
             </>
@@ -248,8 +266,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           {status === 'error' && (
             <>
               <XCircle className="w-16 h-16 mx-auto mb-4 text-red-500" />
-              <h2 className="text-2xl mb-2 text-red-400">Erreur de connexion</h2>
-              <p className="text-muted-foreground mb-6">{message}</p>
+              <h2 className="text-2xl mb-2 font-bold text-red-500">Erreur de connexion</h2>
+              <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>{message}</p>
               <Button
                 onClick={handleRetry}
                 className="gold-gradient hover:gold-glow"
@@ -261,9 +279,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           )}
 
           {platform && (
-            <div className="mt-6 pt-6 border-t border-border">
-              <p className="text-xs text-muted-foreground">
-                Plateforme: <span className="text-gold capitalize">{platform}</span>
+            <div className="mt-6 pt-6" style={{ borderTop: '1px solid var(--border-primary)' }}>
+              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                Plateforme: <span className="text-gold capitalize font-medium">{platform}</span>
               </p>
             </div>
           )}
