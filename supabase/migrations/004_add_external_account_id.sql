@@ -20,6 +20,14 @@ BEGIN
     ) THEN
         ALTER TABLE social_connections DROP CONSTRAINT social_connections_unique_per_account CASCADE;
     END IF;
+
+    -- IMPORTANT: Supprimer la contrainte unique_user_platform qui bloque tout
+    IF EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'unique_user_platform'
+    ) THEN
+        ALTER TABLE social_connections DROP CONSTRAINT unique_user_platform CASCADE;
+    END IF;
 END $$;
 
 -- Supprimer les anciens indexes s'ils existent
