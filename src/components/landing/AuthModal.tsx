@@ -218,8 +218,10 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
                 onClick={handleGoogleSignIn}
                 disabled={loading}
                 variant="outline"
-                className="w-full mb-6 bg-white text-gray-900 hover:bg-gray-50 disabled:opacity-50"
+                className="w-full mb-6 disabled:opacity-50"
                 style={{
+                  backgroundColor: theme === 'light' ? '#FFFFFF' : '#1A1A24',
+                  color: theme === 'light' ? '#3a3a3a' : '#d4af37',
                   borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.2)',
                 }}
               >
