@@ -2,24 +2,34 @@
 -- Date: 2025-11-25
 -- Description: Permet d'avoir plusieurs comptes d'une même plateforme (ex: 2 chaînes YouTube)
 
--- Étape 1: Ajouter la colonne external_account_id
-ALTER TABLE social_connections
-ADD COLUMN IF NOT EXISTS external_account_id TEXT;
-
--- Étape 2: Supprimer l'ancienne contrainte unique sur platform seul (si elle existe)
+-- Étape 0: Cleanup - Supprimer les anciennes contraintes et indexes
 DO $$
 BEGIN
+    -- Supprimer l'ancienne contrainte sur platform seul
     IF EXISTS (
         SELECT 1 FROM pg_constraint
         WHERE conname = 'social_connections_platform_key'
     ) THEN
-        ALTER TABLE social_connections DROP CONSTRAINT social_connections_platform_key;
+        ALTER TABLE social_connections DROP CONSTRAINT social_connections_platform_key CASCADE;
+    END IF;
+
+    -- Supprimer l'ancienne contrainte unique_per_account si elle existe
+    IF EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'social_connections_unique_per_account'
+    ) THEN
+        ALTER TABLE social_connections DROP CONSTRAINT social_connections_unique_per_account CASCADE;
     END IF;
 END $$;
 
--- Étape 3: Supprimer l'ancienne contrainte si elle existe
+-- Supprimer les anciens indexes s'ils existent
+DROP INDEX IF EXISTS social_connections_unique_per_username CASCADE;
+DROP INDEX IF EXISTS idx_social_connections_external_id CASCADE;
+DROP INDEX IF EXISTS idx_social_connections_user_platform CASCADE;
+
+-- Étape 1: Ajouter la colonne external_account_id
 ALTER TABLE social_connections
-DROP CONSTRAINT IF EXISTS social_connections_unique_per_account;
+ADD COLUMN IF NOT EXISTS external_account_id TEXT;
 
 -- Étape 4: Créer une contrainte unique PARTIELLE qui ignore les NULL
 -- Cela permet d'avoir plusieurs comptes sans external_account_id (pour compatibilité)
