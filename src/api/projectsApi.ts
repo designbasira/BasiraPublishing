@@ -30,6 +30,65 @@ export interface ApiResult<T> {
 }
 
 /**
+ * Upload une image vers Supabase Storage
+ *
+ * @param file - Fichier image à uploader
+ * @param projectId - ID du projet (optionnel, pour nommage)
+ * @returns URL publique de l'image uploadée
+ */
+export async function uploadProjectImage(file: File, projectId?: string): Promise<ApiResult<string>> {
+  try {
+    if (!isSupabaseConfigured()) {
+      return {
+        success: false,
+        error: 'Base de données non configurée',
+      };
+    }
+
+    const supabase = getSupabaseClient();
+
+    // Générer un nom de fichier unique
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${projectId || Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+    const filePath = `project-covers/${fileName}`;
+
+    // Upload le fichier
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('projects')
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: false,
+      });
+
+    if (uploadError) {
+      log.error('Failed to upload image', uploadError);
+      return {
+        success: false,
+        error: 'Impossible d\'uploader l\'image',
+      };
+    }
+
+    // Obtenir l'URL publique
+    const { data: { publicUrl } } = supabase.storage
+      .from('projects')
+      .getPublicUrl(filePath);
+
+    log.info('Image uploaded successfully', { filePath, publicUrl });
+
+    return {
+      success: true,
+      data: publicUrl,
+    };
+  } catch (error) {
+    log.error('Unexpected error uploading image', error as Error);
+    return {
+      success: false,
+      error: 'Une erreur inattendue est survenue',
+    };
+  }
+}
+
+/**
  * Récupère tous les projets de l'utilisateur
  *
  * @param filter - Filtres optionnels
@@ -198,16 +257,18 @@ export async function createProject(
 
     const supabase = getSupabaseClient();
 
-    // Récupérer l'utilisateur connecté
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    // Récupérer l'utilisateur connecté via la session
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
 
-    if (userError || !user) {
-      log.error('Failed to get current user', userError);
+    if (sessionError || !session?.user) {
+      log.error('Failed to get current user session', sessionError);
       return {
         success: false,
         error: 'Vous devez être connecté pour créer un projet',
       };
     }
+
+    const user = session.user;
 
     // Créer le projet
     const { data: project, error: projectError } = await supabase
@@ -217,6 +278,7 @@ export async function createProject(
         name: input.name.trim(),
         description: input.description?.trim() || null,
         color: input.color || '#D4AF37',
+        cover_image: input.cover_image || null,
       })
       .select()
       .single();
@@ -307,6 +369,7 @@ export async function updateProject(
     if (input.name !== undefined) updates.name = input.name.trim();
     if (input.description !== undefined) updates.description = input.description.trim() || null;
     if (input.color !== undefined) updates.color = input.color;
+    if (input.cover_image !== undefined) updates.cover_image = input.cover_image || null;
 
     const { data: project, error } = await supabase
       .from('projects')

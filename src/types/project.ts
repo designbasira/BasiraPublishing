@@ -33,6 +33,8 @@ export interface Project {
   description?: string;
   /** Couleur du projet (hex) */
   color: string;
+  /** URL de l'image de couverture */
+  cover_image?: string;
   /** Date de création */
   created_at: string;
   /** Date de dernière modification */
@@ -81,6 +83,8 @@ export interface CreateProjectInput {
   description?: string;
   /** Couleur (par défaut: gold) */
   color?: string;
+  /** URL de l'image de couverture */
+  cover_image?: string;
   /** IDs des comptes sociaux à ajouter initialement */
   account_ids?: string[];
 }
@@ -95,6 +99,8 @@ export interface UpdateProjectInput {
   description?: string;
   /** Nouvelle couleur */
   color?: string;
+  /** Nouvelle URL de l'image de couverture */
+  cover_image?: string;
 }
 
 /**

@@ -2,6 +2,263 @@
 
 ## [Version 2.7] - 2025-11-24
 
+### 📸 Images de Couverture pour les Projets
+
+#### ✨ Nouvelles Fonctionnalités
+
+**1. Upload d'Images de Couverture**
+- Champ d'upload d'image dans le dialog de création/édition de projet
+- Prévisualisation de l'image avant upload
+- Bouton de suppression (X) pour retirer l'image avant sauvegarde
+- Support de tous les types d'images (jpg, png, webp, gif)
+- Limite de taille recommandée: 5MB
+
+**2. Stockage dans Supabase Storage**
+- Bucket `projects` créé pour stocker les images
+- Organisation en dossier `project-covers/`
+- Nommage unique: `{projectId}-{random}.{ext}`
+- URLs publiques générées automatiquement
+- Images accessibles sans authentification
+
+**3. Affichage des Images**
+- Images affichées en haut des `ProjectFolderCard`
+- Effet gradient de fondu vers le fond de la carte
+- Image couvre toute la largeur (-mt-6 -mx-6 pour déborder du padding)
+- Hauteur fixe de 32 (h-32) pour cohérence
+- Object-fit: cover pour recadrage optimal
+
+**4. Gestion des Images dans l'API**
+- Nouvelle fonction `uploadProjectImage(file, projectId)` exportée
+- Upload automatique avant création du projet
+- Support upload lors de l'édition de projet
+- URL sauvegardée dans la colonne `cover_image` de la table `projects`
+- Gestion d'erreurs robuste avec messages clairs
+
+#### 🏗️ Architecture Technique
+
+**Types TypeScript**
+```typescript
+// src/types/project.ts - Ajouts
+export interface Project {
+  cover_image?: string; // URL de l'image
+}
+
+export interface CreateProjectInput {
+  cover_image?: string;
+}
+
+export interface UpdateProjectInput {
+  cover_image?: string;
+}
+```
+
+**API Supabase Storage**
+```typescript
+// src/api/projectsApi.ts - Nouvelle fonction
+export async function uploadProjectImage(file: File, projectId?: string): Promise<ApiResult<string>> {
+  const fileName = `${projectId || Date.now()}-${Math.random()}.${ext}`;
+  const filePath = `project-covers/${fileName}`;
+
+  await supabase.storage
+    .from('projects')
+    .upload(filePath, file);
+
+  const { publicUrl } = supabase.storage
+    .from('projects')
+    .getPublicUrl(filePath);
+
+  return { success: true, data: publicUrl };
+}
+```
+
+**Handlers de Formulaire**
+```typescript
+// src/components/ProjectManager.tsx
+const handleCreateProject = async () => {
+  // Upload image first if selected
+  let coverImageUrl: string | undefined;
+  if (formImage) {
+    const uploadResult = await uploadProjectImage(formImage);
+    if (uploadResult.success) {
+      coverImageUrl = uploadResult.data;
+    }
+  }
+
+  // Create project with cover_image URL
+  await createProject({
+    name, description, color,
+    cover_image: coverImageUrl,
+  });
+};
+```
+
+**Affichage dans ProjectFolderCard**
+```typescript
+{project.cover_image && (
+  <div className="relative w-full h-32 -mt-6 -mx-6 mb-2">
+    <img src={project.cover_image} className="w-full h-full object-cover" />
+    <div className="absolute inset-0" style={{
+      background: `linear-gradient(to bottom, transparent 0%, var(--bg-tertiary) 100%)`
+    }} />
+  </div>
+)}
+```
+
+#### 📊 Migration Base de Données
+
+**SQL à Exécuter dans Supabase**
+```sql
+-- Ajouter colonne cover_image à la table projects
+ALTER TABLE projects
+ADD COLUMN cover_image TEXT;
+
+COMMENT ON COLUMN projects.cover_image IS 'URL of the project cover image';
+```
+
+**Création du Bucket Storage**
+1. Dashboard Supabase → Storage → New Bucket
+2. Nom: `projects`
+3. Public: ✅ Oui
+4. Limite: 5MB par fichier
+
+**Policies Storage**
+```sql
+-- Upload pour utilisateurs authentifiés
+CREATE POLICY "Allow authenticated upload"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (bucket_id = 'projects' AND (storage.foldername(name))[1] = 'project-covers');
+
+-- Lecture publique
+CREATE POLICY "Public read" ON storage.objects
+FOR SELECT TO public USING (bucket_id = 'projects');
+
+-- Suppression pour propriétaires
+CREATE POLICY "Allow delete" ON storage.objects
+FOR DELETE TO authenticated USING (bucket_id = 'projects');
+```
+
+#### 🎨 Design & UX
+
+**Input Upload**
+- Label: "Cover Image (optional)"
+- Champ `<Input type="file" accept="image/*" />`
+- Preview avec image responsive
+- Bouton X rouge pour retirer l'image
+- Styles cohérents avec le thème
+
+**Preview d'Image**
+- Conteneur avec `relative w-full h-32 rounded-lg`
+- Image en `object-cover` pour remplissage optimal
+- Bouton suppression en `absolute top-2 right-2`
+- Transitions smooth sur hover
+
+**Affichage sur Carte**
+- Image déborde du padding de la carte (-mt-6 -mx-6)
+- Gradient overlay pour transition douce
+- Compatible mode clair et mode sombre
+- Responsive sur tous les écrans
+
+#### 📝 Documentation
+
+**Fichier Créé**
+- `docs/SUPABASE_MIGRATIONS.md`: Instructions complètes
+  - SQL pour ajouter `cover_image` column
+  - Instructions création bucket `projects`
+  - Policies RLS pour Storage
+  - Vérifications à effectuer
+  - Procédure de rollback
+
+#### ✅ Flux Utilisateur
+
+**Création de Projet avec Image**
+1. User clique "New project"
+2. Remplit nom, description, couleur
+3. Clique sur input file → Sélectionne une image
+4. Preview s'affiche instantanément
+5. User clique "Create"
+6. Image upload vers Supabase Storage
+7. Projet créé avec URL de l'image
+8. Carte projet affiche l'image en haut
+
+**Édition d'un Projet**
+1. User clique edit sur un projet
+2. Peut uploader une nouvelle image
+3. Image remplace l'ancienne
+4. Ancienne image reste accessible (pas de suppression auto)
+
+#### 🔧 Améliorations Techniques
+
+**État Formulaire**
+```typescript
+const [formImage, setFormImage] = useState<File | null>(null);
+const [formImagePreview, setFormImagePreview] = useState<string | null>(null);
+
+// Reset inclut les images
+const resetForm = () => {
+  setFormImage(null);
+  setFormImagePreview(null);
+};
+```
+
+**Upload avec FileReader**
+```typescript
+onChange={(e) => {
+  const file = e.target.files?.[0];
+  if (file) {
+    setFormImage(file);
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFormImagePreview(reader.result as string);
+    };
+    reader.readAsDataURL(file);
+  }
+}}
+```
+
+#### 📊 Statistiques
+
+- **Fichiers modifiés**: 4
+  - `src/api/projectsApi.ts`: Nouvelle fonction `uploadProjectImage`
+  - `src/types/project.ts`: Ajout `cover_image` dans tous les types
+  - `src/components/ProjectManager.tsx`: Upload + affichage
+  - `docs/SUPABASE_MIGRATIONS.md`: Documentation migration
+- **Nouvelles fonctions**: 1 (`uploadProjectImage`)
+- **Nouveaux états**: 2 (`formImage`, `formImagePreview`)
+- **Lignes ajoutées**: ~150
+- **Migration SQL**: 1 colonne + 1 bucket + 3 policies
+
+#### 🎯 Impact Utilisateur
+
+- Projets visuellement distinguables par leur image
+- Branding personnalisé par projet
+- Interface plus moderne et professionnelle
+- Reconnaissance rapide des projets
+- Expérience cohérente avec le reste du dashboard
+
+#### 🔄 Compatibilité
+
+- `cover_image` optionnel: projets existants fonctionnent sans
+- Projets sans image: affichage normal avec icône dossier uniquement
+- Bucket public: images accessibles sans auth
+- URLs stables: pas de régénération après déploiement
+
+#### 🚀 Déploiement
+
+**Étapes Requises**
+1. Déployer le code sur Vercel
+2. Exécuter migration SQL dans Supabase
+3. Créer bucket `projects` dans Storage
+4. Ajouter les 3 policies Storage
+5. Tester upload d'une image
+6. Vérifier affichage sur carte projet
+
+**Vérifications**
+- ✅ Colonne `cover_image` existe dans table `projects`
+- ✅ Bucket `projects` existe et est public
+- ✅ Policies permettent upload/lecture/suppression
+- ✅ Upload fonctionne depuis l'interface
+- ✅ Images s'affichent sur les cartes
+
 ### 🗂️ Refonte Complète du Système de Projets - Navigation et UX
 
 #### 🎯 Vue d'Ensemble

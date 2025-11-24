@@ -19,6 +19,7 @@ import {
   Check,
   X,
   Layers,
+  RefreshCw,
 } from 'lucide-react';
 import {
   getAllProjects,
@@ -28,6 +29,7 @@ import {
   deleteProject,
   addAccountToProject,
   removeAccountFromProject,
+  uploadProjectImage,
 } from '../api/projectsApi';
 import { getAllConnectedAccounts } from '../api/socialConnectionsApi';
 import { ProjectWithStats, ProjectWithAccounts, PROJECT_COLORS } from '../types/project';
@@ -76,6 +78,8 @@ export function ProjectManager({
   const [formName, setFormName] = useState('');
   const [formDescription, setFormDescription] = useState('');
   const [formColor, setFormColor] = useState('#D4AF37');
+  const [formImage, setFormImage] = useState<File | null>(null);
+  const [formImagePreview, setFormImagePreview] = useState<string | null>(null);
 
   useEffect(() => {
     loadData();
@@ -114,10 +118,24 @@ export function ProjectManager({
       return;
     }
 
+    let coverImageUrl: string | undefined = undefined;
+
+    // Upload image if one is selected
+    if (formImage) {
+      const uploadResult = await uploadProjectImage(formImage);
+      if (uploadResult.success && uploadResult.data) {
+        coverImageUrl = uploadResult.data;
+      } else {
+        alert(uploadResult.error || 'Failed to upload image');
+        return;
+      }
+    }
+
     const result = await createProject({
       name: formName.trim(),
       description: formDescription.trim() || undefined,
       color: formColor,
+      cover_image: coverImageUrl,
     });
 
     if (result.success) {
@@ -132,10 +150,24 @@ export function ProjectManager({
   const handleUpdateProject = async () => {
     if (!editingProject) return;
 
+    let coverImageUrl: string | undefined = undefined;
+
+    // Upload new image if one is selected
+    if (formImage) {
+      const uploadResult = await uploadProjectImage(formImage, editingProject.id);
+      if (uploadResult.success && uploadResult.data) {
+        coverImageUrl = uploadResult.data;
+      } else {
+        alert(uploadResult.error || 'Failed to upload image');
+        return;
+      }
+    }
+
     const result = await updateProject(editingProject.id, {
       name: formName.trim(),
       description: formDescription.trim() || undefined,
       color: formColor,
+      cover_image: coverImageUrl,
     });
 
     if (result.success) {
@@ -228,6 +260,8 @@ export function ProjectManager({
     setFormName('');
     setFormDescription('');
     setFormColor('#D4AF37');
+    setFormImage(null);
+    setFormImagePreview(null);
   };
 
   const cancelEdit = () => {
@@ -405,6 +439,49 @@ export function ProjectManager({
                   </div>
                 </div>
 
+                {/* Cover Image */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
+                    {t('dashboard.project_manager.dialog.image_label')} (optional)
+                  </label>
+                  <div className="space-y-3">
+                    {formImagePreview && (
+                      <div className="relative w-full h-32 rounded-lg overflow-hidden">
+                        <img src={formImagePreview} alt="Preview" className="w-full h-full object-cover" />
+                        <button
+                          onClick={() => {
+                            setFormImage(null);
+                            setFormImagePreview(null);
+                          }}
+                          className="absolute top-2 right-2 p-1 bg-red-500 rounded-full hover:bg-red-600 transition-colors"
+                        >
+                          <X className="w-4 h-4 text-white" />
+                        </button>
+                      </div>
+                    )}
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          setFormImage(file);
+                          const reader = new FileReader();
+                          reader.onloadend = () => {
+                            setFormImagePreview(reader.result as string);
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      }}
+                      style={{
+                        backgroundColor: 'var(--bg-elevated)',
+                        borderColor: 'var(--border-primary)',
+                        color: 'var(--text-primary)',
+                      }}
+                    />
+                  </div>
+                </div>
+
                 {/* Actions */}
                 <div className="flex gap-3 pt-4">
                   <Button
@@ -452,7 +529,7 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
       whileTap={{ scale: 0.98 }}
     >
       <Card
-        className="p-6 cursor-pointer transition-all hover:shadow-lg"
+        className="p-6 cursor-pointer transition-all hover:shadow-lg overflow-hidden"
         style={{
           backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
           borderColor: 'var(--border-primary)',
@@ -461,6 +538,23 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
         onClick={onClick}
       >
         <div className="flex flex-col gap-4">
+          {/* Cover Image */}
+          {project.cover_image && (
+            <div className="relative w-full h-32 -mt-6 -mx-6 mb-2 overflow-hidden">
+              <img
+                src={project.cover_image}
+                alt={project.name}
+                className="w-full h-full object-cover"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `linear-gradient(to bottom, transparent 0%, ${theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)'} 100%)`,
+                }}
+              />
+            </div>
+          )}
+
           {/* Folder Icon & Color */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

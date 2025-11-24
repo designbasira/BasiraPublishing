@@ -12,7 +12,9 @@
       "Bash(git merge:*)",
       "Bash(npm run dev)",
       "Bash(netstat:*)",
-      "Bash(findstr:*)"
+      "Bash(findstr:*)",
+      "Bash(supabase projects:*)",
+      "Bash(npx tsc:*)"
     ],
     "deny": [],
     "ask": []
