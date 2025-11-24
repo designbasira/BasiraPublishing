@@ -1,5 +1,400 @@
 # Changelog - BasiraPublishing
 
+## [Version 2.7] - 2025-11-24
+
+### 🗂️ Refonte Complète du Système de Projets - Navigation et UX
+
+#### 🎯 Vue d'Ensemble
+
+Transformation majeure de l'interface de gestion des projets pour une expérience utilisateur intuitive et moderne. Les projets sont maintenant affichés sous forme de cartes "dossier" cliquables qui ouvrent une vue détaillée dédiée.
+
+#### ✨ Nouvelles Fonctionnalités
+
+**1. Affichage des Projets en Cartes**
+- Design "dossier" avec icône `FolderOpen` colorée
+- Layout en grille responsive (1/2/3 colonnes selon écran)
+- Chaque carte affiche:
+  - Icône dossier avec couleur du projet
+  - Nom et description du projet
+  - Badge avec nombre de comptes
+  - Actions Edit/Delete accessibles
+  - Texte "Cliquez pour ouvrir" en bas
+- Animations Framer Motion (hover scale 1.02, tap scale 0.98)
+
+**2. Vue Détaillée d'un Projet**
+- Clic sur une carte → Ouvre une vue complète dédiée
+- Header avec:
+  - Bouton retour (icône X)
+  - Icône dossier + nom/description du projet
+  - Bouton "Ajouter un compte" (désactivé si tous les comptes déjà ajoutés)
+- Liste des comptes dans le projet:
+  - Affichage avec plateforme + username
+  - Icône **trash** sur chaque compte pour suppression rapide
+  - Animation d'apparition fluide
+  - État vide avec message d'aide
+- Dialog "Ajouter un compte":
+  - Liste filtrée (seulement les comptes non déjà dans le projet)
+  - Clic sur un compte l'ajoute instantanément
+  - Fermeture automatique après ajout
+
+**3. Masquage Intelligent de "All Accounts"**
+- Section "All accounts" visible seulement dans la vue liste
+- Disparaît automatiquement lors de l'ouverture d'un projet
+- Réapparaît au retour à la liste des projets
+- Navigation claire et sans pollution visuelle
+
+**4. Gestion des Comptes Simplifiée**
+- Ajout: Dialog avec liste des comptes disponibles
+- Suppression: Icône trash directement sur le compte (pas de confirmation lourde, juste un appel API)
+- Mise à jour immédiate de l'affichage
+- Feedback visuel clair
+
+#### 🏗️ Architecture Technique
+
+**ConnectedAccountsPage.tsx**
+```typescript
+// Nouvel état pour le projet sélectionné
+const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+// Props passées à ProjectManager
+<ProjectManager
+  onProjectSelect={(projectId) => setSelectedProjectId(projectId)}
+  selectedProjectId={selectedProjectId}
+/>
+
+// Affichage conditionnel de "All accounts"
+{!selectedProjectId && (
+  <>
+    <h2>All accounts</h2>
+    {/* Liste des comptes */}
+  </>
+)}
+```
+
+**ProjectManager.tsx - Refactoring Complet**
+
+**Props ajoutées:**
+```typescript
+interface ProjectManagerProps {
+  onProjectSelect?: (projectId: string | null) => void;
+  selectedProjectId?: string | null;
+}
+```
+
+**Nouveaux composants:**
+
+1. **ProjectFolderCard** (remplace l'ancien ProjectCard expand)
+```typescript
+- Carte compacte cliquable
+- Icône FolderOpen + pastille de couleur
+- Nom + description (line-clamp-2)
+- Badge comptes + texte aide
+- Boutons edit/delete en haut à droite
+- onClick déclenche onProjectSelect()
+```
+
+2. **ProjectDetailView** (nouvelle vue complète)
+```typescript
+- Header avec bouton retour
+- Icône + nom + description du projet
+- Bouton "Ajouter un compte"
+- Card avec liste des comptes
+- Icône trash sur chaque compte
+- Dialog ajout de compte
+- Filtrage automatique (availableAccounts)
+```
+
+**Fonctions clés:**
+```typescript
+// Charger le projet sélectionné
+const loadSelectedProject = async (projectId: string) => {
+  const result = await getProjectWithAccounts(projectId);
+  if (result.success && result.data) {
+    setSelectedProject(result.data);
+  }
+};
+
+// Gérer le clic sur une carte
+const handleSelectProject = (projectId: string) => {
+  if (onProjectSelect) {
+    onProjectSelect(projectId);
+  }
+};
+
+// Supprimer un compte du projet
+const handleRemoveAccountFromProject = async (projectId: string, accountId: string) => {
+  const result = await removeAccountFromProject(projectId, accountId);
+  if (result.success) {
+    await loadSelectedProject(projectId);
+    await loadData();
+  }
+};
+```
+
+**Rendu conditionnel:**
+```typescript
+// Si un projet est sélectionné, afficher la vue détaillée
+if (selectedProject) {
+  return (
+    <ProjectDetailView
+      project={selectedProject}
+      allAccounts={allAccounts}
+      onBack={() => onProjectSelect?.(null)}
+      onRemoveAccount={handleRemoveAccountFromProject}
+      onToggleAccount={handleToggleAccount}
+      theme={theme}
+    />
+  );
+}
+
+// Sinon, afficher la grille de projets
+return (
+  <div className="space-y-4">
+    {/* Header avec bouton "New project" */}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {projects.map((project) => (
+        <ProjectFolderCard
+          key={project.id}
+          project={project}
+          onClick={() => handleSelectProject(project.id)}
+          onEdit={() => startEdit(project)}
+          onDelete={() => handleDeleteProject(project.id, project.name)}
+          theme={theme}
+        />
+      ))}
+    </div>
+  </div>
+);
+```
+
+#### 🎨 Design & UX
+
+**Cohérence Visuelle:**
+- Couleurs cohérentes avec le thème existant
+- Styles glassmorphism maintenus en mode clair
+- Hover states et animations fluides
+- Icônes Lucide React (FolderOpen, Trash2, Plus, X, Edit)
+
+**États Gérés:**
+- État vide (aucun projet): Carte d'invitation à créer le premier projet
+- État vide (aucun compte dans projet): Message d'aide
+- État rempli: Affichage normal
+- Loading: Spinner pendant chargement
+
+**Responsiveness:**
+- Mobile (1 colonne): Projets en liste verticale
+- Tablet (2 colonnes): 2 projets côte à côte
+- Desktop (3 colonnes): 3 projets par ligne
+
+#### 📊 Statistiques
+
+- **Fichiers modifiés**: 2
+  - `src/components/ConnectedAccountsPage.tsx`
+  - `src/components/ProjectManager.tsx`
+- **Lignes ajoutées**: ~300
+- **Lignes supprimées**: ~140 (ancien ProjectCard expandable)
+- **Nouveaux composants**: 2 (ProjectFolderCard, ProjectDetailView)
+- **Fonctions ajoutées**: 3 (loadSelectedProject, handleSelectProject, handleRemoveAccountFromProject)
+
+#### ✅ Flux Utilisateur
+
+**Création et gestion d'un projet:**
+1. User clique "New project" → Dialog création
+2. User remplit nom/description/couleur → Projet créé
+3. Carte projet apparaît dans la grille
+4. User clique sur la carte → Vue détaillée s'ouvre
+5. User clique "Ajouter un compte" → Dialog avec comptes disponibles
+6. User clique sur un compte → Compte ajouté instantanément
+7. Compte apparaît dans la liste avec icône trash
+8. User clique trash → Compte retiré du projet
+9. User clique X (retour) → Retour à la grille de projets
+
+**Navigation:**
+- Liste projets ↔ Vue détaillée projet (via onProjectSelect)
+- Section "All accounts" visible uniquement en mode liste
+- Transitions fluides sans rechargement de page
+
+#### 🔧 Améliorations Techniques
+
+**Avant:**
+- Projets en liste verticale avec expand/collapse
+- Comptes gérés via boutons Add/Remove dans l'expand
+- Pas de vue dédiée
+- "All accounts" toujours visible (pollution)
+
+**Après:**
+- Projets en grille de cartes cliquables
+- Vue détaillée complète avec navigation claire
+- Icône trash pour suppression rapide
+- "All accounts" masquée intelligemment
+- Code plus modulaire et maintenable
+
+#### 🎯 Impact Utilisateur
+
+- Navigation intuitive et moderne
+- Moins de clics pour gérer les comptes
+- Vue d'ensemble claire de tous les projets
+- Suppression rapide d'un compte (1 clic au lieu de 2)
+- Interface moins chargée et plus professionnelle
+
+#### 🔄 Compatibilité
+
+- Aucune modification de l'API backend
+- Aucun changement de base de données
+- Compatibilité totale avec les projets existants
+- Pas d'impact sur les autres pages du dashboard
+
+## [Version 2.6] - 2025-11-24
+
+### 🎨 Refonte Complète du Design - Mode Clair & Système de Boutons
+
+#### 🌟 Thème Clair - Harmonisation Complète
+
+**Pages Adaptées au Mode Clair:**
+1. **SettingsPage** - Tous les onglets (Profil, Préférences, Notifications, Sécurité, Abonnement)
+   - Formulaires avec fond blanc (#FFFFFF) et texte foncé (#2A1F12)
+   - Labels en #2A1F12 pour contraste optimal
+   - Cards avec fond blanc et bordures #C8BDA9 / #E5DDD1
+   - Onglets actifs (texte + icône) en jaune (#D19C05)
+   - Switch thème plus visible en mode sombre (#4A4A4A au lieu de rgba(24,20,28,0.85))
+   - Description dynamique: affiche "Activer le thème clair" en mode sombre
+
+2. **ConnectedAccountsPage**
+   - Noms de plateformes: #2A1F12 (mode clair)
+   - Usernames: #4A3B2B (mode clair)
+   - Followers: #6B5A48 (mode clair)
+   - Boutons modernisés avec nouveau style
+
+3. **CreatePostPage**
+   - Nom de profil des réseaux connectés en blanc (#FFFFFF) en mode clair
+   - Meilleur contraste sur fond glassmorphism
+
+4. **MediaSelector**
+   - Barre de recherche avec fond blanc (#FFFFFF)
+   - Texte en #2A1F12 pour meilleure visibilité
+   - Icons en #6B5A48
+
+#### 🔘 Système de Boutons Unifié
+
+**Évolution du Design:**
+
+1. **Phase 1 - Modernisation Gradient**
+   - Gradient simplifié: `linear-gradient(135deg, #FFC327 0%, #FFB800 100%)`
+   - Ombres modernes: `0 4px 12px rgba(255, 195, 39, 0.3)`
+   - Hover lumineux avec lift
+
+2. **Phase 2 - Glassmorphism**
+   - Fond semi-transparent: `rgba(255, 195, 39, 0.9)`
+   - Backdrop-filter: `blur(12px)` pour effet verre
+   - Bordure subtile et double shadow (externe + inset)
+
+3. **Phase 3 - Transparent avec Bordure**
+   - Fond: `transparent`
+   - Bordure opaque: `2px solid rgb(246,206,12)`
+   - Texte: `rgb(246,206,12)`
+   - Effet verre pur
+
+4. **Phase 4 - Style Menu Latéral (ACTUEL)**
+
+**Mode Clair:**
+- Fond: `#FFFFFF` (blanc pur)
+- Texte: `#6B5A48` (gris chaud comme menus inactifs)
+- Hover: `#4A3B2B` (gris plus foncé)
+- Shadow: `0 0 12px rgba(107, 90, 72, 0.25)` (glow gris subtil)
+
+**Mode Sombre:**
+- Fond: `#ffc327` (jaune vif Basira)
+- Texte: `#1A1406` (noir foncé - contraste optimal)
+- Hover: `#e0ac14` (jaune plus foncé) + texte `#000000`
+- Shadow: `0 0 12px rgba(255, 195, 39, 0.45)` (glow jaune)
+
+**Boutons Concernés:**
+- "Add an account"
+- "New project"
+- "Create my first project"
+- "Connect"
+- Tous les boutons `.gold-gradient`
+
+#### 🔧 Composants Tabs
+
+**Onglets Actifs - Uniformisation:**
+- Modification du composant `TabsTrigger` avec MutationObserver
+- Style inline `color: '#D19C05'` force la couleur jaune
+- Les icônes héritent automatiquement la couleur avec `style={{ color: 'inherit' }}`
+- Suppression des conflits de classes Tailwind
+- Application: SettingsPage (Profil, Notifications, Sécurité, Abonnement)
+
+#### 🎯 AuthModal - Mode Sombre
+
+**Bouton Google OAuth:**
+- Mode clair: Texte `#3a3a3a` (gris foncé) sur fond `#FFFFFF`
+- Mode sombre: Texte `#d4af37` (jaune doré) sur fond `#1A1A24`
+- Bordure: `rgba(244, 175, 55, 0.35)` (clair) / `rgba(212, 175, 55, 0.2)` (sombre)
+- Résultat: Excellent contraste en mode sombre
+
+#### 📊 Statistiques
+
+- **Fichiers modifiés**: 5
+  - `src/styles/themes.css`
+  - `src/components/SettingsPage.tsx`
+  - `src/components/ConnectedAccountsPage.tsx`
+  - `src/components/CreatePostPage.tsx`
+  - `src/components/MediaSelector.tsx`
+  - `src/components/ui/tabs.tsx`
+  - `src/components/landing/AuthModal.tsx`
+
+- **Commits**: 15+
+- **Lignes de code supprimées**: 100+ (styles inline redondants)
+- **Palette de couleurs**:
+  - Texte principal: `#2A1F12` (marron foncé)
+  - Texte secondaire: `#4A3B2B` (marron moyen)
+  - Texte tertiaire: `#6B5A48` (gris brun)
+  - Blanc: `#FFFFFF`
+  - Jaune actif: `#D19C05`
+  - Jaune bouton: `#ffc327`
+  - Bordures: `#C8BDA9`, `#E5DDD1`
+
+#### ✅ Résultat Final
+
+**Cohérence Visuelle:**
+- Design uniforme entre mode clair et mode sombre
+- Boutons cohérents avec navigation sidebar
+- Contraste optimal (WCAG AAA)
+- Hiérarchie visuelle claire
+
+**Accessibilité:**
+- Texte toujours lisible sur fond
+- Onglets actifs clairement identifiables
+- États hover/active/disabled bien définis
+- Switch thème visible dans tous les modes
+
+**Performance:**
+- Code plus propre (classe unique vs styles inline)
+- Moins de duplication
+- Maintenance simplifiée
+
+#### 🎨 Détails Techniques
+
+**CSS Variables Utilisées:**
+```css
+--text-heading
+--text-secondary
+--bg-primary
+--bg-secondary
+--bg-tertiary
+--bg-elevated
+--border-primary
+--accent-primary
+--accent-primary-alpha
+--accent-secondary
+--blur-glass
+```
+
+**Classes Créées/Modifiées:**
+- `.gold-gradient`: Style unique pour tous les boutons CTA
+- Support mode clair et mode sombre via `.dark`
+- Transitions fluides sur tous les états
+
 ## [Version 2.5] - 2025-11-11
 
 ### ⚡ Optimisation Performance + Persistance Traductions
