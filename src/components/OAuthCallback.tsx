@@ -187,8 +187,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         console.log(`[OAuth Callback] Adding account ${account.id} to project ${targetProjectId}...`);
         setMessage(`Ajout du compte au projet...`);
 
-        // Wait 1.5 seconds to ensure the account is fully saved in the database
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        // Wait 3 seconds to ensure the account is fully saved in the database with RLS policies applied
+        await new Promise(resolve => setTimeout(resolve, 3000));
 
         // Importer dynamiquement l'API des projets pour ajouter le compte
         try {
@@ -198,9 +198,6 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           if (addResult.success) {
             console.log('[OAuth Callback] Account added to project successfully');
             setMessage(`Compte ajouté au projet avec succès !`);
-
-            // Sauvegarder le projectId pour rediriger vers ce projet
-            sessionStorage.setItem('oauth_redirect_to_project', targetProjectId);
           } else {
             console.error('[OAuth Callback] Failed to add account to project:', addResult.error);
             // Continuer quand même, l'utilisateur peut l'ajouter manuellement
@@ -211,9 +208,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         }
       }
 
-      // Nettoyer le sessionStorage OAuth
+      // Nettoyer seulement oauth_platform, PAS oauth_target_project
+      // (on en a besoin pour la redirection vers le bon projet)
       sessionStorage.removeItem('oauth_platform');
-      sessionStorage.removeItem('oauth_target_project');
 
       // Callback de succès
       console.log('[OAuth Callback] Success! Redirecting to accounts page in 2.5s...');
@@ -223,9 +220,10 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           onComplete();
         } else {
           // Vérifier s'il faut rediriger vers un projet spécifique
-          const redirectToProject = sessionStorage.getItem('oauth_redirect_to_project');
+          const redirectToProject = sessionStorage.getItem('oauth_target_project');
           if (redirectToProject) {
-            sessionStorage.removeItem('oauth_redirect_to_project');
+            // Nettoyer maintenant qu'on a récupéré la valeur
+            sessionStorage.removeItem('oauth_target_project');
             // Rediriger vers la page des comptes avec le projet dans l'URL
             const redirectUrl = `/comptes/${redirectToProject}`;
             console.log('[OAuth Callback] Redirecting to project:', redirectUrl);
@@ -249,6 +247,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       // Nettoyer le sessionStorage
       sessionStorage.removeItem('oauth_platform');
+      sessionStorage.removeItem('oauth_target_project');
     }
   };
 
