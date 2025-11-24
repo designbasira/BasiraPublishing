@@ -20,6 +20,7 @@ import {
   X,
   Layers,
   RefreshCw,
+  XCircle,
 } from 'lucide-react';
 import {
   getAllProjects,
@@ -670,6 +671,7 @@ function ProjectDetailView({
   const { t } = useTranslation();
   const [loading, setLoading] = useState<Record<number, boolean>>({});
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
+  const [hiddenAccountIds, setHiddenAccountIds] = useState<Set<string>>(new Set());
 
   // Trier les comptes du projet par nom de plateforme
   const sortedProjectAccounts = [...project.accounts].sort((a, b) =>
@@ -729,11 +731,16 @@ function ProjectDetailView({
 
       {/* Dialog: Add Account to Project */}
       {showAddAccountDialog && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100vw',
+            height: '100vh',
             backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.7)' : 'rgba(0, 0, 0, 0.6)',
             backdropFilter: 'blur(8px)',
           }}
@@ -774,59 +781,77 @@ function ProjectDetailView({
                   Your connected accounts ({connectedAccountsNotInProject.length})
                 </h4>
                 <div className="space-y-2">
-                  {connectedAccountsNotInProject.map((account) => {
-                    const Icon = account.icon;
-                    return (
-                      <div
-                        key={`${account.platform}-${account.dbId}`}
-                        className="flex items-center justify-between p-3 rounded-lg transition-all"
-                        style={{
-                          backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
-                        }}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-lg" style={{ backgroundColor: `${account.color}20` }}>
-                            <Icon className="w-5 h-5" style={{ color: account.color }} />
+                  {connectedAccountsNotInProject
+                    .filter(acc => !hiddenAccountIds.has(acc.dbId || ''))
+                    .map((account) => {
+                      const Icon = account.icon;
+                      return (
+                        <div
+                          key={`${account.platform}-${account.dbId}`}
+                          className="flex items-center justify-between p-3 rounded-lg transition-all"
+                          style={{
+                            backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
+                          }}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 rounded-lg" style={{ backgroundColor: `${account.color}20` }}>
+                              <Icon className="w-5 h-5" style={{ color: account.color }} />
+                            </div>
+                            <div>
+                              <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                                {account.platform}
+                              </p>
+                              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                                @{account.username}
+                              </p>
+                            </div>
                           </div>
-                          <div>
-                            <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                              {account.platform}
-                            </p>
-                            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                              @{account.username}
-                            </p>
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              className="gold-gradient"
+                              onClick={() => {
+                                if (account.dbId) {
+                                  onToggleAccount(project.id, account.dbId, false);
+                                  setShowAddAccountDialog(false);
+                                }
+                              }}
+                              title="Ajouter ce compte au projet"
+                            >
+                              <Plus className="w-4 h-4 mr-1" />
+                              Add
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="hover:bg-orange-500/10 text-orange-400"
+                              onClick={async () => {
+                                if (confirm(`Voulez-vous vraiment déconnecter ${account.platform} ? Cette action supprimera complètement le compte de votre tableau de bord.`)) {
+                                  // TODO: Call disconnect API function
+                                  alert('Fonctionnalité de déconnexion à implémenter dans l\'API');
+                                }
+                              }}
+                              title="Déconnecter complètement ce compte (suppression globale)"
+                            >
+                              <XCircle className="w-4 h-4 mr-1" />
+                              Disconnect
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="hover:bg-red-500/10 text-red-400"
+                              onClick={() => {
+                                // Hide from visible list only (cosmetic removal)
+                                setHiddenAccountIds(prev => new Set([...prev, account.dbId || '']));
+                              }}
+                              title="Retirer de cette liste (visible uniquement)"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
                           </div>
                         </div>
-                        <div className="flex gap-2">
-                          <Button
-                            size="sm"
-                            className="gold-gradient"
-                            onClick={() => {
-                              if (account.dbId) {
-                                onToggleAccount(project.id, account.dbId, false);
-                                setShowAddAccountDialog(false);
-                              }
-                            }}
-                          >
-                            <Plus className="w-4 h-4 mr-1" />
-                            Add
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            className="hover:bg-red-500/10 text-red-400"
-                            onClick={() => {
-                              // TODO: Implement disconnect functionality
-                              alert('Déconnexion à implémenter');
-                            }}
-                            title="Disconnect this account"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
                 </div>
               </div>
             )}
@@ -885,7 +910,7 @@ function ProjectDetailView({
               </div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       )}
 
       {/* Connected Accounts in This Project */}
