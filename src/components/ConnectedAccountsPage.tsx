@@ -409,14 +409,23 @@ export function ConnectedAccountsPage() {
     setLoading({ ...loading, [account.id]: true });
 
     try {
-      // Use lowercase platform name to match database
-      const platformName = account.platform.toLowerCase();
+      // Use dbId to identify the specific account to refresh
+      if (!account.dbId) {
+        showToast('ID du compte manquant', 'error');
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
 
-      // Récupérer les données de connexion depuis Supabase
+      // Use lowercase platform name to match database
+      const platformName = account.platform.toLowerCase().replace(' (twitter)', '').replace('x (twitter)', 'twitter');
+
+      console.log(`[Refresh] Refreshing account:`, { platform: platformName, dbId: account.dbId, username: account.username });
+
+      // Récupérer les données de connexion depuis Supabase en utilisant l'ID spécifique
       const { data: connection, error: fetchError } = await supabase
         .from('social_connections')
         .select('*')
-        .eq('platform', platformName)
+        .eq('id', account.dbId)
         .single();
 
       if (fetchError || !connection) {
@@ -455,12 +464,21 @@ export function ConnectedAccountsPage() {
           followersCount = profile.items?.[0]?.statistics?.subscriberCount || '0';
           postsCount = profile.items?.[0]?.statistics?.videoCount || '0';
           break;
+        case 'twitter':
+          followersCount = profile.data?.public_metrics?.followers_count?.toString() || '0';
+          postsCount = profile.data?.public_metrics?.tweet_count?.toString() || '0';
+          break;
+        case 'facebook':
+          // Facebook ne fournit pas directement le nombre d'abonnés dans l'API de base
+          followersCount = connection.followers_count || '0';
+          postsCount = connection.posts_count || '0';
+          break;
         // Ajoutez d'autres plateformes ici...
       }
 
       console.log(`[Refresh] Extracted data:`, { followersCount, postsCount });
 
-      // Mettre à jour dans Supabase
+      // Mettre à jour dans Supabase en utilisant l'ID spécifique
       const { error: updateError } = await supabase
         .from('social_connections')
         .update({
@@ -468,13 +486,13 @@ export function ConnectedAccountsPage() {
           posts_count: postsCount,
           last_sync_at: new Date().toISOString()
         })
-        .eq('platform', platformName);
+        .eq('id', account.dbId);
 
       if (updateError) {
         console.error('Error updating connection:', updateError);
         showToast(t('dashboard.pages.connected_accounts.alerts.refresh_error'), 'error');
       } else {
-        showToast(`Données de ${account.platform} mises à jour!`, 'success');
+        showToast(`Données de ${account.platform} (@${account.username}) mises à jour!`, 'success');
         await loadConnections();
       }
     } catch (err) {

@@ -261,6 +261,43 @@ export function ProjectManager({
     }
   };
 
+  const handleDisconnectAccount = async (accountId: string, platform: string, username: string) => {
+    if (!confirm(`Voulez-vous déconnecter ${platform} (@${username}) ? Le compte restera dans vos projets mais sera marqué comme déconnecté.`)) {
+      return;
+    }
+
+    try {
+      const supabase = (await import('../lib/supabase')).supabase;
+
+      // Marquer le compte comme déconnecté dans la base de données
+      const { error } = await supabase
+        .from('social_connections')
+        .update({
+          connected: false,
+          access_token: null,
+          refresh_token: null
+        })
+        .eq('id', accountId);
+
+      if (error) {
+        console.error('Error disconnecting account:', error);
+        alert('Erreur lors de la déconnexion du compte');
+        return;
+      }
+
+      // Recharger les données
+      if (selectedProjectId) {
+        await loadSelectedProject(selectedProjectId);
+      }
+      await loadData();
+
+      alert(`${platform} (@${username}) a été déconnecté avec succès`);
+    } catch (err) {
+      console.error('Error in handleDisconnectAccount:', err);
+      alert('Une erreur est survenue lors de la déconnexion');
+    }
+  };
+
   const startEdit = (project: ProjectWithStats) => {
     setFormName(project.name);
     setFormDescription(project.description || '');
@@ -311,6 +348,7 @@ export function ProjectManager({
         availableSocialAccounts={availableSocialAccounts}
         onBack={() => onProjectSelect?.(null)}
         onRemoveAccount={handleRemoveAccountFromProject}
+        onDisconnectAccount={handleDisconnectAccount}
         onToggleAccount={handleToggleAccount}
         onConnectAccount={onConnectAccount}
         onRefreshAccount={onRefreshAccount}
@@ -657,6 +695,7 @@ interface ProjectDetailViewProps {
   availableSocialAccounts: SocialAccountFromParent[];
   onBack: () => void;
   onRemoveAccount: (projectId: string, accountId: string) => void;
+  onDisconnectAccount: (accountId: string, platform: string, username: string) => void;
   onToggleAccount: (projectId: string, accountId: string, isInProject: boolean) => void;
   onConnectAccount?: (account: SocialAccountFromParent, projectId?: string) => Promise<void>;
   onRefreshAccount?: (account: SocialAccountFromParent) => Promise<void>;
@@ -669,6 +708,7 @@ function ProjectDetailView({
   availableSocialAccounts,
   onBack,
   onRemoveAccount,
+  onDisconnectAccount,
   onToggleAccount,
   onConnectAccount,
   onRefreshAccount,
@@ -948,13 +988,9 @@ function ProjectDetailView({
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => {
-                          if (confirm(`Voulez-vous déconnecter ${account.platform} (@${account.username}) ?`)) {
-                            onRemoveAccount(project.id, account.id);
-                          }
-                        }}
-                        className="hover:bg-red-500/10 text-red-400"
-                        title="Déconnecter le compte"
+                        onClick={() => onDisconnectAccount(account.id, account.platform, account.username)}
+                        className="hover:bg-orange-500/10 text-orange-400"
+                        title="Déconnecter le compte (vous pourrez vous reconnecter plus tard)"
                       >
                         <XCircle className="w-4 h-4" />
                       </Button>

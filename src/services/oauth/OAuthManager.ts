@@ -64,11 +64,13 @@ export class OAuthManager {
 
       const userId = session.user.id;
 
-      // Check if account already exists for this user
+      // Check if account already exists for this user with the same username
+      // This allows multiple accounts from the same platform (e.g., multiple YouTube channels)
       const { data: existing } = await supabase
         .from('social_connections')
         .select('id')
         .eq('platform', platform)
+        .eq('username', username)
         .eq('user_id', userId)
         .maybeSingle();
 
@@ -86,18 +88,20 @@ export class OAuthManager {
       let data, error;
 
       if (existing) {
-        // Update existing account
+        // Update existing account (same platform + same username)
+        console.log('[OAuthManager] Updating existing account:', { platform, username, accountId: existing.id });
         const result = await supabase
           .from('social_connections')
           .update(accountData)
-          .eq('platform', platform)
+          .eq('id', existing.id)
           .eq('user_id', userId)
           .select()
           .single();
         data = result.data;
         error = result.error;
       } else {
-        // Insert new account
+        // Insert new account (allows multiple accounts from same platform with different usernames)
+        console.log('[OAuthManager] Creating new account:', { platform, username });
         const result = await supabase
           .from('social_connections')
           .insert(accountData)
