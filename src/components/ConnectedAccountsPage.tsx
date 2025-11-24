@@ -482,13 +482,6 @@ export function ConnectedAccountsPage() {
             {t('dashboard.pages.connected_accounts.subtitle')}
           </p>
         </div>
-        <Button
-          onClick={() => setShowAddAccountDialog(true)}
-          className="gold-gradient"
-        >
-          <Plus className="w-4 h-4 mr-2" />
-          {t('dashboard.pages.connected_accounts.add_account_button')}
-        </Button>
       </motion.div>
 
       {/* Project Manager Section */}

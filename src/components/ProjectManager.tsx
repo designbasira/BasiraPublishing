@@ -546,6 +546,7 @@ function ProjectDetailView({
 }: ProjectDetailViewProps) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState<Record<number, boolean>>({});
+  const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
 
   // Trier les comptes du projet par nom de plateforme
   const sortedProjectAccounts = [...project.accounts].sort((a, b) =>
@@ -553,6 +554,11 @@ function ProjectDetailView({
   );
 
   const projectAccountIds = project.accounts.map(acc => acc.id);
+
+  // Comptes connectés disponibles pour ajout au projet (non déjà dans le projet)
+  const connectedAccountsNotInProject = availableSocialAccounts.filter(
+    acc => acc.connected && !projectAccountIds.includes(acc.dbId || '')
+  );
 
   return (
     <div className="space-y-6">
@@ -576,7 +582,134 @@ function ProjectDetailView({
             )}
           </div>
         </div>
+        <Button
+          onClick={() => setShowAddAccountDialog(true)}
+          className="gold-gradient"
+        >
+          <Plus className="w-4 h-4 mr-2" />
+          Add an account
+        </Button>
       </div>
+
+      {/* Dialog: Add Account to Project */}
+      {showAddAccountDialog && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(8px)',
+          }}
+          onClick={() => setShowAddAccountDialog(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            onClick={(e) => e.stopPropagation()}
+            className="rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+            style={{
+              backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+              borderColor: 'var(--border-primary)',
+              border: '1px solid',
+            }}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-semibold" style={{ color: 'var(--text-heading)' }}>
+                Add an account to this project
+              </h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowAddAccountDialog(false)}
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <p className="mb-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              Connect a new social media account or add an existing one to this project.
+            </p>
+
+            {/* Connected accounts available to add */}
+            {connectedAccountsNotInProject.length > 0 && (
+              <div className="mb-6">
+                <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
+                  Your connected accounts ({connectedAccountsNotInProject.length})
+                </h4>
+                <div className="space-y-2">
+                  {connectedAccountsNotInProject.map((account) => {
+                    const Icon = account.icon;
+                    return (
+                      <div
+                        key={`${account.platform}-${account.dbId}`}
+                        className="flex items-center justify-between p-3 rounded-lg hover:bg-gold/10 cursor-pointer"
+                        onClick={() => {
+                          if (account.dbId) {
+                            onToggleAccount(project.id, account.dbId, false);
+                            setShowAddAccountDialog(false);
+                          }
+                        }}
+                      >
+                        <div className="flex items-center gap-3">
+                          <Icon className="w-5 h-5" style={{ color: account.color }} />
+                          <div>
+                            <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {account.platform}
+                            </p>
+                            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                              @{account.username}
+                            </p>
+                          </div>
+                        </div>
+                        <Button size="sm" className="gold-gradient">
+                          <Plus className="w-4 h-4 mr-1" />
+                          Add
+                        </Button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* All platforms to connect */}
+            <div>
+              <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
+                Connect a new account
+              </h4>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {availableSocialAccounts
+                  .sort((a, b) => a.platform.localeCompare(b.platform))
+                  .map((account) => {
+                    const Icon = account.icon;
+                    return (
+                      <button
+                        key={account.id}
+                        onClick={() => {
+                          onConnectAccount?.(account);
+                          setShowAddAccountDialog(false);
+                        }}
+                        className="p-4 rounded-lg border transition-all hover:border-gold hover:bg-gold/10"
+                        style={{
+                          borderColor: 'var(--border-primary)',
+                          backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.2)' : 'rgba(255, 255, 255, 0.03)',
+                        }}
+                      >
+                        <div className="flex flex-col items-center gap-2">
+                          <Icon className="w-6 h-6" style={{ color: account.color }} />
+                          <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                            {account.platform}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
 
       {/* All Social Networks - Sorted by name */}
       <Card
