@@ -198,10 +198,22 @@ export async function createProject(
 
     const supabase = getSupabaseClient();
 
+    // Récupérer l'utilisateur connecté
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      log.error('Failed to get current user', userError);
+      return {
+        success: false,
+        error: 'Vous devez être connecté pour créer un projet',
+      };
+    }
+
     // Créer le projet
     const { data: project, error: projectError } = await supabase
       .from('projects')
       .insert({
+        user_id: user.id,
         name: input.name.trim(),
         description: input.description?.trim() || null,
         color: input.color || '#D4AF37',

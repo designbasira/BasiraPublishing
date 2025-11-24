@@ -501,11 +501,14 @@ export function ConnectedAccountsPage() {
         <ProjectManager
           onProjectSelect={(projectId) => setSelectedProjectId(projectId)}
           selectedProjectId={selectedProjectId}
+          availableSocialAccounts={accounts}
+          onConnectAccount={handleConnect}
+          onRefreshAccount={handleRefresh}
         />
       </motion.div>
 
-      {/* Connected Accounts List - Only show when no project is selected */}
-      {!selectedProjectId && (
+      {/* All accounts section completely removed - now available only inside projects */}
+      {false && (
         <>
           <div>
             <h2 className="text-2xl font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
