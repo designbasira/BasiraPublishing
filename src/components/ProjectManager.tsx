@@ -811,10 +811,21 @@ function ProjectDetailView({
                               size="sm"
                               className="gold-gradient"
                               onClick={() => {
-                                if (account.dbId) {
-                                  onToggleAccount(project.id, account.dbId, false);
-                                  setShowAddAccountDialog(false);
+                                console.log('[Add Button] Clicked! Account data:', {
+                                  platform: account.platform,
+                                  dbId: account.dbId,
+                                  dbIdType: typeof account.dbId,
+                                  username: account.username,
+                                  connected: account.connected,
+                                });
+
+                                if (!account.dbId) {
+                                  alert(`Erreur: Le compte ${account.platform} n'a pas d'ID de base de données. Veuillez reconnecter ce compte.`);
+                                  return;
                                 }
+
+                                onToggleAccount(project.id, account.dbId, false);
+                                setShowAddAccountDialog(false);
                               }}
                               title="Ajouter ce compte au projet"
                             >
