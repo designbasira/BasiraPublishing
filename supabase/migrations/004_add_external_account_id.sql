@@ -17,18 +17,26 @@ BEGIN
     END IF;
 END $$;
 
--- Étape 3: Créer une nouvelle contrainte unique sur (user_id, platform, external_account_id)
--- Cela permet d'avoir plusieurs comptes d'une même plateforme avec des IDs externes différents
+-- Étape 3: Supprimer l'ancienne contrainte si elle existe
 ALTER TABLE social_connections
 DROP CONSTRAINT IF EXISTS social_connections_unique_per_account;
 
-ALTER TABLE social_connections
-ADD CONSTRAINT social_connections_unique_per_account
-UNIQUE (user_id, platform, external_account_id);
+-- Étape 4: Créer une contrainte unique PARTIELLE qui ignore les NULL
+-- Cela permet d'avoir plusieurs comptes sans external_account_id (pour compatibilité)
+-- et plusieurs comptes d'une même plateforme avec des IDs externes différents
+CREATE UNIQUE INDEX IF NOT EXISTS social_connections_unique_per_account
+ON social_connections(user_id, platform, external_account_id)
+WHERE external_account_id IS NOT NULL;
 
--- Étape 4: Créer un index pour améliorer les performances des requêtes
+-- Étape 5: Pour les comptes sans external_account_id, on utilise username comme fallback
+CREATE UNIQUE INDEX IF NOT EXISTS social_connections_unique_per_username
+ON social_connections(user_id, platform, username)
+WHERE external_account_id IS NULL;
+
+-- Étape 6: Créer des index pour améliorer les performances des requêtes
 CREATE INDEX IF NOT EXISTS idx_social_connections_external_id
-ON social_connections(external_account_id);
+ON social_connections(external_account_id)
+WHERE external_account_id IS NOT NULL;
 
 CREATE INDEX IF NOT EXISTS idx_social_connections_user_platform
 ON social_connections(user_id, platform);

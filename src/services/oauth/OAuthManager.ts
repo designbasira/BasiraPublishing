@@ -67,13 +67,21 @@ export class OAuthManager {
 
       // Check if account already exists for this user with the same external_account_id
       // This allows multiple accounts from the same platform (e.g., multiple YouTube channels)
-      const { data: existing } = await supabase
+      let query = supabase
         .from('social_connections')
         .select('id')
         .eq('platform', platform)
-        .eq('user_id', userId)
-        .eq('external_account_id', externalAccountId || '')
-        .maybeSingle();
+        .eq('user_id', userId);
+
+      // Si on a un external_account_id, on cherche par celui-ci
+      // Sinon, on cherche par username (fallback pour compatibilité)
+      if (externalAccountId) {
+        query = query.eq('external_account_id', externalAccountId);
+      } else {
+        query = query.eq('username', username).is('external_account_id', null);
+      }
+
+      const { data: existing } = await query.maybeSingle();
 
       const accountData = {
         user_id: userId, // IMPORTANT: Associer le compte à l'utilisateur
