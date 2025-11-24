@@ -779,7 +779,7 @@ function ProjectDetailView({
               <h4 className="font-medium mb-3" style={{ color: 'var(--text-primary)' }}>
                 {t('dashboard.project_manager.add_account_dialog.connect_new_account')}
               </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 max-h-[40vh] overflow-y-auto pr-2 py-2 px-1">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[40vh] overflow-y-auto p-4">
                 {availableSocialAccounts
                   .sort((a, b) => a.platform.localeCompare(b.platform))
                   .map((account) => {
@@ -793,7 +793,7 @@ function ProjectDetailView({
                         }}
                         whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.97 }}
-                        className="p-6 rounded-lg border transition-all duration-200"
+                        className="p-4 rounded-lg border transition-all duration-200"
                         style={{
                           borderColor: theme === 'light' ? 'rgba(212, 175, 55, 0.3)' : 'var(--border-primary)',
                           backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.2)' : 'rgba(255, 255, 255, 0.03)',
