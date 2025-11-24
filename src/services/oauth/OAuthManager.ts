@@ -54,14 +54,26 @@ export class OAuthManager {
     tokens: OAuthTokens
   ): Promise<SocialAccount | null> {
     try {
-      // Check if account already exists
+      // Get current user session
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+
+      if (sessionError || !session?.user) {
+        console.error('No active session found:', sessionError);
+        return null;
+      }
+
+      const userId = session.user.id;
+
+      // Check if account already exists for this user
       const { data: existing } = await supabase
         .from('social_connections')
         .select('id')
         .eq('platform', platform)
+        .eq('user_id', userId)
         .maybeSingle();
 
       const accountData = {
+        user_id: userId, // IMPORTANT: Associer le compte à l'utilisateur
         platform: platform,
         username: username,
         access_token: tokens.access_token, // TODO: Chiffrer avant stockage
@@ -79,6 +91,7 @@ export class OAuthManager {
           .from('social_connections')
           .update(accountData)
           .eq('platform', platform)
+          .eq('user_id', userId)
           .select()
           .single();
         data = result.data;
