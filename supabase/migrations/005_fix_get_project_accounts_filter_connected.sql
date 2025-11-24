@@ -2,6 +2,9 @@
 -- Date: 2025-11-25
 -- Description: Ajouter un filtre WHERE connected = true pour ne retourner que les comptes connectés
 
+-- Supprimer l'ancienne fonction pour pouvoir changer sa signature
+DROP FUNCTION IF EXISTS get_project_accounts(UUID);
+
 CREATE OR REPLACE FUNCTION get_project_accounts(p_project_id UUID)
 RETURNS TABLE (
   id UUID,
