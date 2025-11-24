@@ -187,6 +187,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         console.log(`[OAuth Callback] Adding account ${account.id} to project ${targetProjectId}...`);
         setMessage(`Ajout du compte au projet...`);
 
+        // Wait 1.5 seconds to ensure the account is fully saved in the database
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
         // Importer dynamiquement l'API des projets pour ajouter le compte
         try {
           const { addAccountToProject } = await import('../api/projectsApi');
