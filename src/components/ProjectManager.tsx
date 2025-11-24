@@ -422,17 +422,20 @@ export function ProjectManager({
                 {/* Color */}
                 <div>
                   <label className="text-sm font-medium mb-2 block">{t('dashboard.project_manager.dialog.color_label')}</label>
-                  <div className="flex gap-2 flex-wrap">
+                  <div className="flex gap-3 flex-wrap">
                     {PROJECT_COLORS.map((colorOption) => (
                       <button
                         key={colorOption.value}
                         onClick={() => setFormColor(colorOption.value)}
-                        className={`w-8 h-8 rounded-full transition-all ${
+                        className={`rounded-full transition-all duration-200 ${
                           formColor === colorOption.value
-                            ? 'ring-2 ring-offset-2 ring-gold scale-110'
-                            : 'hover:scale-105'
+                            ? 'w-12 h-12 ring-4 ring-gold ring-offset-2 shadow-lg'
+                            : 'w-8 h-8 hover:w-10 hover:h-10 hover:shadow-md'
                         }`}
-                        style={{ backgroundColor: colorOption.value }}
+                        style={{
+                          backgroundColor: colorOption.value,
+                          transform: formColor === colorOption.value ? 'translateY(-2px)' : 'none',
+                        }}
                         title={colorOption.name}
                       />
                     ))}
@@ -523,6 +526,9 @@ interface ProjectFolderCardProps {
 function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: ProjectFolderCardProps) {
   const { t } = useTranslation();
 
+  // Debug: Log si l'image existe
+  console.log('ProjectFolderCard - project:', project.name, 'cover_image:', project.cover_image);
+
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
@@ -539,12 +545,17 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
       >
         <div className="flex flex-col gap-4">
           {/* Cover Image */}
-          {project.cover_image && (
+          {project.cover_image ? (
             <div className="relative w-full h-32 -mt-6 -mx-6 mb-2 overflow-hidden">
               <img
                 src={project.cover_image}
                 alt={project.name}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  console.error('Failed to load image:', project.cover_image);
+                  e.currentTarget.style.display = 'none';
+                }}
+                onLoad={() => console.log('Image loaded successfully:', project.cover_image)}
               />
               <div
                 className="absolute inset-0"
@@ -553,6 +564,8 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
                 }}
               />
             </div>
+          ) : (
+            <div className="text-xs text-gray-400">No cover image</div>
           )}
 
           {/* Folder Icon & Color */}
