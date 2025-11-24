@@ -391,20 +391,20 @@
   transform: none;
 }
 
-/* Mode sombre */
+/* Mode sombre - Fond jaune avec texte noir */
 .dark .gold-gradient {
-  background-color: var(--accent-primary-alpha);
-  color: var(--text-secondary);
-  border: 1px solid var(--accent-secondary);
-  box-shadow: 0 0 12px rgba(160, 160, 168, 0.25);
+  background-color: #ffc327;
+  color: #1A1406;
+  border: 1px solid transparent;
+  box-shadow: 0 0 12px rgba(255, 195, 39, 0.45);
 }
 
 .dark .gold-gradient:hover {
-  background-color: var(--accent-primary-alpha);
-  color: var(--text-primary);
-  box-shadow: 0 0 16px rgba(160, 160, 168, 0.35);
+  background-color: #e0ac14;
+  color: #000000;
+  box-shadow: 0 0 16px rgba(255, 195, 39, 0.6);
 }
 
 .dark .gold-gradient:active {
-  box-shadow: 0 0 12px rgba(160, 160, 168, 0.25);
+  box-shadow: 0 0 12px rgba(255, 195, 39, 0.45);
 }
