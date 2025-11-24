@@ -837,99 +837,146 @@ function ProjectDetailView({
       )}
 
       {/* Connected Accounts in This Project */}
-      <Card
-        className="p-6"
-        style={{
-          backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
-          borderColor: 'var(--border-primary)',
-          backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
-        }}
-      >
-        <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
-          Comptes dans ce projet ({sortedProjectAccounts.length})
-        </h3>
+      <div>
+        {/* Header section - keeps its original background */}
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+            borderBottomLeftRadius: 0,
+            borderBottomRightRadius: 0,
+          }}
+        >
+          <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+            Comptes dans ce projet ({sortedProjectAccounts.length})
+          </h3>
+        </Card>
 
-        {sortedProjectAccounts.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Aucun compte dans ce projet. Cliquez sur "Add an account" pour en ajouter.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {sortedProjectAccounts.map((account) => {
-              // Find matching account in availableSocialAccounts to get icon and color
-              const matchingAccount = availableSocialAccounts.find(
-                a => a.platform.toLowerCase() === account.platform.toLowerCase()
-              );
-              const Icon = matchingAccount?.icon;
-              const accountColor = matchingAccount?.color || project.color;
+        {/* Content area - white background in light mode */}
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? '#FFFFFF' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            borderTop: 'none',
+            borderTopLeftRadius: 0,
+            borderTopRightRadius: 0,
+          }}
+        >
+          {sortedProjectAccounts.length === 0 ? (
+            <div className="text-center py-8">
+              <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
+                Aucun compte dans ce projet. Cliquez sur "Add an account" pour en ajouter.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {sortedProjectAccounts.map((account) => {
+                // Find matching account in availableSocialAccounts to get icon and color
+                const matchingAccount = availableSocialAccounts.find(
+                  a => a.platform.toLowerCase() === account.platform.toLowerCase()
+                );
+                const Icon = matchingAccount?.icon;
+                const accountColor = matchingAccount?.color || project.color;
 
-              return (
-                <motion.div
-                  key={account.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  className="flex items-center justify-between p-4 rounded-lg"
-                  style={{
-                    backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
-                    borderLeft: `4px solid ${project.color}`,
-                  }}
-                >
-                  <div className="flex items-center gap-4 flex-1">
-                    <div
-                      className="p-3 rounded-lg"
-                      style={{
-                        backgroundColor: 'var(--accent-primary-alpha)',
-                        boxShadow: `0 0 15px ${accountColor}30`,
-                      }}
-                    >
-                      {Icon && <Icon className="w-6 h-6" style={{ color: accountColor }} />}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                          {account.platform}
-                        </p>
-                        <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
-                          Connecté
-                        </Badge>
+                return (
+                  <motion.div
+                    key={account.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="flex items-center justify-between p-4 rounded-lg"
+                    style={{
+                      backgroundColor: theme === 'light' ? 'rgba(217, 207, 187, 0.3)' : 'rgba(255, 255, 255, 0.05)',
+                      borderLeft: `4px solid ${project.color}`,
+                    }}
+                  >
+                    <div className="flex items-center gap-4 flex-1">
+                      <div
+                        className="p-3 rounded-lg"
+                        style={{
+                          backgroundColor: 'var(--accent-primary-alpha)',
+                          boxShadow: `0 0 15px ${accountColor}30`,
+                        }}
+                      >
+                        {Icon && <Icon className="w-6 h-6" style={{ color: accountColor }} />}
                       </div>
-                      {account.username && (
-                        <p className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>
-                          @{account.username}
-                        </p>
-                      )}
-                      {/* Stats: Followers and Posts */}
-                      <div className="flex items-center gap-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                        {account.followers_count !== undefined && account.followers_count !== null && (
-                          <span>👥 {account.followers_count.toLocaleString()} abonnés</span>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                            {account.platform}
+                          </p>
+                          <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
+                            Connecté
+                          </Badge>
+                        </div>
+                        {account.username && (
+                          <p className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>
+                            @{account.username}
+                          </p>
                         )}
-                        {account.posts_count !== undefined && account.posts_count !== null && (
-                          <span>📝 {account.posts_count} posts</span>
-                        )}
+                        {/* Stats: Followers and Posts */}
+                        <div className="flex items-center gap-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                          {account.followers_count !== undefined && account.followers_count !== null && (
+                            <span>👥 {account.followers_count.toLocaleString()} abonnés</span>
+                          )}
+                          {account.posts_count !== undefined && account.posts_count !== null && (
+                            <span>📝 {account.posts_count} posts</span>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-center gap-2">
-                    {/* Remove from project button */}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => onRemoveAccount(project.id, account.id)}
-                      className="hover:bg-red-500/10 text-red-400"
-                      title="Retirer du projet"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
-      </Card>
+                    <div className="flex items-center gap-2">
+                      {/* Refresh account data button */}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={async () => {
+                          if (onRefreshAccount && matchingAccount) {
+                            await onRefreshAccount(matchingAccount);
+                          }
+                        }}
+                        className="hover:bg-gold/10 text-gold"
+                        title="Actualiser les données du compte"
+                      >
+                        <RefreshCw className="w-4 h-4" />
+                      </Button>
+
+                      {/* Disconnect button */}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          if (confirm(`Voulez-vous déconnecter ${account.platform} (@${account.username}) ?`)) {
+                            onRemoveAccount(project.id, account.id);
+                          }
+                        }}
+                        className="hover:bg-red-500/10 text-red-400"
+                        title="Déconnecter le compte"
+                      >
+                        <XCircle className="w-4 h-4" />
+                      </Button>
+
+                      {/* Remove from project button */}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => onRemoveAccount(project.id, account.id)}
+                        className="hover:bg-red-500/10 text-red-400"
+                        title="Retirer du projet"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
+        </Card>
+      </div>
     </div>
   );
 }
