@@ -51,7 +51,8 @@ export class OAuthManager {
   async storeTokens(
     platform: SocialPlatform,
     username: string,
-    tokens: OAuthTokens
+    tokens: OAuthTokens,
+    externalAccountId?: string
   ): Promise<SocialAccount | null> {
     try {
       // Get current user session
@@ -64,20 +65,21 @@ export class OAuthManager {
 
       const userId = session.user.id;
 
-      // Check if account already exists for this user with the same username
+      // Check if account already exists for this user with the same external_account_id
       // This allows multiple accounts from the same platform (e.g., multiple YouTube channels)
       const { data: existing } = await supabase
         .from('social_connections')
         .select('id')
         .eq('platform', platform)
-        .eq('username', username)
         .eq('user_id', userId)
+        .eq('external_account_id', externalAccountId || '')
         .maybeSingle();
 
       const accountData = {
         user_id: userId, // IMPORTANT: Associer le compte à l'utilisateur
         platform: platform,
         username: username,
+        external_account_id: externalAccountId || null,
         access_token: tokens.access_token, // TODO: Chiffrer avant stockage
         refresh_token: tokens.refresh_token,
         expires_at: tokens.expires_at ? new Date(tokens.expires_at * 1000).toISOString() : null,
@@ -88,8 +90,8 @@ export class OAuthManager {
       let data, error;
 
       if (existing) {
-        // Update existing account (same platform + same username)
-        console.log('[OAuthManager] Updating existing account:', { platform, username, accountId: existing.id });
+        // Update existing account (same platform + same external_account_id)
+        console.log('[OAuthManager] Updating existing account:', { platform, username, externalAccountId, accountId: existing.id });
         const result = await supabase
           .from('social_connections')
           .update(accountData)
@@ -100,8 +102,8 @@ export class OAuthManager {
         data = result.data;
         error = result.error;
       } else {
-        // Insert new account (allows multiple accounts from same platform with different usernames)
-        console.log('[OAuthManager] Creating new account:', { platform, username });
+        // Insert new account (allows multiple accounts from same platform with different external IDs)
+        console.log('[OAuthManager] Creating new account:', { platform, username, externalAccountId });
         const result = await supabase
           .from('social_connections')
           .insert(accountData)

@@ -86,8 +86,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       console.log('[OAuth Callback] RAW Profile data received:', JSON.stringify(profile, null, 2));
 
-      // Extraire le username selon la plateforme
+      // Extraire le username et external_account_id selon la plateforme
       let username = '';
+      let externalAccountId = '';
       let followersCount = '0';
       let postsCount = '0';
       let profileData: any = {};
@@ -95,6 +96,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       switch (savedPlatform) {
         case 'instagram':
           username = profile.username || '';
+          externalAccountId = profile.id || profile.user_id || '';
           followersCount = profile.followers_count?.toString() || '0';
           profileData = { account_type: profile.account_type, media_count: profile.media_count };
           break;
@@ -108,46 +110,57 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
             videoCount: profile.data?.user?.video_count
           });
           username = profile.data?.user?.display_name || '';
+          externalAccountId = profile.data?.user?.open_id || profile.data?.user?.union_id || '';
           followersCount = profile.data?.user?.follower_count?.toString() || '0';
           postsCount = profile.data?.user?.video_count?.toString() || '0';
           profileData = profile.data?.user;
-          console.log('[OAuth Callback] Extracted TikTok data:', { username, followersCount, postsCount });
+          console.log('[OAuth Callback] Extracted TikTok data:', { username, externalAccountId, followersCount, postsCount });
           break;
         case 'youtube':
           username = profile.items?.[0]?.snippet?.title || '';
+          externalAccountId = profile.items?.[0]?.id || '';
           followersCount = profile.items?.[0]?.statistics?.subscriberCount || '0';
+          postsCount = profile.items?.[0]?.statistics?.videoCount || '0';
           profileData = profile.items?.[0];
           break;
         case 'twitter':
           username = profile.data?.username || '';
+          externalAccountId = profile.data?.id || '';
           followersCount = profile.data?.public_metrics?.followers_count?.toString() || '0';
           profileData = profile.data;
           break;
         case 'linkedin':
           username = `${profile.localizedFirstName || ''} ${profile.localizedLastName || ''}`.trim();
+          externalAccountId = profile.id || '';
           profileData = profile;
           break;
         case 'facebook':
           username = profile.name || profile.id || '';
+          externalAccountId = profile.id || '';
           profileData = { id: profile.id, name: profile.name, picture: profile.picture };
           break;
         case 'whatsapp':
           username = profile.name || profile.id || '';
+          externalAccountId = profile.id || '';
           profileData = { id: profile.id, name: profile.name };
           break;
         default:
           username = 'Unknown';
+          externalAccountId = '';
       }
+
+      console.log('[OAuth Callback] Extracted data:', { username, externalAccountId, followersCount, postsCount });
 
       setMessage('Sauvegarde de la connexion...');
 
-      console.log('[OAuth Callback] Storing tokens for:', savedPlatform, { username, followersCount, postsCount });
+      console.log('[OAuth Callback] Storing tokens for:', savedPlatform, { username, externalAccountId, followersCount, postsCount });
 
       // Stocker les tokens et les informations dans Supabase
       const account = await oauthManager.storeTokens(
         savedPlatform,
         username,
-        tokens
+        tokens,
+        externalAccountId
       );
 
       if (!account) {

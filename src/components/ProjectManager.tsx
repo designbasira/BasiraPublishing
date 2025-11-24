@@ -267,17 +267,20 @@ export function ProjectManager({
     }
 
     try {
-      const supabase = (await import('../lib/supabase')).supabase;
+      const { supabase } = await import('../lib/supabase');
+
+      console.log('[ProjectManager] Disconnecting account:', { accountId, platform, username });
 
       // Marquer le compte comme déconnecté dans la base de données
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('social_connections')
         .update({
           connected: false,
           access_token: null,
           refresh_token: null
         })
-        .eq('id', accountId);
+        .eq('id', accountId)
+        .select();
 
       if (error) {
         console.error('Error disconnecting account:', error);
@@ -285,8 +288,11 @@ export function ProjectManager({
         return;
       }
 
+      console.log('[ProjectManager] Account disconnected:', data);
+
       // Recharger les données
       if (selectedProjectId) {
+        console.log('[ProjectManager] Reloading selected project:', selectedProjectId);
         await loadSelectedProject(selectedProjectId);
       }
       await loadData();
@@ -352,6 +358,8 @@ export function ProjectManager({
         onToggleAccount={handleToggleAccount}
         onConnectAccount={onConnectAccount}
         onRefreshAccount={onRefreshAccount}
+        selectedProjectId={selectedProjectId}
+        loadSelectedProject={loadSelectedProject}
         theme={theme}
       />
     );
@@ -699,6 +707,8 @@ interface ProjectDetailViewProps {
   onToggleAccount: (projectId: string, accountId: string, isInProject: boolean) => void;
   onConnectAccount?: (account: SocialAccountFromParent, projectId?: string) => Promise<void>;
   onRefreshAccount?: (account: SocialAccountFromParent) => Promise<void>;
+  selectedProjectId: string | null;
+  loadSelectedProject: (projectId: string) => Promise<void>;
   theme: string;
 }
 
@@ -712,6 +722,8 @@ function ProjectDetailView({
   onToggleAccount,
   onConnectAccount,
   onRefreshAccount,
+  selectedProjectId,
+  loadSelectedProject,
   theme
 }: ProjectDetailViewProps) {
   const { t } = useTranslation();
@@ -975,7 +987,17 @@ function ProjectDetailView({
                         size="sm"
                         onClick={async () => {
                           if (onRefreshAccount && matchingAccount) {
-                            await onRefreshAccount(matchingAccount);
+                            // Create a proper account object with dbId for refresh
+                            const accountToRefresh = {
+                              ...matchingAccount,
+                              dbId: account.id,
+                              username: account.username
+                            };
+                            await onRefreshAccount(accountToRefresh);
+                            // Reload the project to show updated data
+                            if (selectedProjectId) {
+                              await loadSelectedProject(selectedProjectId);
+                            }
                           }
                         }}
                         className="hover:bg-gold/10 text-gold"
@@ -989,7 +1011,10 @@ function ProjectDetailView({
                         variant="ghost"
                         size="sm"
                         onClick={() => onDisconnectAccount(account.id, account.platform, account.username)}
-                        className="hover:bg-orange-500/10 text-orange-400"
+                        className="hover:bg-yellow-700/10 text-yellow-700 hover:text-yellow-600"
+                        style={{
+                          color: '#8B7355'
+                        }}
                         title="Déconnecter le compte (vous pourrez vous reconnecter plus tard)"
                       >
                         <XCircle className="w-4 h-4" />
