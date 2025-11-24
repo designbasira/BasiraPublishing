@@ -608,7 +608,7 @@ export function ConnectedAccountsPage() {
                       </>
                     ) : (
                       <Button
-                        onClick={() => handleConnect(account)}
+                        onClick={() => handleConnect(account, selectedProjectId || undefined)}
                         disabled={isLoading}
                         className="gold-gradient"
                       >
@@ -753,7 +753,7 @@ export function ConnectedAccountsPage() {
                       if (!isAlreadyConnected) {
                         setSelectedPlatform(account);
                         setShowAddAccountDialog(false);
-                        handleConnect(account);
+                        handleConnect(account, selectedProjectId || undefined);
                       }
                     }}
                     disabled={!!isAlreadyConnected}
