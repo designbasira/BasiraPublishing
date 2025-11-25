@@ -215,7 +215,7 @@ export function ConnectedAccountsPage() {
     }
   };
 
-  const handleConnect = async (account: SocialAccount, projectId?: string) => {
+  const handleConnect = async (account: SocialAccount, projectId?: string, existingAccountId?: string) => {
     setLoading({ ...loading, [account.id]: true });
 
     try {
@@ -339,11 +339,12 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      console.log(`[ConnectedAccountsPage] Initiating OAuth for ${platform}`, { projectId, hasProjectId: !!projectId });
+      console.log(`[ConnectedAccountsPage] Initiating OAuth for ${platform}`, { projectId, existingAccountId, hasProjectId: !!projectId });
 
       // Initiate OAuth flow - this will redirect the user
       // Pass projectId if provided to automatically add account to project after OAuth
-      await oauthManager.initiateOAuth(platform, projectId);
+      // Pass existingAccountId if reconnecting an existing disconnected account
+      await oauthManager.initiateOAuth(platform, projectId, existingAccountId);
 
     } catch (err: any) {
       console.error('Error in handleConnect:', err);

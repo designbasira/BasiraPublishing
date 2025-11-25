@@ -12,9 +12,10 @@ export class OAuthManager {
    * Redirige l'utilisateur vers la page d'autorisation de la plateforme
    * @param platform - La plateforme sociale à connecter
    * @param projectId - ID du projet auquel ajouter le compte après connexion (optionnel)
+   * @param existingAccountId - ID du compte existant à reconnecter (optionnel)
    */
-  async initiateOAuth(platform: SocialPlatform, projectId?: string): Promise<void> {
-    console.log(`Initiating OAuth for ${platform}`, { projectId });
+  async initiateOAuth(platform: SocialPlatform, projectId?: string, existingAccountId?: string): Promise<void> {
+    console.log(`Initiating OAuth for ${platform}`, { projectId, existingAccountId });
 
     // Générer l'URL d'autorisation
     const authUrl = generateAuthUrl(platform);
@@ -37,6 +38,14 @@ export class OAuthManager {
     } else {
       // S'assurer qu'il n'y a pas de projectId obsolète
       sessionStorage.removeItem('oauth_target_project');
+    }
+
+    // Sauvegarder l'ID du compte existant si reconnexion
+    if (existingAccountId) {
+      sessionStorage.setItem('oauth_existing_account_id', existingAccountId);
+      console.log(`[OAuth] Existing account ID saved for reconnection: ${existingAccountId}`);
+    } else {
+      sessionStorage.removeItem('oauth_existing_account_id');
     }
 
     console.log(`Redirecting to: ${authUrl}`);

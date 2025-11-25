@@ -153,37 +153,78 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       setMessage('Sauvegarde de la connexion...');
 
-      console.log('[OAuth Callback] Storing tokens for:', savedPlatform, { username, externalAccountId, followersCount, postsCount });
+      // Vérifier s'il y a un compte existant à reconnecter
+      const existingAccountId = sessionStorage.getItem('oauth_existing_account_id');
 
-      // Stocker les tokens et les informations dans Supabase
-      const account = await oauthManager.storeTokens(
-        savedPlatform,
-        username,
-        tokens,
-        externalAccountId
-      );
+      let account: any = null;
 
-      if (!account) {
-        console.error('[OAuth Callback] Failed to store tokens in Supabase');
-        throw new Error('Échec de la sauvegarde de la connexion');
-      }
+      if (existingAccountId) {
+        // RECONNEXION: Mettre à jour le compte existant au lieu d'en créer un nouveau
+        console.log('[OAuth Callback] Reconnecting existing account:', existingAccountId);
 
-      console.log('[OAuth Callback] Tokens stored successfully. Account ID:', account.id);
+        const { data: updatedAccount, error: updateError } = await supabase
+          .from('social_connections')
+          .update({
+            username: username,
+            external_account_id: externalAccountId,
+            access_token: tokens.access_token,
+            refresh_token: tokens.refresh_token || null,
+            token_expires_at: tokens.expires_in
+              ? new Date(Date.now() + tokens.expires_in * 1000).toISOString()
+              : null,
+            connected: true,
+            followers_count: followersCount,
+            posts_count: postsCount,
+            profile_data: profileData,
+            last_sync_at: new Date().toISOString(),
+          })
+          .eq('id', existingAccountId)
+          .select()
+          .single();
 
-      // Mettre à jour les informations supplémentaires
-      const { error: updateError } = await supabase
-        .from('social_connections')
-        .update({
-          followers_count: followersCount,
-          posts_count: postsCount,
-          profile_data: profileData,
-        })
-        .eq('platform', savedPlatform);
+        if (updateError) {
+          console.error('[OAuth Callback] Failed to reconnect account:', updateError);
+          throw new Error('Échec de la reconnexion du compte');
+        }
 
-      if (updateError) {
-        console.error('[OAuth Callback] Failed to update profile data:', updateError);
+        account = updatedAccount;
+        console.log('[OAuth Callback] Account reconnected successfully:', account.id);
+
+        // Nettoyer l'ID du compte existant
+        sessionStorage.removeItem('oauth_existing_account_id');
       } else {
-        console.log('[OAuth Callback] Profile data updated successfully');
+        // NOUVELLE CONNEXION: Créer un nouveau compte
+        console.log('[OAuth Callback] Storing tokens for new account:', savedPlatform, { username, externalAccountId });
+
+        account = await oauthManager.storeTokens(
+          savedPlatform,
+          username,
+          tokens,
+          externalAccountId
+        );
+
+        if (!account) {
+          console.error('[OAuth Callback] Failed to store tokens in Supabase');
+          throw new Error('Échec de la sauvegarde de la connexion');
+        }
+
+        console.log('[OAuth Callback] Tokens stored successfully. Account ID:', account.id);
+
+        // Mettre à jour les informations supplémentaires pour le nouveau compte
+        const { error: updateError } = await supabase
+          .from('social_connections')
+          .update({
+            followers_count: followersCount,
+            posts_count: postsCount,
+            profile_data: profileData,
+          })
+          .eq('id', account.id);
+
+        if (updateError) {
+          console.error('[OAuth Callback] Failed to update profile data:', updateError);
+        } else {
+          console.log('[OAuth Callback] Profile data updated successfully');
+        }
       }
 
       // Succès !

@@ -57,7 +57,7 @@ interface ProjectManagerProps {
   onProjectSelect?: (projectId: string | null) => void;
   selectedProjectId?: string | null;
   availableSocialAccounts?: SocialAccountFromParent[];
-  onConnectAccount?: (account: SocialAccountFromParent, projectId?: string) => Promise<void>;
+  onConnectAccount?: (account: SocialAccountFromParent, projectId?: string, existingAccountId?: string) => Promise<void>;
   onRefreshAccount?: (account: SocialAccountFromParent) => Promise<void>;
 }
 
@@ -730,7 +730,7 @@ interface ProjectDetailViewProps {
   onRemoveAccount: (projectId: string, accountId: string) => void;
   onDisconnectAccount: (accountId: string, platform: string, username: string) => void;
   onToggleAccount: (projectId: string, accountId: string, isInProject: boolean) => void;
-  onConnectAccount?: (account: SocialAccountFromParent, projectId?: string) => Promise<void>;
+  onConnectAccount?: (account: SocialAccountFromParent, projectId?: string, existingAccountId?: string) => Promise<void>;
   onRefreshAccount?: (account: SocialAccountFromParent) => Promise<void>;
   selectedProjectId: string | null;
   loadSelectedProject: (projectId: string) => Promise<void>;
@@ -994,7 +994,7 @@ function ProjectDetailView({
                             </Badge>
                           )}
                         </div>
-                        {account.username && (
+                        {account.connected && account.username && (
                           <p className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>
                             @{account.username}
                           </p>
@@ -1058,7 +1058,8 @@ function ProjectDetailView({
                           size="sm"
                           onClick={async () => {
                             if (onConnectAccount && matchingAccount) {
-                              await onConnectAccount(matchingAccount, project.id);
+                              // Pass the existing account ID to reconnect to the same slot
+                              await onConnectAccount(matchingAccount, project.id, account.id);
                             }
                           }}
                           className="hover:bg-green-500/10 text-green-500 hover:text-green-400"
