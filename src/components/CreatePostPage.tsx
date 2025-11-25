@@ -31,6 +31,7 @@ const socialPlatforms = [
 ];
 
 interface ConnectedAccount {
+  id: string;
   platform: string;
   username: string;
   access_token: string;
@@ -41,7 +42,8 @@ export function CreatePostPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
+  // Stocke les IDs des comptes sélectionnés (pas les plateformes)
+  const [selectedAccountIds, setSelectedAccountIds] = useState<string[]>([]);
   const [content, setContent] = useState("");
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
   const [projectAccounts, setProjectAccounts] = useState<ConnectedAccount[]>([]);
@@ -96,7 +98,7 @@ export function CreatePostPage() {
     try {
       const { data, error } = await supabase
         .from('social_connections')
-        .select('platform, username, access_token, connected')
+        .select('id, platform, username, access_token, connected')
         .eq('connected', true);
 
       if (error) {
@@ -117,11 +119,12 @@ export function CreatePostPage() {
     try {
       const result = await getProjectWithAccounts(selectedProjectId);
       if (result.success && result.data) {
-        // Map to ConnectedAccount format
+        // Map to ConnectedAccount format avec l'ID
         const accounts: ConnectedAccount[] = result.data.accounts.map(acc => ({
+          id: acc.id,
           platform: acc.platform,
           username: acc.username,
-          access_token: '', // We don't need token for UI, only for publishing
+          access_token: acc.access_token || '',
           connected: acc.connected,
         }));
         setProjectAccounts(accounts);
@@ -132,28 +135,19 @@ export function CreatePostPage() {
     }
   };
 
-  const togglePlatform = (id: string) => {
-    // Use project accounts if project selected, otherwise use all connected accounts
-    const accountsToCheck = selectedProjectId ? projectAccounts : connectedAccounts;
-
-    const isConnected = accountsToCheck.some(
-      acc => acc.platform.toLowerCase() === id.toLowerCase() && acc.connected
-    );
-
-    if (!isConnected) {
-      if (selectedProjectId) {
-        alert(t('dashboard.pages.create_post.alerts.account_not_in_project'));
-      } else {
-        alert(t('dashboard.pages.create_post.alerts.connect_account_first', { platform: id }));
-      }
-      return;
-    }
-
-    if (selectedPlatforms.includes(id)) {
-      setSelectedPlatforms(selectedPlatforms.filter(p => p !== id));
+  // Toggle un compte individuel (par son ID)
+  const toggleAccount = (accountId: string) => {
+    if (selectedAccountIds.includes(accountId)) {
+      setSelectedAccountIds(selectedAccountIds.filter(id => id !== accountId));
     } else {
-      setSelectedPlatforms([...selectedPlatforms, id]);
+      setSelectedAccountIds([...selectedAccountIds, accountId]);
     }
+  };
+
+  // Récupérer les comptes à afficher selon le contexte
+  const getAccountsToDisplay = (): ConnectedAccount[] => {
+    const accounts = selectedProjectId ? projectAccounts : connectedAccounts;
+    return accounts.filter(acc => acc.connected);
   };
 
   // Image handling (single)
@@ -302,7 +296,7 @@ export function CreatePostPage() {
       const draft = {
         name: draftName,
         content,
-        platforms: selectedPlatforms,
+        account_ids: selectedAccountIds,
         media_type: mediaType,
         image_previews: imagePreviews,
         video_preview: videoPreview,
@@ -341,7 +335,7 @@ export function CreatePostPage() {
       return;
     }
 
-    if (!content.trim() || selectedPlatforms.length === 0) {
+    if (!content.trim() || selectedAccountIds.length === 0) {
       alert(t('dashboard.pages.create_post.alerts.fill_content_and_platform'));
       return;
     }
@@ -356,7 +350,7 @@ export function CreatePostPage() {
     try {
       const scheduledPost = {
         content,
-        platforms: selectedPlatforms,
+        account_ids: selectedAccountIds,
         media_type: mediaType,
         image_previews: imagePreviews,
         video_preview: videoPreview,
@@ -394,7 +388,7 @@ export function CreatePostPage() {
       return;
     }
 
-    if (selectedPlatforms.length === 0) {
+    if (selectedAccountIds.length === 0) {
       alert(t('dashboard.pages.create_post.alerts.select_platform'));
       return;
     }
@@ -403,50 +397,51 @@ export function CreatePostPage() {
     setPublishResults({});
 
     const results: Record<string, { success: boolean; message: string }> = {};
+    const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
 
     // Prepare media URLs (in production, upload to cloud storage first)
     let imageUrl = imagePreviews.length > 0 ? imagePreviews[0] : "";
     let videoUrl = videoPreview;
 
-    for (const platformId of selectedPlatforms) {
+    for (const accountId of selectedAccountIds) {
       try {
-        const account = connectedAccounts.find(
-          acc => acc.platform.toLowerCase() === platformId.toLowerCase()
-        );
+        const account = accountsToUse.find(acc => acc.id === accountId);
 
         if (!account) {
-          results[platformId] = {
+          results[accountId] = {
             success: false,
             message: t('dashboard.pages.create_post.alerts.account_not_found')
           };
           continue;
         }
 
-        console.log(`[CreatePostPage] Publishing to ${platformId}...`);
+        const platformId = account.platform.toLowerCase();
+        const resultKey = `${account.platform}-${account.username}`;
+        console.log(`[CreatePostPage] Publishing to ${platformId} (${account.username})...`);
 
         if (platformId === 'facebook') {
           const publisher = new FacebookPublisher();
           // Note: For Facebook, we need a Page token, not user token
           // This is a simplified version - full implementation requires page selection
-          results[platformId] = {
+          results[resultKey] = {
             success: false,
             message: t('dashboard.pages.create_post.alerts.facebook_needs_page')
           };
         } else if (platformId === 'instagram') {
           // Instagram publishing will be implemented with InstagramPublisher
-          results[platformId] = {
+          results[resultKey] = {
             success: false,
             message: t('dashboard.pages.create_post.alerts.instagram_coming_soon')
           };
         } else {
-          results[platformId] = {
+          results[resultKey] = {
             success: false,
             message: t('dashboard.pages.create_post.alerts.platform_not_implemented')
           };
         }
       } catch (err: any) {
-        console.error(`Error publishing to ${platformId}:`, err);
-        results[platformId] = {
+        console.error(`Error publishing to account ${accountId}:`, err);
+        results[accountId] = {
           success: false,
           message: err.message || t('dashboard.pages.create_post.alerts.general_error')
         };
@@ -504,7 +499,7 @@ export function CreatePostPage() {
             selectedProjectId={selectedProjectId}
             onSelectProject={(projectId) => {
               setSelectedProjectId(projectId);
-              setSelectedPlatforms([]); // Reset selection when project changes
+              setSelectedAccountIds([]); // Reset selection when project changes
             }}
             showAllOption={true}
             allOptionLabel={t('dashboard.pages.create_post.project.all_my_accounts')}
@@ -699,7 +694,7 @@ export function CreatePostPage() {
             </Card>
           </motion.div>
 
-          {/* Platform Selection */}
+          {/* Platform Selection - Affiche tous les comptes connectés individuellement */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -720,58 +715,74 @@ export function CreatePostPage() {
                 {t('dashboard.pages.create_post.platforms.only_connected')}
               </p>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
-                {socialPlatforms.map((platform) => {
-                  const Icon = platform.icon;
-                  const isSelected = selectedPlatforms.includes(platform.id);
+                {/* Afficher chaque compte connecté individuellement */}
+                {getAccountsToDisplay().map((account) => {
+                  const platform = socialPlatforms.find(
+                    p => p.id.toLowerCase() === account.platform.toLowerCase()
+                  );
+                  if (!platform) return null;
 
-                  // Use project accounts if project selected, otherwise use all connected accounts
-                  const accountsToCheck = selectedProjectId ? projectAccounts : connectedAccounts;
-                  const isConnected = accountsToCheck.some(
-                    acc => acc.platform.toLowerCase() === platform.id.toLowerCase()
-                  );
-                  const account = accountsToCheck.find(
-                    acc => acc.platform.toLowerCase() === platform.id.toLowerCase()
-                  );
+                  const Icon = platform.icon;
+                  const isSelected = selectedAccountIds.includes(account.id);
 
                   return (
                     <button
-                      key={platform.id}
-                      onClick={() => togglePlatform(platform.id)}
-                      disabled={!isConnected}
+                      key={account.id}
+                      onClick={() => toggleAccount(account.id)}
                       className={`p-3 sm:p-4 rounded-lg border-2 transition-all duration-300 relative ${
                         isSelected
                           ? "border-gold bg-gold/10 gold-glow"
-                          : isConnected
-                          ? "border-border bg-secondary/50 hover:border-gold/50"
-                          : "border-border bg-secondary/20 opacity-50 cursor-not-allowed"
+                          : "border-border bg-secondary/50 hover:border-gold/50"
                       }`}
                     >
                       {/* Connected Badge */}
-                      {isConnected && (
-                        <div className="absolute top-1 right-1">
-                          <CheckCircle2 className="w-3 h-3 text-green-500" />
-                        </div>
-                      )}
+                      <div className="absolute top-1 right-1">
+                        <CheckCircle2 className="w-3 h-3 text-green-500" />
+                      </div>
 
                       <div className="flex items-center gap-2 sm:gap-3">
-                        <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? "text-gold" : isConnected ? "text-gold" : "text-muted-foreground"}`} />
+                        <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? "text-gold" : "text-gold"}`} />
                         <div className="text-left">
                           <div className={`text-sm sm:text-base ${isSelected ? "text-gold" : "text-foreground"}`}>
                             {platform.name}
                           </div>
-                          {isConnected && account && (
-                            <div
-                              className="text-xs truncate max-w-[100px]"
-                              style={{ color: theme === 'light' ? '#FFFFFF' : undefined }}
-                            >
-                              {account.username}
-                            </div>
-                          )}
+                          <div
+                            className="text-xs truncate max-w-[100px]"
+                            style={{ color: theme === 'light' ? '#FFFFFF' : 'var(--text-secondary)' }}
+                          >
+                            {account.username}
+                          </div>
                         </div>
                       </div>
                     </button>
                   );
                 })}
+
+                {/* Afficher les plateformes non connectées (désactivées) */}
+                {socialPlatforms
+                  .filter(platform => !getAccountsToDisplay().some(
+                    acc => acc.platform.toLowerCase() === platform.id.toLowerCase()
+                  ))
+                  .map((platform) => {
+                    const Icon = platform.icon;
+                    return (
+                      <button
+                        key={platform.id}
+                        disabled
+                        className="p-3 sm:p-4 rounded-lg border-2 border-border bg-secondary/20 opacity-50 cursor-not-allowed"
+                      >
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
+                          <div className="text-left">
+                            <div className="text-sm sm:text-base text-foreground">
+                              {platform.name}
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })
+                }
               </div>
             </Card>
           </motion.div>
@@ -882,7 +893,7 @@ export function CreatePostPage() {
                   variant="outline"
                   className="flex-1 border-gold/30 hover:bg-gold/10 whitespace-nowrap overflow-hidden"
                   onClick={handleSchedule}
-                  disabled={!scheduledDate || !scheduledTime || savingDraft || !content.trim() || selectedPlatforms.length === 0}
+                  disabled={!scheduledDate || !scheduledTime || savingDraft || !content.trim() || selectedAccountIds.length === 0}
                 >
                   {savingDraft ? (
                     <>
@@ -899,7 +910,7 @@ export function CreatePostPage() {
                 <Button
                   className="flex-1 gold-gradient hover:gold-glow whitespace-nowrap overflow-hidden"
                   onClick={handlePublish}
-                  disabled={publishing || selectedPlatforms.length === 0 || !content.trim()}
+                  disabled={publishing || selectedAccountIds.length === 0 || !content.trim()}
                 >
                   {publishing ? (
                     <>
@@ -963,14 +974,18 @@ export function CreatePostPage() {
                 {t('dashboard.pages.create_post.preview.title')}
               </h3>
 
-              {selectedPlatforms.map((platformId, index) => {
-                const platform = socialPlatforms.find(p => p.id === platformId);
+              {selectedAccountIds.map((accountId, index) => {
+                const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
+                const account = accountsToUse.find(acc => acc.id === accountId);
+                if (!account) return null;
+
+                const platform = socialPlatforms.find(p => p.id.toLowerCase() === account.platform.toLowerCase());
                 if (!platform) return null;
                 const Icon = platform.icon;
-                
+
                 return (
                   <motion.div
-                    key={platformId}
+                    key={accountId}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
@@ -979,6 +994,9 @@ export function CreatePostPage() {
                     <div className="flex items-center gap-2 mb-3">
                       <Icon className="w-4 h-4 text-gold" />
                       <span className="text-sm">{platform.name}</span>
+                      <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        @{account.username}
+                      </span>
                     </div>
                     <div className="space-y-2">
                       <div className="aspect-square bg-accent/10 rounded-lg flex items-center justify-center overflow-hidden">
@@ -998,7 +1016,7 @@ export function CreatePostPage() {
                 );
               })}
 
-              {selectedPlatforms.length === 0 && (
+              {selectedAccountIds.length === 0 && (
                 <div className="text-center py-8" style={{ color: 'var(--text-secondary)' }}>
                   <p>{t('dashboard.pages.create_post.preview.select_platform')}</p>
                 </div>
