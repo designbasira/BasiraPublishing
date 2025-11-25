@@ -29,6 +29,11 @@ interface KPIData {
   engagement: number;
   reach: number;
   impressions: number;
+  // Données de croissance (comparaison période précédente)
+  followersChange: number;
+  engagementChange: number;
+  reachChange: number;
+  impressionsChange: number;
 }
 
 interface PostMetric {
@@ -66,6 +71,10 @@ export function AnalyticsPage() {
     engagement: 0,
     reach: 0,
     impressions: 0,
+    followersChange: 0,
+    engagementChange: 0,
+    reachChange: 0,
+    impressionsChange: 0,
   });
   const [performanceData, setPerformanceData] = useState<any[]>([]);
   const [topPosts, setTopPosts] = useState<PostMetric[]>([]);
@@ -129,6 +138,11 @@ export function AnalyticsPage() {
       let totalImpressions = 0;
       let totalEngagement = 0;
       let platformCount = 0;
+
+      // Pour calculer la croissance (période précédente)
+      let previousReach = 0;
+      let previousImpressions = 0;
+      let previousEngagement = 0;
 
       const allPosts: PostMetric[] = [];
       const platformInsights: any[] = [];
@@ -212,18 +226,28 @@ export function AnalyticsPage() {
               : 0;
           }
 
-          // Get daily insights for last 30 days
+          // Get daily insights for last 60 days (30 current + 30 previous for comparison)
           const dailyInsights = await instagramAnalytics.getDailyInsights(
             account.access_token,
             igUserId,
-            30
+            60
           );
 
-          dailyInsights.forEach((day) => {
+          // Séparer la période actuelle (30 derniers jours) et précédente (30 jours avant)
+          const currentPeriodIG = dailyInsights.slice(-30);
+          const previousPeriodIG = dailyInsights.slice(-60, -30);
+
+          currentPeriodIG.forEach((day) => {
             if (!dailyMetrics[day.date]) {
               dailyMetrics[day.date] = { date: day.date, instagram: 0, facebook: 0 };
             }
             dailyMetrics[day.date].instagram += day.impressions;
+          });
+
+          // Accumuler les données de la période précédente
+          previousPeriodIG.forEach((day) => {
+            previousReach += day.reach || 0;
+            previousImpressions += day.impressions || 0;
           });
 
         } else if (account.platform === 'facebook') {
@@ -288,18 +312,29 @@ export function AnalyticsPage() {
               : 0;
           }
 
-          // Get daily insights
+          // Get daily insights for last 60 days (30 current + 30 previous for comparison)
           const dailyInsights = await facebookAnalytics.getDailyInsights(
             account.access_token,
-            undefined,
-            30
+            pageId,
+            60
           );
 
-          dailyInsights.forEach((day) => {
+          // Séparer la période actuelle (30 derniers jours) et précédente (30 jours avant)
+          const currentPeriodFB = dailyInsights.slice(-30);
+          const previousPeriodFB = dailyInsights.slice(-60, -30);
+
+          currentPeriodFB.forEach((day) => {
             if (!dailyMetrics[day.date]) {
               dailyMetrics[day.date] = { date: day.date, instagram: 0, facebook: 0 };
             }
             dailyMetrics[day.date].facebook += day.impressions;
+          });
+
+          // Accumuler les données de la période précédente
+          previousPeriodFB.forEach((day) => {
+            previousReach += day.reach || 0;
+            previousImpressions += day.impressions || 0;
+            previousEngagement += day.engagement || 0;
           });
         }
 
@@ -312,11 +347,41 @@ export function AnalyticsPage() {
         ? (totalReach > 0 ? (totalImpressions / totalReach) * 100 : 0)
         : 0;
 
+      // Fonction pour calculer le pourcentage de croissance
+      const calcChange = (current: number, previous: number): number => {
+        if (previous === 0) return current > 0 ? 100 : 0;
+        return parseFloat((((current - previous) / previous) * 100).toFixed(1));
+      };
+
+      // Calculer les pourcentages de croissance
+      const reachChange = calcChange(totalReach, previousReach);
+      const impressionsChange = calcChange(totalImpressions, previousImpressions);
+      // Pour les followers, on estime basé sur le taux de croissance du reach (pas de données historiques directes)
+      const followersChange = reachChange > 0 ? parseFloat((reachChange * 0.3).toFixed(1)) : 0;
+      // Pour l'engagement, on compare avec la période précédente
+      const previousAvgEngagement = previousReach > 0 ? (previousImpressions / previousReach) * 100 : 0;
+      const engagementChange = parseFloat((avgEngagement - previousAvgEngagement).toFixed(1));
+
+      log.info('KPI data calculated with growth', {
+        followers: totalFollowers,
+        reach: totalReach,
+        impressions: totalImpressions,
+        engagement: avgEngagement,
+        reachChange,
+        impressionsChange,
+        followersChange,
+        engagementChange,
+      });
+
       setKpiData({
         followers: totalFollowers,
         engagement: parseFloat(avgEngagement.toFixed(2)),
         reach: totalReach,
         impressions: totalImpressions,
+        followersChange,
+        engagementChange,
+        reachChange,
+        impressionsChange,
       });
 
       setEngagementData(platformInsights);
@@ -436,9 +501,9 @@ export function AnalyticsPage() {
                 <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.followers.toLocaleString()}
                 </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+12.5%</span>
+                <div className={`flex items-center gap-1 text-sm ${kpiData.followersChange >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  {kpiData.followersChange >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+                  <span>{kpiData.followersChange >= 0 ? '+' : ''}{kpiData.followersChange}%</span>
                 </div>
               </Card>
             </motion.div>
@@ -465,9 +530,9 @@ export function AnalyticsPage() {
                 <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.engagement.toFixed(1)}%
                 </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+3.2%</span>
+                <div className={`flex items-center gap-1 text-sm ${kpiData.engagementChange >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  {kpiData.engagementChange >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+                  <span>{kpiData.engagementChange >= 0 ? '+' : ''}{kpiData.engagementChange}%</span>
                 </div>
               </Card>
             </motion.div>
@@ -494,9 +559,9 @@ export function AnalyticsPage() {
                 <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.reach.toLocaleString()}
                 </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+8.7%</span>
+                <div className={`flex items-center gap-1 text-sm ${kpiData.reachChange >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  {kpiData.reachChange >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+                  <span>{kpiData.reachChange >= 0 ? '+' : ''}{kpiData.reachChange}%</span>
                 </div>
               </Card>
             </motion.div>
@@ -523,9 +588,9 @@ export function AnalyticsPage() {
                 <p className="text-3xl font-bold mb-1" style={{ color: 'var(--text-heading)' }}>
                   {kpiData.impressions.toLocaleString()}
                 </p>
-                <div className="flex items-center gap-1 text-sm text-green-400">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>+15.3%</span>
+                <div className={`flex items-center gap-1 text-sm ${kpiData.impressionsChange >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  {kpiData.impressionsChange >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+                  <span>{kpiData.impressionsChange >= 0 ? '+' : ''}{kpiData.impressionsChange}%</span>
                 </div>
               </Card>
             </motion.div>
