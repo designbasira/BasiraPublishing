@@ -460,9 +460,16 @@
         "title": "仪表板",
         "accounts_connected": "个已连接账户",
         "media_count": "个媒体",
-        "period_7days": "最近7天",
-        "period_30days": "最近30天",
-        "period_3months": "最近3个月",
+        "period_24h": "24小时",
+        "period_7days": "7天",
+        "period_30days": "30天",
+        "period_90days": "90天",
+        "period_custom": "自定义",
+        "period_invalid": "无效的时间段（最多365天）",
+        "period_select_range": "选择时间段",
+        "period_from": "开始日期",
+        "period_to": "结束日期",
+        "period_apply": "应用",
         "stats": {
           "total_engagement": "总互动量",
           "total_reach": "总触达量",
@@ -470,9 +477,11 @@
           "engagement_rate": "互动率"
         },
         "charts": {
+          "engagement_title": "互动量",
           "engagement_7days": "7天互动量",
           "platform_distribution": "平台分布",
-          "no_platform": "未连接平台"
+          "no_platform": "未连接平台",
+          "no_data": "该时间段暂无数据"
         },
         "recent_media": {
           "title": "最近媒体",

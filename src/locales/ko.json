@@ -460,9 +460,16 @@
         "title": "대시보드",
         "accounts_connected": "개 연결된 계정",
         "media_count": "개 미디어",
-        "period_7days": "최근 7일",
-        "period_30days": "최근 30일",
-        "period_3months": "최근 3개월",
+        "period_24h": "24시간",
+        "period_7days": "7일",
+        "period_30days": "30일",
+        "period_90days": "90일",
+        "period_custom": "사용자 지정",
+        "period_invalid": "잘못된 기간 (최대 365일)",
+        "period_select_range": "기간 선택",
+        "period_from": "시작일",
+        "period_to": "종료일",
+        "period_apply": "적용",
         "stats": {
           "total_engagement": "총 참여도",
           "total_reach": "총 도달률",
@@ -470,9 +477,11 @@
           "engagement_rate": "참여율"
         },
         "charts": {
+          "engagement_title": "참여도",
           "engagement_7days": "7일간 참여도",
           "platform_distribution": "플랫폼 분포",
-          "no_platform": "연결된 플랫폼 없음"
+          "no_platform": "연결된 플랫폼 없음",
+          "no_data": "이 기간에 대한 데이터가 없습니다"
         },
         "recent_media": {
           "title": "최근 미디어",

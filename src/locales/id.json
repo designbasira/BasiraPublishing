@@ -460,9 +460,16 @@
         "title": "Dashboard",
         "accounts_connected": "akun terhubung",
         "media_count": "media",
-        "period_7days": "7 hari terakhir",
-        "period_30days": "30 hari terakhir",
-        "period_3months": "3 bulan terakhir",
+        "period_24h": "24 jam",
+        "period_7days": "7 hari",
+        "period_30days": "30 hari",
+        "period_90days": "90 hari",
+        "period_custom": "Kustom",
+        "period_invalid": "Periode tidak valid (maks 365 hari)",
+        "period_select_range": "Pilih periode",
+        "period_from": "Dari",
+        "period_to": "Sampai",
+        "period_apply": "Terapkan",
         "stats": {
           "total_engagement": "Total Engagement",
           "total_reach": "Total Jangkauan",
@@ -470,9 +477,11 @@
           "engagement_rate": "Tingkat Engagement"
         },
         "charts": {
+          "engagement_title": "Engagement",
           "engagement_7days": "Engagement 7 Hari",
           "platform_distribution": "Distribusi Platform",
-          "no_platform": "Tidak ada platform terhubung"
+          "no_platform": "Tidak ada platform terhubung",
+          "no_data": "Tidak ada data tersedia untuk periode ini"
         },
         "recent_media": {
           "title": "Media Terbaru",

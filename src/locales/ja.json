@@ -460,9 +460,16 @@
         "title": "ダッシュボード",
         "accounts_connected": "個の接続済みアカウント",
         "media_count": "個のメディア",
-        "period_7days": "過去7日間",
-        "period_30days": "過去30日間",
-        "period_3months": "過去3ヶ月",
+        "period_24h": "24時間",
+        "period_7days": "7日間",
+        "period_30days": "30日間",
+        "period_90days": "90日間",
+        "period_custom": "カスタム",
+        "period_invalid": "無効な期間（最大365日）",
+        "period_select_range": "期間を選択",
+        "period_from": "開始日",
+        "period_to": "終了日",
+        "period_apply": "適用",
         "stats": {
           "total_engagement": "総エンゲージメント",
           "total_reach": "総リーチ",
@@ -470,9 +477,11 @@
           "engagement_rate": "エンゲージメント率"
         },
         "charts": {
+          "engagement_title": "エンゲージメント",
           "engagement_7days": "7日間のエンゲージメント",
           "platform_distribution": "プラットフォーム分布",
-          "no_platform": "接続されたプラットフォームなし"
+          "no_platform": "接続されたプラットフォームなし",
+          "no_data": "この期間のデータはありません"
         },
         "recent_media": {
           "title": "最近のメディア",

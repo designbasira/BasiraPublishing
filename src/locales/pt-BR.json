@@ -460,9 +460,16 @@
         "title": "Dashboard",
         "accounts_connected": "conta(s) conectada(s)",
         "media_count": "mídia(s)",
-        "period_7days": "Últimos 7 dias",
-        "period_30days": "Últimos 30 dias",
-        "period_3months": "Últimos 3 meses",
+        "period_24h": "24 horas",
+        "period_7days": "7 dias",
+        "period_30days": "30 dias",
+        "period_90days": "90 dias",
+        "period_custom": "Personalizado",
+        "period_invalid": "Período inválido (máx 365 dias)",
+        "period_select_range": "Selecionar período",
+        "period_from": "De",
+        "period_to": "Até",
+        "period_apply": "Aplicar",
         "stats": {
           "total_engagement": "Engajamento Total",
           "total_reach": "Alcance Total",
@@ -470,9 +477,11 @@
           "engagement_rate": "Taxa de Engajamento"
         },
         "charts": {
+          "engagement_title": "Engajamento",
           "engagement_7days": "Engajamento em 7 dias",
           "platform_distribution": "Distribuição por Plataforma",
-          "no_platform": "Nenhuma plataforma conectada"
+          "no_platform": "Nenhuma plataforma conectada",
+          "no_data": "Nenhum dado disponível para este período"
         },
         "recent_media": {
           "title": "Mídia Recente",

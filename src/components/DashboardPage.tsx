@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, ArrowDownRight, Loader2, Instagram, Facebook, FolderOpen } from "lucide-react";
-import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
@@ -11,6 +11,10 @@ import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 import { ProjectSelector } from "./ProjectSelector";
 import { getProjectWithAccounts } from "../api/projectsApi";
+import { PeriodSelector, PeriodType, CustomRange, getPeriodDays } from "./dashboard/PeriodSelector";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('DashboardPage');
 
 interface DashboardStats {
   totalEngagement: number;
@@ -132,10 +136,16 @@ export function DashboardPage() {
   const [engagementData, setEngagementData] = useState<EngagementDataPoint[]>([]);
   const [recentPosts, setRecentPosts] = useState<SocialMediaPost[]>([]);
 
-  // Charger les données quand le projet sélectionné change
+  // États pour le sélecteur de période du graphique d'engagement
+  const [engagementPeriod, setEngagementPeriod] = useState<PeriodType>('7d');
+  const [customRange, setCustomRange] = useState<CustomRange | undefined>(undefined);
+  const [periodError, setPeriodError] = useState<string | null>(null);
+
+  // Charger les données quand le projet ou la période change
   useEffect(() => {
-    loadDashboardData(selectedProjectId);
-  }, [selectedProjectId]);
+    const rangeDays = getPeriodDays(engagementPeriod, customRange);
+    loadDashboardData(selectedProjectId, rangeDays);
+  }, [selectedProjectId, engagementPeriod, customRange]);
 
   // Handler pour le changement de projet
   const handleProjectChange = useCallback((projectId: string | null) => {
@@ -148,25 +158,40 @@ export function DashboardPage() {
     }
   }, []);
 
-  async function loadDashboardData(projectId: string | null) {
+  // Handler pour le changement de période d'engagement
+  const handlePeriodChange = useCallback((period: PeriodType, range?: CustomRange) => {
+    setPeriodError(null);
+    setEngagementPeriod(period);
+    if (period === 'custom' && range) {
+      setCustomRange(range);
+    } else {
+      setCustomRange(undefined);
+    }
+    log.info('Engagement period changed', { period, range });
+  }, []);
+
+  async function loadDashboardData(projectId: string | null, rangeDays: number = 7) {
     setLoading(true);
     try {
-      console.log('[Dashboard] Loading real data from connected accounts...', { projectId });
+      log.info('Loading real data from connected accounts...', { projectId, rangeDays });
 
       let accounts: any[] = [];
 
       if (projectId) {
         // Charger les comptes du projet sélectionné via la fonction RPC
-        console.log('[Dashboard] Loading accounts for project:', projectId);
+        log.debug('Loading accounts for project:', { projectId });
 
         const projectResult = await getProjectWithAccounts(projectId);
         if (projectResult.success && projectResult.data) {
           setSelectedProjectName(projectResult.data.name);
           // Filtrer seulement les comptes connectés
           accounts = projectResult.data.accounts.filter((acc: any) => acc.connected);
-          console.log(`[Dashboard] Found ${accounts.length} connected account(s) in project "${projectResult.data.name}"`);
+          log.debug('Found connected accounts in project', {
+            count: accounts.length,
+            projectName: projectResult.data.name
+          });
         } else {
-          console.log('[Dashboard] Failed to load project accounts');
+          log.warn('Failed to load project accounts');
           setSelectedProjectName(null);
         }
       } else {
@@ -178,11 +203,11 @@ export function DashboardPage() {
           .eq('connected', true);
 
         accounts = allAccounts || [];
-        console.log(`[Dashboard] Found ${accounts.length} connected account(s) across all projects`);
+        log.debug('Found connected accounts across all projects', { count: accounts.length });
       }
 
       if (!accounts || accounts.length === 0) {
-        console.log('[Dashboard] No connected accounts found');
+        log.info('No connected accounts found');
         setStats({
           totalEngagement: 0,
           totalReach: 0,
@@ -241,7 +266,7 @@ export function DashboardPage() {
       const allPosts: SocialMediaPost[] = [];
 
       for (const account of accounts) {
-        console.log(`[Dashboard] Fetching analytics for ${account.platform}: ${account.username}`);
+        log.debug('Fetching analytics', { platform: account.platform, username: account.username });
 
         if (account.platform === 'instagram') {
           const igUserId = account.profile_data?.id || 'me';
@@ -251,7 +276,7 @@ export function DashboardPage() {
           );
 
           if (insights) {
-            console.log(`[Dashboard] Instagram data:`, insights);
+            log.debug('Instagram data received', { insights });
             totalFollowers += insights.followerCount;
             totalReach += insights.reach;
             totalImpressions += insights.impressions;
@@ -294,18 +319,19 @@ export function DashboardPage() {
             });
 
             // Récupérer les insights quotidiens pour la croissance
+            // On demande le double de jours pour comparer la période avec la période précédente
             const dailyInsights = await instagramAnalytics.getDailyInsights(
               account.access_token,
               igUserId,
-              14 // 14 jours pour comparer les 7 derniers aux 7 précédents
+              rangeDays * 2
             );
 
-            if (dailyInsights.length >= 7) {
-              // Calculer les totaux des 7 derniers jours vs 7 jours précédents
-              const last7 = dailyInsights.slice(-7);
-              const prev7 = dailyInsights.slice(-14, -7);
+            if (dailyInsights.length >= rangeDays) {
+              // Calculer les totaux de la période vs période précédente
+              const currentPeriod = dailyInsights.slice(-rangeDays);
+              const previousPeriod = dailyInsights.slice(-rangeDays * 2, -rangeDays);
 
-              last7.forEach(d => {
+              currentPeriod.forEach(d => {
                 const dateStr = d.date;
                 if (!dailyEngagementMap[dateStr]) {
                   dailyEngagementMap[dateStr] = { likes: 0, reach: 0, impressions: 0 };
@@ -314,8 +340,8 @@ export function DashboardPage() {
                 dailyEngagementMap[dateStr].impressions += d.impressions;
               });
 
-              if (prev7.length > 0) {
-                previousReach += prev7.reduce((sum, d) => sum + d.reach, 0);
+              if (previousPeriod.length > 0) {
+                previousReach += previousPeriod.reduce((sum, d) => sum + d.reach, 0);
               }
             }
           }
@@ -324,7 +350,7 @@ export function DashboardPage() {
           const insights = await facebookAnalytics.getPageInsights(account.access_token, pageId);
 
           if (insights) {
-            console.log(`[Dashboard] Facebook data:`, insights);
+            log.debug('Facebook data received', { insights });
             totalFollowers += insights.fanCount;
             totalReach += insights.reach;
             totalImpressions += insights.impressions;
@@ -366,14 +392,14 @@ export function DashboardPage() {
             const dailyInsights = await facebookAnalytics.getDailyInsights(
               account.access_token,
               pageId,
-              14
+              rangeDays * 2
             );
 
-            if (dailyInsights.length >= 7) {
-              const last7 = dailyInsights.slice(-7);
-              const prev7 = dailyInsights.slice(-14, -7);
+            if (dailyInsights.length >= rangeDays) {
+              const currentPeriod = dailyInsights.slice(-rangeDays);
+              const previousPeriod = dailyInsights.slice(-rangeDays * 2, -rangeDays);
 
-              last7.forEach(d => {
+              currentPeriod.forEach(d => {
                 const dateStr = d.date;
                 if (!dailyEngagementMap[dateStr]) {
                   dailyEngagementMap[dateStr] = { likes: 0, reach: 0, impressions: 0 };
@@ -383,9 +409,9 @@ export function DashboardPage() {
                 dailyEngagementMap[dateStr].likes += d.engagement;
               });
 
-              if (prev7.length > 0) {
-                previousReach += prev7.reduce((sum, d) => sum + d.reach, 0);
-                previousEngagement += prev7.reduce((sum, d) => sum + d.engagement, 0);
+              if (previousPeriod.length > 0) {
+                previousReach += previousPeriod.reduce((sum, d) => sum + d.reach, 0);
+                previousEngagement += previousPeriod.reduce((sum, d) => sum + d.engagement, 0);
               }
             }
           }
@@ -396,7 +422,7 @@ export function DashboardPage() {
       allPosts.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
       setRecentPosts(allPosts.slice(0, 10));
 
-      // Créer les données du graphique d'engagement pour les 7 derniers jours
+      // Créer les données du graphique d'engagement pour la période sélectionnée
       const dayNames = [
         t('dashboard.pages.dashboard.days.sun'),
         t('dashboard.pages.dashboard.days.mon'),
@@ -407,22 +433,27 @@ export function DashboardPage() {
         t('dashboard.pages.dashboard.days.sat'),
       ];
 
-      const last7Days: EngagementDataPoint[] = [];
-      for (let i = 6; i >= 0; i--) {
+      const periodData: EngagementDataPoint[] = [];
+      for (let i = rangeDays - 1; i >= 0; i--) {
         const date = new Date();
         date.setDate(date.getDate() - i);
         const dateStr = date.toISOString().split('T')[0];
         const dayData = dailyEngagementMap[dateStr] || { likes: 0, reach: 0, impressions: 0 };
 
-        last7Days.push({
-          name: dayNames[date.getDay()],
+        // Utiliser le nom du jour pour les courtes périodes, la date pour les longues
+        const displayName = rangeDays <= 7
+          ? dayNames[date.getDay()]
+          : date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+
+        periodData.push({
+          name: displayName,
           date: dateStr,
           likes: dayData.likes,
           reach: dayData.reach,
           impressions: dayData.impressions,
         });
       }
-      setEngagementData(last7Days);
+      setEngagementData(periodData);
 
       // Calculate engagement rate
       const engagementRate = totalFollowers > 0
@@ -435,8 +466,8 @@ export function DashboardPage() {
         return parseFloat((((current - previous) / previous) * 100).toFixed(1));
       };
 
-      const currentReach = last7Days.reduce((sum, d) => sum + d.reach, 0);
-      const currentEngagement = last7Days.reduce((sum, d) => sum + d.likes, 0);
+      const currentReach = periodData.reduce((sum, d) => sum + d.reach, 0);
+      const currentEngagement = periodData.reduce((sum, d) => sum + d.likes, 0);
 
       const engagementChange = calcChange(currentEngagement, previousEngagement);
       const reachChange = calcChange(currentReach, previousReach);
@@ -447,7 +478,7 @@ export function DashboardPage() {
       const previousEngagementRate = previousFollowers > 0 ? (previousEngagement / previousFollowers) * 100 : 0;
       const engagementRateChange = engagementRate - previousEngagementRate;
 
-      console.log('[Dashboard] Total stats:', {
+      log.info('Total stats calculated', {
         totalFollowers,
         totalReach,
         totalImpressions,
@@ -456,6 +487,7 @@ export function DashboardPage() {
         engagementChange,
         reachChange,
         followersChange,
+        rangeDays,
       });
 
       // Charger les médias uploadés localement
@@ -478,7 +510,7 @@ export function DashboardPage() {
       });
 
     } catch (err) {
-      console.error('[Dashboard] Error loading data:', err);
+      log.error('Error loading dashboard data', err as Error);
     } finally {
       setLoading(false);
     }
@@ -529,20 +561,6 @@ export function DashboardPage() {
             >
               {stats.connectedAccounts} {t('dashboard.pages.dashboard.accounts_connected')} · {stats.totalMedia} {t('dashboard.pages.dashboard.media_count')}
             </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <select
-              className="px-3 sm:px-4 py-2 rounded-lg border text-sm sm:text-base w-full sm:w-auto"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-primary)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <option>{t('dashboard.pages.dashboard.period_7days')}</option>
-              <option>{t('dashboard.pages.dashboard.period_30days')}</option>
-              <option>{t('dashboard.pages.dashboard.period_3months')}</option>
-            </select>
           </div>
         </div>
 
@@ -640,12 +658,21 @@ export function DashboardPage() {
               backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
             }}
           >
-            <h3
-              className="mb-4 sm:mb-6 text-xl font-semibold"
-              style={{ color: 'var(--text-heading)' }}
-            >
-              {t('dashboard.pages.dashboard.charts.engagement_7days')}
-            </h3>
+            {/* Titre et sélecteur de période */}
+            <div className="flex flex-col gap-4 mb-4 sm:mb-6">
+              <h3
+                className="text-xl font-semibold"
+                style={{ color: 'var(--text-heading)' }}
+              >
+                {t('dashboard.pages.dashboard.charts.engagement_title')}
+              </h3>
+              <PeriodSelector
+                selectedPeriod={engagementPeriod}
+                onPeriodChange={handlePeriodChange}
+                customRange={customRange}
+                validationError={periodError}
+              />
+            </div>
             {engagementData.length > 0 && engagementData.some(d => d.likes > 0 || d.reach > 0) ? (
               <ResponsiveContainer width="100%" height={250}>
                 <AreaChart data={engagementData}>

@@ -1,5 +1,84 @@
 # Changelog - BasiraPublishing
 
+## [Version 2.8] - 2025-11-26
+
+### 📊 Sélecteur de Période pour le Graphique d'Engagement
+
+#### ✨ Nouvelles Fonctionnalités
+
+**1. Sélecteur de Période Dynamique**
+- Composant `PeriodSelector` avec 5 options de période :
+  - 24 heures
+  - 7 jours
+  - 30 jours
+  - 90 jours
+  - Période personnalisée (avec sélecteurs de dates)
+- Intégration au-dessus du graphique d'engagement
+- Validation des périodes personnalisées (max 365 jours)
+
+**2. Support i18n Complet (9 langues)**
+- Toutes les clés traduites :
+  - `period_24h`, `period_7days`, `period_30days`, `period_90days`
+  - `period_custom`, `period_invalid`
+  - `period_select_range`, `period_from`, `period_to`, `period_apply`
+  - `charts.engagement_title`, `charts.no_data`
+- Langues supportées : FR, EN, ES, PT-BR, IT, ID, JA, KO, ZH
+
+**3. Refactorisation de `loadDashboardData`**
+- Nouveau paramètre `rangeDays` pour période dynamique
+- Calcul automatique de la période précédente pour comparaison
+- Mise à jour des appels aux APIs Instagram et Facebook Analytics
+- Affichage adaptatif : noms de jours (≤7j) ou dates (>7j)
+
+**4. Logger Centralisé**
+- Remplacement de tous les `console.log` par `createModuleLogger`
+- Logs structurés avec contexte (`log.info`, `log.debug`, `log.warn`, `log.error`)
+- Meilleure traçabilité et débuggage
+
+#### 🏗️ Architecture Technique
+
+**Nouveau Composant: `src/components/dashboard/PeriodSelector.tsx`**
+```typescript
+export type PeriodType = '24h' | '7d' | '30d' | '90d' | 'custom';
+
+export interface CustomRange {
+  startDate: string;
+  endDate: string;
+}
+
+export function getPeriodDays(period: PeriodType, customRange?: CustomRange): number;
+export function validateCustomRange(startDate: string, endDate: string): string | null;
+export function PeriodSelector(props: PeriodSelectorProps): JSX.Element;
+```
+
+**États Ajoutés dans DashboardPage**
+```typescript
+const [engagementPeriod, setEngagementPeriod] = useState<PeriodType>('7d');
+const [customRange, setCustomRange] = useState<CustomRange | undefined>(undefined);
+const [periodError, setPeriodError] = useState<string | null>(null);
+```
+
+**Signature Mise à Jour**
+```typescript
+async function loadDashboardData(projectId: string | null, rangeDays: number = 7)
+```
+
+#### 📊 Statistiques
+
+- **Fichiers modifiés**: 11
+  - `src/components/DashboardPage.tsx`
+  - `src/components/dashboard/PeriodSelector.tsx` (nouveau)
+  - 9 fichiers de traduction (`src/locales/*.json`)
+- **Nouvelles clés i18n**: 12 par langue (108 total)
+- **Lignes ajoutées**: ~350
+
+#### 🎯 Impact Utilisateur
+
+- Analyse des performances sur différentes périodes
+- Comparaison période actuelle vs période précédente
+- Détection de tendances à court et long terme
+- Interface plus flexible et professionnelle
+
 ## [Version 2.7] - 2025-11-24
 
 ### 📸 Images de Couverture pour les Projets
