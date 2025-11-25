@@ -22,6 +22,7 @@ import {
   Layers,
   RefreshCw,
   XCircle,
+  Link,
 } from 'lucide-react';
 import {
   getAllProjects,
@@ -252,12 +253,35 @@ export function ProjectManager({
   };
 
   const handleRemoveAccountFromProject = async (projectId: string, accountId: string) => {
-    const result = await removeAccountFromProject(projectId, accountId);
-    if (result.success) {
-      await loadSelectedProject(projectId);
-      await loadData();
-    } else {
-      alert(result.error || t('dashboard.project_manager.alerts.remove_account_error'));
+    if (!confirm('Voulez-vous retirer ce réseau social du projet ? Le compte sera également déconnecté.')) {
+      return;
+    }
+
+    try {
+      const { supabase } = await import('../lib/supabase');
+
+      // 1. D'abord déconnecter le compte (supprimer les tokens)
+      await supabase
+        .from('social_connections')
+        .update({
+          connected: false,
+          access_token: null,
+          refresh_token: null
+        })
+        .eq('id', accountId);
+
+      // 2. Ensuite retirer du projet
+      const result = await removeAccountFromProject(projectId, accountId);
+      if (result.success) {
+        await loadSelectedProject(projectId);
+        await loadData();
+        alert('Le réseau social a été retiré du projet et le compte a été déconnecté.');
+      } else {
+        alert(result.error || t('dashboard.project_manager.alerts.remove_account_error'));
+      }
+    } catch (err) {
+      console.error('Error removing account from project:', err);
+      alert('Une erreur est survenue');
     }
   };
 
@@ -960,74 +984,97 @@ function ProjectDetailView({
                           <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
                             {account.platform}
                           </p>
-                          <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
-                            Connecté
-                          </Badge>
+                          {account.connected ? (
+                            <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
+                              Connecté
+                            </Badge>
+                          ) : (
+                            <Badge className="bg-gray-500/20 text-gray-500 border-gray-500/30 text-xs">
+                              Déconnecté
+                            </Badge>
+                          )}
                         </div>
                         {account.username && (
                           <p className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>
                             @{account.username}
                           </p>
                         )}
-                        {/* Stats: Followers and Posts */}
-                        <div className="flex items-center gap-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                          {account.followers_count !== undefined && account.followers_count !== null && (
-                            <span>👥 {account.followers_count.toLocaleString()} abonnés</span>
-                          )}
-                          {account.posts_count !== undefined && account.posts_count !== null && (
-                            <span>📝 {account.posts_count} posts</span>
-                          )}
-                        </div>
+                        {/* Stats: Followers and Posts - Only show if connected */}
+                        {account.connected && (
+                          <div className="flex items-center gap-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                            {account.followers_count !== undefined && account.followers_count !== null && (
+                              <span>👥 {account.followers_count.toLocaleString()} abonnés</span>
+                            )}
+                            {account.posts_count !== undefined && account.posts_count !== null && (
+                              <span>📝 {account.posts_count} posts</span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {/* Refresh account data button */}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={async () => {
-                          if (onRefreshAccount && matchingAccount) {
-                            // Create a proper account object with dbId for refresh
-                            const accountToRefresh = {
-                              ...matchingAccount,
-                              dbId: account.id,
-                              username: account.username
-                            };
-                            await onRefreshAccount(accountToRefresh);
-                            // Reload the project to show updated data
-                            if (selectedProjectId) {
-                              await loadSelectedProject(selectedProjectId);
+                      {account.connected ? (
+                        <>
+                          {/* Refresh account data button - Only for connected accounts */}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={async () => {
+                              if (onRefreshAccount && matchingAccount) {
+                                const accountToRefresh = {
+                                  ...matchingAccount,
+                                  dbId: account.id,
+                                  username: account.username
+                                };
+                                await onRefreshAccount(accountToRefresh);
+                                if (selectedProjectId) {
+                                  await loadSelectedProject(selectedProjectId);
+                                }
+                              }
+                            }}
+                            className="hover:bg-gold/10 text-gold"
+                            title="Actualiser les données du compte"
+                          >
+                            <RefreshCw className="w-4 h-4" />
+                          </Button>
+
+                          {/* Disconnect button - Only for connected accounts */}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onDisconnectAccount(account.id, account.platform, account.username)}
+                            className="hover:bg-yellow-700/10 text-yellow-700 hover:text-yellow-600"
+                            style={{ color: '#8B7355' }}
+                            title="Déconnecter le compte (l'emplacement restera dans le projet)"
+                          >
+                            <XCircle className="w-4 h-4" />
+                          </Button>
+                        </>
+                      ) : (
+                        /* Connect button - Only for disconnected accounts */
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={async () => {
+                            if (onConnectAccount && matchingAccount) {
+                              await onConnectAccount(matchingAccount, project.id);
                             }
-                          }
-                        }}
-                        className="hover:bg-gold/10 text-gold"
-                        title="Actualiser les données du compte"
-                      >
-                        <RefreshCw className="w-4 h-4" />
-                      </Button>
+                          }}
+                          className="hover:bg-green-500/10 text-green-500 hover:text-green-400"
+                          title="Reconnecter ce compte"
+                        >
+                          <Link className="w-4 h-4" />
+                        </Button>
+                      )}
 
-                      {/* Disconnect button */}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onDisconnectAccount(account.id, account.platform, account.username)}
-                        className="hover:bg-yellow-700/10 text-yellow-700 hover:text-yellow-600"
-                        style={{
-                          color: '#8B7355'
-                        }}
-                        title="Déconnecter le compte (vous pourrez vous reconnecter plus tard)"
-                      >
-                        <XCircle className="w-4 h-4" />
-                      </Button>
-
-                      {/* Remove from project button */}
+                      {/* Remove from project button - Always visible */}
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => onRemoveAccount(project.id, account.id)}
                         className="hover:bg-red-500/10 text-red-400"
-                        title="Retirer du projet"
+                        title="Retirer du projet (le compte sera également déconnecté)"
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
