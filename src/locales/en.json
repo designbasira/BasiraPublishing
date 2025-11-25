@@ -472,7 +472,8 @@
         "charts": {
           "engagement_7days": "7-Day Engagement",
           "platform_distribution": "Platform Distribution",
-          "no_platform": "No connected platform"
+          "no_platform": "No connected platform",
+          "no_data": "No data available for this period"
         },
         "recent_media": {
           "title": "Recent Media",

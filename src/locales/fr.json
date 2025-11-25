@@ -389,7 +389,8 @@
         "charts": {
           "engagement_7days": "Engagement sur 7 jours",
           "platform_distribution": "Répartition par Plateforme",
-          "no_platform": "Aucune plateforme connectée"
+          "no_platform": "Aucune plateforme connectée",
+          "no_data": "Aucune donnée disponible pour cette période"
         },
         "recent_media": {
           "title": "Médias Récents",
