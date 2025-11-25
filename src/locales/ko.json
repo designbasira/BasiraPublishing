@@ -611,7 +611,15 @@
           "delete_error": "삭제 중 오류 발생",
           "enter_name": "이름을 입력하세요",
           "rename_success": "파일 이름이 성공적으로 변경되었습니다",
-          "rename_error": "이름 변경 중 오류 발생"
+          "rename_error": "이름 변경 중 오류 발생",
+          "select_at_least_one": "최소 하나의 미디어를 선택하세요"
+        },
+        "selector": {
+          "title": "미디어 라이브러리",
+          "select_single": "미디어 선택",
+          "select_multiple": "하나 이상의 미디어 선택",
+          "selected_count": "{{count}}개 미디어 선택됨",
+          "select_button": "선택"
         }
       },
       "accounts": {

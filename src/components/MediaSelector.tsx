@@ -1,26 +1,40 @@
 /**
  * Media Selector Modal
- * Permet de sélectionner des médias depuis la bibliothèque
+ *
+ * @description Permet de sélectionner des médias depuis la bibliothèque
+ * @responsibility Sélection de médias avec support projet et i18n
  */
 
 import { motion } from "motion/react";
-import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useState, useEffect } from "react";
-import { X, Search, Image as ImageIcon, Video as VideoIcon, Check, Loader2 } from "lucide-react";
+import { X, Search, Video as VideoIcon, Check, Loader2 } from "lucide-react";
 import { MediaService, MediaFile } from "../services/MediaService";
 import { useTheme } from "../contexts/ThemeContext";
+import { useTranslation } from "react-i18next";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('MediaSelector');
 
 interface MediaSelectorProps {
   onSelect: (media: MediaFile | MediaFile[]) => void;
   onClose: () => void;
   multiSelect?: boolean;
   filterType?: 'all' | 'image' | 'video';
+  /** ID du projet pour filtrer les médias (optionnel) */
+  projectId?: string | null;
 }
 
-export function MediaSelector({ onSelect, onClose, multiSelect = false, filterType = 'all' }: MediaSelectorProps) {
+export function MediaSelector({
+  onSelect,
+  onClose,
+  multiSelect = false,
+  filterType = 'all',
+  projectId,
+}: MediaSelectorProps) {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
   const [filteredItems, setFilteredItems] = useState<MediaFile[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -31,7 +45,7 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
 
   useEffect(() => {
     loadMediaFiles();
-  }, []);
+  }, [projectId]);
 
   useEffect(() => {
     filterMedia();
@@ -40,10 +54,11 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
   async function loadMediaFiles() {
     setLoading(true);
     try {
-      const files = await mediaService.getAllMedia();
+      log.info('Loading media files for selector', { projectId, filterType });
+      const files = await mediaService.getAllMedia(projectId);
       setMediaFiles(files);
     } catch (err) {
-      console.error('Error loading media files:', err);
+      log.error('Error loading media files', err);
     } finally {
       setLoading(false);
     }
@@ -84,9 +99,11 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
   function handleSelect() {
     const selectedMedia = mediaFiles.filter(m => selectedIds.has(m.id));
     if (selectedMedia.length === 0) {
-      alert('Veuillez sélectionner au moins un média');
+      alert(t('dashboard.pages.media_library.alerts.select_at_least_one'));
       return;
     }
+
+    log.info('Media selected', { count: selectedMedia.length, multiSelect });
 
     if (multiSelect) {
       onSelect(selectedMedia);
@@ -123,10 +140,12 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-xl" style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>
-                Bibliothèque Média
+                {t('dashboard.pages.media_library.selector.title')}
               </h3>
               <p className="text-sm" style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>
-                {multiSelect ? 'Sélectionnez un ou plusieurs médias' : 'Sélectionnez un média'}
+                {multiSelect
+                  ? t('dashboard.pages.media_library.selector.select_multiple')
+                  : t('dashboard.pages.media_library.selector.select_single')}
               </p>
             </div>
             <Button variant="ghost" size="sm" onClick={onClose}>
@@ -138,7 +157,7 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
           <div className="relative mb-4">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4" style={{ color: '#6B5A48' }} />
             <Input
-              placeholder="Rechercher des médias..."
+              placeholder={t('dashboard.pages.media_library.search_placeholder')}
               className="pl-10 border-border"
               style={{
                 backgroundColor: '#FFFFFF',
@@ -165,9 +184,11 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-muted-foreground mb-2">Aucun média trouvé</p>
+                <p className="text-muted-foreground mb-2">{t('dashboard.pages.media_library.no_media_found')}</p>
                 <p className="text-sm text-muted-foreground">
-                  {searchQuery ? 'Essayez une autre recherche' : 'Uploadez des médias dans la bibliothèque'}
+                  {searchQuery
+                    ? t('dashboard.pages.media_library.try_another_search')
+                    : t('dashboard.pages.media_library.upload_first_media')}
                 </p>
               </div>
             ) : (
@@ -227,7 +248,7 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
           {/* Footer */}
           <div className="flex items-center justify-between pt-4 border-t border-border">
             <p className="text-sm" style={{ color: theme === 'light' ? '#4A3B2B' : 'var(--text-secondary)' }}>
-              {selectedIds.size} média(s) sélectionné(s)
+              {t('dashboard.pages.media_library.selector.selected_count', { count: selectedIds.size })}
             </p>
             <div className="flex gap-3">
               <Button
@@ -238,7 +259,7 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
                   color: theme === 'light' ? '#2A1F12' : undefined,
                 }}
               >
-                Annuler
+                {t('common.cancel')}
               </Button>
               <Button
                 onClick={handleSelect}
@@ -259,7 +280,7 @@ export function MediaSelector({ onSelect, onClose, multiSelect = false, filterTy
                   e.currentTarget.style.outline = 'none';
                 }}
               >
-                Sélectionner
+                {t('dashboard.pages.media_library.selector.select_button')}
               </Button>
             </div>
           </div>

@@ -1,16 +1,31 @@
+/**
+ * MediaLibraryPage - Page de gestion de la bibliothèque média
+ *
+ * @description Permet de visualiser, uploader, renommer et supprimer des médias
+ * @responsibility Gestion UI de la bibliothèque média avec support projet
+ */
+
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useState, useEffect, useRef } from "react";
-import { Image, Video, Grid3x3, List, Upload, Search, Filter, MoreVertical, Play, Trash2, Edit2, Loader2, X, Check } from "lucide-react";
+import { Image, Video, Grid3x3, List, Upload, Search, Play, Trash2, Edit2, Loader2, X, Check } from "lucide-react";
 import { MediaService, MediaFile } from "../services/MediaService";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
+import { ProjectSelector } from "./ProjectSelector";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('MediaLibraryPage');
 
 export function MediaLibraryPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
+
+  // Projet sélectionné
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filter, setFilter] = useState<"all" | "image" | "video">("all");
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
@@ -27,9 +42,10 @@ export function MediaLibraryPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const mediaService = new MediaService();
 
+  // Recharger les médias quand le projet change
   useEffect(() => {
     loadMediaFiles();
-  }, []);
+  }, [selectedProjectId]);
 
   useEffect(() => {
     filterAndSearchMedia();
@@ -38,12 +54,13 @@ export function MediaLibraryPage() {
   async function loadMediaFiles() {
     setLoading(true);
     try {
-      const files = await mediaService.getAllMedia();
+      log.info('Loading media files', { projectId: selectedProjectId });
+      const files = await mediaService.getAllMedia(selectedProjectId);
       setMediaFiles(files);
-      const size = await mediaService.getTotalSize();
+      const size = await mediaService.getTotalSize(selectedProjectId);
       setTotalSize(size);
     } catch (err) {
-      console.error('Error loading media files:', err);
+      log.error('Error loading media files', err);
     } finally {
       setLoading(false);
     }
@@ -76,16 +93,17 @@ export function MediaLibraryPage() {
     setUploadProgress(0);
 
     try {
+      log.info('Uploading files', { count: files.length, projectId: selectedProjectId });
       for (const file of Array.from(files)) {
         await mediaService.uploadFile(file, (progress) => {
           setUploadProgress(progress.percentage);
-        });
+        }, selectedProjectId);
       }
 
       await loadMediaFiles();
       alert(t('dashboard.pages.media_library.alerts.upload_success', { count: files.length }));
     } catch (err) {
-      console.error('Error uploading files:', err);
+      log.error('Error uploading files', err);
       alert(t('dashboard.pages.media_library.alerts.upload_error'));
     } finally {
       setUploading(false);
@@ -102,6 +120,7 @@ export function MediaLibraryPage() {
     }
 
     try {
+      log.info('Deleting media file', { fileId: id });
       const success = await mediaService.deleteFile(id);
       if (success) {
         await loadMediaFiles();
@@ -110,7 +129,7 @@ export function MediaLibraryPage() {
         alert(t('dashboard.pages.media_library.alerts.delete_error'));
       }
     } catch (err) {
-      console.error('Error deleting file:', err);
+      log.error('Error deleting file', err);
       alert(t('dashboard.pages.media_library.alerts.delete_error'));
     }
   }
@@ -122,6 +141,7 @@ export function MediaLibraryPage() {
     }
 
     try {
+      log.info('Renaming media file', { fileId: id, newName: newName.trim() });
       const success = await mediaService.renameFile(id, newName.trim());
       if (success) {
         await loadMediaFiles();
@@ -132,7 +152,7 @@ export function MediaLibraryPage() {
         alert(t('dashboard.pages.media_library.alerts.rename_error'));
       }
     } catch (err) {
-      console.error('Error renaming file:', err);
+      log.error('Error renaming file', err);
       alert(t('dashboard.pages.media_library.alerts.rename_error'));
     }
   }
@@ -189,6 +209,20 @@ export function MediaLibraryPage() {
             )}
           </Button>
         </div>
+      </motion.div>
+
+      {/* Sélecteur de projet */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+        className="mb-4 sm:mb-6"
+      >
+        <ProjectSelector
+          selectedProjectId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+          showAllOption={true}
+        />
       </motion.div>
 
       {/* Toolbar */}

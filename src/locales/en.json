@@ -611,7 +611,15 @@
           "delete_error": "Error during deletion",
           "enter_name": "Please enter a name",
           "rename_success": "File renamed successfully",
-          "rename_error": "Error during rename"
+          "rename_error": "Error during rename",
+          "select_at_least_one": "Please select at least one media"
+        },
+        "selector": {
+          "title": "Media Library",
+          "select_single": "Select a media",
+          "select_multiple": "Select one or more media",
+          "selected_count": "{{count}} media selected",
+          "select_button": "Select"
         }
       },
       "accounts": {

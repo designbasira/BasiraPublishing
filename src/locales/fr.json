@@ -528,7 +528,15 @@
           "delete_error": "Erreur lors de la suppression",
           "enter_name": "Veuillez entrer un nom",
           "rename_success": "Fichier renommé avec succès",
-          "rename_error": "Erreur lors du renommage"
+          "rename_error": "Erreur lors du renommage",
+          "select_at_least_one": "Veuillez sélectionner au moins un média"
+        },
+        "selector": {
+          "title": "Bibliothèque Média",
+          "select_single": "Sélectionnez un média",
+          "select_multiple": "Sélectionnez un ou plusieurs médias",
+          "selected_count": "{{count}} média(s) sélectionné(s)",
+          "select_button": "Sélectionner"
         }
       },
       "accounts": {

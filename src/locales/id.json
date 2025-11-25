@@ -611,7 +611,15 @@
           "delete_error": "Kesalahan saat menghapus",
           "enter_name": "Silakan masukkan nama",
           "rename_success": "File berhasil diubah namanya",
-          "rename_error": "Kesalahan saat mengubah nama"
+          "rename_error": "Kesalahan saat mengubah nama",
+          "select_at_least_one": "Silakan pilih setidaknya satu media"
+        },
+        "selector": {
+          "title": "Perpustakaan Media",
+          "select_single": "Pilih satu media",
+          "select_multiple": "Pilih satu atau lebih media",
+          "selected_count": "{{count}} media dipilih",
+          "select_button": "Pilih"
         }
       },
       "accounts": {

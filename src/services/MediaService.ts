@@ -1,9 +1,15 @@
 /**
  * Media Service
  * Gère les uploads, stockage et récupération des médias (images/vidéos)
+ *
+ * @description Service pour gérer les médias avec support optionnel de project_id
+ * @responsibility Upload, stockage, récupération et gestion des fichiers médias
  */
 
 import { supabase } from '../lib/supabase';
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('MediaService');
 
 export interface MediaFile {
   id: string;
@@ -17,6 +23,7 @@ export interface MediaFile {
   width?: number;
   height?: number;
   duration?: number; // For videos
+  project_id?: string | null; // ID du projet associé (optionnel)
 }
 
 export interface UploadProgress {
@@ -30,13 +37,18 @@ export class MediaService {
 
   /**
    * Upload un fichier média (image ou vidéo)
+   *
+   * @param file - Fichier à uploader
+   * @param onProgress - Callback de progression optionnel
+   * @param projectId - ID du projet associé (optionnel)
    */
   async uploadFile(
     file: File,
-    onProgress?: (progress: UploadProgress) => void
+    onProgress?: (progress: UploadProgress) => void,
+    projectId?: string | null
   ): Promise<MediaFile | null> {
     try {
-      console.log('[MediaService] Uploading file:', file.name);
+      log.info('Uploading file', { fileName: file.name, projectId });
 
       // Vérifier le type de fichier
       const fileType = file.type.startsWith('image/') ? 'image' :
@@ -67,8 +79,8 @@ export class MediaService {
       if (uploadError) {
         // Si le bucket n'existe pas, on le crée
         if (uploadError.message.includes('not found')) {
-          console.log('[MediaService] Bucket not found, using local storage fallback');
-          return this.saveToLocalStorage(file, fileType);
+          log.warn('Bucket not found, using local storage fallback');
+          return this.saveToLocalStorage(file, fileType, projectId);
         }
         throw uploadError;
       }
@@ -83,7 +95,7 @@ export class MediaService {
         .getPublicUrl(filePath);
 
       // Créer l'entrée dans la base de données
-      const mediaRecord = {
+      const mediaRecord: Record<string, unknown> = {
         name: file.name,
         type: fileType,
         url: urlData.publicUrl,
@@ -93,6 +105,11 @@ export class MediaService {
         updated_at: new Date().toISOString(),
       };
 
+      // Ajouter project_id si fourni
+      if (projectId) {
+        mediaRecord.project_id = projectId;
+      }
+
       const { data: dbData, error: dbError } = await supabase
         .from('media_files')
         .insert(mediaRecord)
@@ -100,11 +117,11 @@ export class MediaService {
         .single();
 
       if (dbError) {
-        console.warn('[MediaService] Could not save to database, using local storage:', dbError);
-        return this.saveToLocalStorage(file, fileType);
+        log.warn('Could not save to database, using local storage', { error: dbError.message });
+        return this.saveToLocalStorage(file, fileType, projectId);
       }
 
-      console.log('[MediaService] File uploaded successfully:', dbData);
+      log.info('File uploaded successfully', { fileId: dbData.id });
 
       return {
         id: dbData.id,
@@ -114,18 +131,27 @@ export class MediaService {
         size: dbData.size,
         created_at: dbData.created_at,
         updated_at: dbData.updated_at,
+        project_id: dbData.project_id,
       };
     } catch (err) {
-      console.error('[MediaService] Error uploading file:', err);
+      log.error('Error uploading file', err);
       // Fallback vers le stockage local
-      return this.saveToLocalStorage(file, file.type.startsWith('image/') ? 'image' : 'video');
+      return this.saveToLocalStorage(file, file.type.startsWith('image/') ? 'image' : 'video', projectId);
     }
   }
 
   /**
    * Sauvegarde dans localStorage (fallback)
+   *
+   * @param file - Fichier à sauvegarder
+   * @param fileType - Type de fichier (image ou video)
+   * @param projectId - ID du projet associé (optionnel)
    */
-  private async saveToLocalStorage(file: File, fileType: 'image' | 'video'): Promise<MediaFile> {
+  private async saveToLocalStorage(
+    file: File,
+    fileType: 'image' | 'video',
+    projectId?: string | null
+  ): Promise<MediaFile> {
     const reader = new FileReader();
 
     return new Promise((resolve) => {
@@ -138,6 +164,7 @@ export class MediaService {
           size: file.size,
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
+          project_id: projectId || null,
         };
 
         // Sauvegarder dans localStorage
@@ -145,7 +172,7 @@ export class MediaService {
         existing.push(mediaFile);
         localStorage.setItem('media_files', JSON.stringify(existing));
 
-        console.log('[MediaService] Saved to localStorage:', mediaFile.id);
+        log.info('Saved to localStorage', { fileId: mediaFile.id, projectId });
         resolve(mediaFile);
       };
 
@@ -155,19 +182,31 @@ export class MediaService {
 
   /**
    * Récupère tous les fichiers médias
+   *
+   * @param projectId - Filtrer par projet (optionnel). Si null, retourne tous les médias.
+   *                    Si 'global', retourne uniquement les médias sans projet.
    */
-  async getAllMedia(): Promise<MediaFile[]> {
+  async getAllMedia(projectId?: string | null): Promise<MediaFile[]> {
     try {
-      console.log('[MediaService] Fetching all media files');
+      log.info('Fetching media files', { projectId });
 
-      const { data, error } = await supabase
+      let query = supabase
         .from('media_files')
         .select('*')
         .order('created_at', { ascending: false });
 
+      // Filtrer par projet si spécifié
+      if (projectId === 'global') {
+        query = query.is('project_id', null);
+      } else if (projectId) {
+        query = query.eq('project_id', projectId);
+      }
+
+      const { data, error } = await query;
+
       if (error) {
-        console.warn('[MediaService] Could not fetch from database, using localStorage:', error);
-        return this.getFromLocalStorage();
+        log.warn('Could not fetch from database, using localStorage', { error: error.message });
+        return this.getFromLocalStorage(projectId);
       }
 
       return data.map(item => ({
@@ -182,19 +221,31 @@ export class MediaService {
         width: item.width,
         height: item.height,
         duration: item.duration,
+        project_id: item.project_id,
       }));
     } catch (err) {
-      console.error('[MediaService] Error fetching media:', err);
-      return this.getFromLocalStorage();
+      log.error('Error fetching media', err);
+      return this.getFromLocalStorage(projectId);
     }
   }
 
   /**
    * Récupère depuis localStorage
+   *
+   * @param projectId - Filtrer par projet (optionnel)
    */
-  private getFromLocalStorage(): MediaFile[] {
+  private getFromLocalStorage(projectId?: string | null): MediaFile[] {
     const stored = localStorage.getItem('media_files');
-    return stored ? JSON.parse(stored) : [];
+    const files: MediaFile[] = stored ? JSON.parse(stored) : [];
+
+    // Filtrer par projet si spécifié
+    if (projectId === 'global') {
+      return files.filter(f => !f.project_id);
+    } else if (projectId) {
+      return files.filter(f => f.project_id === projectId);
+    }
+
+    return files;
   }
 
   /**
@@ -202,7 +253,7 @@ export class MediaService {
    */
   async deleteFile(id: string): Promise<boolean> {
     try {
-      console.log('[MediaService] Deleting file:', id);
+      log.info('Deleting file', { fileId: id });
 
       // Si c'est un fichier local
       if (id.startsWith('local_')) {
@@ -220,7 +271,7 @@ export class MediaService {
         .single();
 
       if (fetchError) {
-        console.error('[MediaService] Error fetching file:', fetchError);
+        log.error('Error fetching file for deletion', fetchError);
         return false;
       }
 
@@ -231,7 +282,7 @@ export class MediaService {
           .remove([fileData.storage_path]);
 
         if (storageError) {
-          console.warn('[MediaService] Could not delete from storage:', storageError);
+          log.warn('Could not delete from storage', { error: storageError.message });
         }
       }
 
@@ -242,14 +293,14 @@ export class MediaService {
         .eq('id', id);
 
       if (dbError) {
-        console.error('[MediaService] Error deleting from database:', dbError);
+        log.error('Error deleting from database', dbError);
         return false;
       }
 
-      console.log('[MediaService] File deleted successfully');
+      log.info('File deleted successfully', { fileId: id });
       return true;
     } catch (err) {
-      console.error('[MediaService] Error deleting file:', err);
+      log.error('Error deleting file', err);
       return false;
     }
   }
@@ -259,7 +310,7 @@ export class MediaService {
    */
   async renameFile(id: string, newName: string): Promise<boolean> {
     try {
-      console.log('[MediaService] Renaming file:', id, 'to', newName);
+      log.info('Renaming file', { fileId: id, newName });
 
       // Si c'est un fichier local
       if (id.startsWith('local_')) {
@@ -280,23 +331,26 @@ export class MediaService {
         .eq('id', id);
 
       if (error) {
-        console.error('[MediaService] Error renaming file:', error);
+        log.error('Error renaming file', error);
         return false;
       }
 
-      console.log('[MediaService] File renamed successfully');
+      log.info('File renamed successfully', { fileId: id });
       return true;
     } catch (err) {
-      console.error('[MediaService] Error renaming file:', err);
+      log.error('Error renaming file', err);
       return false;
     }
   }
 
   /**
    * Recherche des fichiers
+   *
+   * @param query - Terme de recherche
+   * @param projectId - Filtrer par projet (optionnel)
    */
-  async searchMedia(query: string): Promise<MediaFile[]> {
-    const allMedia = await this.getAllMedia();
+  async searchMedia(query: string, projectId?: string | null): Promise<MediaFile[]> {
+    const allMedia = await this.getAllMedia(projectId);
 
     if (!query.trim()) {
       return allMedia;
@@ -310,9 +364,12 @@ export class MediaService {
 
   /**
    * Filtre par type
+   *
+   * @param type - Type de média (all, image, video)
+   * @param projectId - Filtrer par projet (optionnel)
    */
-  async filterByType(type: 'all' | 'image' | 'video'): Promise<MediaFile[]> {
-    const allMedia = await this.getAllMedia();
+  async filterByType(type: 'all' | 'image' | 'video', projectId?: string | null): Promise<MediaFile[]> {
+    const allMedia = await this.getAllMedia(projectId);
 
     if (type === 'all') {
       return allMedia;
@@ -323,9 +380,11 @@ export class MediaService {
 
   /**
    * Calcule la taille totale utilisée
+   *
+   * @param projectId - Filtrer par projet (optionnel)
    */
-  async getTotalSize(): Promise<number> {
-    const allMedia = await this.getAllMedia();
+  async getTotalSize(projectId?: string | null): Promise<number> {
+    const allMedia = await this.getAllMedia(projectId);
     return allMedia.reduce((total, media) => total + media.size, 0);
   }
 

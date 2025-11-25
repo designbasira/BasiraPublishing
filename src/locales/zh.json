@@ -611,7 +611,15 @@
           "delete_error": "删除时出错",
           "enter_name": "请输入名称",
           "rename_success": "文件已成功重命名",
-          "rename_error": "重命名时出错"
+          "rename_error": "重命名时出错",
+          "select_at_least_one": "请至少选择一个媒体"
+        },
+        "selector": {
+          "title": "媒体库",
+          "select_single": "选择一个媒体",
+          "select_multiple": "选择一个或多个媒体",
+          "selected_count": "已选择{{count}}个媒体",
+          "select_button": "选择"
         }
       },
       "accounts": {

@@ -611,7 +611,15 @@
           "delete_error": "Errore durante l'eliminazione",
           "enter_name": "Si prega di inserire un nome",
           "rename_success": "File rinominato con successo",
-          "rename_error": "Errore durante la ridenominazione"
+          "rename_error": "Errore durante la ridenominazione",
+          "select_at_least_one": "Si prega di selezionare almeno un media"
+        },
+        "selector": {
+          "title": "Libreria Media",
+          "select_single": "Seleziona un media",
+          "select_multiple": "Seleziona uno o più media",
+          "selected_count": "{{count}} media selezionato/i",
+          "select_button": "Seleziona"
         }
       },
       "accounts": {

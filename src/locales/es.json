@@ -611,7 +611,15 @@
           "delete_error": "Error durante la eliminación",
           "enter_name": "Por favor ingresa un nombre",
           "rename_success": "Archivo renombrado con éxito",
-          "rename_error": "Error durante el renombrado"
+          "rename_error": "Error durante el renombrado",
+          "select_at_least_one": "Por favor selecciona al menos un medio"
+        },
+        "selector": {
+          "title": "Biblioteca de Medios",
+          "select_single": "Selecciona un medio",
+          "select_multiple": "Selecciona uno o más medios",
+          "selected_count": "{{count}} medio(s) seleccionado(s)",
+          "select_button": "Seleccionar"
         }
       },
       "accounts": {

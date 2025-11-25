@@ -611,7 +611,15 @@
           "delete_error": "Erro durante a exclusão",
           "enter_name": "Por favor, insira um nome",
           "rename_success": "Arquivo renomeado com sucesso",
-          "rename_error": "Erro durante a renomeação"
+          "rename_error": "Erro durante a renomeação",
+          "select_at_least_one": "Por favor, selecione pelo menos uma mídia"
+        },
+        "selector": {
+          "title": "Biblioteca de Mídia",
+          "select_single": "Selecione uma mídia",
+          "select_multiple": "Selecione uma ou mais mídias",
+          "selected_count": "{{count}} mídia(s) selecionada(s)",
+          "select_button": "Selecionar"
         }
       },
       "accounts": {

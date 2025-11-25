@@ -611,7 +611,15 @@
           "delete_error": "削除中にエラーが発生しました",
           "enter_name": "名前を入力してください",
           "rename_success": "ファイル名が正常に変更されました",
-          "rename_error": "名前変更中にエラーが発生しました"
+          "rename_error": "名前変更中にエラーが発生しました",
+          "select_at_least_one": "少なくとも1つのメディアを選択してください"
+        },
+        "selector": {
+          "title": "メディアライブラリ",
+          "select_single": "メディアを選択",
+          "select_multiple": "1つ以上のメディアを選択",
+          "selected_count": "{{count}}個のメディアを選択中",
+          "select_button": "選択"
         }
       },
       "accounts": {
