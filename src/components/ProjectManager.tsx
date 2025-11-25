@@ -654,7 +654,7 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
                 variant="ghost"
                 size="sm"
                 onClick={onEdit}
-                className={`group hover:bg-gold/10 h-8 w-8 p-0 ${theme === 'light' ? 'text-black hover:text-yellow-500' : 'hover:text-yellow-500'}`}
+                className="hover:bg-gold/10 h-8 w-8 p-0 text-gray-500 hover:text-yellow-600"
               >
                 <Edit className="w-4 h-4" />
               </Button>
