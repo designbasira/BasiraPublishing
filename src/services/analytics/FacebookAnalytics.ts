@@ -41,93 +41,87 @@ export class FacebookAnalytics {
   private baseUrl = 'https://graph.facebook.com/v21.0';
 
   /**
+   * Récupère le Page Access Token pour une page Facebook
+   * L'API Insights nécessite un token de page, pas un token utilisateur
+   */
+  private async getPageAccessToken(userAccessToken: string, pageId?: string): Promise<{ pageId: string; pageToken: string; pageName: string } | null> {
+    try {
+      console.log('[FacebookAnalytics] Fetching page access token');
+
+      const pagesResponse = await fetch(
+        `${this.baseUrl}/me/accounts?fields=id,name,access_token&access_token=${userAccessToken}`
+      );
+
+      if (!pagesResponse.ok) {
+        const error = await pagesResponse.json();
+        console.error('[FacebookAnalytics] Error fetching pages:', error);
+        return null;
+      }
+
+      const pagesData = await pagesResponse.json();
+      console.log('[FacebookAnalytics] Pages found:', pagesData.data?.length || 0);
+
+      if (!pagesData.data || pagesData.data.length === 0) {
+        console.warn('[FacebookAnalytics] No Facebook Pages found. User needs to be admin of a Page.');
+        return null;
+      }
+
+      // Si un pageId spécifique est demandé, le chercher
+      let targetPage = pagesData.data[0];
+      if (pageId) {
+        const foundPage = pagesData.data.find((p: any) => p.id === pageId);
+        if (foundPage) {
+          targetPage = foundPage;
+        }
+      }
+
+      console.log('[FacebookAnalytics] Using page:', targetPage.name, '(', targetPage.id, ')');
+
+      return {
+        pageId: targetPage.id,
+        pageToken: targetPage.access_token,
+        pageName: targetPage.name,
+      };
+    } catch (err) {
+      console.error('[FacebookAnalytics] Error getting page access token:', err);
+      return null;
+    }
+  }
+
+  /**
    * Récupère les informations et insights d'une page Facebook
    */
   async getPageInsights(accessToken: string, pageId?: string): Promise<FacebookPageInsights | null> {
     try {
       console.log('[FacebookAnalytics] Fetching page insights, pageId:', pageId);
 
-      // Si pas de pageId fourni, récupérer les pages de l'utilisateur
-      let targetPageId = pageId;
-      if (!targetPageId) {
-        const pagesUrl = `${this.baseUrl}/me/accounts?access_token=${accessToken}`;
-        console.log('[FacebookAnalytics] Fetching pages list');
+      // Récupérer le Page Access Token (nécessaire pour les insights)
+      const pageInfo = await this.getPageAccessToken(accessToken, pageId);
 
-        const pagesResponse = await fetch(pagesUrl);
-
-        if (pagesResponse.ok) {
-          const pagesData = await pagesResponse.json();
-          console.log('[FacebookAnalytics] Pages data:', pagesData);
-          if (pagesData.data && pagesData.data.length > 0) {
-            targetPageId = pagesData.data[0].id;
-            console.log('[FacebookAnalytics] Using first page:', targetPageId);
-          }
-        } else {
-          const error = await pagesResponse.json();
-          console.error('[FacebookAnalytics] Error fetching pages:', error);
-        }
-      }
-
-      if (!targetPageId) {
-        console.error('[FacebookAnalytics] No page ID available');
+      if (!pageInfo) {
+        console.error('[FacebookAnalytics] Could not get page access token');
         return null;
       }
 
-      // Get page info - first try with basic fields only
-      let pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,fan_count&access_token=${accessToken}`;
+      const targetPageId = pageInfo.pageId;
+      const pageToken = pageInfo.pageToken;
+
+      // Get page info using the Page Token
+      const pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,fan_count,followers_count&access_token=${pageToken}`;
       console.log('[FacebookAnalytics] Fetching page info for:', targetPageId);
 
-      let pageResponse = await fetch(pageUrl);
-      let pageData: any = null;
+      const pageResponse = await fetch(pageUrl);
 
       if (!pageResponse.ok) {
         const error = await pageResponse.json();
         console.error('[FacebookAnalytics] Page fetch error:', error);
-        console.error('[FacebookAnalytics] Status:', pageResponse.status, pageResponse.statusText);
-
-        // If the pageId from profile_data doesn't work, it might be a user profile instead of a page
-        // Try to get pages from the accounts endpoint
-        if (pageResponse.status === 400) {
-          console.log('[FacebookAnalytics] PageId invalid, trying to fetch pages list...');
-          const pagesResponse = await fetch(
-            `${this.baseUrl}/me/accounts?access_token=${accessToken}`
-          );
-
-          if (pagesResponse.ok) {
-            const pagesData = await pagesResponse.json();
-            console.log('[FacebookAnalytics] Available pages:', pagesData);
-
-            if (pagesData.data && pagesData.data.length > 0) {
-              // Retry with first available page
-              targetPageId = pagesData.data[0].id;
-              console.log('[FacebookAnalytics] Retrying with page:', targetPageId);
-
-              pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,fan_count&access_token=${accessToken}`;
-              pageResponse = await fetch(pageUrl);
-
-              if (!pageResponse.ok) {
-                console.error('[FacebookAnalytics] Retry also failed');
-                return null;
-              }
-
-              pageData = await pageResponse.json();
-              console.log('[FacebookAnalytics] Retry success:', pageData);
-            } else {
-              console.error('[FacebookAnalytics] No pages available for this account');
-              return null;
-            }
-          } else {
-            return null;
-          }
-        } else {
-          return null;
-        }
-      } else {
-        pageData = await pageResponse.json();
-        console.log('[FacebookAnalytics] Page data received:', pageData);
+        return null;
       }
 
-      // Get page insights
+      const pageData = await pageResponse.json();
+      console.log('[FacebookAnalytics] Page data received:', pageData);
+
+      // Get page insights using Page Token
       let insights = {
         impressions: 0,
         reach: 0,
@@ -137,7 +131,7 @@ export class FacebookAnalytics {
 
       try {
         const insightsResponse = await fetch(
-          `${this.baseUrl}/${targetPageId}/insights?metric=page_impressions,page_post_engagements,page_engaged_users,page_views_total&period=day&access_token=${accessToken}`
+          `${this.baseUrl}/${targetPageId}/insights?metric=page_impressions,page_post_engagements,page_engaged_users,page_views_total&period=day&access_token=${pageToken}`
         );
 
         if (insightsResponse.ok) {
@@ -154,19 +148,17 @@ export class FacebookAnalytics {
               }
             });
           }
+        } else {
+          const error = await insightsResponse.json();
+          console.warn('[FacebookAnalytics] Insights error:', error);
         }
       } catch (err) {
         console.warn('[FacebookAnalytics] Insights not available:', err);
       }
 
-      if (!pageData) {
-        console.error('[FacebookAnalytics] No page data available');
-        return null;
-      }
-
       return {
         pageId: targetPageId,
-        pageName: pageData.name || 'Unknown',
+        pageName: pageInfo.pageName || pageData.name || 'Unknown',
         followerCount: pageData.followers_count || 0,
         fanCount: pageData.fan_count || 0,
         impressions: insights.impressions,
@@ -187,28 +179,19 @@ export class FacebookAnalytics {
     try {
       console.log('[FacebookAnalytics] Fetching recent posts');
 
-      // Get page ID if not provided
-      let targetPageId = pageId;
-      if (!targetPageId) {
-        const pagesResponse = await fetch(
-          `${this.baseUrl}/me/accounts?access_token=${accessToken}`
-        );
+      // Get Page Token (required for post insights)
+      const pageInfo = await this.getPageAccessToken(accessToken, pageId);
 
-        if (pagesResponse.ok) {
-          const pagesData = await pagesResponse.json();
-          if (pagesData.data && pagesData.data.length > 0) {
-            targetPageId = pagesData.data[0].id;
-          }
-        }
-      }
-
-      if (!targetPageId) {
-        console.error('[FacebookAnalytics] No page ID available');
+      if (!pageInfo) {
+        console.error('[FacebookAnalytics] No page access token available');
         return [];
       }
 
+      const targetPageId = pageInfo.pageId;
+      const pageToken = pageInfo.pageToken;
+
       const response = await fetch(
-        `${this.baseUrl}/${targetPageId}/posts?fields=id,message,created_time,permalink_url,type,full_picture,reactions.summary(true),comments.summary(true),shares&limit=${limit}&access_token=${accessToken}`
+        `${this.baseUrl}/${targetPageId}/posts?fields=id,message,created_time,permalink_url,type,full_picture,reactions.summary(true),comments.summary(true),shares&limit=${limit}&access_token=${pageToken}`
       );
 
       if (!response.ok) {
@@ -231,7 +214,7 @@ export class FacebookAnalytics {
 
           try {
             const insightsResponse = await fetch(
-              `${this.baseUrl}/${post.id}/insights?metric=post_impressions,post_reach&access_token=${accessToken}`
+              `${this.baseUrl}/${post.id}/insights?metric=post_impressions,post_reach&access_token=${pageToken}`
             );
 
             if (insightsResponse.ok) {
@@ -289,30 +272,22 @@ export class FacebookAnalytics {
     try {
       console.log('[FacebookAnalytics] Fetching daily insights for', days, 'days');
 
-      // Get page ID if not provided
-      let targetPageId = pageId;
-      if (!targetPageId) {
-        const pagesResponse = await fetch(
-          `${this.baseUrl}/me/accounts?access_token=${accessToken}`
-        );
+      // Get Page Token (required for page insights)
+      const pageInfo = await this.getPageAccessToken(accessToken, pageId);
 
-        if (pagesResponse.ok) {
-          const pagesData = await pagesResponse.json();
-          if (pagesData.data && pagesData.data.length > 0) {
-            targetPageId = pagesData.data[0].id;
-          }
-        }
-      }
-
-      if (!targetPageId) {
+      if (!pageInfo) {
+        console.warn('[FacebookAnalytics] No page access token available for daily insights');
         return [];
       }
+
+      const targetPageId = pageInfo.pageId;
+      const pageToken = pageInfo.pageToken;
 
       const since = Math.floor(Date.now() / 1000) - (days * 24 * 60 * 60);
       const until = Math.floor(Date.now() / 1000);
 
       const response = await fetch(
-        `${this.baseUrl}/${targetPageId}/insights?metric=page_impressions,page_posts_impressions,page_engaged_users,page_views_total&period=day&since=${since}&until=${until}&access_token=${accessToken}`
+        `${this.baseUrl}/${targetPageId}/insights?metric=page_impressions,page_posts_impressions,page_engaged_users,page_views_total&period=day&since=${since}&until=${until}&access_token=${pageToken}`
       );
 
       if (!response.ok) {

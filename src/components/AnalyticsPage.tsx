@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
+import { YouTubeAnalytics } from "../services/analytics/YouTubeAnalytics";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
 import { ProjectSelector } from "./ProjectSelector";
@@ -132,6 +133,7 @@ export function AnalyticsPage() {
       // Fetch analytics for each platform
       const instagramAnalytics = new InstagramAnalytics();
       const facebookAnalytics = new FacebookAnalytics();
+      const youtubeAnalytics = new YouTubeAnalytics();
 
       let totalFollowers = 0;
       let totalReach = 0;
@@ -336,6 +338,93 @@ export function AnalyticsPage() {
             previousImpressions += day.impressions || 0;
             previousEngagement += day.engagement || 0;
           });
+        } else if (account.platform === 'youtube') {
+          // YouTube Analytics
+          const insights = await youtubeAnalytics.getChannelInsights(account.access_token);
+
+          if (insights) {
+            accountAnalytics.followers = insights.subscriberCount;
+            accountAnalytics.reach = insights.viewCount; // Total views as reach
+            accountAnalytics.impressions = insights.viewCount;
+            accountAnalytics.postsCount = insights.videoCount;
+
+            totalFollowers += insights.subscriberCount;
+            totalReach += insights.viewCount;
+            totalImpressions += insights.viewCount;
+            platformCount++;
+
+            platformInsights.push({
+              platform: 'YouTube',
+              engagement: 0, // Will be calculated from videos
+              reach: insights.viewCount,
+              growth: insights.subscriberCount,
+            });
+
+            // Get recent videos
+            const videos = await youtubeAnalytics.getRecentVideoMetrics(
+              account.access_token,
+              10
+            );
+
+            const accountPosts: PostMetric[] = [];
+
+            videos.forEach((v) => {
+              const postMetric: PostMetric = {
+                id: v.id,
+                title: v.title.substring(0, 50) + (v.title.length > 50 ? '...' : ''),
+                platform: 'YouTube',
+                likes: v.likeCount,
+                comments: v.commentCount,
+                shares: 0, // YouTube doesn't provide shares in basic API
+                engagement: v.engagement,
+                permalink: v.permalink,
+                timestamp: v.publishedAt,
+              };
+              allPosts.push(postMetric);
+              accountPosts.push(postMetric);
+            });
+
+            // Find top post for this account
+            if (accountPosts.length > 0) {
+              accountAnalytics.topPost = accountPosts.reduce((top, post) =>
+                (post.likes + post.comments) > (top.likes + top.comments) ? post : top
+              );
+              const totalEngagement = accountPosts.reduce((sum, p) => sum + p.likes + p.comments, 0);
+              accountAnalytics.engagement = accountAnalytics.reach > 0
+                ? (totalEngagement / accountAnalytics.reach) * 100
+                : 0;
+
+              // Update platform engagement in insights
+              const ytInsight = platformInsights.find(p => p.platform === 'YouTube');
+              if (ytInsight) {
+                ytInsight.engagement = accountAnalytics.engagement;
+              }
+            }
+
+            // Get daily insights if available (requires YouTube Analytics API scope)
+            const dailyInsights = await youtubeAnalytics.getDailyInsights(
+              account.access_token,
+              insights.channelId,
+              60
+            );
+
+            // Séparer la période actuelle (30 derniers jours) et précédente (30 jours avant)
+            const currentPeriodYT = dailyInsights.slice(-30);
+            const previousPeriodYT = dailyInsights.slice(-60, -30);
+
+            currentPeriodYT.forEach((day) => {
+              if (!dailyMetrics[day.date]) {
+                dailyMetrics[day.date] = { date: day.date, instagram: 0, facebook: 0, youtube: 0 };
+              }
+              dailyMetrics[day.date].youtube = (dailyMetrics[day.date].youtube || 0) + day.views;
+            });
+
+            // Accumuler les données de la période précédente
+            previousPeriodYT.forEach((day) => {
+              previousReach += day.views || 0;
+              previousImpressions += day.views || 0;
+            });
+          }
         }
 
         // Add account analytics to list
@@ -399,11 +488,12 @@ export function AnalyticsPage() {
         const monthKey = date.toLocaleDateString('fr-FR', { month: 'short' });
 
         if (!monthlyData[monthKey]) {
-          monthlyData[monthKey] = { month: monthKey, instagram: 0, facebook: 0 };
+          monthlyData[monthKey] = { month: monthKey, instagram: 0, facebook: 0, youtube: 0 };
         }
 
         monthlyData[monthKey].instagram += day.instagram || 0;
         monthlyData[monthKey].facebook += day.facebook || 0;
+        monthlyData[monthKey].youtube += day.youtube || 0;
       });
 
       setPerformanceData(Object.values(monthlyData));
@@ -630,10 +720,12 @@ export function AnalyticsPage() {
                         <div className={`px-4 py-2 rounded-full ${
                           account.platform === 'instagram' ? 'bg-purple-500/20 text-purple-400' :
                           account.platform === 'facebook' ? 'bg-blue-500/20 text-blue-400' :
+                          account.platform === 'youtube' ? 'bg-red-500/20 text-red-400' :
                           'bg-gold/20 text-gold'
                         }`}>
                           {account.platform === 'instagram' ? 'IG' :
-                           account.platform === 'facebook' ? 'FB' : account.platform.toUpperCase()}
+                           account.platform === 'facebook' ? 'FB' :
+                           account.platform === 'youtube' ? 'YT' : account.platform.toUpperCase()}
                         </div>
                       </div>
 
@@ -747,6 +839,7 @@ export function AnalyticsPage() {
               />
               <Line type="monotone" dataKey="instagram" stroke="#d4af37" strokeWidth={2} />
               <Line type="monotone" dataKey="facebook" stroke="#ffd700" strokeWidth={2} />
+              <Line type="monotone" dataKey="youtube" stroke="#FF0000" strokeWidth={2} />
             </LineChart>
           </ResponsiveContainer>
           <div className="flex items-center gap-6 mt-4 justify-center">
@@ -757,6 +850,10 @@ export function AnalyticsPage() {
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#ffd700" }} />
               <span className="text-sm">Facebook</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#FF0000" }} />
+              <span className="text-sm">YouTube</span>
             </div>
           </div>
         </Card>
@@ -826,6 +923,7 @@ export function AnalyticsPage() {
                 />
                 <Bar dataKey="instagram" fill="#d4af37" />
                 <Bar dataKey="facebook" fill="#ffd700" />
+                <Bar dataKey="youtube" fill="#FF0000" />
               </BarChart>
             </ResponsiveContainer>
           </Card>
