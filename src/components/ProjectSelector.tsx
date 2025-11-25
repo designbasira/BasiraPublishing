@@ -119,7 +119,7 @@ export function ProjectSelector({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full mt-2 left-0 right-0 rounded-lg shadow-xl z-20 overflow-hidden"
+              className="absolute top-full mt-2 left-0 right-0 rounded-lg shadow-xl overflow-hidden"
               style={{
                 backgroundColor: theme === 'light' ? '#FFFFFF' : '#1a1a1a',
                 border: '1px solid',
@@ -127,6 +127,7 @@ export function ProjectSelector({
                 boxShadow: theme === 'light'
                   ? '0 10px 40px rgba(0, 0, 0, 0.15)'
                   : '0 10px 40px rgba(0, 0, 0, 0.4)',
+                zIndex: 9999,
               }}
             >
               {/* Option "Tous les projets" */}
