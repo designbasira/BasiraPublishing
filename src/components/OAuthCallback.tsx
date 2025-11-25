@@ -193,14 +193,19 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         // Nettoyer l'ID du compte existant
         sessionStorage.removeItem('oauth_existing_account_id');
       } else {
-        // NOUVELLE CONNEXION: Créer un nouveau compte
-        console.log('[OAuth Callback] Storing tokens for new account:', savedPlatform, { username, externalAccountId });
+        // NOUVELLE CONNEXION: Créer un nouveau compte directement dans le projet
+        // Récupérer le projectId cible
+        const targetProjectId = sessionStorage.getItem('oauth_target_project');
 
+        console.log('[OAuth Callback] Storing tokens for new account:', savedPlatform, { username, externalAccountId, projectId: targetProjectId });
+
+        // NOUVEAU: Passer le projectId pour créer le compte directement dans le projet
         account = await oauthManager.storeTokens(
           savedPlatform,
           username,
           tokens,
-          externalAccountId
+          externalAccountId,
+          targetProjectId || undefined  // Passer le projectId pour comptes indépendants
         );
 
         if (!account) {
@@ -208,7 +213,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           throw new Error('Échec de la sauvegarde de la connexion');
         }
 
-        console.log('[OAuth Callback] Tokens stored successfully. Account ID:', account.id);
+        console.log('[OAuth Callback] Tokens stored successfully. Account ID:', account.id, 'Project ID:', targetProjectId);
 
         // Mettre à jour les informations supplémentaires pour le nouveau compte
         const { error: updateError } = await supabase
@@ -234,33 +239,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       // Stocker le platform pour la notification de succès
       sessionStorage.setItem('oauth_success_platform', savedPlatform);
 
-      // Vérifier s'il y a un projet cible pour ajouter automatiquement le compte
-      const targetProjectId = sessionStorage.getItem('oauth_target_project');
-
-      if (targetProjectId && account?.id) {
-        console.log(`[OAuth Callback] Adding account ${account.id} to project ${targetProjectId}...`);
-        setMessage(`Ajout du compte au projet...`);
-
-        // Wait 3 seconds to ensure the account is fully saved in the database with RLS policies applied
-        await new Promise(resolve => setTimeout(resolve, 3000));
-
-        // Importer dynamiquement l'API des projets pour ajouter le compte
-        try {
-          const { addAccountToProject } = await import('../api/projectsApi');
-          const addResult = await addAccountToProject(targetProjectId, account.id);
-
-          if (addResult.success) {
-            console.log('[OAuth Callback] Account added to project successfully');
-            setMessage(`Compte ajouté au projet avec succès !`);
-          } else {
-            console.error('[OAuth Callback] Failed to add account to project:', addResult.error);
-            // Continuer quand même, l'utilisateur peut l'ajouter manuellement
-          }
-        } catch (err) {
-          console.error('[OAuth Callback] Error adding account to project:', err);
-          // Continuer quand même, l'utilisateur peut l'ajouter manuellement
-        }
-      }
+      // NOUVEAU: Plus besoin d'appeler addAccountToProject car le compte est créé
+      // directement avec project_id dans storeTokens
 
       // Nettoyer seulement oauth_platform, PAS oauth_target_project
       // (on en a besoin pour la redirection vers le bon projet)

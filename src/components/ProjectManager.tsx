@@ -30,7 +30,6 @@ import {
   createProject,
   updateProject,
   deleteProject,
-  addAccountToProject,
   removeAccountFromProject,
   uploadProjectImage,
 } from '../api/projectsApi';
@@ -205,10 +204,10 @@ export function ProjectManager({
       projectId,
       accountId,
       isCurrentlyInProject,
-      accountIdType: typeof accountId,
-      accountIdLength: accountId?.length,
     });
 
+    // NOUVEAU: Avec les comptes indépendants par projet, on ne peut que supprimer
+    // Pour ajouter un compte, il faut passer par le flux OAuth qui crée un nouveau compte pour ce projet
     if (isCurrentlyInProject) {
       const result = await removeAccountFromProject(projectId, accountId);
       if (!result.success) {
@@ -216,16 +215,9 @@ export function ProjectManager({
         return;
       }
     } else {
-      console.log('[ProjectManager] Adding account to project...', {
-        projectId,
-        accountId,
-      });
-      const result = await addAccountToProject(projectId, accountId);
-      console.log('[ProjectManager] Add account result:', result);
-      if (!result.success) {
-        alert(result.error || t('dashboard.project_manager.alerts.add_account_error'));
-        return;
-      }
+      // L'ajout de compte se fait maintenant via OAuth avec le projectId
+      alert('Pour ajouter un compte, utilisez le bouton "Add an account" qui vous redirigera vers OAuth.');
+      return;
     }
 
     // Reload selected project if it's the current one
@@ -253,29 +245,18 @@ export function ProjectManager({
   };
 
   const handleRemoveAccountFromProject = async (projectId: string, accountId: string) => {
-    if (!confirm('Voulez-vous retirer ce réseau social du projet ? Le compte sera également déconnecté.')) {
+    if (!confirm('Voulez-vous retirer ce réseau social du projet ? Le compte sera supprimé de ce projet uniquement.')) {
       return;
     }
 
     try {
-      const { supabase } = await import('../lib/supabase');
-
-      // 1. D'abord déconnecter le compte (supprimer les tokens)
-      await supabase
-        .from('social_connections')
-        .update({
-          connected: false,
-          access_token: null,
-          refresh_token: null
-        })
-        .eq('id', accountId);
-
-      // 2. Ensuite retirer du projet
+      // NOUVEAU: Avec les comptes indépendants, on supprime simplement le compte
+      // Cela n'affecte pas les autres projets car chaque projet a ses propres comptes
       const result = await removeAccountFromProject(projectId, accountId);
       if (result.success) {
         await loadSelectedProject(projectId);
         await loadData();
-        alert('Le réseau social a été retiré du projet et le compte a été déconnecté.');
+        alert('Le réseau social a été retiré du projet.');
       } else {
         alert(result.error || t('dashboard.project_manager.alerts.remove_account_error'));
       }

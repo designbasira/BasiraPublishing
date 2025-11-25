@@ -459,58 +459,24 @@ export async function deleteProject(projectId: string): Promise<ApiResult<boolea
 
 /**
  * Ajoute un compte social à un projet
- *
- * @param projectId - ID du projet
- * @param socialConnectionId - ID du compte social
- * @returns Succès de l'opération
+ * NOUVEAU: Avec l'architecture de comptes indépendants, cette fonction n'est plus utilisée.
+ * Les comptes sont créés directement avec un project_id via OAuth.
+ * @deprecated Utiliser le flux OAuth avec projectId à la place
  */
 export async function addAccountToProject(
   projectId: string,
   socialConnectionId: string
 ): Promise<ApiResult<boolean>> {
-  try {
-    log.info('Adding account to project', { projectId, socialConnectionId });
-
-    if (!isSupabaseConfigured()) {
-      return {
-        success: false,
-        error: 'Base de données non configurée',
-      };
-    }
-
-    const supabase = getSupabaseClient();
-
-    // Utiliser la fonction helper SQL
-    const { data, error } = await supabase.rpc('add_account_to_project', {
-      p_project_id: projectId,
-      p_social_connection_id: socialConnectionId,
-    });
-
-    if (error) {
-      log.error('Failed to add account to project', error);
-      return {
-        success: false,
-        error: 'Impossible d\'ajouter le compte au projet',
-      };
-    }
-
-    log.info('Account added to project successfully');
-
-    return {
-      success: true,
-      data: true,
-    };
-  } catch (error) {
-    log.error('Unexpected error adding account to project', error as Error);
-    return {
-      success: false,
-      error: 'Une erreur inattendue est survenue',
-    };
-  }
+  log.warn('addAccountToProject is deprecated - accounts are now created directly with project_id via OAuth');
+  return {
+    success: false,
+    error: 'Cette fonction est obsolète. Les comptes sont maintenant créés directement via OAuth.',
+  };
 }
 
 /**
  * Retire un compte social d'un projet
+ * NOUVEAU: Avec l'architecture de comptes indépendants, cette fonction supprime directement le compte.
  *
  * @param projectId - ID du projet
  * @param socialConnectionId - ID du compte social
@@ -521,7 +487,7 @@ export async function removeAccountFromProject(
   socialConnectionId: string
 ): Promise<ApiResult<boolean>> {
   try {
-    log.info('Removing account from project', { projectId, socialConnectionId });
+    log.info('Removing account from project (deleting social_connection)', { projectId, socialConnectionId });
 
     if (!isSupabaseConfigured()) {
       return {
@@ -532,11 +498,12 @@ export async function removeAccountFromProject(
 
     const supabase = getSupabaseClient();
 
-    // Utiliser la fonction helper SQL
-    const { data, error } = await supabase.rpc('remove_account_from_project', {
-      p_project_id: projectId,
-      p_social_connection_id: socialConnectionId,
-    });
+    // NOUVEAU: Supprimer directement le compte (chaque projet a ses propres comptes indépendants)
+    const { error } = await supabase
+      .from('social_connections')
+      .delete()
+      .eq('id', socialConnectionId)
+      .eq('project_id', projectId);
 
     if (error) {
       log.error('Failed to remove account from project', error);
@@ -563,15 +530,16 @@ export async function removeAccountFromProject(
 
 /**
  * Récupère tous les projets contenant un compte social spécifique
+ * NOUVEAU: Avec l'architecture de comptes indépendants, un compte appartient à un seul projet.
  *
  * @param socialConnectionId - ID du compte social
- * @returns Liste des projets
+ * @returns Liste des projets (toujours un seul avec la nouvelle architecture)
  */
 export async function getProjectsForAccount(
   socialConnectionId: string
 ): Promise<ApiResult<Project[]>> {
   try {
-    log.info('Fetching projects for account', { socialConnectionId });
+    log.info('Fetching project for account', { socialConnectionId });
 
     if (!isSupabaseConfigured()) {
       return { success: true, data: [] };
@@ -579,30 +547,40 @@ export async function getProjectsForAccount(
 
     const supabase = getSupabaseClient();
 
-    const { data, error } = await supabase
-      .from('project_social_accounts')
-      .select('projects (*)')
-      .eq('social_connection_id', socialConnectionId);
+    // NOUVEAU: Récupérer le projet directement via project_id du compte
+    const { data: connection, error: connectionError } = await supabase
+      .from('social_connections')
+      .select('project_id')
+      .eq('id', socialConnectionId)
+      .single();
 
-    if (error) {
-      log.error('Failed to fetch projects for account', error);
+    if (connectionError || !connection?.project_id) {
+      log.warn('No project found for account', { socialConnectionId });
+      return { success: true, data: [] };
+    }
+
+    const { data: project, error: projectError } = await supabase
+      .from('projects')
+      .select('*')
+      .eq('id', connection.project_id)
+      .single();
+
+    if (projectError) {
+      log.error('Failed to fetch project for account', projectError);
       return {
         success: false,
-        error: 'Impossible de récupérer les projets',
+        error: 'Impossible de récupérer le projet',
       };
     }
 
-    // Extraire les projets de la réponse
-    const projects = data?.map((item: any) => item.projects).filter(Boolean) || [];
-
-    log.info('Projects for account fetched', { count: projects.length });
+    log.info('Project for account fetched', { projectId: project?.id });
 
     return {
       success: true,
-      data: projects as Project[],
+      data: project ? [project as Project] : [],
     };
   } catch (error) {
-    log.error('Unexpected error fetching projects for account', error as Error);
+    log.error('Unexpected error fetching project for account', error as Error);
     return {
       success: false,
       error: 'Une erreur inattendue est survenue',

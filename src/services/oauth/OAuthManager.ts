@@ -56,12 +56,18 @@ export class OAuthManager {
 
   /**
    * Stocke les tokens OAuth dans Supabase
+   * @param platform - La plateforme sociale
+   * @param username - Le nom d'utilisateur
+   * @param tokens - Les tokens OAuth
+   * @param externalAccountId - L'ID externe du compte (optionnel)
+   * @param projectId - L'ID du projet auquel associer le compte (REQUIS pour comptes indépendants)
    */
   async storeTokens(
     platform: SocialPlatform,
     username: string,
     tokens: OAuthTokens,
-    externalAccountId?: string
+    externalAccountId?: string,
+    projectId?: string
   ): Promise<SocialAccount | null> {
     try {
       // Get current user session
@@ -74,16 +80,20 @@ export class OAuthManager {
 
       const userId = session.user.id;
 
-      // Check if account already exists for this user with the same external_account_id
-      // This allows multiple accounts from the same platform (e.g., multiple YouTube channels)
+      // NOUVEAU: Chaque compte est lié à un projet spécifique
+      // Vérifier si un compte existe déjà pour ce projet + plateforme + external_account_id
       let query = supabase
         .from('social_connections')
         .select('id')
         .eq('platform', platform)
         .eq('user_id', userId);
 
+      // Ajouter le filtre project_id si fourni
+      if (projectId) {
+        query = query.eq('project_id', projectId);
+      }
+
       // Si on a un external_account_id, on cherche par celui-ci
-      // Sinon, on cherche par username (fallback pour compatibilité)
       if (externalAccountId) {
         query = query.eq('external_account_id', externalAccountId);
       } else {
@@ -92,23 +102,28 @@ export class OAuthManager {
 
       const { data: existing } = await query.maybeSingle();
 
-      const accountData = {
-        user_id: userId, // IMPORTANT: Associer le compte à l'utilisateur
+      const accountData: any = {
+        user_id: userId,
         platform: platform,
         username: username,
         external_account_id: externalAccountId || null,
-        access_token: tokens.access_token, // TODO: Chiffrer avant stockage
+        access_token: tokens.access_token,
         refresh_token: tokens.refresh_token,
         expires_at: tokens.expires_at ? new Date(tokens.expires_at * 1000).toISOString() : null,
         connected: true,
         last_sync_at: new Date().toISOString(),
       };
 
+      // NOUVEAU: Ajouter project_id si fourni
+      if (projectId) {
+        accountData.project_id = projectId;
+      }
+
       let data, error;
 
       if (existing) {
-        // Update existing account (same platform + same external_account_id)
-        console.log('[OAuthManager] Updating existing account:', { platform, username, externalAccountId, accountId: existing.id });
+        // Update existing account for this project
+        console.log('[OAuthManager] Updating existing account:', { platform, username, externalAccountId, projectId, accountId: existing.id });
         const result = await supabase
           .from('social_connections')
           .update(accountData)
@@ -119,8 +134,8 @@ export class OAuthManager {
         data = result.data;
         error = result.error;
       } else {
-        // Insert new account (allows multiple accounts from same platform with different external IDs)
-        console.log('[OAuthManager] Creating new account:', { platform, username, externalAccountId });
+        // Insert new account for this project
+        console.log('[OAuthManager] Creating new account:', { platform, username, externalAccountId, projectId });
         const result = await supabase
           .from('social_connections')
           .insert(accountData)
