@@ -634,7 +634,7 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
               />
             </div>
           ) : (
-            <div className="text-xs text-gray-400">No cover image</div>
+            <div className="text-xs" style={{ color: theme === 'light' ? '#000000' : '#9CA3AF' }}>No cover image</div>
           )}
 
           {/* Folder Icon & Color */}
@@ -642,7 +642,7 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
             <div className="flex items-center gap-3">
               <FolderOpen
                 className="w-10 h-10"
-                style={{ color: theme === 'light' ? '#000000' : '#FFFFFF' }}
+                style={{ color: project.color }}
               />
               <div
                 className="w-3 h-3 rounded-full"
@@ -655,6 +655,7 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
                 size="sm"
                 onClick={onEdit}
                 className="hover:bg-gold/10 h-8 w-8 p-0"
+                style={{ color: theme === 'light' ? '#000000' : 'inherit' }}
               >
                 <Edit className="w-4 h-4" />
               </Button>
@@ -671,11 +672,11 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
 
           {/* Project Info */}
           <div>
-            <h3 className="font-semibold text-lg mb-1" style={{ color: theme === 'light' ? '#000000' : 'var(--text-primary)' }}>
+            <h3 className="font-semibold text-lg mb-1" style={{ color: 'var(--text-primary)' }}>
               {project.name}
             </h3>
             {project.description && (
-              <p className="text-sm line-clamp-2" style={{ color: theme === 'light' ? '#333333' : 'var(--text-secondary)' }}>
+              <p className="text-sm line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
                 {project.description}
               </p>
             )}
