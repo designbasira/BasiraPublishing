@@ -302,7 +302,8 @@ export function DashboardPage() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-4 relative"
+        style={{ zIndex: 50 }}
       >
         {/* Titre et sélecteur de projet */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -338,11 +339,12 @@ export function DashboardPage() {
 
         {/* Sélecteur de projet */}
         <Card
-          className="p-4"
+          className="p-4 relative"
           style={{
             backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
             borderColor: 'var(--border-primary)',
             backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+            zIndex: 100,
           }}
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
