@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, FolderOpen, Layers } from 'lucide-react';
 import { getAllProjects } from '../api/projectsApi';
 import { ProjectWithStats } from '../types/project';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface ProjectSelectorProps {
   /** Projet actuellement sélectionné */
@@ -31,6 +32,7 @@ export function ProjectSelector({
   allOptionLabel = 'Tous les projets',
   className = '',
 }: ProjectSelectorProps) {
+  const { theme } = useTheme();
   const [projects, setProjects] = useState<ProjectWithStats[]>([]);
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
@@ -117,15 +119,39 @@ export function ProjectSelector({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full mt-2 left-0 right-0 bg-background border border-gold/20 rounded-lg shadow-xl z-20 overflow-hidden"
+              className="absolute top-full mt-2 left-0 right-0 rounded-lg shadow-xl z-20 overflow-hidden"
+              style={{
+                backgroundColor: theme === 'light' ? '#FFFFFF' : '#1a1a1a',
+                border: '1px solid',
+                borderColor: theme === 'light' ? 'rgba(212, 175, 55, 0.3)' : 'rgba(212, 175, 55, 0.2)',
+                boxShadow: theme === 'light'
+                  ? '0 10px 40px rgba(0, 0, 0, 0.15)'
+                  : '0 10px 40px rgba(0, 0, 0, 0.4)',
+              }}
             >
               {/* Option "Tous les projets" */}
               {showAllOption && (
                 <button
                   onClick={() => handleSelect(null)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-accent/10 transition-colors ${
-                    !selectedProjectId ? 'bg-accent/20' : ''
-                  }`}
+                  className="w-full flex items-center gap-3 px-4 py-3 transition-colors"
+                  style={{
+                    backgroundColor: !selectedProjectId
+                      ? (theme === 'light' ? 'rgba(212, 175, 55, 0.15)' : 'rgba(212, 175, 55, 0.2)')
+                      : 'transparent',
+                    color: theme === 'light' ? '#1a1a1a' : '#ffffff',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (selectedProjectId) {
+                      e.currentTarget.style.backgroundColor = theme === 'light'
+                        ? 'rgba(212, 175, 55, 0.1)'
+                        : 'rgba(212, 175, 55, 0.1)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (selectedProjectId) {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                    }
+                  }}
                 >
                   <Layers className="w-4 h-4 text-gold" />
                   <span className="text-sm font-medium">{allOptionLabel}</span>
@@ -134,7 +160,14 @@ export function ProjectSelector({
 
               {/* Séparateur */}
               {showAllOption && projects.length > 0 && (
-                <div className="h-px bg-border" />
+                <div
+                  className="h-px"
+                  style={{
+                    backgroundColor: theme === 'light'
+                      ? 'rgba(0, 0, 0, 0.1)'
+                      : 'rgba(255, 255, 255, 0.1)'
+                  }}
+                />
               )}
 
               {/* Liste des projets */}
@@ -143,9 +176,25 @@ export function ProjectSelector({
                   <button
                     key={project.id}
                     onClick={() => handleSelect(project.id)}
-                    className={`w-full flex items-center justify-between gap-3 px-4 py-3 hover:bg-accent/10 transition-colors ${
-                      selectedProjectId === project.id ? 'bg-accent/20' : ''
-                    }`}
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3 transition-colors"
+                    style={{
+                      backgroundColor: selectedProjectId === project.id
+                        ? (theme === 'light' ? 'rgba(212, 175, 55, 0.15)' : 'rgba(212, 175, 55, 0.2)')
+                        : 'transparent',
+                      color: theme === 'light' ? '#1a1a1a' : '#ffffff',
+                    }}
+                    onMouseEnter={(e) => {
+                      if (selectedProjectId !== project.id) {
+                        e.currentTarget.style.backgroundColor = theme === 'light'
+                          ? 'rgba(212, 175, 55, 0.1)'
+                          : 'rgba(212, 175, 55, 0.1)';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (selectedProjectId !== project.id) {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                      }
+                    }}
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -154,7 +203,10 @@ export function ProjectSelector({
                       />
                       <span className="text-sm font-medium">{project.name}</span>
                     </div>
-                    <span className="text-xs text-muted-foreground">
+                    <span
+                      className="text-xs"
+                      style={{ color: theme === 'light' ? '#666666' : '#999999' }}
+                    >
                       {project.accounts_count} {project.accounts_count > 1 ? 'comptes' : 'compte'}
                     </span>
                   </button>
