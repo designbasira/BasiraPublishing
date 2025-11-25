@@ -650,14 +650,15 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
               />
             </div>
             <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-              <Button
-                variant="ghost"
-                size="sm"
+              <button
                 onClick={onEdit}
-                className="hover:bg-gold/10 h-8 w-8 p-0 text-gray-700 hover:text-yellow-600"
+                className="h-8 w-8 p-0 flex items-center justify-center rounded hover:bg-gold/10"
+                style={{ color: '#374151' }}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#CA8A04'}
+                onMouseLeave={(e) => e.currentTarget.style.color = '#374151'}
               >
                 <Edit className="w-4 h-4" />
-              </Button>
+              </button>
               <Button
                 variant="ghost"
                 size="sm"
