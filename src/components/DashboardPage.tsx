@@ -1,14 +1,16 @@
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
-import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, ArrowDownRight, Loader2, Instagram, Facebook } from "lucide-react";
+import { TrendingUp, Users, Heart, Eye, MessageCircle, Share2, ArrowUpRight, ArrowDownRight, Loader2, Instagram, Facebook, FolderOpen } from "lucide-react";
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
 import { supabase } from "../lib/supabase";
 import { MediaService } from "../services/MediaService";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
+import { ProjectSelector } from "./ProjectSelector";
+import { getProjectWithAccounts } from "../api/projectsApi";
 
 interface DashboardStats {
   totalEngagement: number;
@@ -73,10 +75,18 @@ const StatCard = ({ title, value, change, icon: Icon, trend, theme }: any) => (
   </motion.div>
 );
 
+// Clé localStorage pour persister le projet sélectionné
+const SELECTED_PROJECT_KEY = 'dashboard_selected_project';
+
 export function DashboardPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [loading, setLoading] = useState(true);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(() => {
+    // Charger le projet sélectionné depuis localStorage
+    return localStorage.getItem(SELECTED_PROJECT_KEY);
+  });
+  const [selectedProjectName, setSelectedProjectName] = useState<string | null>(null);
   const [stats, setStats] = useState<DashboardStats>({
     totalEngagement: 0,
     totalReach: 0,
@@ -89,28 +99,71 @@ export function DashboardPage() {
   const [recentMedia, setRecentMedia] = useState<any[]>([]);
   const [platformDistribution, setPlatformDistribution] = useState<any[]>([]);
 
+  // Charger les données quand le projet sélectionné change
   useEffect(() => {
-    loadDashboardData();
+    loadDashboardData(selectedProjectId);
+  }, [selectedProjectId]);
+
+  // Handler pour le changement de projet
+  const handleProjectChange = useCallback((projectId: string | null) => {
+    setSelectedProjectId(projectId);
+    // Persister dans localStorage
+    if (projectId) {
+      localStorage.setItem(SELECTED_PROJECT_KEY, projectId);
+    } else {
+      localStorage.removeItem(SELECTED_PROJECT_KEY);
+    }
   }, []);
 
-  async function loadDashboardData() {
+  async function loadDashboardData(projectId: string | null) {
     setLoading(true);
     try {
-      console.log('[Dashboard] Loading real data from connected accounts...');
+      console.log('[Dashboard] Loading real data from connected accounts...', { projectId });
 
-      // Charger les comptes connectés
-      const { data: accounts } = await supabase
-        .from('social_connections')
-        .select('*')
-        .eq('connected', true);
+      let accounts: any[] = [];
+
+      if (projectId) {
+        // Charger les comptes du projet sélectionné via la fonction RPC
+        console.log('[Dashboard] Loading accounts for project:', projectId);
+
+        const projectResult = await getProjectWithAccounts(projectId);
+        if (projectResult.success && projectResult.data) {
+          setSelectedProjectName(projectResult.data.name);
+          // Filtrer seulement les comptes connectés
+          accounts = projectResult.data.accounts.filter((acc: any) => acc.connected);
+          console.log(`[Dashboard] Found ${accounts.length} connected account(s) in project "${projectResult.data.name}"`);
+        } else {
+          console.log('[Dashboard] Failed to load project accounts');
+          setSelectedProjectName(null);
+        }
+      } else {
+        // Charger TOUS les comptes connectés (tous projets confondus)
+        setSelectedProjectName(null);
+        const { data: allAccounts } = await supabase
+          .from('social_connections')
+          .select('*')
+          .eq('connected', true);
+
+        accounts = allAccounts || [];
+        console.log(`[Dashboard] Found ${accounts.length} connected account(s) across all projects`);
+      }
 
       if (!accounts || accounts.length === 0) {
         console.log('[Dashboard] No connected accounts found');
+        setStats({
+          totalEngagement: 0,
+          totalReach: 0,
+          totalFollowers: 0,
+          engagementRate: 0,
+          connectedAccounts: 0,
+          totalMedia: 0,
+        });
+        setConnectedAccounts([]);
+        setPlatformDistribution([]);
         setLoading(false);
         return;
       }
 
-      console.log(`[Dashboard] Found ${accounts.length} connected account(s)`);
       setConnectedAccounts(accounts);
 
       // Calculer la distribution par plateforme
@@ -249,36 +302,77 @@ export function DashboardPage() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="flex flex-col gap-4"
       >
-        <div>
-          <h1
-            className="mb-2 text-3xl font-bold"
-            style={{ color: 'var(--text-heading)' }}
-          >
-            {t('dashboard.pages.dashboard.title')}
-          </h1>
-          <p
-            className="text-sm sm:text-base"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            {stats.connectedAccounts} {t('dashboard.pages.dashboard.accounts_connected')} · {stats.totalMedia} {t('dashboard.pages.dashboard.media_count')}
-          </p>
+        {/* Titre et sélecteur de projet */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1
+              className="mb-2 text-3xl font-bold"
+              style={{ color: 'var(--text-heading)' }}
+            >
+              {t('dashboard.pages.dashboard.title')}
+            </h1>
+            <p
+              className="text-sm sm:text-base"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {stats.connectedAccounts} {t('dashboard.pages.dashboard.accounts_connected')} · {stats.totalMedia} {t('dashboard.pages.dashboard.media_count')}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <select
+              className="px-3 sm:px-4 py-2 rounded-lg border text-sm sm:text-base w-full sm:w-auto"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-primary)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <option>{t('dashboard.pages.dashboard.period_7days')}</option>
+              <option>{t('dashboard.pages.dashboard.period_30days')}</option>
+              <option>{t('dashboard.pages.dashboard.period_3months')}</option>
+            </select>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          <select
-            className="px-3 sm:px-4 py-2 rounded-lg border text-sm sm:text-base w-full sm:w-auto"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              borderColor: 'var(--border-primary)',
-              color: 'var(--text-primary)',
-            }}
-          >
-            <option>{t('dashboard.pages.dashboard.period_7days')}</option>
-            <option>{t('dashboard.pages.dashboard.period_30days')}</option>
-            <option>{t('dashboard.pages.dashboard.period_3months')}</option>
-          </select>
-        </div>
+
+        {/* Sélecteur de projet */}
+        <Card
+          className="p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+            backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+          }}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex items-center gap-2">
+              <FolderOpen className="w-5 h-5 text-gold" />
+              <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                Statistiques du projet :
+              </span>
+            </div>
+            <div className="flex-1 max-w-md">
+              <ProjectSelector
+                selectedProjectId={selectedProjectId}
+                onSelectProject={handleProjectChange}
+                showAllOption={true}
+                allOptionLabel="Tous les projets"
+              />
+            </div>
+            {selectedProjectName && (
+              <div
+                className="text-sm px-3 py-1 rounded-full"
+                style={{
+                  backgroundColor: 'var(--accent-primary-alpha)',
+                  color: 'var(--accent-primary)',
+                }}
+              >
+                {connectedAccounts.length} compte{connectedAccounts.length > 1 ? 's' : ''} synchronisé{connectedAccounts.length > 1 ? 's' : ''}
+              </div>
+            )}
+          </div>
+        </Card>
       </motion.div>
 
       {/* Stats Grid */}
