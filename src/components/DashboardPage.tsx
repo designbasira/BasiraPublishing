@@ -448,10 +448,16 @@ export function DashboardPage() {
                 <YAxis stroke="var(--text-secondary)" style={{ fontSize: '12px' }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: theme === 'light' ? '#ffffff' : 'var(--bg-secondary)',
+                    backgroundColor: theme === 'light' ? '#ffffff' : '#1a1a1a',
                     border: '1px solid var(--border-primary)',
                     borderRadius: '0.5rem',
-                    color: 'var(--text-primary)',
+                    color: theme === 'light' ? '#1a1a1a' : '#ffffff',
+                  }}
+                  itemStyle={{
+                    color: theme === 'light' ? '#1a1a1a' : '#ffffff',
+                  }}
+                  labelStyle={{
+                    color: theme === 'light' ? '#1a1a1a' : '#ffffff',
                   }}
                 />
                 <Area type="monotone" dataKey="likes" stroke="#FFC327" fillOpacity={1} fill="url(#colorLikes)" strokeWidth={2} />
@@ -501,10 +507,16 @@ export function DashboardPage() {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: theme === 'light' ? '#ffffff' : 'var(--bg-secondary)',
+                        backgroundColor: theme === 'light' ? '#ffffff' : '#1a1a1a',
                         border: '1px solid var(--border-primary)',
                         borderRadius: '0.5rem',
-                        color: 'var(--text-primary)',
+                        color: theme === 'light' ? '#1a1a1a' : '#ffffff',
+                      }}
+                      itemStyle={{
+                        color: theme === 'light' ? '#1a1a1a' : '#ffffff',
+                      }}
+                      labelStyle={{
+                        color: theme === 'light' ? '#1a1a1a' : '#ffffff',
                       }}
                     />
                   </PieChart>
