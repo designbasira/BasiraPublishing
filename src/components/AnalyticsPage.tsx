@@ -9,6 +9,11 @@ import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
+import { ProjectSelector } from "./ProjectSelector";
+import { getProjectWithAccounts } from "../api/projectsApi";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('AnalyticsPage');
 
 interface ConnectedAccount {
   id: string;
@@ -55,6 +60,7 @@ export function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
   const [accountsAnalytics, setAccountsAnalytics] = useState<AccountAnalytics[]>([]);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [kpiData, setKpiData] = useState<KPIData>({
     followers: 0,
     engagement: 0,
@@ -66,32 +72,52 @@ export function AnalyticsPage() {
   const [engagementData, setEngagementData] = useState<any[]>([]);
 
   useEffect(() => {
-    loadAnalyticsData();
-  }, []);
+    loadAnalyticsData(selectedProjectId);
+  }, [selectedProjectId]);
 
-  async function loadAnalyticsData() {
+  async function loadAnalyticsData(projectId?: string | null) {
     setLoading(true);
     try {
-      // Get connected accounts from social_connections table
-      // No user authentication check - load all connected accounts
-      const { data: accounts, error } = await supabase
-        .from('social_connections')
-        .select('*')
-        .eq('connected', true);
+      let accounts: ConnectedAccount[] = [];
 
-      if (error) {
-        console.error('[AnalyticsPage] Error fetching accounts:', error);
+      // Si un projet est sélectionné, charger uniquement ses comptes
+      if (projectId) {
+        log.info('Loading accounts for project', { projectId });
+        const result = await getProjectWithAccounts(projectId);
+        if (result.success && result.data) {
+          accounts = result.data.accounts.map(acc => ({
+            id: acc.id,
+            platform: acc.platform,
+            username: acc.username,
+            access_token: acc.access_token,
+            connected: acc.connected,
+            profile_data: acc.profile_data,
+          }));
+        }
+      } else {
+        // Sinon, charger tous les comptes connectés
+        log.info('Loading all connected accounts');
+        const { data, error } = await supabase
+          .from('social_connections')
+          .select('*')
+          .eq('connected', true);
+
+        if (error) {
+          log.error('Error fetching accounts', error);
+          setLoading(false);
+          return;
+        }
+        accounts = data || [];
+      }
+
+      if (accounts.length === 0) {
+        log.info('No connected accounts found', { projectId });
+        setConnectedAccounts([]);
         setLoading(false);
         return;
       }
 
-      if (!accounts || accounts.length === 0) {
-        console.log('[AnalyticsPage] No connected accounts');
-        setLoading(false);
-        return;
-      }
-
-      console.log('[AnalyticsPage] Found accounts:', accounts);
+      log.info('Found accounts', { count: accounts.length, projectId });
       setConnectedAccounts(accounts);
 
       // Fetch analytics for each platform
@@ -110,7 +136,7 @@ export function AnalyticsPage() {
       const accountsAnalyticsData: AccountAnalytics[] = [];
 
       for (const account of accounts) {
-        console.log(`[AnalyticsPage] Fetching data for ${account.platform}: ${account.username}`);
+        log.debug('Fetching data for account', { platform: account.platform, username: account.username });
 
         const accountAnalytics: AccountAnalytics = {
           platform: account.platform,
@@ -325,7 +351,7 @@ export function AnalyticsPage() {
       setTopPosts(sortedPosts);
 
     } catch (err) {
-      console.error('[AnalyticsPage] Error loading analytics:', err);
+      log.error('Error loading analytics', err);
     } finally {
       setLoading(false);
     }
@@ -347,7 +373,13 @@ export function AnalyticsPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="border-gold/30 hover:bg-gold/10" onClick={loadAnalyticsData}>
+          <ProjectSelector
+            selectedProjectId={selectedProjectId}
+            onSelectProject={setSelectedProjectId}
+            showAllOption={true}
+            allOptionLabel={t('dashboard.pages.analytics.all_projects')}
+          />
+          <Button variant="outline" className="border-gold/30 hover:bg-gold/10" onClick={() => loadAnalyticsData(selectedProjectId)}>
             <Filter className="w-4 h-4 mr-2" />
             {t('dashboard.pages.analytics.refresh_button')}
           </Button>

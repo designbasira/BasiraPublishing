@@ -570,6 +570,7 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "Analyses détaillées de vos performances",
+        "all_projects": "Tous les projets",
         "refresh_button": "Rafraîchir",
         "export_button": "Exporter",
         "no_accounts_title": "Aucun compte connecté",

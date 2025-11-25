@@ -653,6 +653,7 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "Analisi dettagliata delle tue prestazioni",
+        "all_projects": "Tutti i progetti",
         "refresh_button": "Aggiorna",
         "export_button": "Esporta",
         "no_accounts_title": "Nessun account collegato",

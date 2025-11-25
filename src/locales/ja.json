@@ -653,6 +653,7 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "パフォーマンスの詳細分析",
+        "all_projects": "すべてのプロジェクト",
         "refresh_button": "更新",
         "export_button": "エクスポート",
         "no_accounts_title": "接続されたアカウントがありません",

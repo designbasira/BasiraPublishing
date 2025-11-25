@@ -653,6 +653,7 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "성과의 상세 분석",
+        "all_projects": "모든 프로젝트",
         "refresh_button": "새로고침",
         "export_button": "내보내기",
         "no_accounts_title": "연결된 계정 없음",

@@ -653,6 +653,7 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "Analisis terperinci tentang kinerja Anda",
+        "all_projects": "Semua proyek",
         "refresh_button": "Perbarui",
         "export_button": "Ekspor",
         "no_accounts_title": "Tidak ada akun terhubung",

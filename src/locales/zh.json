@@ -653,6 +653,7 @@
       "analytics": {
         "title": "Analytics & KPI",
         "subtitle": "您的绩效详细分析",
+        "all_projects": "所有项目",
         "refresh_button": "刷新",
         "export_button": "导出",
         "no_accounts_title": "没有连接的账户",
