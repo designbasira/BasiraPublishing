@@ -5,7 +5,7 @@ import { Textarea } from "./ui/textarea";
 import { Input } from "./ui/input";
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare, CheckCircle2, AlertCircle, Loader2, X, Hash } from "lucide-react";
+import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare, CheckCircle2, AlertCircle, Loader2, X, Hash, FileText, Trash2 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
@@ -18,6 +18,8 @@ import { useTheme } from "../contexts/ThemeContext";
 import { toast } from "sonner";
 import { NotificationService } from "../services/NotificationService";
 import { getSupabaseClient } from "../api/supabaseClient";
+import { PostService, Draft, ScheduledPost } from "../services/PostService";
+import { PlatformFormatSelector } from "./PlatformFormatSelector";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -79,19 +81,83 @@ export function CreatePostPage() {
   // Draft
   const [draftName, setDraftName] = useState("");
   const [savingDraft, setSavingDraft] = useState(false);
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [showDraftsPanel, setShowDraftsPanel] = useState(false);
+  const [loadingDrafts, setLoadingDrafts] = useState(false);
+
+  // Scheduled Posts
+  const [scheduledPosts, setScheduledPosts] = useState<ScheduledPost[]>([]);
+  const [showScheduledPanel, setShowScheduledPanel] = useState(false);
+  const [loadingScheduled, setLoadingScheduled] = useState(false);
+
+  // Platform Formats (accountId -> formatId)
+  const [platformFormats, setPlatformFormats] = useState<Record<string, string>>({});
 
   // Media Selector
   const [showMediaSelector, setShowMediaSelector] = useState(false);
   const [mediaSelectorType, setMediaSelectorType] = useState<'single' | 'carousel'>('single');
 
+  // User ID for saving
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
   const carouselInputRef = useRef<HTMLInputElement>(null);
 
-  // Load connected accounts on mount
+  // Load connected accounts and user on mount
   useEffect(() => {
     loadConnectedAccounts();
+    loadCurrentUser();
   }, []);
+
+  // Load current user
+  const loadCurrentUser = async () => {
+    try {
+      const supabaseClient = getSupabaseClient();
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (user) {
+        setCurrentUserId(user.id);
+      }
+    } catch (err) {
+      console.error('Error loading current user:', err);
+    }
+  };
+
+  // Load drafts when user is available
+  useEffect(() => {
+    if (currentUserId) {
+      loadDrafts();
+      loadScheduledPosts();
+    }
+  }, [currentUserId]);
+
+  // Load drafts
+  const loadDrafts = async () => {
+    if (!currentUserId) return;
+    setLoadingDrafts(true);
+    try {
+      const data = await PostService.getDrafts(currentUserId);
+      setDrafts(data);
+    } catch (err) {
+      console.error('Error loading drafts:', err);
+    } finally {
+      setLoadingDrafts(false);
+    }
+  };
+
+  // Load scheduled posts
+  const loadScheduledPosts = async () => {
+    if (!currentUserId) return;
+    setLoadingScheduled(true);
+    try {
+      const data = await PostService.getScheduledPosts(currentUserId, 'scheduled');
+      setScheduledPosts(data);
+    } catch (err) {
+      console.error('Error loading scheduled posts:', err);
+    } finally {
+      setLoadingScheduled(false);
+    }
+  };
 
   // Recevoir les hashtags depuis la page Mots-Clés
   useEffect(() => {
@@ -315,96 +381,126 @@ export function CreatePostPage() {
   // Save as draft
   const saveDraft = async () => {
     if (!draftName.trim()) {
-      alert(t('dashboard.pages.create_post.alerts.enter_draft_name'));
+      toast.error(t('dashboard.pages.create_post.alerts.enter_draft_name'));
+      return;
+    }
+
+    if (!currentUserId) {
+      toast.error(t('dashboard.pages.create_post.alerts.login_required', 'Vous devez être connecté'));
       return;
     }
 
     setSavingDraft(true);
     try {
-      const draft = {
+      const draft: Omit<Draft, 'id' | 'created_at' | 'updated_at'> = {
+        user_id: currentUserId,
         name: draftName,
         content,
         account_ids: selectedAccountIds,
+        platform_formats: platformFormats,
         media_type: mediaType,
-        image_previews: imagePreviews,
-        video_preview: videoPreview,
-        scheduled_date: scheduledDate,
-        scheduled_time: scheduledTime,
-        created_at: new Date().toISOString(),
+        image_urls: imagePreviews,
+        video_url: videoPreview || undefined,
+        scheduled_date: scheduledDate || undefined,
+        scheduled_time: scheduledTime || undefined,
       };
 
-      // Save to Supabase
-      const { error } = await supabase
-        .from('drafts')
-        .insert(draft);
+      const savedDraft = await PostService.createDraft(draft);
 
-      if (error) {
-        console.error('Error saving draft:', error);
-        // Si la table n'existe pas, on sauvegarde localement
-        const drafts = JSON.parse(localStorage.getItem('drafts') || '[]');
-        drafts.push(draft);
-        localStorage.setItem('drafts', JSON.stringify(drafts));
+      if (savedDraft) {
+        toast.success(t('dashboard.pages.create_post.alerts.draft_saved'));
+        setDraftName("");
+        // Recharger les brouillons
+        loadDrafts();
+      } else {
+        toast.error(t('dashboard.pages.create_post.alerts.save_error'));
       }
-
-      alert(t('dashboard.pages.create_post.alerts.draft_saved'));
-      setDraftName("");
     } catch (err) {
       console.error('Error in saveDraft:', err);
-      alert(t('dashboard.pages.create_post.alerts.save_error'));
+      toast.error(t('dashboard.pages.create_post.alerts.save_error'));
     } finally {
       setSavingDraft(false);
+    }
+  };
+
+  // Load a draft into the editor
+  const loadDraftIntoEditor = (draft: Draft) => {
+    setContent(draft.content || '');
+    setSelectedAccountIds(draft.account_ids || []);
+    setPlatformFormats(draft.platform_formats || {});
+    setMediaType(draft.media_type || 'none');
+    setImagePreviews(draft.image_urls || []);
+    setVideoPreview(draft.video_url || '');
+    setScheduledDate(draft.scheduled_date || '');
+    setScheduledTime(draft.scheduled_time || '');
+    setShowDraftsPanel(false);
+    toast.success(`Brouillon "${draft.name}" chargé`);
+  };
+
+  // Delete a draft
+  const deleteDraft = async (draftId: string) => {
+    const success = await PostService.deleteDraft(draftId);
+    if (success) {
+      toast.success('Brouillon supprimé');
+      loadDrafts();
+    } else {
+      toast.error('Erreur lors de la suppression');
+    }
+  };
+
+  // Cancel a scheduled post
+  const cancelScheduledPost = async (postId: string) => {
+    const success = await PostService.cancelScheduledPost(postId);
+    if (success) {
+      toast.success('Publication annulée');
+      loadScheduledPosts();
+    } else {
+      toast.error('Erreur lors de l\'annulation');
     }
   };
 
   // Schedule publication
   const handleSchedule = async () => {
     if (!scheduledDate || !scheduledTime) {
-      alert(t('dashboard.pages.create_post.alerts.select_date_time'));
+      toast.error(t('dashboard.pages.create_post.alerts.select_date_time'));
       return;
     }
 
     if (!content.trim() || selectedAccountIds.length === 0) {
-      alert(t('dashboard.pages.create_post.alerts.fill_content_and_platform'));
+      toast.error(t('dashboard.pages.create_post.alerts.fill_content_and_platform'));
+      return;
+    }
+
+    if (!currentUserId) {
+      toast.error(t('dashboard.pages.create_post.alerts.login_required', 'Vous devez être connecté'));
       return;
     }
 
     const scheduledDateTime = new Date(`${scheduledDate}T${scheduledTime}`);
     if (scheduledDateTime < new Date()) {
-      alert(t('dashboard.pages.create_post.alerts.date_must_be_future'));
+      toast.error(t('dashboard.pages.create_post.alerts.date_must_be_future'));
       return;
     }
 
     setSavingDraft(true);
     try {
-      const scheduledPost = {
+      const scheduledPost: Omit<ScheduledPost, 'id' | 'created_at' | 'updated_at'> = {
+        user_id: currentUserId,
         content,
         account_ids: selectedAccountIds,
+        platform_formats: platformFormats,
         media_type: mediaType,
-        image_previews: imagePreviews,
-        video_preview: videoPreview,
+        image_urls: imagePreviews,
+        video_url: videoPreview || undefined,
         scheduled_at: scheduledDateTime.toISOString(),
         status: 'scheduled',
-        created_at: new Date().toISOString(),
       };
 
-      // Save to Supabase scheduled_posts table
-      const { error } = await supabase
-        .from('scheduled_posts')
-        .insert(scheduledPost);
+      const savedPost = await PostService.createScheduledPost(scheduledPost);
 
-      if (error) {
-        console.error('Error scheduling post:', error);
-        // Fallback to local storage
-        const scheduled = JSON.parse(localStorage.getItem('scheduled_posts') || '[]');
-        scheduled.push(scheduledPost);
-        localStorage.setItem('scheduled_posts', JSON.stringify(scheduled));
-      }
-
-      // Envoyer une notification pour la publication programmée
-      try {
-        const supabaseClient = getSupabaseClient();
-        const { data: { user } } = await supabaseClient.auth.getUser();
-        if (user) {
+      if (savedPost) {
+        // Envoyer une notification pour la publication programmée
+        try {
           const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
           const platformNames = selectedAccountIds
             .map(id => accountsToUse.find(acc => acc.id === id)?.platform)
@@ -412,24 +508,47 @@ export function CreatePostPage() {
 
           const postTitle = content.substring(0, 50) + (content.length > 50 ? '...' : '');
           await NotificationService.notifyScheduledPost(
-            user.id,
+            currentUserId,
             postTitle,
             scheduledDateTime,
             platformNames
           );
+        } catch (notifError) {
+          console.error('[CreatePostPage] Error sending notification:', notifError);
         }
-      } catch (notifError) {
-        console.error('[CreatePostPage] Error sending notification:', notifError);
-      }
 
-      alert(`${t('dashboard.pages.create_post.alerts.publish_scheduled')} ${scheduledDateTime.toLocaleString()}`);
-      setIsScheduled(true);
+        toast.success(`${t('dashboard.pages.create_post.alerts.publish_scheduled')} ${scheduledDateTime.toLocaleString()}`);
+        setIsScheduled(true);
+        // Recharger les posts programmés
+        loadScheduledPosts();
+        // Réinitialiser le formulaire
+        resetForm();
+      } else {
+        toast.error(t('dashboard.pages.create_post.alerts.schedule_error'));
+      }
     } catch (err) {
       console.error('Error in handleSchedule:', err);
-      alert(t('dashboard.pages.create_post.alerts.schedule_error'));
+      toast.error(t('dashboard.pages.create_post.alerts.schedule_error'));
     } finally {
       setSavingDraft(false);
     }
+  };
+
+  // Reset form
+  const resetForm = () => {
+    setContent('');
+    setSelectedAccountIds([]);
+    setPlatformFormats({});
+    setMediaType('none');
+    setImagePreviews([]);
+    setImageFiles([]);
+    setVideoPreview('');
+    setVideoFile(null);
+    setScheduledDate('');
+    setScheduledTime('');
+    setIsScheduled(false);
+    setDraftName('');
+    setReceivedKeywords([]);
   };
 
   const handlePublish = async () => {
@@ -928,6 +1047,37 @@ export function CreatePostPage() {
             </Card>
           </motion.div>
 
+          {/* Platform Format Selector */}
+          {selectedAccountIds.length > 0 && mediaType !== 'none' && (
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.15 }}
+            >
+              <Card
+                className="p-4 sm:p-6"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
+                <PlatformFormatSelector
+                  selectedAccountIds={selectedAccountIds}
+                  accounts={getAccountsToDisplay()}
+                  platformFormats={platformFormats}
+                  onFormatChange={(accountId, formatId) => {
+                    setPlatformFormats(prev => ({
+                      ...prev,
+                      [accountId]: formatId
+                    }));
+                  }}
+                  mediaType={mediaType}
+                />
+              </Card>
+            </motion.div>
+          )}
+
           {/* Draft Save */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -942,9 +1092,64 @@ export function CreatePostPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-4 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
-                {t('dashboard.pages.create_post.draft.title')}
-              </h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                  {t('dashboard.pages.create_post.draft.title')}
+                </h3>
+                {drafts.length > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowDraftsPanel(!showDraftsPanel)}
+                    className="text-gold hover:text-gold/80"
+                  >
+                    <FileText className="w-4 h-4 mr-1" />
+                    {drafts.length} brouillon{drafts.length > 1 ? 's' : ''}
+                  </Button>
+                )}
+              </div>
+
+              {/* Liste des brouillons existants */}
+              {showDraftsPanel && drafts.length > 0 && (
+                <div className="mb-4 space-y-2 max-h-48 overflow-y-auto">
+                  {loadingDrafts ? (
+                    <div className="flex items-center justify-center py-4">
+                      <Loader2 className="w-5 h-5 animate-spin text-gold" />
+                    </div>
+                  ) : (
+                    drafts.map((draft) => (
+                      <div
+                        key={draft.id}
+                        className="flex items-center justify-between p-3 rounded-lg bg-secondary/50 border border-border hover:border-gold/30 transition-colors"
+                      >
+                        <div
+                          className="flex-1 cursor-pointer"
+                          onClick={() => loadDraftIntoEditor(draft)}
+                        >
+                          <div className="font-medium text-sm" style={{ color: 'var(--text-heading)' }}>
+                            {draft.name}
+                          </div>
+                          <div className="text-xs truncate max-w-[200px]" style={{ color: 'var(--text-secondary)' }}>
+                            {draft.content?.substring(0, 50)}...
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="w-8 h-8 text-red-500 hover:text-red-600 hover:bg-red-500/10"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (draft.id) deleteDraft(draft.id);
+                          }}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+
               <div className="space-y-3">
                 <Input
                   type="text"
@@ -1091,6 +1296,64 @@ export function CreatePostPage() {
                       <span>{result.message}</span>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {/* Publications programmées */}
+              {scheduledPosts.length > 0 && (
+                <div className="mt-6 pt-4" style={{ borderTop: `1px solid var(--border-primary)` }}>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-semibold flex items-center gap-2" style={{ color: 'var(--text-heading)' }}>
+                      <Clock className="w-4 h-4 text-gold" />
+                      Publications programmées ({scheduledPosts.length})
+                    </h4>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowScheduledPanel(!showScheduledPanel)}
+                      className="text-xs text-gold"
+                    >
+                      {showScheduledPanel ? 'Masquer' : 'Voir'}
+                    </Button>
+                  </div>
+
+                  {showScheduledPanel && (
+                    <div className="space-y-2 max-h-48 overflow-y-auto">
+                      {loadingScheduled ? (
+                        <div className="flex items-center justify-center py-4">
+                          <Loader2 className="w-5 h-5 animate-spin text-gold" />
+                        </div>
+                      ) : (
+                        scheduledPosts.map((post) => (
+                          <div
+                            key={post.id}
+                            className="flex items-center justify-between p-3 rounded-lg bg-secondary/50 border border-border"
+                          >
+                            <div className="flex-1">
+                              <div className="text-xs font-medium text-gold">
+                                {new Date(post.scheduled_at).toLocaleString('fr-FR', {
+                                  dateStyle: 'short',
+                                  timeStyle: 'short'
+                                })}
+                              </div>
+                              <div className="text-xs truncate max-w-[180px]" style={{ color: 'var(--text-secondary)' }}>
+                                {post.content?.substring(0, 40)}...
+                              </div>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-xs text-red-500 hover:text-red-600"
+                              onClick={() => post.id && cancelScheduledPost(post.id)}
+                            >
+                              <X className="w-3 h-3 mr-1" />
+                              Annuler
+                            </Button>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </Card>
