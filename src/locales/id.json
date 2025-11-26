@@ -409,7 +409,10 @@
         "realtime_alerts": "Peringatan real-time",
         "important_stats": "Statistik penting",
         "publication_reminders": "Pengingat publikasi",
-        "save": "Simpan notifikasi"
+        "save": "Simpan notifikasi",
+        "saved_auto": "Preferensi disimpan",
+        "saving_auto": "Menyimpan...",
+        "auto_save_info": "Perubahan disimpan secara otomatis"
       },
       "security": {
         "password_title": "Ubah Kata Sandi",

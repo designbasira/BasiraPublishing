@@ -409,7 +409,10 @@
         "realtime_alerts": "リアルタイムアラート",
         "important_stats": "重要な統計",
         "publication_reminders": "投稿リマインダー",
-        "save": "通知を保存"
+        "save": "通知を保存",
+        "saved_auto": "設定を保存しました",
+        "saving_auto": "保存中...",
+        "auto_save_info": "変更は自動的に保存されます"
       },
       "security": {
         "password_title": "パスワードの変更",

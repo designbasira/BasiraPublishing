@@ -196,3 +196,121 @@ Système de connexion aux réseaux sociaux permettant aux utilisateurs de lier l
 - [ ] Gestion de multiples comptes par plateforme
 - [ ] Vérification du statut de connexion API
 
+---
+
+## ⚙️ Paramètres & Notifications (Mise à jour Novembre 2025)
+
+### Page Paramètres
+La page des paramètres (`/parametres`) permet aux utilisateurs de gérer leur profil, préférences et notifications.
+
+#### Onglets disponibles
+1. **Profil** - Informations personnelles et avatar
+2. **Notifications** - Préférences de notifications email et push
+3. **Sécurité** - Changement de mot de passe et 2FA (à venir)
+4. **Abonnement** - Gestion du plan et facturation (à venir)
+
+### Système de Notifications Auto-Save
+
+#### Fonctionnalités
+- **Sauvegarde automatique** : Les préférences sont sauvegardées 500ms après chaque changement
+- **Feedback visuel** : Toast notification "Préférences sauvegardées"
+- **Indicateur de statut** : Affiche "Sauvegarde en cours..." ou "Les modifications sont sauvegardées automatiquement"
+- **Persistance** : Données stockées dans Supabase ET localStorage (fallback)
+
+#### Notifications disponibles
+**Email :**
+- Publications programmées
+- Nouveaux commentaires
+- Mentions sur les réseaux
+- Rapports hebdomadaires
+- Mises à jour de l'application
+
+**Push :**
+- Alertes en temps réel
+- Statistiques importantes
+- Rappels de publication
+
+#### Architecture technique
+```typescript
+// Debounce de 500ms pour éviter les sauvegardes multiples
+const autoSaveNotifications = useCallback(async (newPreferences) => {
+  if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+
+  saveTimeoutRef.current = setTimeout(async () => {
+    // Sauvegarde localStorage + Supabase
+    localStorage.setItem('user_preferences', JSON.stringify(newPreferences));
+    await supabase.from("user_preferences").upsert({...});
+    toast.success("Préférences sauvegardées");
+  }, 500);
+}, [user]);
+```
+
+---
+
+## 🔍 Recherche de Mots-Clés (Mise à jour Novembre 2025)
+
+### Intégration avec la Création de Posts
+
+#### Nouvelles fonctionnalités
+- **Sélection multiple** : Cases à cocher pour sélectionner plusieurs hashtags/mots-clés
+- **Bouton "Tout sélectionner"** : Sélectionne tous les hashtags en un clic
+- **Envoi vers CreatePost** : Bouton "Utiliser dans un post" pour transférer les sélections
+- **Barre de recherche blanche** en mode clair pour meilleure lisibilité
+
+#### Flux utilisateur
+1. Rechercher des mots-clés/hashtags sur la page `/mots-cles`
+2. Cocher les éléments souhaités
+3. Cliquer sur "Utiliser dans un post"
+4. Être redirigé vers `/creer` avec les hashtags pré-remplis
+
+#### Implémentation
+```typescript
+// Navigation avec state vers CreatePost
+navigate("/creer", {
+  state: {
+    hashtags: hashtagsText,  // String: "#tag1 #tag2"
+    keywords: keywordsArray  // Array: ["#tag1", "#tag2"]
+  }
+});
+
+// Réception dans CreatePost
+useEffect(() => {
+  if (location.state?.hashtags) {
+    setContent(location.state.hashtags);
+    toast.success(`${keywords.length} hashtag(s) reçu(s)`);
+  }
+}, [location.state]);
+```
+
+---
+
+## 📊 Analytics (Mise à jour Novembre 2025)
+
+### Améliorations Facebook Analytics
+- Utilisation du **Page Access Token** au lieu du User Access Token
+- Support correct de l'API Graph Facebook v21.0
+- Récupération automatique du token de page via `/me/accounts`
+
+### Export CSV
+- Bouton d'export fonctionnel dans la page Analytics
+- Export des données : followers, engagement, impressions par compte
+- Désactivé automatiquement si aucun compte connecté
+
+### Bouton Actualiser
+- Rafraîchissement manuel des données analytics
+- Animation de chargement pendant le refresh
+
+---
+
+## 🎨 Thème & UI (Mise à jour Novembre 2025)
+
+### Système de Thème Clair/Sombre
+- Toggle dans les paramètres pour basculer entre les thèmes
+- Persistance du choix dans localStorage
+- Variables CSS dynamiques pour une cohérence globale
+
+### ProjectSelector - Z-Index Fix
+- Menu déroulant avec z-index dynamique (`isOpen ? 9999 : 50`)
+- Backdrop avec z-index 9998 pour fermeture au clic extérieur
+- Fonctionne correctement au-dessus des cards dans CreatePost
+

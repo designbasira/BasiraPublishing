@@ -409,7 +409,10 @@
         "realtime_alerts": "실시간 알림",
         "important_stats": "중요한 통계",
         "publication_reminders": "게시 알림",
-        "save": "알림 저장"
+        "save": "알림 저장",
+        "saved_auto": "설정이 저장되었습니다",
+        "saving_auto": "저장 중...",
+        "auto_save_info": "변경 사항이 자동으로 저장됩니다"
       },
       "security": {
         "password_title": "비밀번호 변경",

@@ -409,7 +409,10 @@
         "realtime_alerts": "实时警报",
         "important_stats": "重要统计",
         "publication_reminders": "发布提醒",
-        "save": "保存通知"
+        "save": "保存通知",
+        "saved_auto": "偏好已保存",
+        "saving_auto": "保存中...",
+        "auto_save_info": "更改会自动保存"
       },
       "security": {
         "password_title": "更改密码",

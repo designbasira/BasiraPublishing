@@ -409,7 +409,10 @@
         "realtime_alerts": "Avvisi in tempo reale",
         "important_stats": "Statistiche importanti",
         "publication_reminders": "Promemoria pubblicazione",
-        "save": "Salva notifiche"
+        "save": "Salva notifiche",
+        "saved_auto": "Preferenze salvate",
+        "saving_auto": "Salvataggio...",
+        "auto_save_info": "Le modifiche vengono salvate automaticamente"
       },
       "security": {
         "password_title": "Cambia Password",

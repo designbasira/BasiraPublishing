@@ -409,7 +409,10 @@
         "realtime_alerts": "Alertas en tiempo real",
         "important_stats": "Estadísticas importantes",
         "publication_reminders": "Recordatorios de publicación",
-        "save": "Guardar notificaciones"
+        "save": "Guardar notificaciones",
+        "saved_auto": "Preferencias guardadas",
+        "saving_auto": "Guardando...",
+        "auto_save_info": "Los cambios se guardan automáticamente"
       },
       "security": {
         "password_title": "Cambiar Contraseña",

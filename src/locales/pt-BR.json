@@ -409,7 +409,10 @@
         "realtime_alerts": "Alertas em tempo real",
         "important_stats": "Estatísticas importantes",
         "publication_reminders": "Lembretes de publicação",
-        "save": "Salvar notificações"
+        "save": "Salvar notificações",
+        "saved_auto": "Preferências salvas",
+        "saving_auto": "Salvando...",
+        "auto_save_info": "As alterações são salvas automaticamente"
       },
       "security": {
         "password_title": "Alterar Senha",
