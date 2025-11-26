@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -12,6 +12,7 @@ import { getSupabaseClient } from "../api/supabaseClient";
 import { useTranslation } from "react-i18next";
 import { changeLanguage } from "../lib/i18n";
 import { useTheme } from "../contexts/ThemeContext";
+import { toast } from "sonner";
 
 // Types
 interface UserProfile {
@@ -56,8 +57,12 @@ export function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [savingNotifications, setSavingNotifications] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  // Debounce timer pour la sauvegarde auto des notifications
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [user, setUser] = useState<any>(null);
   const [profile, setProfile] = useState<UserProfile>({
@@ -93,7 +98,69 @@ export function SettingsPage() {
   // Charger les données utilisateur
   useEffect(() => {
     loadUserData();
+    // Cleanup du timeout au démontage
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
   }, []);
+
+  // Fonction de sauvegarde automatique des notifications (debounced)
+  const autoSaveNotifications = useCallback(async (newPreferences: UserPreferences) => {
+    // Annuler le timeout précédent
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+
+    // Attendre 500ms avant de sauvegarder (debounce)
+    saveTimeoutRef.current = setTimeout(async () => {
+      setSavingNotifications(true);
+      try {
+        const supabase = getSupabaseClient();
+
+        // Sauvegarder dans localStorage
+        localStorage.setItem('user_preferences', JSON.stringify(newPreferences));
+
+        // Essayer de sauvegarder dans Supabase (si l'utilisateur est connecté)
+        if (user?.id) {
+          const { error } = await supabase
+            .from("user_preferences")
+            .upsert({
+              user_id: user.id,
+              language: newPreferences.language,
+              dark_mode: newPreferences.darkMode,
+              notifications: newPreferences.notifications,
+              updated_at: new Date().toISOString(),
+            });
+
+          if (error) {
+            console.warn("[Settings] Could not save to Supabase:", error);
+          }
+        }
+
+        toast.success(t('dashboard.settings.notifications.saved_auto') || "Préférences sauvegardées");
+      } catch (error) {
+        console.error("[Settings] Auto-save error:", error);
+        toast.error(t('dashboard.settings.messages.error_saving') || "Erreur de sauvegarde");
+      } finally {
+        setSavingNotifications(false);
+      }
+    }, 500);
+  }, [user, t]);
+
+  // Fonction pour changer une préférence de notification avec auto-save
+  const handleNotificationChange = useCallback((key: keyof UserPreferences['notifications'], checked: boolean) => {
+    const newPreferences = {
+      ...preferences,
+      notifications: {
+        ...preferences.notifications,
+        [key]: checked,
+      },
+    };
+    setPreferences(newPreferences);
+    autoSaveNotifications(newPreferences);
+  }, [preferences, autoSaveNotifications]);
 
   async function loadUserData() {
     const startTime = performance.now();
@@ -123,22 +190,52 @@ export function SettingsPage() {
         avatar_url: user.user_metadata?.avatar_url || "",
       });
 
-      // Charger les préférences depuis localStorage UNIQUEMENT
-      // La langue est déjà gérée par i18n.ts au démarrage de l'app
+      // Charger les préférences - priorité: Supabase > localStorage > défaut
       const currentLanguage = i18n.language || "fr";
-      const localPrefs = localStorage.getItem('user_preferences');
+      let loadedPrefs: UserPreferences | null = null;
 
-      if (localPrefs) {
-        try {
-          const parsedPrefs = JSON.parse(localPrefs);
-          setPreferences({
-            ...parsedPrefs,
-            language: currentLanguage, // Toujours utiliser la langue actuelle de i18n
-          });
-          console.log("[Settings] Loaded preferences from localStorage");
-        } catch (parseError) {
-          console.log("[Settings] Error parsing localStorage preferences");
+      // 1. Essayer de charger depuis Supabase
+      try {
+        const { data: dbPrefs, error } = await supabase
+          .from("user_preferences")
+          .select("*")
+          .eq("user_id", user.id)
+          .single();
+
+        if (!error && dbPrefs) {
+          loadedPrefs = {
+            language: dbPrefs.language || currentLanguage,
+            darkMode: dbPrefs.dark_mode ?? true,
+            notifications: dbPrefs.notifications || preferences.notifications,
+          };
+          console.log("[Settings] Loaded preferences from Supabase");
         }
+      } catch (dbError) {
+        console.warn("[Settings] Could not load from Supabase:", dbError);
+      }
+
+      // 2. Fallback: localStorage
+      if (!loadedPrefs) {
+        const localPrefs = localStorage.getItem('user_preferences');
+        if (localPrefs) {
+          try {
+            const parsedPrefs = JSON.parse(localPrefs);
+            loadedPrefs = {
+              ...parsedPrefs,
+              language: currentLanguage,
+            };
+            console.log("[Settings] Loaded preferences from localStorage");
+          } catch (parseError) {
+            console.log("[Settings] Error parsing localStorage preferences");
+          }
+        }
+      }
+
+      // 3. Appliquer les préférences chargées ou utiliser les défauts
+      if (loadedPrefs) {
+        setPreferences(loadedPrefs);
+        // Synchroniser localStorage avec les données chargées
+        localStorage.setItem('user_preferences', JSON.stringify(loadedPrefs));
       } else {
         // Utiliser les valeurs par défaut avec la langue actuelle
         setPreferences({
@@ -700,15 +797,8 @@ export function SettingsPage() {
                         <span style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>{item.label}</span>
                         <Switch
                           checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
-                          onCheckedChange={(checked) =>
-                            setPreferences({
-                              ...preferences,
-                              notifications: {
-                                ...preferences.notifications,
-                                [item.key]: checked,
-                              },
-                            })
-                          }
+                          onCheckedChange={(checked) => handleNotificationChange(item.key as keyof typeof preferences.notifications, checked)}
+                          disabled={savingNotifications}
                         />
                       </div>
                     ))}
@@ -735,15 +825,8 @@ export function SettingsPage() {
                         <span style={{ color: theme === 'light' ? '#2A1F12' : 'var(--text-heading)' }}>{item.label}</span>
                         <Switch
                           checked={preferences.notifications[item.key as keyof typeof preferences.notifications]}
-                          onCheckedChange={(checked) =>
-                            setPreferences({
-                              ...preferences,
-                              notifications: {
-                                ...preferences.notifications,
-                                [item.key]: checked,
-                              },
-                            })
-                          }
+                          onCheckedChange={(checked) => handleNotificationChange(item.key as keyof typeof preferences.notifications, checked)}
+                          disabled={savingNotifications}
                         />
                       </div>
                     ))}
@@ -751,31 +834,25 @@ export function SettingsPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 mt-6">
-                <Button
-                  onClick={handleSavePreferences}
-                  disabled={saving}
-                  style={{
-                    background: theme === 'light'
-                      ? 'linear-gradient(135deg, #FFC327 0%, #FFB800 100%)'
-                      : 'linear-gradient(135deg, #D4AF37 0%, #B8941E 100%)',
-                    color: theme === 'light' ? '#1A1406' : '#000000',
-                    fontWeight: '600',
-                    boxShadow: theme === 'light'
-                      ? '0 4px 12px rgba(255, 195, 39, 0.3)'
-                      : '0 4px 12px rgba(212, 175, 55, 0.3)',
-                    border: 'none',
-                  }}
-                >
-                  {saving ? (
+              {/* Indicateur de sauvegarde automatique */}
+              <div className="flex items-center justify-between mt-6 pt-4" style={{ borderTop: `1px solid ${theme === 'light' ? '#E5DDD1' : 'var(--border-primary)'}` }}>
+                <div className="flex items-center gap-2">
+                  {savingNotifications ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      {t('dashboard.settings.profile.saving')}
+                      <Loader2 className="w-4 h-4 animate-spin text-gold" />
+                      <span className="text-sm" style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>
+                        {t('dashboard.settings.notifications.saving_auto') || "Sauvegarde en cours..."}
+                      </span>
                     </>
                   ) : (
-                    t('dashboard.settings.notifications.save')
+                    <>
+                      <Check className="w-4 h-4 text-green-500" />
+                      <span className="text-sm" style={{ color: theme === 'light' ? '#6B5A48' : 'var(--text-secondary)' }}>
+                        {t('dashboard.settings.notifications.auto_save_info') || "Les modifications sont sauvegardées automatiquement"}
+                      </span>
+                    </>
                   )}
-                </Button>
+                </div>
               </div>
             </Card>
           </motion.div>

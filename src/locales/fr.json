@@ -710,7 +710,10 @@
         "realtime_alerts": "Alertes en temps réel",
         "important_stats": "Statistiques importantes",
         "publication_reminders": "Rappels de publication",
-        "save": "Enregistrer les notifications"
+        "save": "Enregistrer les notifications",
+        "saved_auto": "Préférences sauvegardées",
+        "saving_auto": "Sauvegarde en cours...",
+        "auto_save_info": "Les modifications sont sauvegardées automatiquement"
       },
       "security": {
         "password_title": "Changer le Mot de Passe",
