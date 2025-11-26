@@ -20,6 +20,9 @@ import { NotificationService } from "../services/NotificationService";
 import { getSupabaseClient } from "../api/supabaseClient";
 import { PostService, Draft, ScheduledPost } from "../services/PostService";
 import { PlatformFormatSelector } from "./PlatformFormatSelector";
+import { publishToConnections } from "../services/PublishService";
+import { TokenStatusAlert } from "./TokenStatusAlert";
+import { useTokenRefresh } from "../hooks/useTokenRefresh";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -48,6 +51,20 @@ export function CreatePostPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const location = useLocation();
+
+  // Token refresh hook for automatic token management
+  const { expiredCount, isRefreshing: isRefreshingTokens } = useTokenRefresh({
+    autoRefresh: true,
+    onRefresh: (result) => {
+      if (result.refreshed > 0) {
+        toast.success(`${result.refreshed} token(s) rafraîchi(s) automatiquement`);
+      }
+    },
+    onError: (error) => {
+      console.error('[CreatePostPage] Token refresh error:', error);
+    },
+  });
+
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   // Stocke les IDs des comptes sélectionnés (pas les plateformes)
   const [selectedAccountIds, setSelectedAccountIds] = useState<string[]>([]);
@@ -553,109 +570,114 @@ export function CreatePostPage() {
 
   const handlePublish = async () => {
     if (!content.trim()) {
-      alert(t('dashboard.pages.create_post.alerts.enter_content'));
+      toast.error(t('dashboard.pages.create_post.alerts.enter_content'));
       return;
     }
 
     if (selectedAccountIds.length === 0) {
-      alert(t('dashboard.pages.create_post.alerts.select_platform'));
+      toast.error(t('dashboard.pages.create_post.alerts.select_platform'));
       return;
+    }
+
+    // Check for expired tokens
+    if (expiredCount > 0) {
+      toast.warning(t('dashboard.pages.create_post.alerts.tokens_expired',
+        `${expiredCount} token(s) expiré(s). Rafraîchissement en cours...`));
     }
 
     setPublishing(true);
     setPublishResults({});
 
-    const results: Record<string, { success: boolean; message: string }> = {};
     const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
 
-    // Prepare media URLs (in production, upload to cloud storage first)
-    let imageUrl = imagePreviews.length > 0 ? imagePreviews[0] : "";
-    let videoUrl = videoPreview;
-
-    for (const accountId of selectedAccountIds) {
-      try {
-        const account = accountsToUse.find(acc => acc.id === accountId);
-
-        if (!account) {
-          results[accountId] = {
-            success: false,
-            message: t('dashboard.pages.create_post.alerts.account_not_found')
-          };
-          continue;
-        }
-
-        const platformId = account.platform.toLowerCase();
-        const resultKey = `${account.platform}-${account.username}`;
-        console.log(`[CreatePostPage] Publishing to ${platformId} (${account.username})...`);
-
-        if (platformId === 'facebook') {
-          const publisher = new FacebookPublisher();
-          // Note: For Facebook, we need a Page token, not user token
-          // This is a simplified version - full implementation requires page selection
-          results[resultKey] = {
-            success: false,
-            message: t('dashboard.pages.create_post.alerts.facebook_needs_page')
-          };
-        } else if (platformId === 'instagram') {
-          // Instagram publishing will be implemented with InstagramPublisher
-          results[resultKey] = {
-            success: false,
-            message: t('dashboard.pages.create_post.alerts.instagram_coming_soon')
-          };
-        } else {
-          results[resultKey] = {
-            success: false,
-            message: t('dashboard.pages.create_post.alerts.platform_not_implemented')
-          };
-        }
-      } catch (err: any) {
-        console.error(`Error publishing to account ${accountId}:`, err);
-        results[accountId] = {
-          success: false,
-          message: err.message || t('dashboard.pages.create_post.alerts.general_error')
-        };
-      }
-    }
-
-    setPublishResults(results);
-    setPublishing(false);
-
-    // Envoyer des notifications pour les résultats de publication
     try {
-      const supabaseClient = getSupabaseClient();
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      if (user) {
-        const postTitle = content.substring(0, 50) + (content.length > 50 ? '...' : '');
-        const successfulPlatforms: string[] = [];
-        const failedEntries: { platform: string; error: string }[] = [];
+      console.log('[CreatePostPage] Publishing via secure Edge Function...');
 
-        Object.entries(results).forEach(([key, result]) => {
-          const platform = key.split('-')[0];
-          if (result.success) {
-            successfulPlatforms.push(platform);
-          } else {
-            failedEntries.push({ platform, error: result.message });
+      // Use the new secure PublishService
+      const response = await publishToConnections(
+        selectedAccountIds,
+        {
+          text: content,
+          mediaUrls: imagePreviews.length > 0 ? imagePreviews : (videoPreview ? [videoPreview] : undefined),
+          mediaType: mediaType === 'none' ? undefined : mediaType,
+          platformFormats,
+        }
+      );
+
+      // Convert response to the expected format
+      const results: Record<string, { success: boolean; message: string }> = {};
+
+      response.results.forEach((result) => {
+        const key = `${result.platform}-${result.username}`;
+        results[key] = {
+          success: result.success,
+          message: result.error || (result.success ? 'Publié avec succès' : 'Erreur inconnue'),
+        };
+
+        // Show individual toasts for each result
+        if (result.success) {
+          toast.success(`${result.platform}: Publié sur @${result.username}`);
+        } else {
+          toast.error(`${result.platform}: ${result.error}`);
+        }
+      });
+
+      setPublishResults(results);
+
+      // Send notifications for publish results
+      try {
+        const supabaseClient = getSupabaseClient();
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (user) {
+          const postTitle = content.substring(0, 50) + (content.length > 50 ? '...' : '');
+          const successfulPlatforms: string[] = [];
+          const failedEntries: { platform: string; error: string }[] = [];
+
+          response.results.forEach((result) => {
+            if (result.success) {
+              successfulPlatforms.push(result.platform);
+            } else {
+              failedEntries.push({ platform: result.platform, error: result.error || 'Erreur inconnue' });
+            }
+          });
+
+          // Notification for successful publications
+          if (successfulPlatforms.length > 0) {
+            await NotificationService.notifyPostPublished(user.id, postTitle, successfulPlatforms);
           }
-        });
 
-        // Notification pour les publications réussies
-        if (successfulPlatforms.length > 0) {
-          await NotificationService.notifyPostPublished(user.id, postTitle, successfulPlatforms);
+          // Notifications for failures
+          for (const failed of failedEntries) {
+            await NotificationService.notifyPostFailed(user.id, postTitle, failed.platform, failed.error);
+          }
         }
-
-        // Notifications pour les échecs
-        for (const failed of failedEntries) {
-          await NotificationService.notifyPostFailed(user.id, postTitle, failed.platform, failed.error);
-        }
+      } catch (notifError) {
+        console.error('[CreatePostPage] Error sending publish notifications:', notifError);
       }
-    } catch (notifError) {
-      console.error('[CreatePostPage] Error sending publish notifications:', notifError);
-    }
 
-    // Show summary
-    const successful = Object.values(results).filter(r => r.success).length;
-    const total = Object.keys(results).length;
-    alert(t('dashboard.pages.create_post.alerts.publish_complete', { successful, total }));
+      // Show summary
+      const successful = response.results.filter(r => r.success).length;
+      const total = response.results.length;
+
+      if (successful === total && total > 0) {
+        toast.success(t('dashboard.pages.create_post.alerts.publish_complete_success',
+          `Publication réussie sur ${successful} plateforme(s)!`));
+        // Reset form on complete success
+        resetForm();
+      } else if (successful > 0) {
+        toast.warning(t('dashboard.pages.create_post.alerts.publish_partial',
+          `${successful}/${total} publication(s) réussie(s)`));
+      } else if (total > 0) {
+        toast.error(t('dashboard.pages.create_post.alerts.publish_failed',
+          'Échec de la publication sur toutes les plateformes'));
+      }
+
+    } catch (error) {
+      console.error('[CreatePostPage] Publish error:', error);
+      toast.error(error instanceof Error ? error.message : 'Erreur lors de la publication');
+    } finally {
+      setPublishing(false);
+    }
   };
 
   return (
@@ -672,6 +694,17 @@ export function CreatePostPage() {
           {t('dashboard.pages.create_post.subtitle')}
         </p>
       </motion.div>
+
+      {/* Token Status Alert */}
+      {expiredCount > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6"
+        >
+          <TokenStatusAlert showDetails={true} />
+        </motion.div>
+      )}
 
       {/* Project Selector */}
       <motion.div
