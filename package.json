@@ -59,6 +59,8 @@
       },
       "scripts": {
             "dev": "vite",
-            "build": "vite build"
+            "build": "vite build",
+            "db:status": "node scripts/run-migrations.js",
+            "db:migrate": "node scripts/run-migrations.js --apply"
       }
 }

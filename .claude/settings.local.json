@@ -18,7 +18,14 @@
       "Bash(cat:*)",
       "Bash(vercel --version:*)",
       "Bash(vercel:*)",
-      "Bash(timeout 120 vercel inspect:*)"
+      "Bash(timeout 120 vercel inspect:*)",
+      "Bash(timeout 120 vercel:*)",
+      "Bash(supabase --version:*)",
+      "Bash(npx supabase --version)",
+      "Bash(npx supabase init:*)",
+      "Bash(npx supabase link:*)",
+      "Bash(npm run db:status)",
+      "Bash(npm run db:migrate)"
     ],
     "deny": [],
     "ask": []
