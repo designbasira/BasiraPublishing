@@ -29,6 +29,7 @@ import { OAuthCallback } from "./OAuthCallback";
 import { PrivacyPolicyPage } from "./PrivacyPolicyPage";
 import { TermsOfServicePage } from "./TermsOfServicePage";
 import { DataDeletionPage } from "./DataDeletionPage";
+import { NotificationCenter } from "./NotificationCenter";
 
 type Page =
   | "dashboard"
@@ -447,6 +448,7 @@ export default function App() {
 
           {/* Quick Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
+            <NotificationCenter />
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

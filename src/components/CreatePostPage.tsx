@@ -16,6 +16,8 @@ import { getProjectWithAccounts } from "../api/projectsApi";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
 import { toast } from "sonner";
+import { NotificationService } from "../services/NotificationService";
+import { getSupabaseClient } from "../api/supabaseClient";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -398,6 +400,28 @@ export function CreatePostPage() {
         localStorage.setItem('scheduled_posts', JSON.stringify(scheduled));
       }
 
+      // Envoyer une notification pour la publication programmée
+      try {
+        const supabaseClient = getSupabaseClient();
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (user) {
+          const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
+          const platformNames = selectedAccountIds
+            .map(id => accountsToUse.find(acc => acc.id === id)?.platform)
+            .filter(Boolean) as string[];
+
+          const postTitle = content.substring(0, 50) + (content.length > 50 ? '...' : '');
+          await NotificationService.notifyScheduledPost(
+            user.id,
+            postTitle,
+            scheduledDateTime,
+            platformNames
+          );
+        }
+      } catch (notifError) {
+        console.error('[CreatePostPage] Error sending notification:', notifError);
+      }
+
       alert(`${t('dashboard.pages.create_post.alerts.publish_scheduled')} ${scheduledDateTime.toLocaleString()}`);
       setIsScheduled(true);
     } catch (err) {
@@ -476,6 +500,38 @@ export function CreatePostPage() {
 
     setPublishResults(results);
     setPublishing(false);
+
+    // Envoyer des notifications pour les résultats de publication
+    try {
+      const supabaseClient = getSupabaseClient();
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (user) {
+        const postTitle = content.substring(0, 50) + (content.length > 50 ? '...' : '');
+        const successfulPlatforms: string[] = [];
+        const failedEntries: { platform: string; error: string }[] = [];
+
+        Object.entries(results).forEach(([key, result]) => {
+          const platform = key.split('-')[0];
+          if (result.success) {
+            successfulPlatforms.push(platform);
+          } else {
+            failedEntries.push({ platform, error: result.message });
+          }
+        });
+
+        // Notification pour les publications réussies
+        if (successfulPlatforms.length > 0) {
+          await NotificationService.notifyPostPublished(user.id, postTitle, successfulPlatforms);
+        }
+
+        // Notifications pour les échecs
+        for (const failed of failedEntries) {
+          await NotificationService.notifyPostFailed(user.id, postTitle, failed.platform, failed.error);
+        }
+      }
+    } catch (notifError) {
+      console.error('[CreatePostPage] Error sending publish notifications:', notifError);
+    }
 
     // Show summary
     const successful = Object.values(results).filter(r => r.success).length;
