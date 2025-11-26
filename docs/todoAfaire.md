@@ -30,8 +30,8 @@
 ### Backend & Edge Functions
 - [x] **BACK-001**: Créer Edge Function `publish-post` pour la publication sécurisée ✅
 - [x] **BACK-002**: Créer Edge Function `refresh-tokens` pour le refresh automatique ✅
-- [ ] **BACK-003**: Créer Edge Function `schedule-processor` pour traiter les posts programmés
-- [ ] **BACK-004**: Configurer Supabase Cron Jobs pour les publications programmées
+- [x] **BACK-003**: Créer Edge Function `schedule-processor` pour traiter les posts programmés ✅
+- [x] **BACK-004**: Configurer Supabase Cron Jobs pour les publications programmées ✅
 
 ### Facturation & Abonnements
 - [ ] **BILL-001**: Intégrer Stripe pour les paiements
@@ -114,11 +114,11 @@
 
 | Catégorie | Total | Complétés | Restants |
 |-----------|-------|-----------|----------|
-| 🔴 Haute Priorité | 19 | 5 | 14 |
+| 🔴 Haute Priorité | 19 | 7 | 12 |
 | 🟠 Moyenne Priorité | 17 | 0 | 17 |
 | 🟢 Basse Priorité | 8 | 0 | 8 |
 | 🧪 Tests | 10 | 0 | 10 |
-| **TOTAL** | **54** | **5** | **49** |
+| **TOTAL** | **54** | **7** | **47** |
 
 ---
 
@@ -141,9 +141,22 @@
   - Support pour tous les providers OAuth
   - Peut être appelé manuellement ou via Cron Job
 
+- **BACK-003**: `supabase/functions/schedule-processor/index.ts`
+  - Traitement automatique des publications programmées
+  - Vérifie les posts en attente et les publie
+  - Envoie des notifications de succès/échec
+
+- **BACK-004**: `supabase/migrations/011_setup_cron_jobs.sql`
+  - Configuration pg_cron pour exécution toutes les minutes
+  - Fonction invoke_schedule_processor()
+  - Vue scheduled_posts_stats pour monitoring
+
 ### Services Frontend
 - `PublishService.ts` - Service de publication via Edge Functions
 - Intégration dans `CreatePostPage.tsx` avec alertes et validation
+
+### Documentation
+- `docs/EDGE-FUNCTIONS-DEPLOYMENT.md` - Guide complet de déploiement
 
 ---
 
@@ -156,16 +169,17 @@
 
 ### Ordre de développement recommandé
 1. ~~Sécurité (SEC-*) - Fondation~~ ✅ Fait
-2. ~~Backend (BACK-*) - Infrastructure~~ ✅ En partie fait
+2. ~~Backend (BACK-*) - Infrastructure~~ ✅ Fait
 3. Publishers (PUB-*) - Core business (Edge Function créée, fichiers individuels à faire)
 4. Facturation (BILL-*) - Monétisation
 5. Analytics (STAT-*) - Valeur ajoutée
 6. Le reste selon les priorités business
 
 ### Prochaines étapes recommandées
-1. **BACK-003**: Edge Function `schedule-processor` pour automatiser les publications
-2. **BACK-004**: Configurer Supabase Cron Jobs
+1. **Déployer les Edge Functions** sur Supabase (voir `docs/EDGE-FUNCTIONS-DEPLOYMENT.md`)
+2. **Activer pg_cron et pg_net** dans le Dashboard Supabase
 3. **PUB-***:  Compléter les publishers individuels pour fonctionnalités avancées
+4. **BILL-***:  Intégrer Stripe pour la monétisation
 
 ---
 
