@@ -5,6 +5,7 @@ import { Input } from "./ui/input";
 import { Badge } from "./ui/badge";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import {
   Search,
   TrendingUp,
@@ -12,7 +13,6 @@ import {
   Copy,
   Sparkles,
   Filter,
-  Save,
   Clock,
   BarChart3,
   ArrowUp,
@@ -20,6 +20,7 @@ import {
   Minus,
   Globe,
   CheckCircle2,
+  Send,
 } from "lucide-react";
 import { SocialPlatform } from "../types/social";
 import {
@@ -68,8 +69,10 @@ const platformColors: Record<SocialPlatform, string> = {
 export function KeywordResearchPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const navigate = useNavigate();
 
   // États de recherche
+  const [selectedKeywords, setSelectedKeywords] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPlatforms, setSelectedPlatforms] = useState<SocialPlatform[]>([]);
   const [includeTrendingHashtags, setIncludeTrendingHashtags] = useState(true);
@@ -238,6 +241,46 @@ export function KeywordResearchPage() {
     copyToClipboard(hashtags);
   };
 
+  // Sélectionner/Désélectionner un mot-clé pour l'envoi vers CreatePost
+  const toggleKeywordSelection = (text: string) => {
+    setSelectedKeywords(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(text)) {
+        newSet.delete(text);
+      } else {
+        newSet.add(text);
+      }
+      return newSet;
+    });
+  };
+
+  // Sélectionner tous les hashtags
+  const selectAllHashtags = () => {
+    const allHashtags = suggestions.filter(s => s.type === "hashtag").map(s => s.text);
+    setSelectedKeywords(new Set(allHashtags));
+  };
+
+  // Envoyer les mots-clés sélectionnés vers CreatePost
+  const sendToCreatePost = () => {
+    if (selectedKeywords.size === 0) {
+      toast.error("Veuillez sélectionner au moins un mot-clé ou hashtag");
+      return;
+    }
+
+    const keywordsArray = Array.from(selectedKeywords);
+    const hashtagsText = keywordsArray.join(" ");
+
+    // Naviguer vers CreatePost avec les hashtags en state
+    navigate("/creer", {
+      state: {
+        hashtags: hashtagsText,
+        keywords: keywordsArray
+      }
+    });
+
+    toast.success(`${keywordsArray.length} mot(s)-clé(s) envoyé(s) vers la création de post`);
+  };
+
   // Icône de tendance
   const getTrendIcon = (trend: TrendDirection) => {
     switch (trend) {
@@ -327,7 +370,11 @@ export function KeywordResearchPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleSearch()}
-                  className="pl-12 bg-secondary/50 border-border h-12"
+                  className="pl-12 border-border h-12"
+                  style={{
+                    backgroundColor: theme === 'light' ? '#FFFFFF' : 'rgba(var(--secondary-rgb), 0.5)',
+                    color: theme === 'light' ? '#1a1a1a' : 'inherit',
+                  }}
                 />
               </div>
             </div>
@@ -590,32 +637,71 @@ export function KeywordResearchPage() {
               <h3 className="text-gold flex items-center gap-2">
                 <BarChart3 className="w-5 h-5" />
                 Suggestions ({suggestions.length})
+                {selectedKeywords.size > 0 && (
+                  <Badge className="bg-gold/20 text-gold ml-2">
+                    {selectedKeywords.size} sélectionné(s)
+                  </Badge>
+                )}
               </h3>
               <div className="flex gap-2">
                 {suggestions.some((s) => s.type === "hashtag") && (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={selectAllHashtags}
+                      className="border-gold/30 hover:bg-gold/10"
+                    >
+                      <CheckCircle2 className="w-4 h-4 mr-2" />
+                      Tout sélectionner
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={copyAllHashtags}
+                      className="border-gold/30 hover:bg-gold/10"
+                    >
+                      <Copy className="w-4 h-4 mr-2" />
+                      Copier tous
+                    </Button>
+                  </>
+                )}
+                {selectedKeywords.size > 0 && (
                   <Button
                     size="sm"
-                    variant="outline"
-                    onClick={copyAllHashtags}
-                    className="border-gold/30 hover:bg-gold/10"
+                    onClick={sendToCreatePost}
+                    className="gold-gradient hover:gold-glow"
                   >
-                    <Copy className="w-4 h-4 mr-2" />
-                    Copier tous les hashtags
+                    <Send className="w-4 h-4 mr-2" />
+                    Utiliser dans un post
                   </Button>
                 )}
               </div>
             </div>
 
             <div className="space-y-3">
-              {suggestions.map((suggestion, index) => (
+              {suggestions.map((suggestion, index) => {
+                const isSelected = selectedKeywords.has(suggestion.text);
+                return (
                 <motion.div
                   key={suggestion.id}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="flex items-center justify-between p-4 rounded-lg bg-secondary/50 hover:bg-secondary transition-all cursor-pointer group"
+                  onClick={() => toggleKeywordSelection(suggestion.text)}
+                  className={`flex items-center justify-between p-4 rounded-lg transition-all cursor-pointer group ${
+                    isSelected
+                      ? 'bg-gold/20 border-2 border-gold'
+                      : 'bg-secondary/50 hover:bg-secondary border-2 border-transparent'
+                  }`}
                 >
                   <div className="flex items-center gap-4 flex-1">
+                    {/* Checkbox */}
+                    <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                      isSelected ? 'bg-gold border-gold' : 'border-muted-foreground'
+                    }`}>
+                      {isSelected && <CheckCircle2 className="w-3 h-3 text-black" />}
+                    </div>
                     {/* Icône */}
                     <div className="flex-shrink-0">
                       {suggestion.type === "hashtag" ? (
@@ -675,7 +761,8 @@ export function KeywordResearchPage() {
                     </Button>
                   </div>
                 </motion.div>
-              ))}
+              );
+              })}
             </div>
           </Card>
         </motion.div>

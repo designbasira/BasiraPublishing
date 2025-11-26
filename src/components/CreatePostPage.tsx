@@ -4,7 +4,8 @@ import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
 import { Input } from "./ui/input";
 import { useState, useEffect, useRef } from "react";
-import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare, CheckCircle2, AlertCircle, Loader2, X, Hash } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
@@ -14,6 +15,7 @@ import { ProjectSelector } from "./ProjectSelector";
 import { getProjectWithAccounts } from "../api/projectsApi";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
+import { toast } from "sonner";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -41,10 +43,14 @@ interface ConnectedAccount {
 export function CreatePostPage() {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const location = useLocation();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   // Stocke les IDs des comptes sélectionnés (pas les plateformes)
   const [selectedAccountIds, setSelectedAccountIds] = useState<string[]>([]);
   const [content, setContent] = useState("");
+
+  // Hashtags reçus depuis la page de recherche de mots-clés
+  const [receivedKeywords, setReceivedKeywords] = useState<string[]>([]);
   const [connectedAccounts, setConnectedAccounts] = useState<ConnectedAccount[]>([]);
   const [projectAccounts, setProjectAccounts] = useState<ConnectedAccount[]>([]);
 
@@ -84,6 +90,26 @@ export function CreatePostPage() {
   useEffect(() => {
     loadConnectedAccounts();
   }, []);
+
+  // Recevoir les hashtags depuis la page Mots-Clés
+  useEffect(() => {
+    if (location.state?.hashtags) {
+      const hashtagsText = location.state.hashtags as string;
+      const keywords = location.state.keywords as string[] || [];
+
+      setReceivedKeywords(keywords);
+
+      // Ajouter les hashtags au contenu s'il est vide, sinon les ajouter à la fin
+      if (!content.trim()) {
+        setContent(hashtagsText);
+      }
+
+      toast.success(`${keywords.length} hashtag(s) reçu(s) depuis la recherche`);
+
+      // Nettoyer le state pour éviter de ré-appliquer si l'utilisateur navigue
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state]);
 
   // Load project accounts when project is selected
   useEffect(() => {
@@ -542,6 +568,64 @@ export function CreatePostPage() {
                   color: 'var(--text-primary)',
                 }}
               />
+
+              {/* Hashtags reçus depuis la page de recherche */}
+              {receivedKeywords.length > 0 && (
+                <div className="mb-4 p-3 rounded-lg border border-gold/30 bg-gold/5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Hash className="w-4 h-4 text-gold" />
+                    <span className="text-sm font-medium text-gold">
+                      {t('dashboard.pages.create_post.keywords.title', 'Hashtags suggérés')}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      ({receivedKeywords.length})
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {receivedKeywords.map((keyword, index) => (
+                      <button
+                        key={index}
+                        onClick={() => {
+                          // Ajouter le hashtag au contenu avec un espace
+                          const separator = content.trim() && !content.endsWith(' ') ? ' ' : '';
+                          setContent(content + separator + keyword);
+                          // Retirer de la liste des suggestions
+                          setReceivedKeywords(prev => prev.filter((_, i) => i !== index));
+                          toast.success(`${keyword} ajouté`);
+                        }}
+                        className="px-2 py-1 rounded-full text-xs bg-gold/20 text-gold hover:bg-gold/30 transition-colors flex items-center gap-1"
+                      >
+                        <span>{keyword}</span>
+                        <span className="text-gold/60">+</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex gap-2 mt-2">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        // Ajouter tous les hashtags au contenu
+                        const separator = content.trim() && !content.endsWith(' ') ? ' ' : '';
+                        setContent(content + separator + receivedKeywords.join(' '));
+                        setReceivedKeywords([]);
+                        toast.success('Tous les hashtags ajoutés');
+                      }}
+                      className="text-xs text-gold hover:bg-gold/10"
+                    >
+                      {t('dashboard.pages.create_post.keywords.add_all', 'Tout ajouter')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setReceivedKeywords([])}
+                      className="text-xs text-muted-foreground hover:text-foreground"
+                    >
+                      {t('dashboard.pages.create_post.keywords.clear', 'Effacer')}
+                    </Button>
+                  </div>
+                </div>
+              )}
 
               {/* Single Image Preview */}
               {mediaType === 'image' && imagePreviews.length > 0 && (
