@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
-import { TrendingUp, TrendingDown, Download, Filter, Users, Eye, Heart, BarChart3, Loader2 } from "lucide-react";
+import { TrendingUp, TrendingDown, Download, RefreshCw, Users, Eye, Heart, BarChart3, Loader2 } from "lucide-react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
@@ -80,10 +80,88 @@ export function AnalyticsPage() {
   const [performanceData, setPerformanceData] = useState<any[]>([]);
   const [topPosts, setTopPosts] = useState<PostMetric[]>([]);
   const [engagementData, setEngagementData] = useState<any[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     loadAnalyticsData(selectedProjectId);
   }, [selectedProjectId]);
+
+  // Fonction pour rafraîchir les données
+  async function handleRefresh() {
+    setRefreshing(true);
+    await loadAnalyticsData(selectedProjectId);
+    setRefreshing(false);
+  }
+
+  // Fonction pour exporter les données en CSV
+  function handleExport() {
+    try {
+      log.info('Exporting analytics data');
+
+      // Préparer les données KPI
+      const kpiRows = [
+        ['Métrique', 'Valeur', 'Variation (%)'],
+        ['Abonnés', kpiData.followers.toString(), `${kpiData.followersChange}%`],
+        ['Engagement', `${kpiData.engagement}%`, `${kpiData.engagementChange}%`],
+        ['Portée', kpiData.reach.toString(), `${kpiData.reachChange}%`],
+        ['Impressions', kpiData.impressions.toString(), `${kpiData.impressionsChange}%`],
+      ];
+
+      // Préparer les données par compte
+      const accountRows = [
+        [''],
+        ['Statistiques par compte'],
+        ['Plateforme', 'Nom d\'utilisateur', 'Abonnés', 'Engagement (%)', 'Portée', 'Publications'],
+        ...accountsAnalytics.map(acc => [
+          acc.platform,
+          acc.username,
+          acc.followers.toString(),
+          acc.engagement.toFixed(2),
+          acc.reach.toString(),
+          acc.postsCount.toString(),
+        ]),
+      ];
+
+      // Préparer les données des top posts
+      const postRows = [
+        [''],
+        ['Top Publications'],
+        ['Titre', 'Plateforme', 'Likes', 'Commentaires', 'Partages', 'Engagement (%)'],
+        ...topPosts.map(post => [
+          post.title,
+          post.platform,
+          post.likes.toString(),
+          post.comments.toString(),
+          post.shares.toString(),
+          post.engagement.toFixed(2),
+        ]),
+      ];
+
+      // Combiner toutes les données
+      const allRows = [...kpiRows, ...accountRows, ...postRows];
+
+      // Convertir en CSV
+      const csvContent = allRows.map(row =>
+        row.map(cell => `"${cell.replace(/"/g, '""')}"`).join(',')
+      ).join('\n');
+
+      // Créer le fichier et télécharger
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `analytics_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      log.info('Export completed successfully');
+    } catch (err) {
+      log.error('Error exporting data', err);
+      alert(t('dashboard.pages.analytics.export_error') || 'Erreur lors de l\'export');
+    }
+  }
 
   async function loadAnalyticsData(projectId?: string | null) {
     setLoading(true);
@@ -534,11 +612,20 @@ export function AnalyticsPage() {
             showAllOption={true}
             allOptionLabel={t('dashboard.pages.analytics.all_projects')}
           />
-          <Button variant="outline" className="border-gold/30 hover:bg-gold/10" onClick={() => loadAnalyticsData(selectedProjectId)}>
-            <Filter className="w-4 h-4 mr-2" />
+          <Button
+            variant="outline"
+            className="border-gold/30 hover:bg-gold/10"
+            onClick={handleRefresh}
+            disabled={refreshing || loading}
+          >
+            <RefreshCw className={`w-4 h-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
             {t('dashboard.pages.analytics.refresh_button')}
           </Button>
-          <Button className="gold-gradient hover:gold-glow">
+          <Button
+            className="gold-gradient hover:gold-glow"
+            onClick={handleExport}
+            disabled={loading || accountsAnalytics.length === 0}
+          >
             <Download className="w-4 h-4 mr-2" />
             {t('dashboard.pages.analytics.export_button')}
           </Button>
