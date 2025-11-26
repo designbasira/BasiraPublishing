@@ -503,7 +503,8 @@ export function CreatePostPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="mb-6"
+        className="mb-6 relative"
+        style={{ zIndex: 100 }}
       >
         <Card
           className="p-4"
@@ -538,7 +539,7 @@ export function CreatePostPage() {
         </Card>
       </motion.div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 relative" style={{ zIndex: 1 }}>
         {/* Main Editor */}
         <div className="xl:col-span-2 space-y-4 sm:space-y-6">
           {/* Content Editor */}
