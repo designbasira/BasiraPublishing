@@ -76,7 +76,7 @@ export function ProjectSelector({
   }
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative ${className}`} style={{ zIndex: isOpen ? 9999 : 50 }}>
       {/* Bouton selector */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -109,7 +109,8 @@ export function ProjectSelector({
           <>
             {/* Backdrop */}
             <div
-              className="fixed inset-0 z-10"
+              className="fixed inset-0"
+              style={{ zIndex: 9998 }}
               onClick={() => setIsOpen(false)}
             />
 
