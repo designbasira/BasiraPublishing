@@ -2,7 +2,7 @@
 
 Bienvenue dans la documentation complète de **BasiraPublishing**, la plateforme de gestion multi-réseaux sociaux.
 
-> **Version** : 3.0 | **Dernière mise à jour** : 2025-11-19
+> **Version** : 4.1 | **Dernière mise à jour** : 2025-11-28
 
 ---
 
@@ -92,20 +92,20 @@ npm run dev
 
 BasiraPublishing supporte **12 plateformes sociales** :
 
-| Plateforme | Statut | Documentation |
-|------------|--------|---------------|
-| Facebook | Fonctionnel | [Guide](oauth-guides/FACEBOOK.md) |
-| Instagram | Fonctionnel | [Guide](oauth-guides/INSTAGRAM.md) |
-| TikTok | Sandbox | [Guide](oauth-guides/TIKTOK.md) |
-| YouTube | Fonctionnel | [Guide](oauth-guides/YOUTUBE.md) |
-| Twitter/X | Fonctionnel | [Guide](oauth-guides/TWITTER.md) |
-| LinkedIn | Configuration | [Guide](oauth-guides/LINKEDIN.md) |
-| Pinterest | Configuration | [Guide](oauth-guides/PINTEREST.md) |
-| Telegram | Configuration | [Guide](oauth-guides/TELEGRAM.md) |
-| WhatsApp | Configuration | [Guide](oauth-guides/WHATSAPP.md) |
-| Snapchat | Configuration | [Guide](oauth-guides/SNAPCHAT.md) |
-| Reddit | Configuration | [Guide](oauth-guides/REDDIT.md) |
-| Threads | Configuration | [Guide](oauth-guides/THREADS.md) |
+| Plateforme | Statut | Publication | Documentation |
+|------------|--------|-------------|---------------|
+| Facebook | ✅ Fonctionnel | Mode Dev | [Guide](oauth-guides/FACEBOOK.md) |
+| Instagram | ⚠️ App Review requis | Non | [Guide](oauth-guides/INSTAGRAM.md) |
+| TikTok | ✅ Sandbox | App Review requis | [Guide](oauth-guides/TIKTOK.md) |
+| YouTube | ✅ Fonctionnel | Vérification Google | [Guide](oauth-guides/YOUTUBE.md) |
+| Twitter/X | ✅ Fonctionnel | Plan payant ($100/mois) | [Guide](oauth-guides/TWITTER.md) |
+| LinkedIn | ✅ Fonctionnel | ✅ Oui | [Guide](oauth-guides/LINKEDIN.md) |
+| Pinterest | ✅ Prêt | À configurer | [Guide](oauth-guides/PINTEREST.md) |
+| Telegram | ⚠️ Configuration | Bot API | [Guide](oauth-guides/TELEGRAM.md) |
+| WhatsApp | ⚠️ Configuration complexe | Business API | [Guide](oauth-guides/WHATSAPP.md) |
+| Snapchat | ⚠️ Configuration | Marketing API | [Guide](oauth-guides/SNAPCHAT.md) |
+| Reddit | ✅ Prêt | À configurer | [Guide](oauth-guides/REDDIT.md) |
+| Threads | ⚠️ App Review requis | Non | [Guide](oauth-guides/THREADS.md) |
 
 ---
 
@@ -124,12 +124,17 @@ BasiraPublishing supporte **12 plateformes sociales** :
 - Paramètres utilisateur
 - Internationalisation (9 langues)
 
+### Fonctionnalités IA (Nouveau!)
+
+- Assistant IA pour génération de contenu (OpenAI/Claude)
+- Suggestions de hashtags intelligentes
+- Analyse de sentiment des commentaires
+- Prédiction du meilleur moment pour poster
+- Adaptation automatique par plateforme
+
 ### En Développement
 
-- Planification (Scheduler)
-- IA pour génération de contenu
-- Analytics en temps réel
-- Collaboration d'équipe
+- Intégration Stripe (facturation)
 - Application mobile
 
 ---
@@ -153,24 +158,39 @@ BasiraPublishing supporte **12 plateformes sociales** :
 ```
 BasiraPublishing/
 ├── src/
-│   ├── api/                # Clients API (Supabase)
-│   ├── components/         # Composants React
-│   │   ├── landing/        # Landing page
-│   │   └── ui/             # 49 composants UI
-│   ├── config/             # Configuration (OAuth)
-│   ├── locales/            # Traductions (9 langues)
-│   ├── pages/              # Pages de l'application
-│   ├── services/           # Services métier
-│   │   ├── analytics/      # Facebook/Instagram analytics
-│   │   ├── keywords/       # Recherche mots-clés
-│   │   ├── oauth/          # Gestion OAuth
-│   │   └── publishers/     # Publication
-│   ├── types/              # Types TypeScript
-│   └── App.tsx             # Routeur principal
+│   ├── api/                  # Clients API (Supabase)
+│   ├── components/           # Composants React
+│   │   ├── ai/               # Composants IA
+│   │   ├── animations/       # Transitions animées
+│   │   ├── calendar/         # Calendrier
+│   │   ├── collaboration/    # Collaboration équipe
+│   │   ├── keyboard/         # Raccourcis clavier
+│   │   ├── landing/          # Landing page
+│   │   ├── media/            # Gestion médias
+│   │   ├── offline/          # Mode hors-ligne
+│   │   ├── onboarding/       # Tutoriels
+│   │   └── ui/               # 49+ composants UI
+│   ├── config/               # Configuration (OAuth)
+│   ├── hooks/                # Hooks (useAI, useOffline, etc.)
+│   ├── locales/              # Traductions (9 langues)
+│   ├── pages/                # Pages de l'application
+│   ├── services/             # Services métier
+│   │   ├── ai/               # IA (Content, Hashtags, Sentiment)
+│   │   ├── analytics/        # Multi-plateforme analytics
+│   │   ├── calendar/         # Planification
+│   │   ├── collaboration/    # Équipes et rôles
+│   │   ├── integrations/     # Canva, Drive, Unsplash
+│   │   ├── media/            # Images et vidéos
+│   │   ├── oauth/            # Gestion OAuth
+│   │   └── publishers/       # 11 plateformes
+│   ├── types/                # Types TypeScript
+│   └── App.tsx               # Routeur principal
 ├── supabase/
-│   └── migrations/         # Scripts SQL
-├── docs/                   # Documentation
-└── build/                  # Output de build
+│   ├── functions/            # Edge Functions
+│   └── migrations/           # Scripts SQL
+├── e2e/                      # Tests Playwright
+├── docs/                     # Documentation
+└── build/                    # Output de build
 ```
 
 ---
@@ -196,27 +216,70 @@ BasiraPublishing/
 
 ---
 
-## Nouveautés Version 3.0
+## Nouveautés Version 4.1 (28 Nov 2025)
 
-### Documentation Complète
+### Système de Refresh Automatique des Tokens
 
-Ajout de 8 nouveaux documents pour une couverture exhaustive :
+Infrastructure complète pour éviter les expirations de tokens :
 
-- **PROJECT-OVERVIEW.md** - Vue d'ensemble complète
-- **DATABASE-SCHEMA.md** - Schéma BDD détaillé
-- **COMPONENTS-REFERENCE.md** - Référence des 49+ composants
-- **SERVICES-API.md** - Documentation des services
-- **ROUTES-NAVIGATION.md** - Routes et navigation
-- **ENVIRONMENT-CONFIG.md** - Configuration environnement
-- **TESTING-GUIDE.md** - Guide de tests
-- **CONTRIBUTING.md** - Guide de contribution
+- **Edge Function `refresh-tokens`** - Refresh automatique côté serveur
+- **Cron Job Supabase** - Exécution toutes les 30 minutes
+- **TokenStatusAlert** - Composant d'alerte dans le dashboard
+- **Buffer de 5 minutes** - Refresh avant expiration effective
 
-### Couverture Complète
+### Comptes Indépendants par Projet
 
-- Toutes les fonctionnalités documentées
-- Tous les fichiers de configuration expliqués
-- Tous les services et APIs documentés
-- Procédures de test détaillées
+Nouvelle architecture où chaque projet a ses propres comptes sociaux :
+
+- **Colonne `project_id`** dans `social_connections`
+- **Vue `projects_with_stats`** - Compte des comptes par projet
+- **Fonction `get_project_accounts`** - Récupération des comptes d'un projet
+
+### Intégration Pinterest & Reddit
+
+- Support complet OAuth pour Pinterest et Reddit
+- Basic Auth pour l'échange de tokens
+- Extraction du profil utilisateur
+
+### Amélioration UX Projets
+
+- Loader "Ouverture du projet..." au lieu du rebond visuel
+- Navigation fluide entre projets
+
+---
+
+## Nouveautés Version 4.0
+
+### Assistant IA Complet
+
+Nouvelle suite d'outils IA pour la création de contenu :
+
+- **AIContentService** - Génération de contenu avec OpenAI/Claude
+- **HashtagService** - Suggestions intelligentes de hashtags
+- **SentimentService** - Analyse de sentiment des commentaires
+- **OptimalTimeService** - Prédiction des meilleurs horaires
+
+### Composants UI IA
+
+- `AIContentGenerator` - Interface de génération avec prompts
+- `HashtagSuggestions` - Sélecteur de hashtags avec tendances
+- `SentimentDashboard` - Dashboard d'analyse des commentaires
+- `OptimalTimePicker` - Calendrier des créneaux optimaux
+
+### Hooks React
+
+```typescript
+import { useContentGeneration, useHashtags, useSentimentAnalysis, useOptimalTimes } from '@/hooks/useAI';
+```
+
+### Fonctionnalités Précédentes (v3.0)
+
+- Documentation complète
+- Tests unitaires et E2E
+- Mode hors-ligne avec sync
+- Raccourcis clavier
+- Tutoriels interactifs
+- Intégrations externes (Canva, Drive, Unsplash)
 
 ---
 

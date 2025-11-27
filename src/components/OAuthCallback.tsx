@@ -130,9 +130,24 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           profileData = profile.data;
           break;
         case 'linkedin':
-          username = `${profile.localizedFirstName || ''} ${profile.localizedLastName || ''}`.trim();
-          externalAccountId = profile.id || '';
-          profileData = profile;
+          // OpenID Connect userinfo format: name, given_name, family_name, sub, email, picture
+          console.log('[OAuth Callback] LinkedIn profile structure:', {
+            name: profile.name,
+            given_name: profile.given_name,
+            family_name: profile.family_name,
+            sub: profile.sub,
+            email: profile.email,
+            picture: profile.picture
+          });
+          username = profile.name || `${profile.given_name || ''} ${profile.family_name || ''}`.trim();
+          externalAccountId = profile.sub || profile.id || '';
+          profileData = {
+            name: profile.name,
+            email: profile.email,
+            picture: profile.picture,
+            given_name: profile.given_name,
+            family_name: profile.family_name
+          };
           break;
         case 'facebook':
           username = profile.name || profile.id || '';
@@ -143,6 +158,36 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           username = profile.name || profile.id || '';
           externalAccountId = profile.id || '';
           profileData = { id: profile.id, name: profile.name };
+          break;
+        case 'pinterest':
+          // Pinterest API v5 user_account response
+          console.log('[OAuth Callback] Pinterest profile structure:', profile);
+          username = profile.username || profile.business_name || '';
+          externalAccountId = profile.id || '';
+          followersCount = profile.follower_count?.toString() || '0';
+          postsCount = profile.pin_count?.toString() || '0';
+          profileData = {
+            id: profile.id,
+            username: profile.username,
+            business_name: profile.business_name,
+            profile_image: profile.profile_image,
+            website_url: profile.website_url,
+            account_type: profile.account_type
+          };
+          break;
+        case 'reddit':
+          // Reddit API response
+          console.log('[OAuth Callback] Reddit profile structure:', profile);
+          username = profile.name || '';
+          externalAccountId = profile.id || '';
+          followersCount = profile.subreddit?.subscribers?.toString() || '0';
+          postsCount = profile.link_karma?.toString() || '0';
+          profileData = {
+            name: profile.name,
+            icon_img: profile.icon_img,
+            subreddit: profile.subreddit,
+            total_karma: profile.total_karma
+          };
           break;
         default:
           username = 'Unknown';
@@ -169,8 +214,8 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
             external_account_id: externalAccountId,
             access_token: tokens.access_token,
             refresh_token: tokens.refresh_token || null,
-            token_expires_at: tokens.expires_in
-              ? new Date(Date.now() + tokens.expires_in * 1000).toISOString()
+            expires_at: tokens.expires_at
+              ? new Date(tokens.expires_at * 1000).toISOString()
               : null,
             connected: true,
             followers_count: followersCount,
@@ -258,13 +303,13 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           if (redirectToProject) {
             // Nettoyer maintenant qu'on a récupéré la valeur
             sessionStorage.removeItem('oauth_target_project');
-            // Rediriger vers la page des comptes avec le projet dans l'URL
-            const redirectUrl = `/comptes/${redirectToProject}`;
+            // Rediriger vers la page des projets avec le projet dans l'URL
+            const redirectUrl = `/projets/${redirectToProject}`;
             console.log('[OAuth Callback] Redirecting to project:', redirectUrl);
             window.location.replace(redirectUrl);
           } else {
-            // Rediriger vers la page des comptes après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
-            const redirectUrl = '/comptes';
+            // Rediriger vers la page des projets après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
+            const redirectUrl = '/projets';
             console.log('[OAuth Callback] Redirecting to:', redirectUrl);
             window.location.replace(redirectUrl);
           }
@@ -286,7 +331,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
   };
 
   const handleRetry = () => {
-    window.location.href = '/comptes';
+    window.location.href = '/projets';
   };
 
   return (

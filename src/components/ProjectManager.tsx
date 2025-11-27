@@ -37,6 +37,7 @@ import { getAllConnectedAccounts } from '../api/socialConnectionsApi';
 import { ProjectWithStats, ProjectWithAccounts, PROJECT_COLORS } from '../types/project';
 import { SocialAccount } from '../types/social';
 import { useTranslation } from 'react-i18next';
+import { getPlatformMetadata } from '../constants/socialPlatforms';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface SocialAccountFromParent {
@@ -73,6 +74,7 @@ export function ProjectManager({
   const [projects, setProjects] = useState<ProjectWithStats[]>([]);
   const [allAccounts, setAllAccounts] = useState<SocialAccount[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingProject, setLoadingProject] = useState(false);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [editingProject, setEditingProject] = useState<ProjectWithAccounts | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectWithAccounts | null>(null);
@@ -91,9 +93,13 @@ export function ProjectManager({
   // Load selected project when selectedProjectId changes
   useEffect(() => {
     if (selectedProjectId) {
-      loadSelectedProject(selectedProjectId);
+      setLoadingProject(true);
+      loadSelectedProject(selectedProjectId).finally(() => {
+        setLoadingProject(false);
+      });
     } else {
       setSelectedProject(null);
+      setLoadingProject(false);
     }
   }, [selectedProjectId]);
 
@@ -235,8 +241,8 @@ export function ProjectManager({
   };
 
   const handleSelectProject = (projectId: string) => {
-    // Navigate to /comptes/:projectId
-    navigate(`/comptes/${projectId}`);
+    // Navigate to /projets/:projectId
+    navigate(`/projets/${projectId}`);
 
     // Also call the callback if provided (for backward compatibility)
     if (onProjectSelect) {
@@ -344,6 +350,20 @@ export function ProjectManager({
           <div className="animate-spin rounded-full h-12 w-12 border-4 border-gold border-t-transparent mx-auto mb-3"></div>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             Chargement des projets...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show loading when navigating to a specific project
+  if (loadingProject || (selectedProjectId && !selectedProject)) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-gold border-t-transparent mx-auto mb-3"></div>
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Ouverture du projet...
           </p>
         </div>
       </div>
@@ -932,12 +952,20 @@ function ProjectDetailView({
           ) : (
             <div className="space-y-3">
               {sortedProjectAccounts.map((account) => {
+                // Get platform metadata for proper display name and icon
+                const platformMeta = getPlatformMetadata(account.platform.toLowerCase() as any);
+                const displayName = platformMeta?.displayName || account.platform;
+
                 // Find matching account in availableSocialAccounts to get icon and color
+                // Match by display name OR by lowercase platform name
                 const matchingAccount = availableSocialAccounts.find(
-                  a => a.platform.toLowerCase() === account.platform.toLowerCase()
+                  a => a.platform.toLowerCase() === account.platform.toLowerCase() ||
+                       a.platform === displayName
                 );
-                const Icon = matchingAccount?.icon;
-                const accountColor = matchingAccount?.color || project.color;
+                const Icon = platformMeta?.icon || matchingAccount?.icon;
+                // Utiliser la couleur gold uniforme pour tous les logos (comme dans ConnectedAccountsPage)
+                const GOLD_COLOR = '#D4AF37';
+                const accountColor = GOLD_COLOR;
 
                 return (
                   <motion.div
@@ -963,7 +991,7 @@ function ProjectDetailView({
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <p className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                            {account.platform}
+                            {displayName}
                           </p>
                           {account.connected ? (
                             <Badge className="bg-gold/20 text-gold border-gold/30 text-xs">
@@ -1024,7 +1052,7 @@ function ProjectDetailView({
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => onDisconnectAccount(account.id, account.platform, account.username)}
+                            onClick={() => onDisconnectAccount(account.id, displayName, account.username)}
                             className="hover:bg-yellow-700/10 text-yellow-700 hover:text-yellow-600"
                             style={{ color: '#8B7355' }}
                             title="Déconnecter le compte (l'emplacement restera dans le projet)"

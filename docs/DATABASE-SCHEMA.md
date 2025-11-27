@@ -1,6 +1,6 @@
 # Schéma de Base de Données
 
-> Version 2.0 | Dernière mise à jour : 2025-11-19
+> Version 3.0 | Dernière mise à jour : 2025-11-28
 
 ## Vue d'Ensemble
 
@@ -17,46 +17,70 @@ BasiraPublishing utilise **Supabase** (PostgreSQL) comme base de données. Toute
 └────────┬─────────┘     └─────────────────────────┘
          │
          │
-    ┌────┴────┐
-    │         │
-    ▼         ▼
+    ┌────┴────────────────────────┐
+    │                             │
+    ▼                             ▼
 ┌─────────────────┐     ┌─────────────────────────┐
 │   projects      │     │   user_preferences      │
 └────────┬────────┘     └─────────────────────────┘
          │
-         │
+         │ project_id (FK)
          ▼
 ┌─────────────────────────────┐
-│ project_social_accounts     │
-└──────────────┬──────────────┘
-               │
-               ▼
-┌─────────────────────────────┐
-│    social_connections       │
-└─────────────────────────────┘
+│    social_connections       │  ◄─── Comptes indépendants par projet
+└─────────────┬───────────────┘
+              │
+    ┌─────────┴─────────┐
+    │                   │
+    ▼                   ▼
+┌────────────────┐  ┌─────────────────────────┐
+│ token_rotation │  │ token_security_alerts   │
+│    _history    │  │                         │
+└────────────────┘  └─────────────────────────┘
 ```
 
 ---
 
-## Tables
+## Architecture Comptes par Projet (v3.0)
+
+**Nouvelle architecture** : Chaque projet possède ses propres comptes sociaux indépendants.
+
+- Un même compte YouTube peut être connecté dans plusieurs projets séparément
+- Déconnecter un compte dans un projet n'affecte pas les autres projets
+- La colonne `project_id` dans `social_connections` remplace l'ancienne table `project_social_accounts`
+
+---
+
+## Tables Principales
 
 ### 1. `social_connections`
 
-Stocke les connexions OAuth des utilisateurs vers les réseaux sociaux.
+Stocke les connexions OAuth des utilisateurs vers les réseaux sociaux. **Chaque entrée appartient à un seul projet.**
 
 ```sql
 CREATE TABLE social_connections (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  project_id UUID REFERENCES projects(id) ON DELETE CASCADE,  -- NOUVEAU v3.0
   platform TEXT NOT NULL,
   username TEXT,
+  external_account_id TEXT,  -- ID unique du compte sur la plateforme
   access_token TEXT NOT NULL,
   refresh_token TEXT,
   expires_at TIMESTAMPTZ,
-  followers_count TEXT,
-  profile_data JSONB,
   connected BOOLEAN DEFAULT true,
+  followers_count TEXT,
+  posts_count TEXT,
+  profile_data JSONB,
   last_sync_at TIMESTAMPTZ,
+  -- Colonnes de sécurité des tokens (v3.0)
+  tokens_encrypted BOOLEAN DEFAULT false,
+  last_rotation_at TIMESTAMPTZ,
+  rotation_count INTEGER DEFAULT 0,
+  token_version INTEGER DEFAULT 1,
+  last_used_at TIMESTAMPTZ,
+  use_count INTEGER DEFAULT 0,
+  -- Timestamps
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -66,27 +90,64 @@ CREATE TABLE social_connections (
 |---------|------|-------------|
 | `id` | UUID | Identifiant unique |
 | `user_id` | UUID | Référence vers l'utilisateur |
+| `project_id` | UUID | **NOUVEAU** - Projet propriétaire du compte |
 | `platform` | TEXT | Nom de la plateforme (instagram, tiktok, etc.) |
 | `username` | TEXT | Nom d'utilisateur sur la plateforme |
-| `access_token` | TEXT | Token OAuth (devrait être chiffré) |
+| `external_account_id` | TEXT | **NOUVEAU** - ID unique du compte sur la plateforme |
+| `access_token` | TEXT | Token OAuth (chiffré si `tokens_encrypted=true`) |
 | `refresh_token` | TEXT | Token de rafraîchissement |
 | `expires_at` | TIMESTAMPTZ | Date d'expiration du token |
-| `followers_count` | TEXT | Nombre d'abonnés |
-| `profile_data` | JSONB | Données de profil supplémentaires |
 | `connected` | BOOLEAN | État de la connexion |
+| `followers_count` | TEXT | Nombre d'abonnés |
+| `posts_count` | TEXT | **NOUVEAU** - Nombre de publications |
+| `profile_data` | JSONB | Données de profil supplémentaires |
 | `last_sync_at` | TIMESTAMPTZ | Dernière synchronisation |
+| `tokens_encrypted` | BOOLEAN | **NOUVEAU** - Tokens chiffrés |
+| `last_rotation_at` | TIMESTAMPTZ | **NOUVEAU** - Dernière rotation |
+| `rotation_count` | INTEGER | **NOUVEAU** - Nombre de rotations |
+| `token_version` | INTEGER | **NOUVEAU** - Version du token |
+| `last_used_at` | TIMESTAMPTZ | **NOUVEAU** - Dernière utilisation |
+| `use_count` | INTEGER | **NOUVEAU** - Nombre d'utilisations |
 
 **Indexes :**
 ```sql
 CREATE INDEX idx_social_connections_user_id ON social_connections(user_id);
 CREATE INDEX idx_social_connections_platform ON social_connections(platform);
+CREATE INDEX idx_social_connections_project_id ON social_connections(project_id);
+
+-- Contrainte unique: un compte par plateforme par projet
+CREATE UNIQUE INDEX social_connections_unique_per_project
+ON social_connections(user_id, platform, project_id, external_account_id)
+WHERE external_account_id IS NOT NULL;
+
+-- Fallback pour comptes sans external_account_id
+CREATE UNIQUE INDEX social_connections_unique_per_project_username
+ON social_connections(user_id, platform, project_id, username)
+WHERE external_account_id IS NULL;
 ```
 
 **RLS Policies :**
-- SELECT : `auth.uid() = user_id`
-- INSERT : `auth.uid() = user_id`
-- UPDATE : `auth.uid() = user_id`
-- DELETE : `auth.uid() = user_id`
+```sql
+-- SELECT
+CREATE POLICY "Users can view their own social connections"
+  ON social_connections FOR SELECT
+  USING (auth.uid() = user_id);
+
+-- INSERT
+CREATE POLICY "Users can insert their own social connections"
+  ON social_connections FOR INSERT
+  WITH CHECK (auth.uid() = user_id);
+
+-- UPDATE
+CREATE POLICY "Users can update their own social connections"
+  ON social_connections FOR UPDATE
+  USING (auth.uid() = user_id);
+
+-- DELETE
+CREATE POLICY "Users can delete their own social connections"
+  ON social_connections FOR DELETE
+  USING (auth.uid() = user_id);
+```
 
 ---
 
@@ -101,6 +162,7 @@ CREATE TABLE projects (
   name TEXT NOT NULL,
   description TEXT,
   color TEXT DEFAULT '#D4AF37',
+  cover_image TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
 
@@ -117,119 +179,142 @@ CREATE TABLE projects (
 | `name` | TEXT | Nom du projet (2-100 caractères) |
 | `description` | TEXT | Description optionnelle |
 | `color` | TEXT | Couleur hex (défaut: or #D4AF37) |
+| `cover_image` | TEXT | Image de couverture |
 | `created_at` | TIMESTAMPTZ | Date de création |
 | `updated_at` | TIMESTAMPTZ | Dernière modification |
 
-**Contraintes :**
-- Nom entre 2 et 100 caractères
-- Nom unique par utilisateur
-
-**Indexes :**
-```sql
-CREATE INDEX idx_projects_user_id ON projects(user_id);
-CREATE INDEX idx_projects_created_at ON projects(created_at DESC);
-```
-
-**RLS Policies :**
-```sql
--- SELECT
-CREATE POLICY "Users can view their own projects"
-  ON projects FOR SELECT
-  USING (auth.uid() = user_id);
-
--- INSERT
-CREATE POLICY "Users can create their own projects"
-  ON projects FOR INSERT
-  WITH CHECK (auth.uid() = user_id);
-
--- UPDATE
-CREATE POLICY "Users can update their own projects"
-  ON projects FOR UPDATE
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
-
--- DELETE
-CREATE POLICY "Users can delete their own projects"
-  ON projects FOR DELETE
-  USING (auth.uid() = user_id);
-```
-
 ---
 
-### 3. `project_social_accounts`
+### 3. `token_rotation_history` (NOUVEAU v3.0)
 
-Table de liaison many-to-many entre projets et comptes sociaux.
+Historique des rotations de tokens pour audit et rollback.
 
 ```sql
-CREATE TABLE project_social_accounts (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
-  social_connection_id UUID NOT NULL REFERENCES social_connections(id) ON DELETE CASCADE,
-  added_at TIMESTAMPTZ DEFAULT NOW(),
-
-  CONSTRAINT project_social_accounts_unique UNIQUE (project_id, social_connection_id)
+CREATE TABLE token_rotation_history (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  connection_id UUID REFERENCES social_connections(id) ON DELETE CASCADE NOT NULL,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  platform TEXT NOT NULL,
+  previous_access_token TEXT,
+  previous_refresh_token TEXT,
+  rotation_reason TEXT CHECK (rotation_reason IN (
+    'scheduled', 'manual', 'refresh', 'security', 'expired', 'revoked'
+  )),
+  rotated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  expires_at TIMESTAMPTZ,
+  is_valid BOOLEAN DEFAULT FALSE,
+  invalidated_at TIMESTAMPTZ,
+  ip_address INET,
+  user_agent TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
 );
 ```
 
 | Colonne | Type | Description |
 |---------|------|-------------|
-| `id` | UUID | Identifiant unique |
-| `project_id` | UUID | Référence vers le projet |
-| `social_connection_id` | UUID | Référence vers la connexion sociale |
-| `added_at` | TIMESTAMPTZ | Date d'ajout au projet |
+| `connection_id` | UUID | Connexion concernée |
+| `previous_access_token` | TEXT | Ancien token d'accès (chiffré) |
+| `previous_refresh_token` | TEXT | Ancien refresh token (chiffré) |
+| `rotation_reason` | TEXT | Raison de la rotation |
+| `is_valid` | BOOLEAN | Token encore valide pour rollback |
 
-**Indexes :**
+---
+
+### 4. `token_security_alerts` (NOUVEAU v3.0)
+
+Alertes de sécurité liées aux tokens OAuth.
+
 ```sql
-CREATE INDEX idx_project_social_accounts_project_id
-  ON project_social_accounts(project_id);
-CREATE INDEX idx_project_social_accounts_social_connection_id
-  ON project_social_accounts(social_connection_id);
-```
-
-**RLS Policies :**
-```sql
--- SELECT : Via le projet parent
-CREATE POLICY "Users can view their own project accounts"
-  ON project_social_accounts FOR SELECT
-  USING (
-    EXISTS (
-      SELECT 1 FROM projects
-      WHERE projects.id = project_social_accounts.project_id
-      AND projects.user_id = auth.uid()
-    )
-  );
-
--- INSERT : Vérifie propriété du projet ET du compte
-CREATE POLICY "Users can add accounts to their projects"
-  ON project_social_accounts FOR INSERT
-  WITH CHECK (
-    EXISTS (
-      SELECT 1 FROM projects
-      WHERE projects.id = project_social_accounts.project_id
-      AND projects.user_id = auth.uid()
-    )
-    AND EXISTS (
-      SELECT 1 FROM social_connections
-      WHERE social_connections.id = project_social_accounts.social_connection_id
-      AND social_connections.user_id = auth.uid()
-    )
-  );
-
--- DELETE : Via le projet parent
-CREATE POLICY "Users can remove accounts from their projects"
-  ON project_social_accounts FOR DELETE
-  USING (
-    EXISTS (
-      SELECT 1 FROM projects
-      WHERE projects.id = project_social_accounts.project_id
-      AND projects.user_id = auth.uid()
-    )
-  );
+CREATE TABLE token_security_alerts (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  connection_id UUID REFERENCES social_connections(id) ON DELETE CASCADE,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  alert_type TEXT NOT NULL CHECK (alert_type IN (
+    'suspicious_activity', 'token_leak_detected', 'unusual_location',
+    'multiple_failures', 'token_reuse', 'expired_token_use'
+  )),
+  severity TEXT NOT NULL CHECK (severity IN ('low', 'medium', 'high', 'critical')),
+  description TEXT,
+  incident_data JSONB DEFAULT '{}',
+  acknowledged BOOLEAN DEFAULT FALSE,
+  acknowledged_at TIMESTAMPTZ,
+  resolved BOOLEAN DEFAULT FALSE,
+  resolved_at TIMESTAMPTZ,
+  resolution_notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
 ```
 
 ---
 
-### 4. `user_profiles`
+### 5. `scheduled_posts`
+
+Publications planifiées.
+
+```sql
+CREATE TABLE scheduled_posts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  project_id UUID REFERENCES projects(id) ON DELETE CASCADE,
+  content TEXT NOT NULL,
+  media_urls TEXT[],
+  platforms TEXT[] NOT NULL,
+  scheduled_at TIMESTAMPTZ NOT NULL,
+  status TEXT DEFAULT 'scheduled' CHECK (status IN (
+    'scheduled', 'publishing', 'published', 'failed', 'cancelled'
+  )),
+  publish_results JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+---
+
+### 6. `drafts`
+
+Brouillons de publications.
+
+```sql
+CREATE TABLE drafts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  project_id UUID REFERENCES projects(id) ON DELETE CASCADE,
+  title TEXT,
+  content TEXT NOT NULL,
+  media_urls TEXT[],
+  platforms TEXT[],
+  tags TEXT[],
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+---
+
+### 7. `notifications`
+
+Système de notifications utilisateur.
+
+```sql
+CREATE TABLE notifications (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  type TEXT NOT NULL,
+  title TEXT NOT NULL,
+  message TEXT,
+  data JSONB DEFAULT '{}',
+  read BOOLEAN DEFAULT FALSE,
+  read_at TIMESTAMPTZ,
+  priority TEXT DEFAULT 'normal' CHECK (priority IN ('low', 'normal', 'high', 'urgent')),
+  expires_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+---
+
+### 8. `user_profiles`
 
 Informations de profil étendues des utilisateurs.
 
@@ -246,25 +331,9 @@ CREATE TABLE user_profiles (
 );
 ```
 
-| Colonne | Type | Description |
-|---------|------|-------------|
-| `id` | UUID | ID utilisateur (= auth.users.id) |
-| `email` | TEXT | Email |
-| `first_name` | TEXT | Prénom |
-| `last_name` | TEXT | Nom |
-| `company` | TEXT | Entreprise |
-| `avatar_url` | TEXT | URL de l'avatar |
-
-**Index :**
-```sql
-CREATE INDEX idx_user_profiles_email ON user_profiles(email);
-```
-
-**RLS Policies :** SELECT, INSERT, UPDATE limités à `auth.uid() = id`
-
 ---
 
-### 5. `user_preferences`
+### 9. `user_preferences`
 
 Préférences utilisateur (langue, thème, notifications).
 
@@ -289,76 +358,240 @@ CREATE TABLE user_preferences (
 );
 ```
 
-| Colonne | Type | Description |
-|---------|------|-------------|
-| `id` | UUID | Identifiant unique |
-| `user_id` | UUID | Référence utilisateur (unique) |
-| `language` | TEXT | Code langue (fr, en, etc.) |
-| `dark_mode` | BOOLEAN | Mode sombre activé |
-| `notifications` | JSONB | Préférences de notifications |
-
-**Structure des notifications :**
-```json
-{
-  "scheduledPosts": true,
-  "newComments": true,
-  "socialMentions": true,
-  "weeklyReports": true,
-  "appUpdates": true,
-  "realtimeAlerts": true,
-  "importantStats": true,
-  "publicationReminders": true
-}
-```
-
-**RLS Policies :** SELECT, INSERT, UPDATE limités à `auth.uid() = user_id`
-
 ---
 
-### 6. `keyword_queries`
+## Vues
 
-Historique des recherches de mots-clés.
+### `projects_with_stats`
+
+Projets avec nombre de comptes connectés.
 
 ```sql
-CREATE TABLE keyword_queries (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  query TEXT NOT NULL,
-  results JSONB,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
+CREATE OR REPLACE VIEW projects_with_stats AS
+SELECT
+  p.id,
+  p.user_id,
+  p.name,
+  p.description,
+  p.color,
+  p.cover_image,
+  p.created_at,
+  p.updated_at,
+  COUNT(CASE WHEN sc.connected = true THEN 1 END) AS accounts_count
+FROM projects p
+LEFT JOIN social_connections sc ON p.id = sc.project_id
+GROUP BY p.id, p.user_id, p.name, p.description, p.color, p.cover_image, p.created_at, p.updated_at;
 ```
 
 ---
 
-## Fonctions et Triggers
+### `token_security_dashboard`
 
-### Mise à jour automatique de `updated_at`
+Dashboard de sécurité des tokens par utilisateur.
 
 ```sql
-CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE VIEW token_security_dashboard AS
+SELECT
+  sc.user_id,
+  COUNT(*) AS total_connections,
+  COUNT(*) FILTER (WHERE sc.tokens_encrypted = TRUE) AS encrypted_tokens,
+  COUNT(*) FILTER (WHERE sc.tokens_encrypted = FALSE OR sc.tokens_encrypted IS NULL) AS unencrypted_tokens,
+  COUNT(*) FILTER (WHERE sc.last_rotation_at > NOW() - INTERVAL '30 days') AS recently_rotated,
+  COUNT(*) FILTER (WHERE sc.last_rotation_at IS NULL OR sc.last_rotation_at < NOW() - INTERVAL '30 days') AS needs_rotation,
+  COUNT(*) FILTER (WHERE sc.expires_at IS NOT NULL AND sc.expires_at < NOW()) AS expired_tokens,
+  AVG(sc.rotation_count)::INTEGER AS avg_rotations,
+  (SELECT COUNT(*) FROM token_security_alerts tsa WHERE tsa.user_id = sc.user_id AND tsa.resolved = FALSE) AS pending_alerts
+FROM social_connections sc
+GROUP BY sc.user_id;
+```
+
+---
+
+## Fonctions
+
+### `get_project_accounts(UUID)`
+
+Récupère les comptes sociaux d'un projet.
+
+```sql
+CREATE OR REPLACE FUNCTION get_project_accounts(p_project_id UUID)
+RETURNS TABLE (
+  id UUID,
+  platform TEXT,
+  username TEXT,
+  connected BOOLEAN,
+  followers_count TEXT,
+  posts_count TEXT,
+  profile_data JSONB,
+  last_sync_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
 BEGIN
-  NEW.updated_at = NOW();
-  RETURN NEW;
+  RETURN QUERY
+  SELECT
+    sc.id, sc.platform, sc.username, sc.connected,
+    sc.followers_count, sc.posts_count, sc.profile_data,
+    sc.last_sync_at, sc.created_at
+  FROM social_connections sc
+  WHERE sc.project_id = p_project_id
+  AND sc.user_id = auth.uid()
+  ORDER BY sc.platform ASC, sc.created_at DESC;
 END;
-$$ LANGUAGE plpgsql;
+$$;
+```
 
--- Trigger pour chaque table avec updated_at
-CREATE TRIGGER update_user_profiles_updated_at
-  BEFORE UPDATE ON user_profiles
-  FOR EACH ROW
-  EXECUTE FUNCTION update_updated_at_column();
+---
 
-CREATE TRIGGER update_user_preferences_updated_at
-  BEFORE UPDATE ON user_preferences
-  FOR EACH ROW
-  EXECUTE FUNCTION update_updated_at_column();
+### `rotate_token()`
 
-CREATE TRIGGER update_projects_updated_at
-  BEFORE UPDATE ON projects
-  FOR EACH ROW
-  EXECUTE FUNCTION update_updated_at_column();
+Effectue une rotation de token avec historisation.
+
+```sql
+CREATE OR REPLACE FUNCTION rotate_token(
+  p_connection_id UUID,
+  p_new_access_token TEXT,
+  p_new_refresh_token TEXT DEFAULT NULL,
+  p_new_expires_at TIMESTAMPTZ DEFAULT NULL,
+  p_reason TEXT DEFAULT 'manual',
+  p_ip_address INET DEFAULT NULL,
+  p_user_agent TEXT DEFAULT NULL
+)
+RETURNS JSONB
+```
+
+---
+
+### `rollback_token()`
+
+Restaure un token précédent depuis l'historique.
+
+```sql
+CREATE OR REPLACE FUNCTION rollback_token(
+  p_connection_id UUID,
+  p_history_id UUID DEFAULT NULL
+)
+RETURNS JSONB
+```
+
+---
+
+### `get_tokens_needing_rotation()`
+
+Liste les tokens qui doivent être renouvelés.
+
+```sql
+CREATE OR REPLACE FUNCTION get_tokens_needing_rotation(
+  p_max_age_days INTEGER DEFAULT 30
+)
+RETURNS TABLE (
+  connection_id UUID,
+  user_id UUID,
+  platform TEXT,
+  username TEXT,
+  last_rotation_at TIMESTAMPTZ,
+  days_since_rotation INTEGER,
+  rotation_count INTEGER
+)
+```
+
+---
+
+## Migrations
+
+Les migrations sont stockées dans `supabase/migrations/` :
+
+| Fichier | Description |
+|---------|-------------|
+| `000_create_exec_sql_function.sql` | Fonction pour exécuter SQL (migrations auto) |
+| `001_setup_encryption.sql` | Setup chiffrement pgcrypto |
+| `002_*.sql` | Tables projets de base |
+| `003_add_posts_count.sql` | Compteur de posts |
+| `004_add_external_account_id.sql` | ID externe des comptes |
+| `007_independent_accounts_per_project.sql` | **Comptes indépendants par projet** |
+| `008_create_notifications_table.sql` | Table notifications |
+| `009_create_scheduled_posts_table.sql` | Publications planifiées |
+| `010_create_drafts_table.sql` | Brouillons |
+| `011_setup_cron_jobs.sql` | Cron Jobs (schedule-processor) |
+| `012_enable_token_encryption.sql` | Chiffrement des tokens |
+| `013_token_rotation_system.sql` | **Système rotation tokens** |
+| `014_analytics_cache_tables.sql` | Cache analytics |
+| `015_media_library_tables.sql` | Bibliothèque média |
+| `016_collaboration_system.sql` | Système de collaboration |
+| `017_token_refresh_cron.sql` | **Cron Job refresh tokens** |
+| `018_fix_project_accounts_view.sql` | Fix vue projets |
+
+---
+
+## Sécurité
+
+### Row Level Security (RLS)
+Toutes les tables ont RLS activé. Chaque politique vérifie `auth.uid()` pour s'assurer que l'utilisateur n'accède qu'à ses propres données.
+
+### Chiffrement des Tokens
+
+Les tokens OAuth peuvent être chiffrés avec pgcrypto. Voir la migration `012_enable_token_encryption.sql`.
+
+```sql
+-- Vérifier si les tokens sont chiffrés
+SELECT tokens_encrypted FROM social_connections WHERE id = 'xxx';
+
+-- Les fonctions encrypt_token() et decrypt_token() gèrent le chiffrement
+```
+
+---
+
+## Table Supprimée
+
+### ~~`project_social_accounts`~~ (SUPPRIMÉE v3.0)
+
+Cette table de liaison many-to-many a été **supprimée** et remplacée par la colonne `project_id` directement dans `social_connections`.
+
+Migration: `007_independent_accounts_per_project.sql`
+
+---
+
+## Requêtes Communes
+
+### Récupérer les projets avec le nombre de comptes
+
+```sql
+SELECT * FROM projects_with_stats
+WHERE user_id = auth.uid()
+ORDER BY created_at DESC;
+```
+
+### Récupérer les comptes d'un projet
+
+```sql
+SELECT * FROM get_project_accounts('project-uuid-here');
+```
+
+### Récupérer toutes les connexions d'un utilisateur
+
+```sql
+SELECT * FROM social_connections
+WHERE user_id = auth.uid()
+AND connected = true
+ORDER BY platform, username;
+```
+
+### Vérifier les tokens expirés
+
+```sql
+SELECT * FROM social_connections
+WHERE user_id = auth.uid()
+AND expires_at < NOW()
+AND connected = true;
+```
+
+### Dashboard sécurité
+
+```sql
+SELECT * FROM token_security_dashboard
+WHERE user_id = auth.uid();
 ```
 
 ---
@@ -367,12 +600,6 @@ CREATE TRIGGER update_projects_updated_at
 
 ### `user-files`
 Stockage des avatars et fichiers utilisateur.
-
-**Configuration :**
-- Type : Public
-- Politiques :
-  - Upload : Utilisateurs authentifiés dans leur dossier
-  - Lecture : Publique
 
 **Structure des dossiers :**
 ```
@@ -386,80 +613,10 @@ user-files/
 
 ---
 
-## Migrations
-
-Les migrations sont stockées dans `supabase/migrations/` :
-
-| Fichier | Description |
-|---------|-------------|
-| `001_setup_encryption.sql` | Setup chiffrement pgcrypto |
-| `002_create_projects.sql` | Création tables projets |
-| `002_step1_tables.sql` | Tables projects et project_social_accounts |
-| `002_step2_indexes.sql` | Indexes de performance |
-| `002_step3_trigger.sql` | Triggers updated_at |
-| `002_step4_rls.sql` | Politiques RLS |
-| `002_step5_view.sql` | Vues |
-| `002_step6_functions.sql` | Fonctions |
-| `003_add_posts_count.sql` | Compteur de posts |
-| `create_keyword_queries_table.sql` | Table mots-clés |
-
----
-
-## Sécurité
-
-### Row Level Security (RLS)
-Toutes les tables ont RLS activé. Chaque politique vérifie `auth.uid()` pour s'assurer que l'utilisateur n'accède qu'à ses propres données.
-
-### Chiffrement des Tokens (TODO)
-Les tokens OAuth devraient être chiffrés avec pgcrypto :
-
-```sql
--- À implémenter
-UPDATE social_connections
-SET access_token = pgp_sym_encrypt(access_token, 'encryption_key');
-```
-
----
-
-## Requêtes Communes
-
-### Récupérer les projets avec le nombre de comptes
-```sql
-SELECT
-  p.*,
-  COUNT(psa.id) as accounts_count
-FROM projects p
-LEFT JOIN project_social_accounts psa ON p.id = psa.project_id
-WHERE p.user_id = auth.uid()
-GROUP BY p.id
-ORDER BY p.created_at DESC;
-```
-
-### Récupérer un projet avec ses comptes
-```sql
-SELECT
-  p.*,
-  json_agg(sc.*) as accounts
-FROM projects p
-LEFT JOIN project_social_accounts psa ON p.id = psa.project_id
-LEFT JOIN social_connections sc ON psa.social_connection_id = sc.id
-WHERE p.id = $1 AND p.user_id = auth.uid()
-GROUP BY p.id;
-```
-
-### Récupérer toutes les connexions d'un utilisateur
-```sql
-SELECT * FROM social_connections
-WHERE user_id = auth.uid()
-AND connected = true
-ORDER BY platform, username;
-```
-
----
-
 ## Voir Aussi
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - Architecture globale
 - [PROJECTS-SYSTEM.md](./PROJECTS-SYSTEM.md) - Système de projets détaillé
 - [SECURITY.md](./SECURITY.md) - Guide de sécurité
+- [EDGE-FUNCTIONS-GUIDE.md](./EDGE-FUNCTIONS-GUIDE.md) - Guide Edge Functions
 - [supabase/migrations/](../supabase/migrations/) - Scripts de migration

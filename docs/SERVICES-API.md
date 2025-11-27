@@ -1,6 +1,6 @@
 # Services et APIs
 
-> Version 1.0 | Dernière mise à jour : 2025-11-19
+> Version 3.0 | Dernière mise à jour : 2025-11-28
 
 ## Vue d'Ensemble
 
@@ -17,17 +17,48 @@ src/
 │   ├── socialConnectionsApi.ts
 │   └── projectsApi.ts
 │
-└── services/             # Services métier
-    ├── analytics/
-    │   ├── FacebookAnalytics.ts
-    │   └── InstagramAnalytics.ts
-    ├── keywords/
-    │   └── KeywordService.ts
-    ├── oauth/
-    │   └── OAuthManager.ts
-    ├── publishers/
-    │   └── FacebookPublisher.ts
-    └── MediaService.ts
+├── services/             # Services métier
+│   ├── analytics/
+│   │   ├── FacebookAnalytics.ts
+│   │   ├── InstagramAnalytics.ts
+│   │   ├── TikTokAnalytics.ts
+│   │   ├── TwitterAnalytics.ts
+│   │   ├── LinkedInAnalytics.ts
+│   │   ├── PinterestAnalytics.ts
+│   │   ├── UnifiedAnalyticsService.ts
+│   │   └── AnalyticsExportService.ts
+│   ├── ai/
+│   │   ├── AIContentService.ts
+│   │   ├── HashtagService.ts
+│   │   ├── SentimentService.ts
+│   │   └── OptimalTimeService.ts
+│   ├── oauth/
+│   │   └── OAuthManager.ts
+│   ├── publishers/
+│   │   ├── FacebookPublisher.ts
+│   │   ├── InstagramPublisher.ts
+│   │   ├── TikTokPublisher.ts
+│   │   ├── YouTubePublisher.ts
+│   │   ├── TwitterPublisher.ts
+│   │   ├── LinkedInPublisher.ts
+│   │   ├── PinterestPublisher.ts
+│   │   ├── ThreadsPublisher.ts
+│   │   ├── RedditPublisher.ts
+│   │   ├── SnapchatPublisher.ts
+│   │   └── TelegramPublisher.ts
+│   ├── TokenService.ts
+│   ├── TokenSecurityService.ts
+│   ├── MediaService.ts
+│   └── PublishService.ts
+│
+└── supabase/
+    └── functions/        # Edge Functions
+        ├── oauth-exchange/
+        ├── oauth-profile/
+        ├── refresh-tokens/
+        ├── publish-post/
+        ├── schedule-processor/
+        └── rotate-tokens/
 ```
 
 ---
@@ -495,6 +526,434 @@ try {
   logger.error('Description erreur', error);
   throw new Error('Message utilisateur');
 }
+```
+
+---
+
+---
+
+## Services IA
+
+### AIContentService.ts
+
+Génération de contenu par IA avec support OpenAI et Claude.
+
+```typescript
+import { AIContentService } from '@/services/ai';
+
+// Configurer le provider (optionnel - mode mock par défaut)
+AIContentService.configure({
+  provider: 'openai', // 'openai' | 'claude' | 'mock'
+  apiKey: 'votre-clé-api',
+  model: 'gpt-4',
+});
+
+// Générer du contenu
+const result = await AIContentService.generateContent({
+  prompt: 'Un post motivant pour le lundi',
+  platform: 'instagram',
+  tone: 'inspiring',
+  includeHashtags: true,
+  includeEmojis: true,
+  language: 'fr',
+});
+
+// Réécrire du contenu
+const rewritten = await AIContentService.rewriteContent({
+  originalContent: 'Mon texte original',
+  instruction: 'Rends-le plus engageant',
+  platform: 'twitter',
+});
+
+// Générer des variantes
+const variants = await AIContentService.generateVariants(
+  'Contenu original',
+  3, // nombre de variantes
+  'linkedin'
+);
+```
+
+**Méthodes principales :**
+
+| Méthode | Description |
+|---------|-------------|
+| `generateContent(request)` | Génère du contenu basé sur un prompt |
+| `rewriteContent(request)` | Réécrit du contenu existant |
+| `generateVariants(content, count, platform)` | Génère des variantes |
+| `improveContent(content)` | Suggère des améliorations |
+| `summarize(content, maxLength)` | Résume un contenu long |
+| `translate(content, language)` | Traduit le contenu |
+| `generateIdeas(topic, platform, count)` | Génère des idées de posts |
+| `adaptForPlatform(content, platform)` | Adapte pour une plateforme |
+
+---
+
+### HashtagService.ts
+
+Suggestions de hashtags intelligentes.
+
+```typescript
+import { HashtagService } from '@/services/ai';
+
+// Analyser le contenu et suggérer des hashtags
+const analysis = await HashtagService.analyzeAndSuggest(
+  'Mon contenu sur la mode',
+  'instagram',
+  ['#fashion'] // hashtags existants à exclure
+);
+
+console.log(analysis.hashtags); // Suggestions triées par pertinence
+console.log(analysis.bestCombination); // Meilleure combinaison
+console.log(analysis.warnings); // Avertissements (hashtags bannis, etc.)
+
+// Récupérer les hashtags tendance
+const trending = await HashtagService.getTrendingHashtags('instagram', 'fashion');
+
+// Vérifier si un hashtag est banni
+const isBanned = HashtagService.isBannedHashtag('adulting', 'instagram');
+```
+
+**Fonctionnalités :**
+- Suggestions par catégorie (business, lifestyle, tech, etc.)
+- Détection de hashtags bannis/shadowban par plateforme
+- Limites par plateforme (Instagram: 30, Twitter: 4, LinkedIn: 5)
+- Génération de stratégie de hashtags
+
+---
+
+### SentimentService.ts
+
+Analyse de sentiment des commentaires.
+
+```typescript
+import { SentimentService } from '@/services/ai';
+
+// Analyser un texte simple
+const sentiment = SentimentService.analyze('Super produit, je recommande !');
+console.log(sentiment.sentiment); // 'positive'
+console.log(sentiment.score); // 0.85
+console.log(sentiment.emotions); // [{emotion: 'joy', score: 0.9}]
+
+// Analyser plusieurs commentaires
+const comments = [
+  { id: '1', text: 'Génial !', author: '@user1' },
+  { id: '2', text: 'Déçu du service', author: '@user2' },
+];
+const analyzed = SentimentService.analyzeComments(comments);
+
+// Générer un rapport
+const report = SentimentService.generateReport(analyzed);
+console.log(report.sentimentDistribution); // {positive: 1, negative: 1}
+console.log(report.actionableInsights); // Insights pour action
+console.log(report.priorityComments); // Commentaires prioritaires
+```
+
+**Fonctionnalités :**
+- Dictionnaires sentiment français/anglais
+- Détection d'émotions (joie, colère, tristesse, peur, surprise, dégoût, confiance)
+- Détection de spam et questions
+- Suggestions de réponses automatiques
+- Calcul de priorité (urgent, high, medium, low)
+
+---
+
+### OptimalTimeService.ts
+
+Prédiction du meilleur moment pour poster.
+
+```typescript
+import { OptimalTimeService } from '@/services/ai';
+
+// Obtenir les horaires optimaux
+const result = await OptimalTimeService.getOptimalTimes(
+  'instagram',
+  historicalData, // optionnel - vos données d'engagement
+  audienceInsights, // optionnel - insights audience
+  'Europe/Paris'
+);
+
+console.log(result.bestTimes); // Top 7 créneaux
+console.log(result.recommendations); // Conseils personnalisés
+console.log(result.confidence); // Niveau de confiance
+
+// Prédire l'engagement pour un créneau
+const prediction = OptimalTimeService.predictEngagement(
+  'instagram',
+  'monday',
+  10, // 10h
+  historicalData
+);
+console.log(prediction.expectedEngagement); // 'high' | 'medium' | 'low'
+
+// Générer un calendrier de publication
+const schedule = OptimalTimeService.generatePublishingSchedule(
+  'instagram',
+  5, // 5 posts par semaine
+  {
+    excludeDays: ['sunday'],
+    preferredHours: [9, 12, 18],
+  }
+);
+```
+
+**Fonctionnalités :**
+- Benchmarks industriels par plateforme
+- Analyse des données historiques d'engagement
+- Génération de calendrier optimisé
+- Prédiction d'engagement par créneau
+- Recommandations personnalisées
+
+---
+
+## Hooks React pour l'IA
+
+```typescript
+import {
+  useContentGeneration,
+  useHashtags,
+  useSentimentAnalysis,
+  useOptimalTimes,
+} from '@/hooks/useAI';
+
+// Génération de contenu
+const { isGenerating, result, generate, rewrite } = useContentGeneration();
+
+// Hashtags
+const { analysis, trending, analyzeContent, fetchTrending } = useHashtags('instagram');
+
+// Sentiment
+const { report, comments, analyzeComments } = useSentimentAnalysis();
+
+// Horaires optimaux
+const { optimalTimes, predictEngagement, generateSchedule } = useOptimalTimes('instagram');
+```
+
+---
+
+## Composants UI pour l'IA
+
+| Composant | Description |
+|-----------|-------------|
+| `AIContentGenerator` | Interface de génération de contenu |
+| `HashtagSuggestions` | Sélecteur de hashtags avec suggestions |
+| `SentimentDashboard` | Dashboard d'analyse de sentiment |
+| `OptimalTimePicker` | Sélecteur d'horaires optimaux avec calendrier |
+
+---
+
+---
+
+## Edge Functions Supabase
+
+Les Edge Functions sont des fonctions serverless exécutées côté Supabase. Elles gèrent les opérations sensibles (OAuth, publication, tokens).
+
+### oauth-exchange
+
+Échange le code d'autorisation OAuth contre des tokens d'accès.
+
+```typescript
+// Appel depuis le frontend
+const response = await fetch(`${SUPABASE_URL}/functions/v1/oauth-exchange`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'apikey': SUPABASE_ANON_KEY,
+    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+  },
+  body: JSON.stringify({
+    platform: 'linkedin',
+    code: 'authorization_code',
+    redirect_uri: 'https://basirapublishing.com/auth/callback/linkedin',
+  }),
+});
+
+const tokens = await response.json();
+// { access_token, refresh_token, expires_in, token_type }
+```
+
+**Plateformes supportées :** Twitter, TikTok, LinkedIn, Pinterest, Reddit, Threads
+
+**Authentification :**
+- Twitter, Reddit, Pinterest : Basic Auth (client_id:client_secret)
+- Autres : client_id et client_secret dans le body
+
+---
+
+### oauth-profile
+
+Récupère le profil utilisateur après authentification OAuth.
+
+```typescript
+const response = await fetch(`${SUPABASE_URL}/functions/v1/oauth-profile`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'apikey': SUPABASE_ANON_KEY,
+  },
+  body: JSON.stringify({
+    platform: 'pinterest',
+    access_token: 'token_xxx',
+  }),
+});
+
+const profile = await response.json();
+// Structure dépend de la plateforme
+```
+
+**Endpoints par plateforme :**
+
+| Plateforme | Endpoint |
+|------------|----------|
+| Twitter | `api.twitter.com/2/users/me` |
+| TikTok | `open.tiktokapis.com/v2/user/info/` |
+| LinkedIn | `api.linkedin.com/v2/userinfo` |
+| Pinterest | `api.pinterest.com/v5/user_account` |
+| Reddit | `oauth.reddit.com/api/v1/me` |
+
+---
+
+### refresh-tokens
+
+Rafraîchit automatiquement les tokens OAuth expirés ou sur le point d'expirer.
+
+```typescript
+// Appel manuel
+const response = await fetch(`${SUPABASE_URL}/functions/v1/refresh-tokens`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${SERVICE_ROLE_KEY}`,
+  },
+  body: JSON.stringify({
+    user_id: 'optional_user_uuid',        // Filtrer par utilisateur
+    connection_id: 'optional_conn_uuid',  // Filtrer par connexion
+    force: false,                         // Forcer même si non expiré
+  }),
+});
+```
+
+**Exécution automatique :**
+- Cron Job Supabase toutes les 30 minutes
+- Buffer de 5 minutes avant expiration
+
+**Réponse :**
+```json
+{
+  "success": true,
+  "message": "Processed 5 connections",
+  "refreshed": 3,
+  "total": 5,
+  "results": [
+    { "connectionId": "...", "platform": "youtube", "success": true },
+    { "connectionId": "...", "platform": "linkedin", "success": true, "error": "Token still valid, skipped" }
+  ]
+}
+```
+
+---
+
+### publish-post
+
+Publie du contenu sur les réseaux sociaux de manière sécurisée.
+
+```typescript
+const response = await fetch(`${SUPABASE_URL}/functions/v1/publish-post`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${USER_JWT}`,
+  },
+  body: JSON.stringify({
+    connection_id: 'uuid',
+    content: 'Mon contenu à publier',
+    media_urls: ['https://...'],
+  }),
+});
+```
+
+---
+
+### schedule-processor
+
+Traite les publications programmées. Appelé automatiquement par pg_cron.
+
+```sql
+-- Exécution toutes les minutes
+SELECT cron.schedule(
+  'process-scheduled-posts',
+  '* * * * *',
+  $$SELECT invoke_schedule_processor()$$
+);
+```
+
+---
+
+## Service de Tokens
+
+### TokenService.ts
+
+Service de validation et rafraîchissement des tokens côté client.
+
+```typescript
+import { TokenService } from '@/services/TokenService';
+
+// Vérifier les tokens expirés
+const expiredTokens = await TokenService.checkExpiredTokens();
+
+// Rafraîchir tous les tokens expirés
+const result = await TokenService.refreshAllExpiredTokens();
+
+// Rafraîchir un token spécifique
+const success = await TokenService.refreshToken(connectionId);
+
+// Obtenir le statut des tokens
+const status = await TokenService.getTokenStatus();
+// { total, valid, expired, expiringSoon, connections: [...] }
+```
+
+### useTokenRefresh Hook
+
+Hook React pour la gestion automatique des tokens.
+
+```typescript
+import { useTokenRefresh } from '@/hooks/useTokenRefresh';
+
+function MyComponent() {
+  const {
+    tokenStatus,
+    isRefreshing,
+    refreshAll,
+    refreshToken
+  } = useTokenRefresh({
+    autoRefresh: true,       // Rafraîchissement automatique
+    checkInterval: 5 * 60000 // Vérification toutes les 5 min
+  });
+
+  return (
+    <div>
+      {tokenStatus.expired > 0 && (
+        <Alert>
+          {tokenStatus.expired} token(s) expiré(s)
+          <button onClick={refreshAll}>Rafraîchir</button>
+        </Alert>
+      )}
+    </div>
+  );
+}
+```
+
+### TokenStatusAlert Component
+
+Composant d'alerte pour afficher le statut des tokens.
+
+```tsx
+import { TokenStatusAlert } from '@/components/TokenStatusAlert';
+
+<TokenStatusAlert
+  autoRefresh={true}    // Rafraîchissement automatique activé
+  showDetails={false}   // Masquer les détails par défaut
+  className="mx-4 mt-2"
+/>
 ```
 
 ---
