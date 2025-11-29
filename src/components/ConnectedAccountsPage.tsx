@@ -272,22 +272,8 @@ export function ConnectedAccountsPage() {
         }
       }
 
-      // Twitter not available - OAuth 2.0 too complex for now
-      if (platform === 'twitter') {
-        const message = `🚫 Twitter/X non disponible pour le moment\n\n` +
-          `Twitter/X OAuth 2.0 nécessite une configuration complexe:\n\n` +
-          `1. PKCE avec SHA-256 (Proof Key for Code Exchange)\n` +
-          `2. Gestion stricte des redirect URIs\n` +
-          `3. Cross-Origin-Opener-Policy complexe\n` +
-          `4. Plan Free limite à lecture seule (pas de tweets)\n\n` +
-          `Configuration en cours de débogage.\n\n` +
-          `➡️ Twitter/X sera disponible dans une prochaine version.\n` +
-          `➡️ Pour le moment, utilisez les autres plateformes (TikTok, YouTube, Facebook).`;
-
-        alert(message);
-        setLoading({ ...loading, [account.id]: false });
-        return;
-      }
+      // Twitter/X - OAuth 2.0 avec PKCE activé
+      // Note: Plan Free = lecture seule (pas de publication de tweets)
 
       // Instagram not available in Development mode - requires App Review
       if (platform === 'instagram') {
@@ -531,7 +517,13 @@ export function ConnectedAccountsPage() {
         className="mb-8"
       >
         <ProjectManager
-          onProjectSelect={(projectId) => setSelectedProjectId(projectId)}
+          onProjectSelect={(projectId) => {
+            setSelectedProjectId(projectId);
+            // Navigate to /projets when going back (projectId === null)
+            if (projectId === null) {
+              navigate('/projets');
+            }
+          }}
           selectedProjectId={selectedProjectId}
           availableSocialAccounts={accounts}
           onConnectAccount={handleConnect}

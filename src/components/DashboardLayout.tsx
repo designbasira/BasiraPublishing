@@ -30,6 +30,7 @@ import { PrivacyPolicyPage } from "./PrivacyPolicyPage";
 import { TermsOfServicePage } from "./TermsOfServicePage";
 import { DataDeletionPage } from "./DataDeletionPage";
 import { NotificationCenter } from "./NotificationCenter";
+import { TokenStatusAlert } from "./TokenStatusAlert";
 
 type Page =
   | "dashboard"
@@ -59,7 +60,7 @@ export default function App() {
     },
     { id: "create" as Page, path: "/creer", label: t('dashboard.nav.create'), icon: PenSquare },
     { id: "media" as Page, path: "/media", label: t('dashboard.nav.media'), icon: Image },
-    { id: "accounts" as Page, path: "/comptes", label: t('dashboard.nav.accounts'), icon: Link2 },
+    { id: "accounts" as Page, path: "/projets", label: t('dashboard.nav.projects'), icon: Link2 },
     {
       id: "analytics" as Page,
       path: "/analytics",
@@ -119,9 +120,11 @@ export default function App() {
 
   const renderPage = () => {
     const path = location.pathname;
+    console.log('[DashboardLayout] renderPage called with path:', path);
 
     // Handle OAuth callback route
     if (path.startsWith('/auth/callback')) {
+      console.log('[DashboardLayout] Rendering OAuthCallback');
       return <OAuthCallback />;
     }
 
@@ -137,19 +140,22 @@ export default function App() {
     }
 
     // Handle dashboard pages
-    // Check for /comptes/:projectId route first
-    if (path.startsWith('/comptes/')) {
+    // Check for /projets/:projectId route first
+    if (path.startsWith('/projets/')) {
+      console.log('[DashboardLayout] Rendering ConnectedAccountsPage for project path:', path);
       return <ConnectedAccountsPage />;
     }
 
     switch (path) {
       case "/dashboard":
+        console.log('[DashboardLayout] Rendering DashboardPage');
         return <DashboardPage />;
       case "/creer":
         return <CreatePostPage />;
       case "/media":
         return <MediaLibraryPage />;
-      case "/comptes":
+      case "/projets":
+        console.log('[DashboardLayout] Rendering ConnectedAccountsPage for /projets');
         return <ConnectedAccountsPage />;
       case "/analytics":
         return <AnalyticsPage />;
@@ -158,6 +164,7 @@ export default function App() {
       case "/parametres":
         return <SettingsPage />;
       default:
+        console.log('[DashboardLayout] Rendering DEFAULT (DashboardPage) for path:', path);
         return <DashboardPage />;
     }
   };
@@ -302,7 +309,11 @@ export default function App() {
             <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = location.pathname === item.path;
+                // Check if current path matches the nav item
+                // Special case for /projets - also match /projets/:projectId
+                const isActive = item.path === '/projets'
+                  ? location.pathname === '/projets' || location.pathname.startsWith('/projets/')
+                  : location.pathname === item.path;
                 return (
                   <motion.button
                     key={item.id}
@@ -487,6 +498,15 @@ export default function App() {
           </header>
         )}
 
+        {/* Token Status Alert - Global monitoring */}
+        {showSidebar && (
+          <TokenStatusAlert
+            autoRefresh={true}
+            showDetails={false}
+            className="mx-4 mt-2"
+          />
+        )}
+
         {/* Page Content */}
         <main className="flex-1 overflow-y-auto">
           <AnimatePresence mode="wait">
@@ -525,7 +545,10 @@ export default function App() {
           <nav className="flex items-center justify-around p-2">
             {navItems.slice(0, 5).map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.path;
+              // Special case for /projets - also match /projets/:projectId
+              const isActive = item.path === '/projets'
+                ? location.pathname === '/projets' || location.pathname.startsWith('/projets/')
+                : location.pathname === item.path;
               return (
                 <button
                   key={item.id}

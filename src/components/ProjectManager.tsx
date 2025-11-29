@@ -241,8 +241,13 @@ export function ProjectManager({
   };
 
   const handleSelectProject = (projectId: string) => {
+    console.log('[ProjectManager] handleSelectProject called with:', projectId);
+    console.log('[ProjectManager] Current location:', window.location.pathname);
+
     // Navigate to /projets/:projectId
     navigate(`/projets/${projectId}`);
+
+    console.log('[ProjectManager] After navigate, location:', window.location.pathname);
 
     // Also call the callback if provided (for backward compatibility)
     if (onProjectSelect) {
