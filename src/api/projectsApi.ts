@@ -410,14 +410,14 @@ export async function updateProject(
 }
 
 /**
- * Supprime un projet
+ * Supprime un projet et tous ses comptes sociaux associés
  *
  * @param projectId - ID du projet à supprimer
  * @returns Succès de l'opération
  */
 export async function deleteProject(projectId: string): Promise<ApiResult<boolean>> {
   try {
-    log.info('Deleting project', { projectId });
+    log.info('Deleting project and associated accounts', { projectId });
 
     if (!isSupabaseConfigured()) {
       return {
@@ -428,7 +428,21 @@ export async function deleteProject(projectId: string): Promise<ApiResult<boolea
 
     const supabase = getSupabaseClient();
 
-    // Les liaisons project_social_accounts seront supprimées automatiquement (CASCADE)
+    // Étape 1: Supprimer tous les comptes sociaux liés à ce projet
+    // Avec l'architecture de comptes indépendants, chaque compte a un project_id
+    const { error: accountsError } = await supabase
+      .from('social_connections')
+      .delete()
+      .eq('project_id', projectId);
+
+    if (accountsError) {
+      log.error('Failed to delete project accounts', accountsError);
+      // On continue quand même pour essayer de supprimer le projet
+    } else {
+      log.info('Project accounts deleted', { projectId });
+    }
+
+    // Étape 2: Supprimer le projet lui-même
     const { error } = await supabase
       .from('projects')
       .delete()

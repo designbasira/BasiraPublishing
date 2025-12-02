@@ -18,9 +18,10 @@ export interface OAuthConfig {
 const PRODUCTION_URL = 'https://basirapublishing.com';
 
 const getRedirectUri = (platform: SocialPlatform): string => {
-  // Use production URL ONLY when on the actual production domain
-  const isProduction = window.location.hostname === 'basirapublishing.com';
-  // Always use window.location.origin for local development (localhost)
+  // Use production URL when on the actual production domain (with or without www)
+  const isProduction = window.location.hostname === 'basirapublishing.com' ||
+                       window.location.hostname === 'www.basirapublishing.com';
+  // Always use production URL (without www) for OAuth callbacks - platforms are strict about exact URLs
   const baseUrl = isProduction ? PRODUCTION_URL : window.location.origin;
 
   // Instagram uses Facebook Login, so use facebook callback
@@ -48,11 +49,15 @@ const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'XN4KE
 
 // Twitter/X credentials - FREE PLAN (Lecture seule)
 const TWITTER_CLIENT_ID = 'UnQ2MWdBNmhjWVhtQUNCdlBMRUU6MTpjaQ';
-const TWITTER_CLIENT_SECRET = 'LXYV9oXPSl-_eAi_RSIKSIwlN8U9JtHocgNweAFxWojcMF5D9o';
+const TWITTER_CLIENT_SECRET = 'i6OGEIhwBUBVTRkpgFX3XZLUOniTuEb5PaIvDgeM_35YTdE3YM';
 
 // YouTube credentials (Google OAuth)
 const YOUTUBE_CLIENT_ID = '320918778481-neebgd9a37fv5vuh4fb47krss54amjs3.apps.googleusercontent.com';
 const YOUTUBE_CLIENT_SECRET = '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';
+
+// LinkedIn credentials
+const LINKEDIN_CLIENT_ID = '860ym3xzmi7qeo';
+const LINKEDIN_CLIENT_SECRET = 'WPL_AP1.nNsazkZLY3MwkyAy.dIEAEQ==';
 
 /**
  * Configuration Instagram (via Facebook Login + Instagram Graph API)
@@ -149,25 +154,34 @@ export const twitterConfig: OAuthConfig = {
  * Documentation: https://docs.microsoft.com/en-us/linkedin/shared/authentication/authentication
  */
 export const linkedinConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_LINKEDIN_CLIENT_ID || '',
-  clientSecret: import.meta.env.VITE_LINKEDIN_CLIENT_SECRET || '',
+  clientId: LINKEDIN_CLIENT_ID,
+  clientSecret: LINKEDIN_CLIENT_SECRET,
   redirectUri: getRedirectUri('linkedin'),
   authorizationUrl: 'https://www.linkedin.com/oauth/v2/authorization',
   tokenUrl: 'https://www.linkedin.com/oauth/v2/accessToken',
-  scopes: ['r_liteprofile', 'w_member_social'],
+  // OpenID Connect scopes + Share on LinkedIn
+  scopes: ['openid', 'profile', 'w_member_social'],
   responseType: 'code'
 };
 
 /**
- * Configuration Telegram
+ * Configuration Telegram (Login Widget)
  * Documentation: https://core.telegram.org/widgets/login
+ *
+ * Bot: @BasiraPublishingBot
+ * Created via @BotFather - December 2025
+ * Domain configuré: basirapublishing.com
+ *
+ * NOTE: Telegram utilise un Login Widget (pas OAuth standard)
+ * L'authentification se fait via un widget JavaScript ou une popup
+ * Le bot_token est utilisé pour vérifier les données reçues (HMAC-SHA-256)
  */
 export const telegramConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '',
+  clientId: import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '8534533125:AAGdVOoBQwJ06gvC1LOdKeG0RsOr1knavik',
   redirectUri: getRedirectUri('telegram'),
   authorizationUrl: 'https://oauth.telegram.org/auth',
-  tokenUrl: '', // Telegram utilise un système différent
-  scopes: [],
+  tokenUrl: '', // Telegram utilise un système différent (Login Widget)
+  scopes: [], // Pas de scopes pour Telegram
   responseType: 'code'
 };
 
@@ -201,34 +215,52 @@ export const facebookConfig: OAuthConfig = {
 /**
  * Configuration Pinterest
  * Documentation: https://developers.pinterest.com/docs/getting-started/authentication/
+ * Portal: https://developers.pinterest.com/
+ *
+ * App: BasiraPublishing (Trial)
+ * Redirect URI: https://basirapublishing.com/auth/callback/pinterest
  */
 export const pinterestConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_PINTEREST_APP_ID || '',
-  clientSecret: import.meta.env.VITE_PINTEREST_APP_SECRET || '',
+  clientId: import.meta.env.VITE_PINTEREST_APP_ID || '1538215',
+  clientSecret: import.meta.env.VITE_PINTEREST_APP_SECRET || '6c625f6ecfa8579101d8a957f69b6ddbcc4e2a10',
   redirectUri: getRedirectUri('pinterest'),
   authorizationUrl: 'https://www.pinterest.com/oauth/',
   tokenUrl: 'https://api.pinterest.com/v5/oauth/token',
+  // Trial mode scopes - limited permissions
   scopes: [
     'boards:read',
-    'boards:write',
     'pins:read',
-    'pins:write',
     'user_accounts:read'
   ],
   responseType: 'code'
 };
 
 /**
- * Configuration Snapchat
- * Documentation: https://developers.snap.com/api/
+ * Configuration Snapchat (Snap Kit - Login Kit)
+ * Documentation: https://developers.snap.com/snap-kit/login-kit/overview
+ * Portal: https://developers.snap.com/
+ *
+ * CONFIGURATION REQUISE dans Snap Kit Developer Portal:
+ * 1. Créer une app sur developers.snap.com
+ * 2. Activer Login Kit
+ * 3. Ajouter le Redirect URI: https://basirapublishing.com/auth/callback/snapchat
+ * 4. Générer le Confidential Client ID + Secret
+ * 5. Ajouter un Demo User (votre username Snapchat)
+ * 6. Ajouter Platform Identifier avec Origin: https://basirapublishing.com
+ *
+ * NOTE: L'app doit être en mode "Staging" avec un Demo User configuré pour tester
  */
 export const snapchatConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_SNAPCHAT_CLIENT_ID || '',
-  clientSecret: import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || '',
+  clientId: import.meta.env.VITE_SNAPCHAT_CLIENT_ID || '4ce39c57-1e32-4cca-9f68-ccb0b48b8af4',
+  clientSecret: import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || 'bdbShQy9rFqjM5QrHv9hSocsCkdzp8jd7x3zSNDdFj4',
   redirectUri: getRedirectUri('snapchat'),
-  authorizationUrl: 'https://accounts.snapchat.com/login/oauth2/authorize',
-  tokenUrl: 'https://accounts.snapchat.com/login/oauth2/access_token',
-  scopes: ['snapchat-marketing-api'],
+  authorizationUrl: 'https://accounts.snapchat.com/accounts/oauth2/auth',
+  tokenUrl: 'https://accounts.snapchat.com/accounts/oauth2/token',
+  // Login Kit scopes - format URL complet requis par Snapchat
+  scopes: [
+    'https://auth.snapchat.com/oauth2/api/user.display_name',
+    'https://auth.snapchat.com/oauth2/api/user.bitmoji.avatar'
+  ],
   responseType: 'code'
 };
 
@@ -336,6 +368,13 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   if (platform === 'tiktok') {
     params.append('scope', config.scopes.join(','));  // Comma for TikTok
     params.append('client_key', config.clientId);     // client_key for TikTok
+  } else if (platform === 'telegram') {
+    // Telegram uses bot_id (just the numeric part before the colon)
+    const botId = config.clientId.split(':')[0];
+    params.append('bot_id', botId);
+    // IMPORTANT: Use production domain without www (must match BotFather /setdomain)
+    params.append('origin', 'https://basirapublishing.com');
+    // Don't add scope for Telegram
   } else {
     params.append('scope', config.scopes.join(' '));  // Space for other platforms
     params.append('client_id', config.clientId);      // client_id for others
@@ -379,6 +418,10 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
     // Force Facebook to ask for login credentials every time
     // This allows choosing which Facebook account to connect
     params.append('auth_type', 'reauthenticate');
+  }
+
+  if (platform === 'linkedin') {
+    params.append('state', generateRandomState());
   }
 
   if (platform === 'pinterest') {

@@ -1,0 +1,49 @@
+﻿--- a/src/components/OAuthCallback.tsx
++++ b/src/components/OAuthCallback.tsx
+@@ -156,14 +156,34 @@
+   const handleOAuthCallback = async () => {
+     try {
+-      // Récupérer les paramètres de l'URL
++      // Récupérer les paramètres de l'URL (query string)
+       const urlParams = new URLSearchParams(window.location.search);
++
++      // TELEGRAM: Check hash fragment first (Telegram returns data in #hash, not ?query)
++      // Format: origin#tgAuthResult={"id":"123",...,"hash":"abc123"}
++      const hashFragment = window.location.hash;
++      let telegramDataFromHash: any = null;
++
++      if (hashFragment && hashFragment.includes('tgAuthResult=')) {
++        try {
++          const tgAuthResult = hashFragment.split('tgAuthResult=')[1];
++          if (tgAuthResult) {
++            telegramDataFromHash = JSON.parse(decodeURIComponent(tgAuthResult));
++            console.log('[OAuth Callback] Telegram data from hash fragment:', telegramDataFromHash);
++          }
++        } catch (parseError) {
++          console.error('[OAuth Callback] Failed to parse Telegram hash data:', parseError);
++        }
++      }
++
+       const code = urlParams.get('code');
+       const state = urlParams.get('state');
+       const error = urlParams.get('error');
+       const errorDescription = urlParams.get('error_description');
+ 
+-      // Telegram specific parameters (Login Widget returns these instead of code)
+-      const telegramId = urlParams.get('id');
+-      const telegramFirstName = urlParams.get('first_name');
+-      const telegramLastName = urlParams.get('last_name');
+-      const telegramUsername = urlParams.get('username');
+-      const telegramPhotoUrl = urlParams.get('photo_url');
+-      const telegramAuthDate = urlParams.get('auth_date');
+-      const telegramHash = urlParams.get('hash');
++      // Telegram specific parameters (Login Widget returns these in query OR hash)
++      const telegramId = telegramDataFromHash?.id?.toString() || urlParams.get('id');
++      const telegramFirstName = telegramDataFromHash?.first_name || urlParams.get('first_name');
++      const telegramLastName = telegramDataFromHash?.last_name || urlParams.get('last_name');
++      const telegramUsername = telegramDataFromHash?.username || urlParams.get('username');
++      const telegramPhotoUrl = telegramDataFromHash?.photo_url || urlParams.get('photo_url');
++      const telegramAuthDate = telegramDataFromHash?.auth_date?.toString() || urlParams.get('auth_date');
++      const telegramHash = telegramDataFromHash?.hash || urlParams.get('hash');
+ 
+       // Récupérer la plateforme depuis sessionStorage

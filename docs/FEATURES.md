@@ -314,3 +314,86 @@ useEffect(() => {
 - Backdrop avec z-index 9998 pour fermeture au clic extérieur
 - Fonctionne correctement au-dessus des cards dans CreatePost
 
+---
+
+## 🔐 Sécurité Avancée (Mise à jour Décembre 2025)
+
+### Authentification à Deux Facteurs (2FA)
+
+#### Fonctionnalités
+- **Activation dans Paramètres** : Interface simple avec QR Code
+- **Support TOTP** : Compatible Google Authenticator, Microsoft Authenticator, Authy
+- **Codes de secours** : 8 codes générés pour la récupération
+- **Vérification à la connexion** : Modal automatique si 2FA activé
+
+#### Composants impliqués
+| Fichier | Description |
+|---------|-------------|
+| `SettingsPage.tsx` | Activation 2FA avec QR Code |
+| `TwoFactorVerification.tsx` | Modal de vérification au login |
+| `ProtectedRoute.tsx` | Logique de vérification 2FA |
+
+#### Librairies utilisées
+- `otpauth` - Génération et validation TOTP
+- `qrcode` - Génération QR Code
+
+### Clés API
+
+#### Gestion des clés
+- **Création** : Nom personnalisé + sélection des scopes
+- **Format** : `bp_` + 32 caractères aléatoires
+- **Stockage** : Hash SHA-256 (clé jamais stockée en clair)
+- **Scopes** : `read`, `write`, `delete`
+
+#### Interface utilisateur
+- Liste des clés avec date de création
+- Suivi de la dernière utilisation
+- Bouton de copie animé avec feedback visuel
+- Suppression individuelle
+
+---
+
+## 🌐 API REST Publique (Mise à jour Décembre 2025)
+
+### Vue d'ensemble
+BasiraPublishing expose une API REST complète pour l'intégration avec des applications tierces.
+
+### Endpoint
+```
+https://cyyahmwjvfnyqjbekaom.supabase.co/functions/v1/api
+```
+
+### Authentification
+```bash
+# Header x-api-key
+curl -H "x-api-key: bp_votre_cle" /api/projects
+
+# Bearer token
+curl -H "Authorization: Bearer bp_votre_cle" /api/projects
+```
+
+### Endpoints disponibles
+
+| Méthode | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/me` | Informations utilisateur |
+| GET | `/api/projects` | Liste des projets |
+| GET | `/api/projects/:id` | Détails d'un projet |
+| POST | `/api/projects` | Créer un projet |
+| PUT | `/api/projects/:id` | Modifier un projet |
+| DELETE | `/api/projects/:id` | Supprimer un projet |
+| GET | `/api/accounts` | Comptes sociaux connectés |
+| GET | `/api/posts` | Posts programmés |
+| POST | `/api/posts` | Créer un post programmé |
+| DELETE | `/api/posts/:id` | Supprimer un post |
+| GET | `/api/analytics` | Statistiques globales |
+
+### Documentation
+Page `/api-docs` accessible depuis Paramètres > Sécurité > Documentation API
+
+### Cas d'usage
+- Automatisation de la publication
+- Intégration avec des outils de workflow (Zapier, Make, n8n)
+- Applications mobiles personnalisées
+- Scripts de synchronisation
+

@@ -201,17 +201,41 @@ export async function refreshTokens(
       };
     }
 
-    // Appeler l'Edge Function refresh-tokens
-    const { data, error } = await supabase.functions.invoke('refresh-tokens', {
-      body: {
-        user_id: userId,
-        connection_id: connectionId,
-        force,
-      },
-    });
+    // Vérifier si les Edge Functions sont configurées
+    // En mode développement ou si non déployées, on retourne simplement les tokens expirés
+    try {
+      const { data, error } = await supabase.functions.invoke('refresh-tokens', {
+        body: {
+          user_id: userId,
+          connection_id: connectionId,
+          force,
+        },
+      });
 
-    if (error) {
-      console.error('[TokenService] Refresh tokens error:', error);
+      if (error) {
+        // Si l'Edge Function n'existe pas, log une fois et retourne silencieusement
+        if (error.message?.includes('Failed to send') || error.message?.includes('FunctionsFetchError')) {
+          console.info('[TokenService] Edge Function non déployée - refresh manuel requis');
+          return {
+            success: false,
+            refreshed: 0,
+            total: 0,
+            results: [],
+          };
+        }
+        console.error('[TokenService] Refresh tokens error:', error);
+        return {
+          success: false,
+          refreshed: 0,
+          total: 0,
+          results: [],
+        };
+      }
+
+      return data as RefreshResult;
+    } catch (fetchError) {
+      // Edge Function non disponible - mode dégradé silencieux
+      console.info('[TokenService] Edge Functions non disponibles');
       return {
         success: false,
         refreshed: 0,
@@ -219,8 +243,6 @@ export async function refreshTokens(
         results: [],
       };
     }
-
-    return data as RefreshResult;
   } catch (error) {
     console.error('[TokenService] Refresh tokens exception:', error);
     return {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -7,12 +8,32 @@ import { Label } from "./ui/label";
 import { Switch } from "./ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { User, Bell, Shield, CreditCard, Key, Loader2, Upload, Check } from "lucide-react";
+import { User, Bell, Shield, CreditCard, Key, Loader2, Upload, Check, Copy, Eye, EyeOff, Trash2, Plus, ShieldCheck, AlertTriangle } from "lucide-react";
 import { getSupabaseClient } from "../api/supabaseClient";
 import { useTranslation } from "react-i18next";
 import { changeLanguage } from "../lib/i18n";
 import { useTheme } from "../contexts/ThemeContext";
 import { toast } from "sonner";
+import * as OTPAuth from "otpauth";
+import QRCode from "qrcode";
+
+// Types pour les API Keys
+interface ApiKey {
+  id: string;
+  name: string;
+  key_prefix: string;
+  scopes: string[];
+  created_at: string;
+  last_used_at: string | null;
+  expires_at: string | null;
+  is_active: boolean;
+}
+
+// Types pour 2FA
+interface TwoFactorSettings {
+  enabled: boolean;
+  verified_at: string | null;
+}
 
 // Types
 interface UserProfile {
@@ -55,6 +76,7 @@ const AVAILABLE_LANGUAGES = [
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const { theme, setTheme } = useTheme();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savingNotifications, setSavingNotifications] = useState(false);
@@ -95,9 +117,37 @@ export function SettingsPage() {
     confirmPassword: "",
   });
 
+  // États pour 2FA
+  const [twoFactorSettings, setTwoFactorSettings] = useState<TwoFactorSettings>({
+    enabled: false,
+    verified_at: null,
+  });
+  const [enabling2FA, setEnabling2FA] = useState(false);
+  const [show2FASetup, setShow2FASetup] = useState(false);
+  const [verificationCode, setVerificationCode] = useState("");
+  const [totpSecret, setTotpSecret] = useState<string | null>(null);
+  const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string | null>(null);
+  const [totpInstance, setTotpInstance] = useState<OTPAuth.TOTP | null>(null);
+  const [twoFAError, setTwoFAError] = useState<string | null>(null); // Message d'erreur 2FA visible
+  const isGenerating2FARef = useRef(false); // Ref pour empêcher les appels multiples
+
+  // États pour API Keys
+  const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);
+  const [loadingApiKeys, setLoadingApiKeys] = useState(false);
+  const [showNewKeyDialog, setShowNewKeyDialog] = useState(false);
+  const [newKeyName, setNewKeyName] = useState("");
+  const [newKeyScopes, setNewKeyScopes] = useState<string[]>(["read"]);
+  const [generatedKey, setGeneratedKey] = useState<string | null>(null);
+  const [creatingKey, setCreatingKey] = useState(false);
+  const [deletingKeyId, setDeletingKeyId] = useState<string | null>(null);
+  const [showKeyId, setShowKeyId] = useState<string | null>(null);
+  const [keyCopied, setKeyCopied] = useState(false); // État pour l'animation de copie
+
   // Charger les données utilisateur
   useEffect(() => {
     loadUserData();
+    load2FASettings();
+    loadApiKeys();
     // Cleanup du timeout au démontage
     return () => {
       if (saveTimeoutRef.current) {
@@ -419,8 +469,391 @@ export function SettingsPage() {
     }
   }
 
+  // Charger les paramètres 2FA
+  async function load2FASettings() {
+    try {
+      const supabase = getSupabaseClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data, error } = await supabase
+        .from("user_2fa_settings")
+        .select("enabled, verified_at")
+        .eq("user_id", user.id)
+        .single();
+
+      if (!error && data) {
+        setTwoFactorSettings({
+          enabled: data.enabled,
+          verified_at: data.verified_at,
+        });
+      }
+    } catch (err) {
+      console.warn("[Settings] Could not load 2FA settings:", err);
+    }
+  }
+
+  // Activer/Désactiver 2FA
+  async function handle2FAToggle(enabled: boolean) {
+    console.log("[Settings] handle2FAToggle called with:", enabled);
+
+    // Empêcher les appels multiples avec ref (plus fiable que state)
+    if (isGenerating2FARef.current) {
+      console.log("[Settings] Already generating 2FA (ref), ignoring...");
+      return;
+    }
+
+    // Empêcher les appels multiples avec state
+    if (enabling2FA) {
+      console.log("[Settings] Already processing 2FA toggle (state), ignoring...");
+      return;
+    }
+
+    // Si on veut activer et que le setup est déjà affiché avec un QR code, ne rien faire
+    if (enabled && show2FASetup && qrCodeDataUrl) {
+      console.log("[Settings] 2FA setup already shown with QR code, ignoring...");
+      return;
+    }
+
+    if (enabled) {
+      // Marquer comme en cours de génération
+      isGenerating2FARef.current = true;
+
+      // Générer un nouveau secret TOTP
+      setEnabling2FA(true);
+      toast.info("Génération du QR code...");
+
+      try {
+        const supabase = getSupabaseClient();
+        const { data: { user: currentUser } } = await supabase.auth.getUser();
+
+        if (!currentUser) {
+          throw new Error("Non connecté");
+        }
+
+        console.log("[Settings] User found:", currentUser.email);
+
+        // Créer une instance TOTP avec un secret aléatoire
+        const secret = new OTPAuth.Secret({ size: 20 });
+        console.log("[Settings] Secret generated");
+
+        const totp = new OTPAuth.TOTP({
+          issuer: "BasiraPublishing",
+          label: currentUser.email || "user",
+          algorithm: "SHA1",
+          digits: 6,
+          period: 30,
+          secret: secret,
+        });
+        console.log("[Settings] TOTP instance created");
+
+        // Générer l'URI pour le QR code
+        const otpauthUri = totp.toString();
+        console.log("[Settings] OTPAuth URI generated");
+
+        // Générer le QR code en data URL
+        const qrDataUrl = await QRCode.toDataURL(otpauthUri, {
+          width: 200,
+          margin: 2,
+          color: {
+            dark: '#000000',
+            light: '#FFFFFF',
+          },
+        });
+        console.log("[Settings] QR code generated successfully");
+
+        setTotpSecret(secret.base32);
+        setTotpInstance(totp);
+        setQrCodeDataUrl(qrDataUrl);
+        setShow2FASetup(true);
+        toast.success("QR code généré !");
+      } catch (err: any) {
+        console.error("[Settings] Error generating 2FA secret:", err);
+        toast.error("Erreur: " + (err.message || "Erreur lors de la génération du QR code"));
+        isGenerating2FARef.current = false; // Réinitialiser en cas d'erreur
+      } finally {
+        setEnabling2FA(false);
+        // Note: on ne réinitialise PAS isGenerating2FARef ici car le QR est affiché
+        // et on veut empêcher une régénération jusqu'à ce que l'utilisateur annule ou confirme
+      }
+    } else {
+      // Désactiver 2FA
+      setEnabling2FA(true);
+      try {
+        const supabase = getSupabaseClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) throw new Error("Non connecté");
+
+        const { error } = await supabase
+          .from("user_2fa_settings")
+          .update({ enabled: false, secret_key: null, backup_codes: null })
+          .eq("user_id", user.id);
+
+        if (error) throw error;
+
+        setTwoFactorSettings({ enabled: false, verified_at: null });
+        setTotpSecret(null);
+        setQrCodeDataUrl(null);
+        setTotpInstance(null);
+        toast.success("Authentification à deux facteurs désactivée");
+      } catch (err: any) {
+        console.error("[Settings] Error disabling 2FA:", err);
+        toast.error(err.message || "Erreur lors de la désactivation 2FA");
+      } finally {
+        setEnabling2FA(false);
+      }
+    }
+  }
+
+  // Confirmer l'activation 2FA
+  async function confirm2FASetup() {
+    // Empêcher les appels multiples
+    if (enabling2FA) {
+      console.log("[Settings] Already enabling 2FA, ignoring duplicate call");
+      return;
+    }
+
+    console.log("[Settings] confirm2FASetup called");
+    console.log("[Settings] verificationCode:", verificationCode, "length:", verificationCode.length);
+    console.log("[Settings] totpInstance:", !!totpInstance, "totpSecret:", !!totpSecret);
+
+    // Réinitialiser l'erreur
+    setTwoFAError(null);
+
+    if (verificationCode.length !== 6) {
+      const errorMsg = "Le code doit contenir 6 chiffres";
+      setTwoFAError(errorMsg);
+      toast.error(errorMsg);
+      return;
+    }
+
+    if (!totpInstance || !totpSecret) {
+      const errorMsg = "Erreur: Secret TOTP non généré. Veuillez réessayer.";
+      setTwoFAError(errorMsg);
+      toast.error(errorMsg);
+      console.error("[Settings] Missing totpInstance or totpSecret");
+      return;
+    }
+
+    // Bloquer immédiatement pour éviter les doubles clics
+    setEnabling2FA(true);
+
+    try {
+      // Valider le code TOTP entré par l'utilisateur
+      console.log("[Settings] Validating TOTP code...");
+
+      // Générer le code actuel pour comparaison directe
+      const currentCode = totpInstance.generate();
+      console.log("[Settings] Generated code (current):", currentCode);
+      console.log("[Settings] User entered:", verificationCode);
+
+      // Validation avec fenêtre étendue (±5 périodes = ±150 secondes)
+      const delta = totpInstance.validate({ token: verificationCode, window: 5 });
+      console.log("[Settings] TOTP validation result (delta):", delta);
+
+      // Comparaison directe comme fallback
+      const directMatch = verificationCode === currentCode;
+      console.log("[Settings] Direct code match:", directMatch);
+
+      if (delta === null && !directMatch) {
+        const errorMsg = `Code invalide. Le code attendu est: ${currentCode}. Vérifiez que l'heure de votre téléphone est synchronisée.`;
+        setTwoFAError(errorMsg);
+        toast.error("Code invalide. Vérifiez l'heure de votre appareil.");
+        setEnabling2FA(false);
+        return;
+      }
+
+      console.log("[Settings] Code is valid! Saving 2FA settings...");
+
+      // Sauvegarder dans Supabase
+      const supabase = getSupabaseClient();
+      const { data: { user: currentUser } } = await supabase.auth.getUser();
+      if (!currentUser) throw new Error("Non connecté");
+
+      // Générer des codes de secours
+      const backupCodes = Array.from({ length: 8 }, () =>
+        Math.random().toString(36).substring(2, 8).toUpperCase()
+      );
+
+      const { error } = await supabase
+        .from("user_2fa_settings")
+        .upsert({
+          user_id: currentUser.id,
+          enabled: true,
+          secret_key: totpSecret, // Stocker le secret base32
+          backup_codes: backupCodes,
+          verified_at: new Date().toISOString(),
+        });
+
+      if (error) throw error;
+
+      // Succès! Mettre à jour l'UI
+      setTwoFactorSettings({
+        enabled: true,
+        verified_at: new Date().toISOString(),
+      });
+      setShow2FASetup(false);
+      setVerificationCode("");
+      setTotpSecret(null);
+      setQrCodeDataUrl(null);
+      setTotpInstance(null);
+      setTwoFAError(null);
+      isGenerating2FARef.current = false;
+
+      // Message de succès visible
+      toast.success("✅ Authentification à deux facteurs activée avec succès !");
+      console.log("[Settings] 2FA enabled successfully!");
+
+    } catch (err: any) {
+      console.error("[Settings] Error enabling 2FA:", err);
+      setTwoFAError(err.message || "Erreur lors de l'activation 2FA");
+      toast.error(err.message || "Erreur lors de l'activation 2FA");
+    } finally {
+      setEnabling2FA(false);
+    }
+  }
+
+  // Charger les clés API
+  async function loadApiKeys() {
+    setLoadingApiKeys(true);
+    try {
+      const supabase = getSupabaseClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data, error } = await supabase
+        .from("api_keys")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (!error && data) {
+        setApiKeys(data);
+      }
+    } catch (err) {
+      console.warn("[Settings] Could not load API keys:", err);
+    } finally {
+      setLoadingApiKeys(false);
+    }
+  }
+
+  // Générer une nouvelle clé API
+  async function generateApiKey() {
+    if (!newKeyName.trim()) {
+      toast.error("Veuillez donner un nom à la clé");
+      return;
+    }
+
+    setCreatingKey(true);
+    try {
+      const supabase = getSupabaseClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Non connecté");
+
+      // Générer une clé unique
+      const keyBytes = crypto.getRandomValues(new Uint8Array(32));
+      const fullKey = "bp_" + Array.from(keyBytes, b => b.toString(16).padStart(2, '0')).join('');
+      const keyPrefix = fullKey.substring(0, 11); // bp_xxxxxxxx
+
+      // Hasher la clé pour stockage (en production, utiliser bcrypt ou argon2)
+      const encoder = new TextEncoder();
+      const data = encoder.encode(fullKey);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const keyHash = Array.from(new Uint8Array(hashBuffer), b => b.toString(16).padStart(2, '0')).join('');
+
+      const { data: newKey, error } = await supabase
+        .from("api_keys")
+        .insert({
+          user_id: user.id,
+          name: newKeyName.trim(),
+          key_prefix: keyPrefix,
+          key_hash: keyHash,
+          scopes: newKeyScopes,
+          is_active: true,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      setApiKeys(prev => [newKey, ...prev]);
+      setGeneratedKey(fullKey);
+      setNewKeyName("");
+      setNewKeyScopes(["read"]);
+      toast.success("Clé API générée avec succès !");
+    } catch (err: any) {
+      console.error("[Settings] Error generating API key:", err);
+      toast.error(err.message || "Erreur lors de la génération de la clé");
+    } finally {
+      setCreatingKey(false);
+    }
+  }
+
+  // Supprimer une clé API
+  async function deleteApiKey(keyId: string) {
+    setDeletingKeyId(keyId);
+    try {
+      const supabase = getSupabaseClient();
+
+      const { error } = await supabase
+        .from("api_keys")
+        .delete()
+        .eq("id", keyId);
+
+      if (error) throw error;
+
+      setApiKeys(prev => prev.filter(k => k.id !== keyId));
+      toast.success("Clé API supprimée");
+    } catch (err: any) {
+      console.error("[Settings] Error deleting API key:", err);
+      toast.error(err.message || "Erreur lors de la suppression");
+    } finally {
+      setDeletingKeyId(null);
+    }
+  }
+
+  // Copier dans le presse-papiers avec fallback
+  async function copyToClipboard(text: string) {
+    try {
+      // Méthode moderne (préférée)
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        toast.success("Copié dans le presse-papiers !");
+        return;
+      }
+
+      // Fallback pour les navigateurs plus anciens ou contextes non-sécurisés
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      textArea.style.top = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      const successful = document.execCommand('copy');
+      document.body.removeChild(textArea);
+
+      if (successful) {
+        toast.success("Copié dans le presse-papiers !");
+      } else {
+        throw new Error("Échec de la copie");
+      }
+    } catch (err) {
+      console.error("[Settings] Copy to clipboard failed:", err);
+      toast.error("Impossible de copier. Sélectionnez et copiez manuellement.");
+    }
+  }
+
   // Changer le mot de passe
   async function handleChangePassword() {
+    // Vérifier que l'ancien mot de passe est rempli
+    if (!passwordData.currentPassword) {
+      setMessage({ type: "error", text: "Veuillez entrer votre mot de passe actuel" });
+      return;
+    }
+
     if (passwordData.newPassword !== passwordData.confirmPassword) {
       setMessage({ type: "error", text: t('dashboard.settings.messages.passwords_mismatch') });
       return;
@@ -437,6 +870,41 @@ export function SettingsPage() {
     try {
       const supabase = getSupabaseClient();
 
+      // Vérifier le type de provider de l'utilisateur
+      const { data: { user: currentUser } } = await supabase.auth.getUser();
+
+      if (!currentUser) {
+        throw new Error("Utilisateur non connecté");
+      }
+
+      // Vérifier si l'utilisateur s'est connecté via OAuth (Google, etc.)
+      const provider = currentUser.app_metadata?.provider;
+      const providers = currentUser.app_metadata?.providers || [];
+
+      // Si connecté uniquement via OAuth (pas de mot de passe)
+      if (provider !== 'email' && !providers.includes('email')) {
+        setMessage({
+          type: "error",
+          text: "Vous êtes connecté via " + (provider || 'OAuth') + ". Pour définir un mot de passe, utilisez 'Mot de passe oublié' sur la page de connexion avec votre email."
+        });
+        setSaving(false);
+        return;
+      }
+
+      // Ré-authentifier avec l'ancien mot de passe pour vérifier qu'il est correct
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: currentUser.email!,
+        password: passwordData.currentPassword,
+      });
+
+      if (signInError) {
+        console.error("[Settings] Current password verification failed:", signInError);
+        setMessage({ type: "error", text: "Mot de passe actuel incorrect" });
+        setSaving(false);
+        return;
+      }
+
+      // Maintenant on peut changer le mot de passe
       const { error } = await supabase.auth.updateUser({
         password: passwordData.newPassword,
       });
@@ -444,6 +912,7 @@ export function SettingsPage() {
       if (error) throw error;
 
       setMessage({ type: "success", text: t('dashboard.settings.messages.password_updated') });
+      toast.success("Mot de passe mis à jour avec succès !");
 
       // Réinitialiser les champs
       setPasswordData({
@@ -934,6 +1403,7 @@ export function SettingsPage() {
               </div>
             </Card>
 
+            {/* 2FA Card */}
             <Card
               className="p-6"
               style={{
@@ -942,17 +1412,189 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.security.2fa_title')}</h3>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4>{t('dashboard.settings.security.enable_2fa')}</h4>
-                  <p className="text-sm" style={{ color: 'var(--text-heading)' }}>{t('dashboard.settings.security.2fa_desc')}</p>
+              <h3 className="mb-6 text-lg font-semibold flex items-center gap-2" style={{ color: 'var(--text-heading)' }}>
+                <ShieldCheck className="w-5 h-5 text-gold" />
+                {t('dashboard.settings.security.2fa_title')}
+              </h3>
+
+              {!show2FASetup ? (
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 style={{ color: theme === 'dark' ? '#FFFFFF' : '#2A1F12' }}>
+                      {t('dashboard.settings.security.enable_2fa')}
+                    </h4>
+                    <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                      {t('dashboard.settings.security.2fa_desc')}
+                    </p>
+                    {twoFactorSettings.enabled && twoFactorSettings.verified_at && (
+                      <p className="text-xs text-green-500 mt-2 flex items-center gap-1">
+                        <Check className="w-3 h-3" />
+                        Activé le {new Date(twoFactorSettings.verified_at).toLocaleDateString('fr-FR')}
+                      </p>
+                    )}
+                  </div>
+                  <Switch
+                    checked={twoFactorSettings.enabled}
+                    onCheckedChange={handle2FAToggle}
+                    disabled={enabling2FA}
+                  />
                 </div>
-                <Switch disabled />
-              </div>
-              <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
+              ) : (
+                <div className="space-y-4">
+                  <div
+                    className="p-4 rounded-lg border"
+                    style={{
+                      backgroundColor: theme === 'light' ? '#FEF3C7' : 'rgba(251, 191, 36, 0.1)',
+                      borderColor: theme === 'light' ? '#F59E0B' : 'rgba(251, 191, 36, 0.3)',
+                    }}
+                  >
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5" />
+                      <div>
+                        <p className="font-medium" style={{ color: theme === 'light' ? '#92400E' : '#FCD34D' }}>
+                          Configuration 2FA
+                        </p>
+                        <p className="text-sm mt-1" style={{ color: theme === 'light' ? '#A16207' : '#FDE68A' }}>
+                          Scannez le QR code avec votre application d'authentification (Google Authenticator, Authy, etc.)
+                          puis entrez le code à 6 chiffres pour confirmer.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center py-4">
+                    {qrCodeDataUrl ? (
+                      <div className="text-center">
+                        <div
+                          className="p-4 rounded-lg inline-block"
+                          style={{
+                            backgroundColor: '#FFFFFF',
+                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+                          }}
+                        >
+                          <img
+                            src={qrCodeDataUrl}
+                            alt="QR Code pour 2FA"
+                            className="w-48 h-48"
+                          />
+                        </div>
+                        {totpSecret && (
+                          <div className="mt-4">
+                            <p className="text-xs mb-2" style={{ color: 'var(--text-secondary)' }}>
+                              Ou entrez ce code manuellement :
+                            </p>
+                            <div className="flex items-center justify-center gap-2">
+                              <code
+                                className="px-3 py-1.5 rounded text-sm font-mono"
+                                style={{
+                                  backgroundColor: theme === 'light' ? '#F3F4F6' : '#1F1F1F',
+                                  color: 'var(--text-heading)',
+                                }}
+                              >
+                                {totpSecret}
+                              </code>
+                              <button
+                                onClick={() => copyToClipboard(totpSecret)}
+                                className="p-1.5 rounded hover:bg-white/10"
+                              >
+                                <Copy className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div
+                        className="w-48 h-48 rounded-lg flex items-center justify-center"
+                        style={{
+                          backgroundColor: theme === 'light' ? '#FFFFFF' : '#2A2A2A',
+                          border: '2px dashed var(--border-primary)',
+                        }}
+                      >
+                        <Loader2 className="w-8 h-8 animate-spin text-gold" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label style={{ color: theme === 'dark' ? '#D19C05' : '#2A1F12' }}>
+                      Code de vérification
+                    </Label>
+                    <Input
+                      type="text"
+                      maxLength={6}
+                      placeholder="000000"
+                      value={verificationCode}
+                      onChange={(e) => {
+                        setVerificationCode(e.target.value.replace(/\D/g, ''));
+                        setTwoFAError(null); // Effacer l'erreur quand l'utilisateur tape
+                      }}
+                      className="border-border mt-2 text-center text-2xl tracking-widest"
+                      style={{
+                        backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                        color: theme === 'light' ? '#2A1F12' : undefined,
+                        borderColor: twoFAError ? '#EF4444' : undefined,
+                      }}
+                    />
+
+                    {/* Affichage de l'erreur 2FA */}
+                    {twoFAError && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="mt-3 p-3 rounded-lg border"
+                        style={{
+                          backgroundColor: theme === 'light' ? '#FEE2E2' : 'rgba(239, 68, 68, 0.1)',
+                          borderColor: theme === 'light' ? '#EF4444' : 'rgba(239, 68, 68, 0.3)',
+                        }}
+                      >
+                        <div className="flex items-start gap-2">
+                          <AlertTriangle className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                          <p className="text-sm" style={{ color: theme === 'light' ? '#991B1B' : '#FCA5A5' }}>
+                            {twoFAError}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </div>
+
+                  <div className="flex gap-3">
+                    <Button
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => {
+                        setShow2FASetup(false);
+                        setVerificationCode("");
+                        setTotpSecret(null);
+                        setQrCodeDataUrl(null);
+                        setTotpInstance(null);
+                        setTwoFAError(null); // Réinitialiser l'erreur
+                        isGenerating2FARef.current = false; // Réinitialiser pour permettre une nouvelle génération
+                      }}
+                      disabled={enabling2FA}
+                    >
+                      Annuler
+                    </Button>
+                    <Button
+                      className="flex-1 gold-gradient hover:gold-glow"
+                      onClick={confirm2FASetup}
+                      disabled={enabling2FA || verificationCode.length !== 6}
+                    >
+                      {enabling2FA ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Activation...
+                        </>
+                      ) : (
+                        "Activer 2FA"
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              )}
             </Card>
 
+            {/* API Keys Card */}
             <Card
               className="p-6"
               style={{
@@ -961,15 +1603,348 @@ export function SettingsPage() {
                 backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
               }}
             >
-              <h3 className="mb-6 text-gold flex items-center gap-2">
-                <Key className="w-5 h-5" />
-                {t('dashboard.settings.security.api_keys')}
-              </h3>
-              <p className="text-muted-foreground mb-4">{t('dashboard.settings.security.api_keys_desc')}</p>
-              <Button className="gold-gradient hover:gold-glow" disabled>
-                {t('dashboard.settings.security.generate_key')}
-              </Button>
-              <p className="text-xs text-muted-foreground mt-4">{t('dashboard.settings.security.coming_soon')}</p>
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-lg font-semibold flex items-center gap-2" style={{ color: 'var(--text-heading)' }}>
+                  <Key className="w-5 h-5 text-gold" />
+                  {t('dashboard.settings.security.api_keys')}
+                </h3>
+                <Button
+                  size="sm"
+                  className="gold-gradient hover:gold-glow"
+                  onClick={() => setShowNewKeyDialog(true)}
+                >
+                  <Plus className="w-4 h-4 mr-1" />
+                  Nouvelle clé
+                </Button>
+              </div>
+
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {t('dashboard.settings.security.api_keys_desc')}
+                </p>
+                <button
+                  onClick={() => navigate('/api-docs')}
+                  className="text-sm text-gold hover:underline flex items-center gap-1 bg-transparent border-none cursor-pointer"
+                >
+                  📖 Documentation API
+                </button>
+              </div>
+
+              {/* Liste des clés API */}
+              {loadingApiKeys ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="w-6 h-6 animate-spin text-gold" />
+                </div>
+              ) : apiKeys.length === 0 ? (
+                <div
+                  className="text-center py-8 rounded-lg"
+                  style={{
+                    backgroundColor: theme === 'light' ? 'rgba(0,0,0,0.02)' : 'rgba(255,255,255,0.02)',
+                  }}
+                >
+                  <Key className="w-10 h-10 mx-auto mb-2 opacity-30" />
+                  <p style={{ color: 'var(--text-secondary)' }}>Aucune clé API créée</p>
+                  <p className="text-xs mt-1" style={{ color: 'var(--text-tertiary)' }}>
+                    Créez votre première clé pour accéder à l'API
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {apiKeys.map((key) => (
+                    <div
+                      key={key.id}
+                      className="flex items-center justify-between p-4 rounded-lg"
+                      style={{
+                        backgroundColor: theme === 'light' ? '#FFFFFF' : '#2A2A2A',
+                        border: `1px solid ${theme === 'light' ? '#E5DDD1' : 'var(--border-primary)'}`,
+                      }}
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-medium truncate" style={{ color: 'var(--text-heading)' }}>
+                            {key.name}
+                          </h4>
+                          {!key.is_active && (
+                            <span className="px-2 py-0.5 text-xs rounded bg-red-500/20 text-red-400">
+                              Inactive
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 mt-1">
+                          <code
+                            className="text-xs px-2 py-1 rounded"
+                            style={{
+                              backgroundColor: theme === 'light' ? '#F3F4F6' : '#1F1F1F',
+                              color: 'var(--text-secondary)',
+                            }}
+                          >
+                            {showKeyId === key.id ? key.key_prefix + "..." : "••••••••••••"}
+                          </code>
+                          <button
+                            onClick={() => setShowKeyId(showKeyId === key.id ? null : key.id)}
+                            className="text-muted-foreground hover:text-foreground"
+                          >
+                            {showKeyId === key.id ? (
+                              <EyeOff className="w-4 h-4" />
+                            ) : (
+                              <Eye className="w-4 h-4" />
+                            )}
+                          </button>
+                        </div>
+                        <p className="text-xs mt-1" style={{ color: 'var(--text-tertiary)' }}>
+                          Créée le {new Date(key.created_at).toLocaleDateString('fr-FR')}
+                          {key.last_used_at && ` • Dernière utilisation: ${new Date(key.last_used_at).toLocaleDateString('fr-FR')}`}
+                        </p>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => deleteApiKey(key.id)}
+                        disabled={deletingKeyId === key.id}
+                        className="text-red-400 hover:text-red-500 hover:bg-red-500/10"
+                      >
+                        {deletingKeyId === key.id ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-4 h-4" />
+                        )}
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Dialog nouvelle clé */}
+              {showNewKeyDialog && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                  style={{
+                    backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+                    backdropFilter: 'blur(8px)',
+                  }}
+                  onClick={() => {
+                    if (!generatedKey) {
+                      setShowNewKeyDialog(false);
+                      setNewKeyName("");
+                      setNewKeyScopes(["read"]);
+                    }
+                  }}
+                >
+                  <motion.div
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="rounded-xl p-6 max-w-md w-full"
+                    style={{
+                      backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                      borderColor: 'var(--border-primary)',
+                      border: '1px solid',
+                    }}
+                  >
+                    {generatedKey ? (
+                      <>
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
+                            <Check className="w-5 h-5 text-green-500" />
+                          </div>
+                          <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
+                            Clé API créée !
+                          </h3>
+                        </div>
+
+                        <div
+                          className="p-4 rounded-lg border mb-4"
+                          style={{
+                            backgroundColor: theme === 'light' ? '#FEF3C7' : 'rgba(251, 191, 36, 0.1)',
+                            borderColor: theme === 'light' ? '#F59E0B' : 'rgba(251, 191, 36, 0.3)',
+                          }}
+                        >
+                          <div className="flex items-start gap-2">
+                            <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5" />
+                            <p className="text-xs" style={{ color: theme === 'light' ? '#92400E' : '#FCD34D' }}>
+                              Copiez cette clé maintenant. Elle ne sera plus visible après fermeture.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mb-6 relative">
+                          <div
+                            className="flex items-start gap-2 p-3 rounded-lg"
+                            style={{
+                              backgroundColor: theme === 'light' ? '#F3F4F6' : '#1F1F1F',
+                            }}
+                          >
+                            <code
+                              className="flex-1 text-xs font-mono break-all overflow-hidden select-all cursor-text"
+                              style={{
+                                color: 'var(--text-heading)',
+                                wordBreak: 'break-all',
+                                overflowWrap: 'anywhere',
+                              }}
+                              onClick={(e) => {
+                                // Sélectionner tout le texte au clic
+                                const selection = window.getSelection();
+                                const range = document.createRange();
+                                range.selectNodeContents(e.currentTarget);
+                                selection?.removeAllRanges();
+                                selection?.addRange(range);
+                              }}
+                            >
+                              {generatedKey}
+                            </code>
+                            <motion.button
+                              type="button"
+                              whileHover={{ scale: 1.1 }}
+                              whileTap={{ scale: 0.9 }}
+                              onClick={async (e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (generatedKey) {
+                                  await copyToClipboard(generatedKey);
+                                  setKeyCopied(true);
+                                  setTimeout(() => setKeyCopied(false), 2000);
+                                }
+                              }}
+                              className="flex-shrink-0 p-2 rounded-lg transition-all duration-200"
+                              style={{
+                                backgroundColor: keyCopied
+                                  ? (theme === 'light' ? '#10B981' : '#059669')
+                                  : (theme === 'light' ? '#FEF3C7' : 'rgba(209, 156, 5, 0.2)'),
+                              }}
+                              title="Copier la clé"
+                            >
+                              {keyCopied ? (
+                                <Check className="w-4 h-4 text-white" />
+                              ) : (
+                                <Copy className="w-4 h-4 text-gold" />
+                              )}
+                            </motion.button>
+                          </div>
+
+                          {/* Message de confirmation de copie */}
+                          {keyCopied && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0 }}
+                              className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-lg shadow-lg"
+                              style={{
+                                backgroundColor: theme === 'light' ? 'rgba(16, 185, 129, 0.95)' : 'rgba(5, 150, 105, 0.95)',
+                                backdropFilter: 'blur(8px)',
+                              }}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Check className="w-4 h-4 text-white" />
+                                <span className="text-white text-sm font-medium">Clé copiée !</span>
+                              </div>
+                            </motion.div>
+                          )}
+
+                          <p className="text-xs mt-2 text-center" style={{ color: 'var(--text-secondary)' }}>
+                            Cliquez sur la clé pour la sélectionner, ou sur l'icône pour copier
+                          </p>
+                        </div>
+
+                        <Button
+                          className="w-full gold-gradient hover:gold-glow"
+                          onClick={() => {
+                            setShowNewKeyDialog(false);
+                            setGeneratedKey(null);
+                          }}
+                        >
+                          J'ai copié ma clé
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-heading)' }}>
+                          Nouvelle clé API
+                        </h3>
+
+                        <div className="space-y-4">
+                          <div>
+                            <Label style={{ color: theme === 'dark' ? '#D19C05' : '#2A1F12' }}>
+                              Nom de la clé
+                            </Label>
+                            <Input
+                              placeholder="Ex: Production, Test, Mon App..."
+                              value={newKeyName}
+                              onChange={(e) => setNewKeyName(e.target.value)}
+                              className="border-border mt-2"
+                              style={{
+                                backgroundColor: theme === 'light' ? '#FFFFFF' : undefined,
+                                color: theme === 'light' ? '#2A1F12' : undefined,
+                              }}
+                            />
+                          </div>
+
+                          <div>
+                            <Label style={{ color: theme === 'dark' ? '#D19C05' : '#2A1F12' }}>
+                              Permissions
+                            </Label>
+                            <div className="flex gap-2 mt-2">
+                              {["read", "write", "delete"].map((scope) => (
+                                <button
+                                  key={scope}
+                                  onClick={() => {
+                                    if (newKeyScopes.includes(scope)) {
+                                      if (scope !== "read") {
+                                        setNewKeyScopes(prev => prev.filter(s => s !== scope));
+                                      }
+                                    } else {
+                                      setNewKeyScopes(prev => [...prev, scope]);
+                                    }
+                                  }}
+                                  className={`px-3 py-1.5 rounded-lg text-sm border transition-colors ${
+                                    newKeyScopes.includes(scope)
+                                      ? 'border-gold bg-gold/10 text-gold'
+                                      : 'border-border text-muted-foreground hover:border-gold/50'
+                                  }`}
+                                >
+                                  {scope === 'read' && 'Lecture'}
+                                  {scope === 'write' && 'Écriture'}
+                                  {scope === 'delete' && 'Suppression'}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex gap-3 mt-6">
+                          <Button
+                            variant="outline"
+                            className="flex-1"
+                            onClick={() => {
+                              setShowNewKeyDialog(false);
+                              setNewKeyName("");
+                              setNewKeyScopes(["read"]);
+                            }}
+                            disabled={creatingKey}
+                          >
+                            Annuler
+                          </Button>
+                          <Button
+                            className="flex-1 gold-gradient hover:gold-glow"
+                            onClick={generateApiKey}
+                            disabled={creatingKey || !newKeyName.trim()}
+                          >
+                            {creatingKey ? (
+                              <>
+                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                Création...
+                              </>
+                            ) : (
+                              "Générer la clé"
+                            )}
+                          </Button>
+                        </div>
+                      </>
+                    )}
+                  </motion.div>
+                </motion.div>
+              )}
             </Card>
           </motion.div>
         </TabsContent>

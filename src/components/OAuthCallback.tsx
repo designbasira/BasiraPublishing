@@ -24,14 +24,171 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
     handleOAuthCallback();
   }, []);
 
+  // Handle Telegram Login Widget callback
+  const handleTelegramCallback = async (telegramData: {
+    id: string;
+    first_name: string;
+    last_name: string;
+    username: string;
+    photo_url: string;
+    auth_date: string;
+    hash: string;
+  }) => {
+    try {
+      setMessage('Sauvegarde de la connexion Telegram...');
+
+      const username = telegramData.username ||
+        `${telegramData.first_name} ${telegramData.last_name}`.trim() ||
+        `User ${telegramData.id}`;
+
+      // Récupérer le projectId cible
+      const targetProjectId = sessionStorage.getItem('oauth_target_project');
+      const existingAccountId = sessionStorage.getItem('oauth_existing_account_id');
+
+      console.log('[Telegram Callback] Saving connection:', {
+        username,
+        telegramId: telegramData.id,
+        projectId: targetProjectId,
+        existingAccountId
+      });
+
+      let account: any = null;
+
+      if (existingAccountId) {
+        // RECONNEXION: Mettre à jour le compte existant
+        const { data: updatedAccount, error: updateError } = await supabase
+          .from('social_connections')
+          .update({
+            username: username,
+            external_account_id: telegramData.id,
+            access_token: telegramData.hash, // Store hash as token for verification
+            connected: true,
+            profile_data: {
+              id: telegramData.id,
+              first_name: telegramData.first_name,
+              last_name: telegramData.last_name,
+              username: telegramData.username,
+              photo_url: telegramData.photo_url,
+              auth_date: telegramData.auth_date
+            },
+            last_sync_at: new Date().toISOString(),
+          })
+          .eq('id', existingAccountId)
+          .select()
+          .single();
+
+        if (updateError) {
+          console.error('[Telegram Callback] Failed to reconnect:', updateError);
+          throw new Error('Échec de la reconnexion Telegram');
+        }
+
+        account = updatedAccount;
+        sessionStorage.removeItem('oauth_existing_account_id');
+      } else {
+        // NOUVELLE CONNEXION: Créer un nouveau compte
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (!user) {
+          throw new Error('Utilisateur non connecté');
+        }
+
+        const { data: newAccount, error: insertError } = await supabase
+          .from('social_connections')
+          .insert({
+            user_id: user.id,
+            platform: 'telegram',
+            username: username,
+            external_account_id: telegramData.id,
+            access_token: telegramData.hash,
+            connected: true,
+            project_id: targetProjectId || null,
+            profile_data: {
+              id: telegramData.id,
+              first_name: telegramData.first_name,
+              last_name: telegramData.last_name,
+              username: telegramData.username,
+              photo_url: telegramData.photo_url,
+              auth_date: telegramData.auth_date
+            },
+            last_sync_at: new Date().toISOString(),
+          })
+          .select()
+          .single();
+
+        if (insertError) {
+          console.error('[Telegram Callback] Failed to create connection:', insertError);
+          throw new Error('Échec de la création de la connexion Telegram');
+        }
+
+        account = newAccount;
+      }
+
+      console.log('[Telegram Callback] Connection saved successfully:', account?.id);
+
+      // Succès !
+      setStatus('success');
+      setMessage('Connexion à Telegram réussie !');
+
+      sessionStorage.setItem('oauth_success_platform', 'telegram');
+      sessionStorage.removeItem('oauth_platform');
+
+      // Redirection
+      setTimeout(() => {
+        const redirectToProject = sessionStorage.getItem('oauth_target_project');
+        sessionStorage.removeItem('oauth_target_project');
+
+        if (redirectToProject) {
+          window.location.replace(`/projets/${redirectToProject}`);
+        } else {
+          window.location.replace('/projets');
+        }
+      }, 2500);
+
+    } catch (err: any) {
+      console.error('[Telegram Callback] Error:', err);
+      setStatus('error');
+      setMessage(err.message || 'Erreur lors de la connexion Telegram');
+      sessionStorage.removeItem('oauth_platform');
+      sessionStorage.removeItem('oauth_target_project');
+    }
+  };
+
   const handleOAuthCallback = async () => {
     try {
-      // Récupérer les paramètres de l'URL
+      // Récupérer les paramètres de l'URL (query string)
       const urlParams = new URLSearchParams(window.location.search);
+
+      // TELEGRAM: Check hash fragment first (Telegram returns data in #hash, not ?query)
+      // Format: origin#tgAuthResult={"id":"123",...,"hash":"abc123"}
+      const hashFragment = window.location.hash;
+      let telegramDataFromHash: any = null;
+
+      if (hashFragment && hashFragment.includes('tgAuthResult=')) {
+        try {
+          const tgAuthResult = hashFragment.split('tgAuthResult=')[1];
+          if (tgAuthResult) {
+            telegramDataFromHash = JSON.parse(decodeURIComponent(tgAuthResult));
+            console.log('[OAuth Callback] Telegram data from hash fragment:', telegramDataFromHash);
+          }
+        } catch (parseError) {
+          console.error('[OAuth Callback] Failed to parse Telegram hash data:', parseError);
+        }
+      }
+
       const code = urlParams.get('code');
       const state = urlParams.get('state');
       const error = urlParams.get('error');
       const errorDescription = urlParams.get('error_description');
+
+      // Telegram specific parameters (Login Widget returns these in query OR hash)
+      // First check if we got data from hash fragment, otherwise check query params
+      const telegramId = telegramDataFromHash?.id?.toString() || urlParams.get('id');
+      const telegramFirstName = telegramDataFromHash?.first_name || urlParams.get('first_name');
+      const telegramLastName = telegramDataFromHash?.last_name || urlParams.get('last_name');
+      const telegramUsername = telegramDataFromHash?.username || urlParams.get('username');
+      const telegramPhotoUrl = telegramDataFromHash?.photo_url || urlParams.get('photo_url');
+      const telegramAuthDate = telegramDataFromHash?.auth_date?.toString() || urlParams.get('auth_date');
+      const telegramHash = telegramDataFromHash?.hash || urlParams.get('hash');
 
       // Récupérer la plateforme depuis sessionStorage
       const savedPlatform = sessionStorage.getItem('oauth_platform') as SocialPlatform;
@@ -46,7 +203,27 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         throw new Error(errorDescription || `Erreur d'autorisation: ${error}`);
       }
 
-      // Vérifier que le code est présent
+      // Handle Telegram Login Widget callback (different from OAuth)
+      if (savedPlatform === 'telegram' && telegramId && telegramHash) {
+        console.log('[OAuth Callback] Telegram Login Widget callback detected', {
+          id: telegramId,
+          username: telegramUsername,
+          firstName: telegramFirstName
+        });
+
+        await handleTelegramCallback({
+          id: telegramId,
+          first_name: telegramFirstName || '',
+          last_name: telegramLastName || '',
+          username: telegramUsername || '',
+          photo_url: telegramPhotoUrl || '',
+          auth_date: telegramAuthDate || '',
+          hash: telegramHash
+        });
+        return;
+      }
+
+      // Vérifier que le code est présent (for non-Telegram platforms)
       if (!code) {
         throw new Error('Code d\'autorisation manquant');
       }

@@ -358,7 +358,7 @@
       "dashboard": "Dashboard",
       "create": "Créer",
       "media": "Média",
-      "accounts": "Comptes",
+      "projects": "Projets",
       "analytics": "Analytics",
       "keywords": "Mots-Clés",
       "settings": "Paramètres"
@@ -540,8 +540,8 @@
         }
       },
       "accounts": {
-        "title": "Comptes Connectés",
-        "subtitle": "Gérez vos connexions aux réseaux sociaux",
+        "title": "Mes Projets",
+        "subtitle": "Gérez vos projets et comptes sociaux",
         "add_account": "Ajouter un compte",
         "status": {
           "connected": "Connecté",
@@ -620,8 +620,15 @@
         "copy_all": "Copier tout"
       },
       "connected_accounts": {
-        "title": "Comptes Connectés",
-        "subtitle": "Gérez vos connexions aux réseaux sociaux",
+        "title": "Mes Projets",
+        "subtitle": "Gérez vos projets et comptes sociaux",
+        "welcome_message": {
+          "title": "Bienvenue sur BasiraPublishing !",
+          "description": "Le cœur de cet outil est de créer des projets et d'y connecter vos comptes de réseaux sociaux. Une fois vos comptes connectés, vous pourrez utiliser toutes les fonctionnalités : création de posts, analytics, planification et plus encore.",
+          "step1": "Créez un projet (ex: Mon Business, Ma Marque)",
+          "step2": "Connectez vos comptes sociaux au projet",
+          "step3": "Explorez les autres fonctionnalités du dashboard"
+        },
         "add_account_button": "Ajouter un compte",
         "all_accounts": "Tous les comptes",
         "status": {

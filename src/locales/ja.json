@@ -358,7 +358,7 @@
       "dashboard": "ダッシュボード",
       "create": "作成",
       "media": "メディア",
-      "accounts": "アカウント",
+      "projects": "プロジェクト",
       "analytics": "分析",
       "keywords": "キーワード",
       "settings": "設定"
@@ -706,8 +706,15 @@
         "copy_all": "すべてコピー"
       },
       "connected_accounts": {
-        "title": "接続されたアカウント",
-        "subtitle": "ソーシャルネットワーク接続を管理",
+        "title": "マイプロジェクト",
+        "subtitle": "プロジェクトとソーシャルアカウントを管理",
+        "welcome_message": {
+          "title": "BasiraPublishing へようこそ！",
+          "description": "このツールの核心は、プロジェクトを作成し、ソーシャルメディアアカウントを接続することです。アカウントを接続すると、投稿作成、アナリティクス、スケジュール投稿など、すべての機能をご利用いただけます。",
+          "step1": "プロジェクトを作成（例：マイビジネス、マイブランド）",
+          "step2": "ソーシャルアカウントをプロジェクトに接続",
+          "step3": "ダッシュボードの他の機能を探索"
+        },
         "add_account_button": "アカウントを追加",
         "all_accounts": "すべてのアカウント",
         "status": {

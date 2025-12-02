@@ -22,6 +22,18 @@ function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [shouldRedirectToDashboard, setShouldRedirectToDashboard] = useState(false);
 
+  // Handle Telegram OAuth redirect - Telegram returns data in hash fragment
+  useEffect(() => {
+    const hashFragment = window.location.hash;
+    if (hashFragment && hashFragment.includes('tgAuthResult=')) {
+      console.log('[App] Telegram auth data detected, redirecting to callback...');
+      const savedPlatform = sessionStorage.getItem('oauth_platform');
+      if (savedPlatform === 'telegram') {
+        window.location.href = '/auth/callback/telegram' + hashFragment;
+      }
+    }
+  }, []);
+
   useEffect(() => {
     // Check initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -60,11 +72,11 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Landing Page - Always accessible, but redirect to dashboard after login */}
+        {/* Landing Page - Always accessible, but redirect to projects after login */}
         <Route
           path="/"
           element={
-            shouldRedirectToDashboard ? <Navigate to="/dashboard" replace /> : <LandingPage />
+            shouldRedirectToDashboard ? <Navigate to="/projets" replace /> : <LandingPage />
           }
         />
 
@@ -94,7 +106,7 @@ function App() {
           }
         />
         <Route
-          path="/comptes"
+          path="/projets"
           element={
             <ProtectedRoute>
               <DashboardLayout />
@@ -102,13 +114,16 @@ function App() {
           }
         />
         <Route
-          path="/comptes/:projectId"
+          path="/projets/:projectId"
           element={
             <ProtectedRoute>
               <DashboardLayout />
             </ProtectedRoute>
           }
         />
+        {/* Redirect old /comptes URL to /projets */}
+        <Route path="/comptes" element={<Navigate to="/projets" replace />} />
+        <Route path="/comptes/:projectId" element={<Navigate to="/projets" replace />} />
         <Route
           path="/analytics"
           element={
@@ -127,6 +142,14 @@ function App() {
         />
         <Route
           path="/parametres"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/api-docs"
           element={
             <ProtectedRoute>
               <DashboardLayout />

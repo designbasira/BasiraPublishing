@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo, lazy, Suspense } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -13,24 +13,38 @@ import {
   Menu,
   X,
   LogOut,
+  Loader2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getSupabaseClient } from "../api/supabaseClient";
 import { useTheme } from "../contexts/ThemeContext";
 import { ThemeToggle } from "./ThemeToggle";
-import { DashboardPage } from "./DashboardPage";
-import { CreatePostPage } from "./CreatePostPage";
-import { MediaLibraryPage } from "./MediaLibraryPage";
-import { ConnectedAccountsPage } from "./ConnectedAccountsPage";
-import { AnalyticsPage } from "./AnalyticsPage";
-import { KeywordResearchPage } from "./KeywordResearchPage";
-import { SettingsPage } from "./SettingsPage";
-import { OAuthCallback } from "./OAuthCallback";
-import { PrivacyPolicyPage } from "./PrivacyPolicyPage";
-import { TermsOfServicePage } from "./TermsOfServicePage";
-import { DataDeletionPage } from "./DataDeletionPage";
 import { NotificationCenter } from "./NotificationCenter";
 import { TokenStatusAlert } from "./TokenStatusAlert";
+
+// Lazy load all dashboard pages for better performance
+const DashboardPage = lazy(() => import("./DashboardPage").then(m => ({ default: m.DashboardPage })));
+const CreatePostPage = lazy(() => import("./CreatePostPage").then(m => ({ default: m.CreatePostPage })));
+const MediaLibraryPage = lazy(() => import("./MediaLibraryPage").then(m => ({ default: m.MediaLibraryPage })));
+const ConnectedAccountsPage = lazy(() => import("./ConnectedAccountsPage").then(m => ({ default: m.ConnectedAccountsPage })));
+const AnalyticsPage = lazy(() => import("./AnalyticsPage").then(m => ({ default: m.AnalyticsPage })));
+const KeywordResearchPage = lazy(() => import("./KeywordResearchPage").then(m => ({ default: m.KeywordResearchPage })));
+const SettingsPage = lazy(() => import("./SettingsPage").then(m => ({ default: m.SettingsPage })));
+const ApiDocsPage = lazy(() => import("./ApiDocsPage").then(m => ({ default: m.ApiDocsPage })));
+const OAuthCallback = lazy(() => import("./OAuthCallback").then(m => ({ default: m.OAuthCallback })));
+const PrivacyPolicyPage = lazy(() => import("./PrivacyPolicyPage").then(m => ({ default: m.PrivacyPolicyPage })));
+const TermsOfServicePage = lazy(() => import("./TermsOfServicePage").then(m => ({ default: m.TermsOfServicePage })));
+const DataDeletionPage = lazy(() => import("./DataDeletionPage").then(m => ({ default: m.DataDeletionPage })));
+
+// Loading spinner component for Suspense fallback
+const PageLoader = () => (
+  <div className="flex items-center justify-center h-full min-h-[400px]">
+    <div className="text-center">
+      <Loader2 className="w-8 h-8 animate-spin mx-auto mb-3" style={{ color: 'var(--accent-primary)' }} />
+      <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Chargement...</p>
+    </div>
+  </div>
+);
 
 type Page =
   | "dashboard"
@@ -40,6 +54,7 @@ type Page =
   | "analytics"
   | "keywords"
   | "settings"
+  | "api-docs"
   | "oauth-callback"
   | "privacy-policy"
   | "terms-of-service"
@@ -52,6 +67,7 @@ export default function App() {
   const navigate = useNavigate();
 
   const navItems = [
+    { id: "accounts" as Page, path: "/projets", label: t('dashboard.nav.projects'), icon: Link2 },
     {
       id: "dashboard" as Page,
       path: "/dashboard",
@@ -60,7 +76,6 @@ export default function App() {
     },
     { id: "create" as Page, path: "/creer", label: t('dashboard.nav.create'), icon: PenSquare },
     { id: "media" as Page, path: "/media", label: t('dashboard.nav.media'), icon: Image },
-    { id: "accounts" as Page, path: "/projets", label: t('dashboard.nav.projects'), icon: Link2 },
     {
       id: "analytics" as Page,
       path: "/analytics",
@@ -139,6 +154,12 @@ export default function App() {
       return <DataDeletionPage />;
     }
 
+    // Handle API docs page explicitly
+    if (path === '/api-docs' || path.startsWith('/api-docs')) {
+      console.log('[DashboardLayout] Rendering ApiDocsPage');
+      return <ApiDocsPage />;
+    }
+
     // Handle dashboard pages
     // Check for /projets/:projectId route first
     if (path.startsWith('/projets/')) {
@@ -163,21 +184,23 @@ export default function App() {
         return <KeywordResearchPage />;
       case "/parametres":
         return <SettingsPage />;
+      case "/api-docs":
+        return <ApiDocsPage />;
       default:
-        console.log('[DashboardLayout] Rendering DEFAULT (DashboardPage) for path:', path);
-        return <DashboardPage />;
+        console.log('[DashboardLayout] Rendering DEFAULT (ConnectedAccountsPage/Projects) for path:', path);
+        return <ConnectedAccountsPage />;
     }
   };
 
-  const handleNavClick = (path: string) => {
+  const handleNavClick = useCallback((path: string) => {
     navigate(path);
     if (isMobile) {
       setSidebarOpen(false);
     }
-  };
+  }, [navigate, isMobile]);
 
   // Fonction de déconnexion
-  const handleLogout = async () => {
+  const handleLogout = useCallback(async () => {
     try {
       const supabase = getSupabaseClient();
       await supabase.auth.signOut();
@@ -187,7 +210,7 @@ export default function App() {
     } catch (error) {
       console.error("[Dashboard] Error logging out:", error);
     }
-  };
+  }, []);
 
   // Fonction pour obtenir les initiales
   const getUserInitials = () => {
@@ -515,10 +538,12 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.15 }}
               className="h-full"
             >
-              {renderPage()}
+              <Suspense fallback={<PageLoader />}>
+                {renderPage()}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

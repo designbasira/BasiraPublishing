@@ -205,7 +205,12 @@ export class MediaService {
       const { data, error } = await query;
 
       if (error) {
-        log.warn('Could not fetch from database, using localStorage', { error: error.message });
+        // Table non créée ou erreur de connexion - utiliser le fallback silencieusement
+        if (error.message?.includes('schema cache') || error.message?.includes('does not exist')) {
+          log.info('Using localStorage for media (table not created yet)');
+        } else {
+          log.warn('Could not fetch from database, using localStorage', { error: error.message });
+        }
         return this.getFromLocalStorage(projectId);
       }
 

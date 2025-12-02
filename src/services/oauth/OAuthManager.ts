@@ -207,6 +207,7 @@ export class OAuthManager {
 
   /**
    * Échange le code d'autorisation contre des tokens d'accès
+   * Utilise une Edge Function Supabase pour éviter les problèmes CORS
    */
   async exchangeCodeForTokens(
     platform: SocialPlatform,
@@ -219,62 +220,82 @@ export class OAuthManager {
         return null;
       }
 
-      // Préparer la requête pour échanger le code contre un token
-      const body = new URLSearchParams({
-        code: code,
-        redirect_uri: config.redirectUri,
-        grant_type: 'authorization_code',
-      });
-
-      // TikTok uses client_key instead of client_id
-      if (platform === 'tiktok') {
-        body.append('client_key', config.clientId);
-        body.append('client_secret', config.clientSecret || '');
-      } else {
-        body.append('client_id', config.clientId);
-        body.append('client_secret', config.clientSecret || '');
-      }
+      // Plateformes qui nécessitent l'Edge Function (problèmes CORS)
+      const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads'];
 
       // Twitter requires code_verifier for PKCE
+      let codeVerifier: string | null = null;
       if (platform === 'twitter') {
-        const codeVerifier = sessionStorage.getItem('twitter_code_verifier');
-        if (codeVerifier) {
-          body.append('code_verifier', codeVerifier);
-          sessionStorage.removeItem('twitter_code_verifier');
-        }
+        codeVerifier = sessionStorage.getItem('twitter_code_verifier');
+        sessionStorage.removeItem('twitter_code_verifier');
       }
 
       console.log(`[OAuth] Exchanging code for tokens on ${platform}`, {
         tokenUrl: config.tokenUrl,
         redirectUri: config.redirectUri,
         hasCode: !!code,
-        hasCodeVerifier: platform === 'twitter' ? !!sessionStorage.getItem('twitter_code_verifier') : undefined
+        hasCodeVerifier: !!codeVerifier,
+        usingEdgeFunction: platformsRequiringEdgeFunction.includes(platform)
       });
 
-      const response = await fetch(config.tokenUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: body.toString(),
-      });
+      let data;
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error(`[OAuth] Error exchanging code for ${platform}:`, {
-          status: response.status,
-          statusText: response.statusText,
-          error: errorText,
-          // Pour Twitter, afficher les détails de la requête
-          ...(platform === 'twitter' ? {
-            bodyParams: body.toString(),
-            redirectUri: config.redirectUri
-          } : {})
+      if (platformsRequiringEdgeFunction.includes(platform)) {
+        // Utiliser l'Edge Function pour éviter CORS
+        const edgeFunctionUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/oauth-exchange`;
+
+        const response = await fetch(edgeFunctionUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({
+            platform,
+            code,
+            redirect_uri: config.redirectUri,
+            code_verifier: codeVerifier,
+          }),
         });
-        return null;
-      }
 
-      const data = await response.json();
+        if (!response.ok) {
+          const errorData = await response.json();
+          console.error(`[OAuth] Edge Function error for ${platform}:`, errorData);
+          return null;
+        }
+
+        data = await response.json();
+      } else {
+        // Appel direct pour les plateformes sans problème CORS (YouTube, Facebook)
+        const body = new URLSearchParams({
+          code: code,
+          redirect_uri: config.redirectUri,
+          grant_type: 'authorization_code',
+          client_id: config.clientId,
+          client_secret: config.clientSecret || '',
+        });
+
+        const response = await fetch(config.tokenUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: body.toString(),
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error(`[OAuth] Error exchanging code for ${platform}:`, {
+            status: response.status,
+            statusText: response.statusText,
+            error: errorText,
+          });
+          return null;
+        }
+
+        data = await response.json();
+      }
 
       return {
         access_token: data.access_token,
@@ -291,70 +312,73 @@ export class OAuthManager {
 
   /**
    * Récupère les informations du profil utilisateur après authentification
+   * Utilise une Edge Function pour les plateformes avec problèmes CORS
    */
   async getUserProfile(platform: SocialPlatform, accessToken: string): Promise<any> {
     try {
-      let profileUrl = '';
-      let headers: HeadersInit = {
-        'Authorization': `Bearer ${accessToken}`,
-      };
-
-      switch (platform) {
-        case 'instagram':
-          profileUrl = 'https://graph.instagram.com/me?fields=id,username,account_type,media_count';
-          break;
-        case 'tiktok':
-          // TEST: Add follower_count and video_count fields with user.info.stats scope
-          profileUrl = 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,union_id,avatar_url,display_name,follower_count,video_count';
-          headers = {
-            'Authorization': `Bearer ${accessToken}`,
-            'Content-Type': 'application/json'
-          };
-          break;
-        case 'youtube':
-          profileUrl = 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true';
-          break;
-        case 'twitter':
-          profileUrl = 'https://api.twitter.com/2/users/me?user.fields=profile_image_url,public_metrics';
-          break;
-        case 'linkedin':
-          profileUrl = 'https://api.linkedin.com/v2/me';
-          break;
-        case 'facebook':
-          profileUrl = 'https://graph.facebook.com/me?fields=id,name,picture';
-          break;
-        case 'pinterest':
-          profileUrl = 'https://api.pinterest.com/v5/user_account';
-          break;
-        case 'snapchat':
-          profileUrl = 'https://adsapi.snapchat.com/v1/me';
-          break;
-        case 'whatsapp':
-          profileUrl = 'https://graph.facebook.com/v18.0/me?fields=id,name';
-          break;
-        case 'threads':
-          profileUrl = 'https://graph.threads.net/me?fields=id,username,threads_profile_picture_url';
-          break;
-        case 'reddit':
-          profileUrl = 'https://oauth.reddit.com/api/v1/me';
-          headers = {
-            'Authorization': `Bearer ${accessToken}`,
-            'User-Agent': 'BasiraPublishing/1.0'
-          };
-          break;
-        case 'telegram':
-          // Telegram utilise un système différent (bot API)
-          return { success: true, username: 'telegram_user' };
-        default:
-          return null;
-      }
+      // Plateformes nécessitant l'Edge Function (CORS)
+      // Note: LinkedIn userinfo endpoint ne supporte PAS CORS, donc Edge Function requise
+      const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads'];
 
       console.log(`[OAuth] Fetching profile for ${platform}`, {
-        url: profileUrl,
-        hasAccessToken: !!accessToken
+        hasAccessToken: !!accessToken,
+        usingEdgeFunction: platformsRequiringEdgeFunction.includes(platform)
       });
 
-      const response = await fetch(profileUrl, { headers });
+      let response;
+
+      if (platformsRequiringEdgeFunction.includes(platform)) {
+        // Utiliser l'Edge Function pour éviter CORS
+        const edgeFunctionUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/oauth-profile`;
+
+        response = await fetch(edgeFunctionUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({
+            platform,
+            access_token: accessToken,
+          }),
+        });
+      } else {
+        // Appel direct pour les plateformes sans problème CORS
+        let profileUrl = '';
+        let headers: HeadersInit = {
+          'Authorization': `Bearer ${accessToken}`,
+        };
+
+        switch (platform) {
+          case 'instagram':
+            profileUrl = 'https://graph.instagram.com/me?fields=id,username,account_type,media_count';
+            break;
+          case 'youtube':
+            profileUrl = 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true';
+            break;
+          case 'facebook':
+            profileUrl = 'https://graph.facebook.com/me?fields=id,name,picture';
+            break;
+          case 'linkedin':
+            // LinkedIn OpenID Connect userinfo endpoint (supporte CORS)
+            profileUrl = 'https://api.linkedin.com/v2/userinfo';
+            break;
+          case 'snapchat':
+            profileUrl = 'https://adsapi.snapchat.com/v1/me';
+            break;
+          case 'whatsapp':
+            profileUrl = 'https://graph.facebook.com/v18.0/me?fields=id,name';
+            break;
+          case 'telegram':
+            // Telegram utilise un système différent (bot API)
+            return { success: true, username: 'telegram_user' };
+          default:
+            return null;
+        }
+
+        response = await fetch(profileUrl, { headers });
+      }
 
       if (!response.ok) {
         const errorText = await response.text();

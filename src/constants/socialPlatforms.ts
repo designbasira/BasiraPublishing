@@ -8,7 +8,7 @@
 import {
   Instagram,
   Youtube,
-  Twitter,
+  X,
   MessageCircle,
   Send,
   Facebook,
@@ -82,8 +82,8 @@ export const SOCIAL_PLATFORMS: ReadonlyArray<PlatformMetadata> = [
   {
     id: 'twitter',
     displayName: 'X (Twitter)',
-    icon: Twitter,
-    brandColor: '#1DA1F2',
+    icon: X,
+    brandColor: '#000000',
     maxTextLength: 280,
     supportedImageFormats: ['jpg', 'jpeg', 'png', 'gif'],
     supportedVideoFormats: ['mp4'],

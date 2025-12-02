@@ -4,16 +4,15 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Input } from "./ui/input";
-import { Instagram, Youtube, X, MessageCircle, Send, CheckCircle2, XCircle as XCircleIcon, RefreshCw, Plus, Facebook, Pin, Camera, Phone, AtSign, MessageSquare } from "lucide-react";
+import { Instagram, Youtube, X, MessageCircle, Send, CheckCircle2, XCircle as XCircleIcon, RefreshCw, Facebook, Pin, Camera, Phone, AtSign, MessageSquare, Lightbulb, Sparkles } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
-import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
-import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
+// Analytics services are lazy-loaded in loadAnalyticsInBackground for better performance
 import { ProjectManager } from "./ProjectManager";
 import { useTranslation } from "react-i18next";
 import { useToast, ToastContainer } from "./ui/toast";
 import { useTheme } from "../contexts/ThemeContext";
+import { TelegramLoginButton } from "./TelegramLoginButton";
 
 interface SocialAccount {
   id: number;
@@ -56,6 +55,8 @@ export function ConnectedAccountsPage() {
   const [showAddAccountDialog, setShowAddAccountDialog] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<SocialAccount | null>(null);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(projectId || null);
+  const [showTelegramModal, setShowTelegramModal] = useState(false);
+  const [telegramTargetProjectId, setTelegramTargetProjectId] = useState<string | null>(null);
   const { toasts, showToast, removeToast } = useToast();
 
   // Update selectedProjectId when URL param changes
@@ -128,7 +129,6 @@ export function ConnectedAccountsPage() {
 
       if (error) {
         console.error('[SocialConnectionsAPI] Error loading connections:', error);
-        // Fallback to template accounts if error
         setAccounts(socialAccounts);
         return;
       }
@@ -139,33 +139,54 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      // Merge Supabase data with template accounts and fetch real analytics
-      const instagramAnalytics = new InstagramAnalytics();
-      const facebookAnalytics = new FacebookAnalytics();
-
-      console.log('[ConnectedAccountsPage] Merging data with templates. Connections:', data.map(c => ({ platform: c.platform, connected: c.connected, username: c.username })));
-
-      const updatedAccountsPromises = socialAccounts.map(async (template) => {
-        // Normalize platform names for comparison (case-insensitive)
+      // PERFORMANCE: Display accounts immediately with cached data
+      const initialAccounts = socialAccounts.map((template) => {
         const connection = data?.find(c =>
           c.platform.toLowerCase() === template.platform.toLowerCase()
         );
 
-        console.log(`[ConnectedAccountsPage] Template: ${template.platform}, Found connection:`, connection ? `YES (${connection.platform})` : 'NO');
-
         if (connection) {
-          console.log(`[ConnectedAccountsPage] Connection details for ${template.platform}:`, {
-            id: connection.id,
-            platform: connection.platform,
-            username: connection.username,
+          return {
+            ...template,
             connected: connection.connected,
-          });
-          let postsCount = 0;
-          let lastSync = connection.last_sync_at;
+            username: connection.username || '',
+            followers: connection.followers_count || '0',
+            dbId: connection.id,
+            postsCount: connection.posts_count ? parseInt(connection.posts_count) : 0,
+            lastSync: connection.last_sync_at,
+          };
+        }
+        return template;
+      });
 
-          // Fetch real posts count for connected accounts
+      // Update UI immediately - no waiting for analytics
+      setAccounts(initialAccounts);
+
+      // PERFORMANCE: Load analytics in background (non-blocking)
+      // Only fetch if we have connected accounts that need fresh data
+      const connectedPlatforms = data.filter(c => c.connected);
+      if (connectedPlatforms.length > 0) {
+        loadAnalyticsInBackground(data, initialAccounts);
+      }
+    } catch (err) {
+      console.error('Error in loadConnections:', err);
+      setAccounts(socialAccounts);
+    }
+  };
+
+  // Background analytics loading - doesn't block UI
+  const loadAnalyticsInBackground = async (connections: any[], currentAccounts: SocialAccount[]) => {
+    try {
+      // Lazy load analytics services only when needed
+      const analyticsPromises = connections
+        .filter(c => c.connected && (c.platform.toLowerCase() === 'instagram' || c.platform.toLowerCase() === 'facebook'))
+        .map(async (connection) => {
           try {
+            let postsCount = 0;
+
             if (connection.platform.toLowerCase() === 'instagram') {
+              const { InstagramAnalytics } = await import('../services/analytics/InstagramAnalytics');
+              const instagramAnalytics = new InstagramAnalytics();
               const igUserId = connection.profile_data?.id || 'me';
               const insights = await instagramAnalytics.getAccountInsights(
                 connection.access_token,
@@ -175,13 +196,9 @@ export function ConnectedAccountsPage() {
                 postsCount = insights.mediaCount;
               }
             } else if (connection.platform.toLowerCase() === 'facebook') {
+              const { FacebookAnalytics } = await import('../services/analytics/FacebookAnalytics');
+              const facebookAnalytics = new FacebookAnalytics();
               const pageId = connection.profile_data?.id;
-              const insights = await facebookAnalytics.getPageInsights(
-                connection.access_token,
-                pageId
-              );
-              // Facebook posts count would need a separate API call
-              // For now, we'll fetch recent posts and estimate
               const posts = await facebookAnalytics.getRecentPostMetrics(
                 connection.access_token,
                 pageId,
@@ -189,29 +206,26 @@ export function ConnectedAccountsPage() {
               );
               postsCount = posts.length;
             }
+
+            return { platform: connection.platform.toLowerCase(), postsCount };
           } catch (err) {
-            console.error(`Error fetching posts count for ${connection.platform}:`, err);
+            console.error(`[Background] Error fetching analytics for ${connection.platform}:`, err);
+            return null;
           }
+        });
 
-          return {
-            ...template,
-            connected: connection.connected,
-            username: connection.username || '',
-            followers: connection.followers_count || '0',
-            dbId: connection.id,
-            postsCount: connection.posts_count ? parseInt(connection.posts_count) : postsCount,
-            lastSync,
-          };
+      const results = await Promise.all(analyticsPromises);
+
+      // Update accounts with fresh analytics data
+      setAccounts(prev => prev.map(account => {
+        const result = results.find(r => r && r.platform === account.platform.toLowerCase());
+        if (result && result.postsCount > 0) {
+          return { ...account, postsCount: result.postsCount };
         }
-        return template;
-      });
-
-      const updatedAccounts = await Promise.all(updatedAccountsPromises);
-      setAccounts(updatedAccounts);
+        return account;
+      }));
     } catch (err) {
-      console.error('Error in loadConnections:', err);
-      // Fallback to template accounts
-      setAccounts(socialAccounts);
+      console.error('[Background] Error loading analytics:', err);
     }
   };
 
@@ -311,16 +325,25 @@ export function ConnectedAccountsPage() {
 
       // Threads not available - requires App Review (same as Instagram)
       if (platform === 'threads') {
-        const message = `🚫 Threads non disponible en mode Développement\n\n` +
-          `Threads appartient à Meta/Facebook et nécessite:\n\n` +
+        const message = `Threads non disponible en mode Developpement\n\n` +
+          `Threads appartient a Meta/Facebook et necessite:\n\n` +
           `1. Facebook App Review (permissions threads_basic, threads_content_publish)\n` +
-          `2. Compte Instagram lié (Threads est lié à Instagram)\n` +
-          `3. API Threads séparée nécessitant validation Meta\n\n` +
-          `Même système que Instagram - nécessite App Review.\n\n` +
-          `➡️ Pour le moment, utilisez Facebook directement.\n` +
-          `➡️ Threads sera disponible après Facebook App Review.`;
+          `2. Compte Instagram lie (Threads est lie a Instagram)\n` +
+          `3. API Threads separee necessitant validation Meta\n\n` +
+          `Meme systeme que Instagram - necessite App Review.\n\n` +
+          `Pour le moment, utilisez Facebook directement.\n` +
+          `Threads sera disponible apres Facebook App Review.`;
 
         alert(message);
+        setLoading({ ...loading, [account.id]: false });
+        return;
+      }
+
+      // Telegram - Use embedded Login Widget instead of OAuth redirect
+      if (platform === 'telegram') {
+        console.log('[ConnectedAccountsPage] Opening Telegram Login Widget modal');
+        setTelegramTargetProjectId(projectId || null);
+        setShowTelegramModal(true);
         setLoading({ ...loading, [account.id]: false });
         return;
       }
@@ -507,6 +530,104 @@ export function ConnectedAccountsPage() {
             {t('dashboard.pages.connected_accounts.subtitle')}
           </p>
         </div>
+      </motion.div>
+
+      {/* Welcome/Instruction Message */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="mb-6"
+      >
+        <Card
+          className="p-6 relative overflow-hidden"
+          style={{
+            background: theme === 'light'
+              ? 'linear-gradient(135deg, rgba(209, 156, 5, 0.08) 0%, rgba(217, 207, 187, 0.5) 100%)'
+              : 'linear-gradient(135deg, rgba(209, 156, 5, 0.15) 0%, rgba(30, 25, 20, 0.9) 100%)',
+            borderColor: 'var(--accent-primary)',
+            borderWidth: '1px',
+          }}
+        >
+          {/* Decorative sparkle - hidden on small screens, positioned far right */}
+          <div className="absolute -top-2 -right-2 opacity-10 pointer-events-none hidden md:block">
+            <Sparkles className="w-24 h-24" style={{ color: 'var(--accent-primary)' }} />
+          </div>
+
+          <div className="flex items-start gap-4 relative z-10">
+            <div
+              className="p-3 rounded-xl shrink-0"
+              style={{
+                backgroundColor: 'var(--accent-primary-alpha)',
+                boxShadow: '0 0 20px rgba(209, 156, 5, 0.3)',
+              }}
+            >
+              <Lightbulb className="w-6 h-6" style={{ color: 'var(--accent-primary)' }} />
+            </div>
+
+            <div className="flex-1 pr-8 md:pr-16">
+              <h3
+                className="text-lg font-semibold mb-2"
+                style={{ color: 'var(--accent-primary)' }}
+              >
+                {t('dashboard.pages.connected_accounts.welcome_message.title')}
+              </h3>
+              <p
+                className="text-sm mb-4"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {t('dashboard.pages.connected_accounts.welcome_message.description')}
+              </p>
+
+              <div className="flex flex-wrap gap-4">
+                <div className="flex items-center gap-2">
+                  <div
+                    className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                    style={{
+                      backgroundColor: 'var(--accent-primary)',
+                      color: 'var(--bg-primary)'
+                    }}
+                  >
+                    1
+                  </div>
+                  <span className="text-sm" style={{ color: 'var(--text-primary)' }}>
+                    {t('dashboard.pages.connected_accounts.welcome_message.step1')}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div
+                    className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                    style={{
+                      backgroundColor: 'var(--accent-primary)',
+                      color: 'var(--bg-primary)'
+                    }}
+                  >
+                    2
+                  </div>
+                  <span className="text-sm" style={{ color: 'var(--text-primary)' }}>
+                    {t('dashboard.pages.connected_accounts.welcome_message.step2')}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div
+                    className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                    style={{
+                      backgroundColor: 'var(--accent-primary)',
+                      color: 'var(--bg-primary)'
+                    }}
+                  >
+                    3
+                  </div>
+                  <span className="text-sm" style={{ color: 'var(--text-primary)' }}>
+                    {t('dashboard.pages.connected_accounts.welcome_message.step3')}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Card>
       </motion.div>
 
       {/* Project Manager Section */}
@@ -806,6 +927,79 @@ export function ConnectedAccountsPage() {
                 <strong style={{ color: 'var(--text-heading)' }}>
                   {t('dashboard.pages.connected_accounts.add_dialog.note_label')}
                 </strong> {t('dashboard.pages.connected_accounts.add_dialog.note_text')}
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+
+      {/* Telegram Login Modal */}
+      {showTelegramModal && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{
+            backgroundColor: theme === 'light' ? 'rgba(60, 42, 24, 0.6)' : 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(8px)',
+          }}
+          onClick={() => setShowTelegramModal(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            onClick={(e) => e.stopPropagation()}
+            className="rounded-xl p-6 max-w-md w-full"
+            style={{
+              backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+              borderColor: 'var(--border-primary)',
+              border: '1px solid',
+            }}
+          >
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-bold" style={{ color: 'var(--text-heading)' }}>
+                Connexion Telegram
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowTelegramModal(false)}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <XCircleIcon className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <p className="mb-6 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              Cliquez sur le bouton ci-dessous pour vous connecter avec votre compte Telegram.
+            </p>
+
+            <div className="flex justify-center mb-6">
+              <TelegramLoginButton
+                botName="BasiraPublishingBot"
+                projectId={telegramTargetProjectId}
+                onAuth={(user) => {
+                  console.log('[ConnectedAccountsPage] Telegram auth success:', user);
+                  setShowTelegramModal(false);
+                  showToast('Connexion Telegram reussie!', 'success');
+                  loadConnections();
+                }}
+                onError={(error) => {
+                  console.error('[ConnectedAccountsPage] Telegram auth error:', error);
+                  showToast(error, 'error');
+                }}
+              />
+            </div>
+
+            <div
+              className="p-4 rounded-lg"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                border: '1px solid var(--border-primary)',
+              }}
+            >
+              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                <strong style={{ color: 'var(--text-heading)' }}>Note:</strong> Vous serez redirige vers Telegram pour autoriser l'acces. Vos donnees sont securisees.
               </p>
             </div>
           </motion.div>

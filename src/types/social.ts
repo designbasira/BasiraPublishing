@@ -31,11 +31,15 @@ export interface SocialAccount {
   username: string;
   access_token: string;
   refresh_token?: string;
-  expires_at?: Date;
+  expires_at?: Date | string;
   followers_count?: string;
+  posts_count?: string;
   profile_data?: Record<string, any>;
   connected: boolean;
-  last_sync_at?: Date;
+  last_sync_at?: Date | string;
+  project_id?: string;
+  external_account_id?: string;
+  created_at?: Date | string;
 }
 
 export interface PostContent {

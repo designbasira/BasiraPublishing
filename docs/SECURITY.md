@@ -1,7 +1,7 @@
 # Guide de Sécurité - BasiraPublishing
 
-**Version:** 1.0
-**Dernière mise à jour:** Novembre 2025
+**Version:** 2.0
+**Dernière mise à jour:** Décembre 2025
 **Criticité:** 🔴 CRITIQUE - Tous les développeurs DOIVENT lire ce document
 
 ---
@@ -451,3 +451,168 @@ npm audit fix
 ---
 
 **La sécurité n'est pas optionnelle. Ces règles doivent être suivies sans exception.**
+
+---
+
+## 🔐 Authentification à Deux Facteurs (2FA) - Décembre 2025
+
+### Implémentation TOTP
+
+BasiraPublishing supporte l'authentification à deux facteurs via TOTP (Time-based One-Time Password).
+
+#### Architecture
+
+```
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│  SettingsPage   │────▶│   otpauth lib   │────▶│  QR Code Gen    │
+│  (Activation)   │     │  (TOTP Secret)  │     │  (qrcode lib)   │
+└─────────────────┘     └─────────────────┘     └─────────────────┘
+         │                       │
+         ▼                       ▼
+┌─────────────────┐     ┌─────────────────┐
+│  Supabase DB    │◀────│  Validation     │
+│ user_2fa_settings│     │  (±5 window)   │
+└─────────────────┘     └─────────────────┘
+```
+
+#### Composants
+
+| Fichier | Rôle |
+|---------|------|
+| `SettingsPage.tsx` | Activation 2FA, génération QR Code |
+| `TwoFactorVerification.tsx` | Modal de vérification à la connexion |
+| `ProtectedRoute.tsx` | Vérification 2FA sur routes protégées |
+| `user_2fa_settings` | Table Supabase avec secret chiffré |
+
+#### Flux de Vérification
+
+1. **À l'activation** :
+   - Génération d'un secret TOTP unique (Base32)
+   - Affichage QR Code pour Google/Microsoft Authenticator
+   - Validation du premier code pour confirmer
+   - Génération de 8 codes de secours
+
+2. **À chaque connexion** :
+   - Vérification si 2FA activé dans `user_2fa_settings`
+   - Affichage du modal `TwoFactorVerification`
+   - Validation du code avec fenêtre ±5 périodes (150 secondes)
+   - Stockage de la session vérifiée dans `sessionStorage`
+
+#### Sécurité
+
+```typescript
+// Validation avec fenêtre étendue pour synchronisation
+const delta = totpInstance.validate({ token: userCode, window: 5 });
+
+// Fallback: comparaison directe si validate() échoue
+const directMatch = userCode === totpInstance.generate();
+```
+
+---
+
+## 🔑 Système de Clés API - Décembre 2025
+
+### Architecture des Clés API
+
+Les clés API permettent l'accès à l'API REST publique de BasiraPublishing.
+
+#### Génération Sécurisée
+
+```typescript
+// Format: bp_ + 32 caractères aléatoires
+const apiKey = `bp_${crypto.randomUUID().replace(/-/g, '')}`;
+
+// Seul le hash SHA-256 est stocké
+const keyHash = await crypto.subtle.digest('SHA-256', encoder.encode(apiKey));
+```
+
+#### Stockage en Base
+
+```sql
+-- La clé complète n'est JAMAIS stockée
+CREATE TABLE api_keys (
+  id UUID PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id),
+  name VARCHAR(255),
+  key_prefix VARCHAR(16),  -- "bp_xxxxxxxx" (pour identification)
+  key_hash VARCHAR(64),    -- SHA-256 hash de la clé complète
+  scopes TEXT[],           -- ['read', 'write', 'delete']
+  is_active BOOLEAN,
+  last_used_at TIMESTAMP
+);
+```
+
+#### Validation des Requêtes API
+
+```typescript
+// Edge Function: supabase/functions/api/index.ts
+async function validateApiKey(supabase, apiKey) {
+  const keyPrefix = apiKey.substring(0, 11);
+  const keyHash = await hashSHA256(apiKey);
+
+  const { data } = await supabase
+    .from('api_keys')
+    .select('*')
+    .eq('key_prefix', keyPrefix)
+    .eq('key_hash', keyHash)
+    .eq('is_active', true)
+    .single();
+
+  return data ? { valid: true, userId: data.user_id, scopes: data.scopes } : { valid: false };
+}
+```
+
+#### Scopes et Permissions
+
+| Scope | Permissions |
+|-------|-------------|
+| `read` | GET sur tous les endpoints |
+| `write` | POST, PUT sur projets et posts |
+| `delete` | DELETE sur projets et posts |
+| `*` | Toutes les permissions |
+
+---
+
+## 🌐 Sécurité de l'API REST
+
+### Headers CORS
+
+```typescript
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-api-key, content-type',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+};
+```
+
+### Authentification Requise
+
+Toutes les requêtes (sauf `/api/docs`) nécessitent une clé API :
+
+```bash
+# Via header x-api-key
+curl -H "x-api-key: bp_votre_cle" https://api.basirapublishing.com/api/projects
+
+# Via Bearer token
+curl -H "Authorization: Bearer bp_votre_cle" https://api.basirapublishing.com/api/projects
+```
+
+### Protection des Données Sensibles
+
+Les tokens OAuth ne sont **jamais** exposés via l'API :
+
+```typescript
+// Dans getAccount()
+const { access_token, refresh_token, ...safeData } = data;
+return jsonResponse({ account: safeData });
+```
+
+### Rate Limiting (Recommandé)
+
+À implémenter pour protéger l'API :
+
+```typescript
+// Limite par clé API
+const RATE_LIMIT = 100; // requêtes par minute
+const rateLimiter = new Map<string, { count: number, resetAt: number }>();
+```

@@ -358,7 +358,7 @@
       "dashboard": "仪表板",
       "create": "创建",
       "media": "媒体",
-      "accounts": "账户",
+      "projects": "项目",
       "analytics": "分析",
       "keywords": "关键词",
       "settings": "设置"
@@ -706,8 +706,15 @@
         "copy_all": "全部复制"
       },
       "connected_accounts": {
-        "title": "已连接账户",
-        "subtitle": "管理您的社交网络连接",
+        "title": "我的项目",
+        "subtitle": "管理您的项目和社交账户",
+        "welcome_message": {
+          "title": "欢迎使用 BasiraPublishing！",
+          "description": "本工具的核心是创建项目并连接您的社交媒体账户。账户连接后，您可以使用所有功能：创建帖子、数据分析、定时发布等。",
+          "step1": "创建项目（例如：我的企业、我的品牌）",
+          "step2": "将社交账户连接到项目",
+          "step3": "探索仪表板的其他功能"
+        },
         "add_account_button": "添加账户",
         "all_accounts": "所有账户",
         "status": {

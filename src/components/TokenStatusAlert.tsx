@@ -1,11 +1,12 @@
 /**
  * TokenStatusAlert - Composant d'alerte pour les tokens expirés
  *
- * Affiche une alerte quand des tokens OAuth sont expirés ou sur le point d'expirer.
- * Permet de rafraîchir les tokens directement depuis l'alerte.
+ * Ce composant gère le rafraîchissement AUTOMATIQUE des tokens.
+ * L'alerte n'est affichée que si le refresh automatique échoue après plusieurs tentatives.
+ * Le client ne devrait JAMAIS voir cette alerte en conditions normales.
  */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, RefreshCw, X } from 'lucide-react';
 import { useTokenRefresh } from '../hooks/useTokenRefresh';
@@ -23,17 +24,44 @@ export function TokenStatusAlert({
   showDetails = false,
 }: TokenStatusAlertProps) {
   const { t } = useTranslation();
+  const [refreshAttempts, setRefreshAttempts] = useState(0);
+  const [showAlert, setShowAlert] = useState(false);
+
   const {
     expiredCount,
     expiredConnections,
     isRefreshing,
     refreshAll,
+    lastRefreshResult,
   } = useTokenRefresh({
-    autoRefresh: false, // Don't auto-refresh, let user decide
+    autoRefresh: true, // Refresh automatique activé !
+    onRefresh: (result) => {
+      // Si le refresh a réussi, cacher l'alerte
+      if (result.success && result.refreshed > 0) {
+        setShowAlert(false);
+        setRefreshAttempts(0);
+      }
+    },
+    onError: () => {
+      // Incrémenter les tentatives en cas d'erreur
+      setRefreshAttempts(prev => prev + 1);
+    },
   });
 
-  // Don't render if no expired tokens
-  if (expiredCount === 0) {
+  // N'afficher l'alerte que si :
+  // 1. Il y a des tokens expirés ET
+  // 2. Le refresh automatique a échoué plusieurs fois (>= 2 tentatives)
+  // 3. On n'est pas en train de rafraîchir
+  useEffect(() => {
+    if (expiredCount > 0 && refreshAttempts >= 2 && !isRefreshing) {
+      setShowAlert(true);
+    } else if (expiredCount === 0) {
+      setShowAlert(false);
+    }
+  }, [expiredCount, refreshAttempts, isRefreshing]);
+
+  // Ne rien afficher si pas de problème ou si refresh en cours
+  if (!showAlert || isRefreshing) {
     return null;
   }
 
@@ -114,34 +142,18 @@ export function TokenStatusAlert({
 
 /**
  * TokenStatusBadge - Badge compact pour afficher le statut des tokens
+ * Note: Ce badge ne s'affiche plus car le refresh est automatique et transparent
+ * Gardé pour compatibilité mais toujours caché
  */
 export function TokenStatusBadge({ className }: { className?: string }) {
-  const { expiredCount, isRefreshing, refreshAll } = useTokenRefresh({
-    autoRefresh: false,
+  // Le refresh automatique gère tout - ce badge n'est plus nécessaire
+  // On le garde pour ne pas casser l'import mais il ne s'affiche jamais
+  const { isRefreshing } = useTokenRefresh({
+    autoRefresh: true, // Refresh automatique activé !
   });
 
-  if (expiredCount === 0) {
-    return null;
-  }
-
-  return (
-    <button
-      onClick={() => refreshAll()}
-      disabled={isRefreshing}
-      className={cn(
-        'inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium rounded-full',
-        'bg-yellow-500/20 text-yellow-500 hover:bg-yellow-500/30',
-        'disabled:opacity-50 disabled:cursor-not-allowed',
-        'transition-colors',
-        className
-      )}
-      title={`${expiredCount} token(s) expiré(s)`}
-    >
-      <AlertTriangle className="h-3 w-3" />
-      <span>{expiredCount}</span>
-      {isRefreshing && <RefreshCw className="h-3 w-3 animate-spin" />}
-    </button>
-  );
+  // Toujours cacher - le refresh est automatique et transparent
+  return null;
 }
 
 export default TokenStatusAlert;

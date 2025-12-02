@@ -358,7 +358,7 @@
       "dashboard": "Dasbor",
       "create": "Buat",
       "media": "Media",
-      "accounts": "Akun",
+      "projects": "Proyek",
       "analytics": "Analitik",
       "keywords": "Kata Kunci",
       "settings": "Pengaturan"
@@ -706,8 +706,15 @@
         "copy_all": "Salin semua"
       },
       "connected_accounts": {
-        "title": "Akun Terhubung",
-        "subtitle": "Kelola koneksi jejaring sosial Anda",
+        "title": "Proyek Saya",
+        "subtitle": "Kelola proyek dan akun sosial Anda",
+        "welcome_message": {
+          "title": "Selamat datang di BasiraPublishing!",
+          "description": "Inti dari alat ini adalah membuat proyek dan menghubungkan akun media sosial Anda. Setelah terhubung, Anda dapat menggunakan semua fitur: pembuatan postingan, analitik, penjadwalan, dan lainnya.",
+          "step1": "Buat proyek (contoh: Bisnis Saya, Brand Saya)",
+          "step2": "Hubungkan akun sosial ke proyek",
+          "step3": "Jelajahi fitur dashboard lainnya"
+        },
         "add_account_button": "Tambah akun",
         "all_accounts": "Semua akun",
         "status": {
