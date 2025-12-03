@@ -118,11 +118,21 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      console.log('[SocialConnectionsAPI] Fetching all connected accounts | Data:', {});
+      // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses connexions uniquement
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+      if (userError || !user) {
+        console.error('[ConnectedAccountsPage] User not authenticated', userError);
+        setAccounts(socialAccounts);
+        return;
+      }
+
+      console.log('[SocialConnectionsAPI] Fetching connected accounts for user:', user.id);
 
       const { data, error } = await supabase
         .from('social_connections')
         .select('*')
+        .eq('user_id', user.id) // FILTRER PAR USER_ID
         .order('created_at', { ascending: false });
 
       console.log('[SocialConnectionsAPI] Connected accounts fetched | Data:', { count: data?.length || 0 });

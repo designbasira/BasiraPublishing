@@ -183,11 +183,22 @@ export function AnalyticsPage() {
           }));
         }
       } else {
-        // Sinon, charger tous les comptes connectés
+        // Sinon, charger tous les comptes connectés de l'utilisateur
         log.info('Loading all connected accounts');
+
+        // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses comptes uniquement
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (!user) {
+          log.error('User not authenticated');
+          setLoading(false);
+          return;
+        }
+
         const { data, error } = await supabase
           .from('social_connections')
           .select('*')
+          .eq('user_id', user.id) // FILTRER PAR USER_ID
           .eq('connected', true);
 
         if (error) {

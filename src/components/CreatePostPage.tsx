@@ -207,9 +207,18 @@ export function CreatePostPage() {
 
   const loadConnectedAccounts = async () => {
     try {
+      // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses comptes uniquement
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+      if (userError || !user) {
+        console.error('[CreatePostPage] User not authenticated', userError);
+        return;
+      }
+
       const { data, error } = await supabase
         .from('social_connections')
         .select('id, platform, username, access_token, connected')
+        .eq('user_id', user.id) // FILTRER PAR USER_ID
         .eq('connected', true);
 
       if (error) {

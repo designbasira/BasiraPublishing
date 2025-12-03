@@ -195,14 +195,24 @@ export function DashboardPage() {
           setSelectedProjectName(null);
         }
       } else {
-        // Charger TOUS les comptes connectés (tous projets confondus)
+        // Charger TOUS les comptes connectés de l'utilisateur (tous projets confondus)
         setSelectedProjectName(null);
-        const { data: allAccounts } = await supabase
-          .from('social_connections')
-          .select('*')
-          .eq('connected', true);
 
-        accounts = allAccounts || [];
+        // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses comptes uniquement
+        const { data: { user } } = await supabase.auth.getUser();
+
+        if (!user) {
+          log.error('User not authenticated');
+          accounts = [];
+        } else {
+          const { data: allAccounts } = await supabase
+            .from('social_connections')
+            .select('*')
+            .eq('user_id', user.id) // FILTRER PAR USER_ID
+            .eq('connected', true);
+
+          accounts = allAccounts || [];
+        }
         log.debug('Found connected accounts across all projects', { count: accounts.length });
       }
 

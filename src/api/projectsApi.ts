@@ -106,7 +106,22 @@ export async function getAllProjects(
     }
 
     const supabase = getSupabaseClient();
-    let query = supabase.from('projects_with_stats').select('*');
+
+    // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses projets uniquement
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      log.error('User not authenticated', userError);
+      return {
+        success: false,
+        error: 'Utilisateur non authentifié',
+      };
+    }
+
+    let query = supabase
+      .from('projects_with_stats')
+      .select('*')
+      .eq('user_id', user.id); // FILTRER PAR USER_ID
 
     // Appliquer les filtres
     if (filter?.search) {
@@ -169,11 +184,23 @@ export async function getProjectWithAccounts(
 
     const supabase = getSupabaseClient();
 
-    // Récupérer le projet
+    // IMPORTANT: Récupérer l'utilisateur connecté pour vérifier qu'il est propriétaire
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      log.error('User not authenticated', userError);
+      return {
+        success: false,
+        error: 'Utilisateur non authentifié',
+      };
+    }
+
+    // Récupérer le projet EN VÉRIFIANT LE USER_ID
     const { data: project, error: projectError } = await supabase
       .from('projects')
       .select('*')
       .eq('id', projectId)
+      .eq('user_id', user.id) // VÉRIFIER QUE L'UTILISATEUR EST PROPRIÉTAIRE
       .single();
 
     if (projectError) {
@@ -364,6 +391,17 @@ export async function updateProject(
 
     const supabase = getSupabaseClient();
 
+    // IMPORTANT: Récupérer l'utilisateur connecté pour vérifier qu'il est propriétaire
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      log.error('User not authenticated', userError);
+      return {
+        success: false,
+        error: 'Utilisateur non authentifié',
+      };
+    }
+
     // Préparer les données à mettre à jour
     const updates: any = {};
     if (input.name !== undefined) updates.name = input.name.trim();
@@ -375,6 +413,7 @@ export async function updateProject(
       .from('projects')
       .update(updates)
       .eq('id', projectId)
+      .eq('user_id', user.id) // VÉRIFIER QUE L'UTILISATEUR EST PROPRIÉTAIRE
       .select()
       .single();
 
@@ -428,6 +467,33 @@ export async function deleteProject(projectId: string): Promise<ApiResult<boolea
 
     const supabase = getSupabaseClient();
 
+    // IMPORTANT: Récupérer l'utilisateur connecté pour vérifier qu'il est propriétaire
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      log.error('User not authenticated', userError);
+      return {
+        success: false,
+        error: 'Utilisateur non authentifié',
+      };
+    }
+
+    // Vérifier que le projet appartient à l'utilisateur avant de supprimer
+    const { data: project, error: checkError } = await supabase
+      .from('projects')
+      .select('id')
+      .eq('id', projectId)
+      .eq('user_id', user.id)
+      .single();
+
+    if (checkError || !project) {
+      log.error('Project not found or not owned by user', checkError);
+      return {
+        success: false,
+        error: 'Projet non trouvé ou accès non autorisé',
+      };
+    }
+
     // Étape 1: Supprimer tous les comptes sociaux liés à ce projet
     // Avec l'architecture de comptes indépendants, chaque compte a un project_id
     const { error: accountsError } = await supabase
@@ -446,7 +512,8 @@ export async function deleteProject(projectId: string): Promise<ApiResult<boolea
     const { error } = await supabase
       .from('projects')
       .delete()
-      .eq('id', projectId);
+      .eq('id', projectId)
+      .eq('user_id', user.id); // Double vérification
 
     if (error) {
       log.error('Failed to delete project', error);
