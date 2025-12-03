@@ -156,11 +156,29 @@ export function SettingsPage() {
 
   // Charger les données utilisateur
   useEffect(() => {
-    loadUserData();
-    load2FASettings();
-    loadApiKeys();
+    console.log("[Settings] useEffect triggered - loading data");
+
+    // Timeout de sécurité: si le chargement prend plus de 5 secondes, forcer la fin du loading
+    const safetyTimeout = setTimeout(() => {
+      console.warn("[Settings] Safety timeout triggered - forcing loading to false");
+      setLoading(false);
+    }, 5000);
+
+    // Charger les données en parallèle
+    Promise.all([
+      loadUserData(),
+      load2FASettings(),
+      loadApiKeys()
+    ]).catch(err => {
+      console.error("[Settings] Error loading data:", err);
+      setLoading(false);
+    }).finally(() => {
+      clearTimeout(safetyTimeout);
+    });
+
     // Cleanup du timeout au démontage
     return () => {
+      clearTimeout(safetyTimeout);
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
       }
@@ -332,6 +350,7 @@ export function SettingsPage() {
     } catch (error) {
       console.error("[Settings] Error loading user data:", error);
     } finally {
+      console.log("[Settings] loadUserData finished, setting loading to false");
       setLoading(false);
     }
   }

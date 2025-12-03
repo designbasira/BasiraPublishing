@@ -183,7 +183,8 @@ export default function App() {
       case "/mots-cles":
         return <KeywordResearchPage />;
       case "/parametres":
-        return <SettingsPage />;
+        // key force le remontage du composant à chaque navigation
+        return <SettingsPage key={`settings-${Date.now()}`} />;
       case "/api-docs":
         return <ApiDocsPage />;
       default:
