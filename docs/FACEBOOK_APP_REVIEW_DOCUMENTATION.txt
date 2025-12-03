@@ -6,7 +6,7 @@ Application Name: BasiraPublishing
 App ID: 24854724030832799
 Website: https://basirapublishing.com
 Category: Business and Pages
-Submission Date: November 2025
+Submission Date: December 2024
 
 ================================================================================
 1. APPLICATION OVERVIEW
@@ -252,7 +252,9 @@ We are fully GDPR compliant:
 
 ✓ Privacy Policy: https://basirapublishing.com/privacy-policy
 ✓ Terms of Service: https://basirapublishing.com/terms-of-service
-✓ Data Deletion: https://basirapublishing.com/data-deletion-instructions
+✓ Data Deletion Page: https://basirapublishing.com/data-deletion
+✓ Data Deletion Instructions: https://basirapublishing.com/data-deletion-instructions
+✓ Deletion Status Tracking: https://basirapublishing.com/deletion-status
 
 User Rights:
 - Right to access: Users can view all stored data in Settings
@@ -287,20 +289,30 @@ We ONLY share data with:
 5.4 DATA DELETION PROCESS
 --------------------------
 
-User-Initiated Deletion:
-1. User goes to Settings > Account > Delete Account
-2. Confirmation dialog shown
-3. All data deleted from our database
-4. Confirmation code generated
-5. Deletion complete within 30 days
+User-Initiated Deletion via Web Form:
+1. User goes to: https://basirapublishing.com/data-deletion
+2. User enters their email address
+3. System calls our Edge Function to delete all user data
+4. All data is deleted immediately:
+   - User account from auth.users
+   - All projects
+   - All social connections (OAuth tokens)
+   - All media files
+   - User preferences and settings
+   - API keys and 2FA settings
+5. Confirmation code is generated
+6. User can track status at: https://basirapublishing.com/deletion-status
+7. User is automatically logged out after deletion
 
-Deletion Endpoint: https://basirapublishing.com/data-deletion-instructions
+Alternative Deletion Methods:
+- Via Settings: Settings > Account > Delete Account
+- Via Email: Send request to contact@basirapublishing.com
 
-This page allows users to:
-- Request deletion via account settings
-- Request deletion via email to harmoniesdigitalweb@gmail.com
-- View deletion status
-- Receive confirmation code
+Deletion Confirmation:
+- Users receive a unique confirmation code
+- Status can be tracked at: https://basirapublishing.com/deletion-status?code=<code>
+- Active data: Deleted immediately
+- Backup data: Deleted within 30 days
 
 ================================================================================
 6. TESTING INSTRUCTIONS FOR FACEBOOK REVIEWERS
@@ -395,23 +407,26 @@ We DO NOT:
 ================================================================================
 
 Developer Contact:
-Email: harmoniesdigitalweb@gmail.com
-Company: Baraka Digital Web
+Email: contact@basirapublishing.com
+Company: BasiraPublishing
 Application: BasiraPublishing
 
 Data Protection Officer:
 Name: Basira Publishing
-Email: harmoniesdigitalweb@gmail.com
+Email: contact@basirapublishing.com
 
 Support:
-Email: harmoniesdigitalweb@gmail.com
+Email: contact@basirapublishing.com
+Website: https://basirapublishing.com
+Support Page: https://basirapublishing.com/support
 Documentation: https://basirapublishing.com/documentation
 Privacy Policy: https://basirapublishing.com/privacy-policy
+Data Deletion: https://basirapublishing.com/data-deletion
 
 Response Time:
 - Email inquiries: Within 48 hours
 - Critical issues: Within 24 hours
-- Data deletion requests: Processed within 30 days
+- Data deletion requests: Processed immediately (automatic)
 
 ================================================================================
 8. BUSINESS VERIFICATION STATUS
@@ -547,10 +562,44 @@ Thank you for reviewing our application. We are committed to user privacy,
 data security, and compliance with all Facebook Platform policies.
 
 If you have any questions or need additional information, please contact us at:
-harmoniesdigitalweb@gmail.com
+contact@basirapublishing.com
 
 We look forward to your approval.
 
 Best regards,
 BasiraPublishing Team
+
+================================================================================
+13. DATA DELETION VIDEO DEMONSTRATION SCRIPT
+================================================================================
+
+For the screencast video submission, here is what we demonstrate:
+
+0:00 - 0:30  INTRODUCTION
+- Show the BasiraPublishing homepage
+- Briefly explain the purpose of the application
+
+0:30 - 1:00  DATA DELETION PAGE ACCESS
+- Navigate to: https://basirapublishing.com/data-deletion
+- Show the data deletion request form
+
+1:00 - 1:45  DELETION PROCESS
+- Enter an email address
+- Click "Confirm Deletion" button
+- Show the processing spinner
+- Display the success message with confirmation code
+
+1:45 - 2:15  DELETION STATUS VERIFICATION
+- Navigate to: https://basirapublishing.com/deletion-status
+- Enter the confirmation code
+- Show the "Completed" status
+
+2:15 - 2:30  AUTOMATIC LOGOUT
+- Demonstrate that the user is automatically logged out
+- Show that the session is cleared
+
+This demonstrates our complete GDPR-compliant data deletion workflow.
+
+================================================================================
+END OF DOCUMENTATION
 ================================================================================

@@ -323,7 +323,7 @@ export default function PrivacyPolicy() {
             </p>
 
             <div className="space-y-2 text-gray-700">
-              <p><strong>Email</strong> : privacy@basirapublishing.com</p>
+              <p><strong>Email</strong> : contact@basirapublishing.com</p>
               <p><strong>Site web</strong> : https://basirapublishing.com</p>
               <p><strong>Adresse</strong> : BasiraPublishing</p>
             </div>

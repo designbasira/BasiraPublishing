@@ -14,7 +14,7 @@ Fichier créé avec toutes les informations légales :
 - Nom de l'entreprise : BasiraPublishing
 - Adresse : JERUK RT. 03 RW. 11 TEPUS, YOGYAKARTA, INDONESIA 55881
 - Business Number : 1000000006838488
-- Contact : contact@basirapublishing.com / +6285775094497
+- Contact : contact@basirapublishing.com / +33757750439
 - Responsable : Soule Saidou
 - Description complète du service
 - Liste des 12 plateformes intégrées

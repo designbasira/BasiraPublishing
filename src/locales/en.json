@@ -294,6 +294,10 @@
       "legal": "Legal",
       "legal_links": [
         {
+          "label": "Legal Notice",
+          "href": "/legal-notice"
+        },
+        {
           "label": "Privacy",
           "href": "/privacy-policy"
         },
@@ -310,7 +314,7 @@
           "href": "/data-deletion-instructions"
         }
       ],
-      "copyright": "© 2025 BasiraPublishing. All rights reserved."
+      "copyright": "© 2025 BasiraPublishing - Baraka Digital Web (Saidou Soule). All rights reserved."
     },
     "nav": {
       "features": "Features",
@@ -782,8 +786,10 @@
         "description_label": "Description (optional)",
         "description_placeholder": "Describe your project...",
         "color_label": "Color",
+        "image_label": "Cover image",
         "create_button": "Create",
-        "save_button": "Save"
+        "save_button": "Save",
+        "creating": "Creating..."
       },
       "add_account_dialog": {
         "title": "Add an account to this project",
@@ -936,7 +942,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "Email: contact@basirapublishing.com",
-          "phone": "Phone: +6285775094497",
+          "phone": "Phone: +33757750439",
           "dpo": "Data Protection Officer: contact@basirapublishing.com"
         }
       }
@@ -1046,7 +1052,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "Email: contact@basirapublishing.com",
-          "phone": "Phone: +6285775094497"
+          "phone": "Phone: +33757750439"
         }
       }
     },
@@ -1165,7 +1171,7 @@
         },
         "phone": {
           "title": "By Phone",
-          "number": "+6285775094497",
+          "number": "+33757750439",
           "hours": "Hours: Mon-Fri 9am-6pm (GMT+7)"
         }
       },
@@ -1364,6 +1370,44 @@
       "decline": "Decline",
       "settings": "Settings",
       "learn_more": "Learn more"
+    },
+    "legal_notice": {
+      "title": "Legal Notice",
+      "last_updated": "Last updated",
+      "sections": {
+        "publisher": {
+          "title": "Website Publisher",
+          "trading_as": "Trading as",
+          "business_number": "Business Number",
+          "address": "Address"
+        },
+        "director": {
+          "title": "Publication Director"
+        },
+        "contact": {
+          "title": "Contact",
+          "email": "Email",
+          "phone": "Phone",
+          "website": "Website"
+        },
+        "hosting": {
+          "title": "Hosting",
+          "platform": "Web Platform",
+          "database": "Database"
+        },
+        "intellectual_property": {
+          "title": "Intellectual Property",
+          "content": "All content on this site (texts, images, logos, design, source code) is the exclusive property of Baraka Digital Web / Saidou Soule or its partners. Any reproduction, representation, modification, publication or adaptation of all or part of the site elements, by any means or process whatsoever, is prohibited without the prior written authorization of Baraka Digital Web."
+        },
+        "liability": {
+          "title": "Limitation of Liability",
+          "content": "Baraka Digital Web strives to provide accurate information on the BasiraPublishing site. However, it cannot be held responsible for omissions, inaccuracies and gaps in updates, whether caused by itself or by third-party partners who provide this information. Users are solely responsible for how they use the information and content available on this site."
+        },
+        "applicable_law": {
+          "title": "Applicable Law",
+          "content": "Any dispute related to the use of the BasiraPublishing site is subject to French and European law (GDPR). Exclusive jurisdiction is granted to the competent French courts."
+        }
+      }
     }
   },
   "roadmap": {
@@ -1909,6 +1953,34 @@
       "title": "Interested in the API?",
       "description": "Join our waiting list to be notified as soon as it launches in Q4 2025 and access the private beta",
       "button": "Join the waiting list"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "Switch to light mode",
+      "switch_to_dark": "Switch to dark mode"
+    },
+    "language": {
+      "select": "Select a language",
+      "menu": "Language selection menu"
+    },
+    "modal": {
+      "close": "Close"
+    },
+    "scroll": {
+      "to_top": "Scroll to top"
+    },
+    "sidebar": {
+      "toggle": "Toggle Sidebar",
+      "title": "Sidebar",
+      "description": "Displays the mobile sidebar"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "go_to_previous": "Go to previous page",
+      "go_to_next": "Go to next page",
+      "more_pages": "More pages"
     }
   }
 }

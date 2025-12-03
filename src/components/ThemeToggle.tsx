@@ -1,9 +1,11 @@
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <motion.button
@@ -15,7 +17,7 @@ export function ThemeToggle() {
       }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+      aria-label={theme === 'dark' ? t('accessibility.theme.switch_to_light') : t('accessibility.theme.switch_to_dark')}
     >
       <motion.div
         initial={false}

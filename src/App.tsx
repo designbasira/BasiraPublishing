@@ -8,7 +8,9 @@ import { PrivacyPolicyPage } from "./pages/legal/PrivacyPolicyPage";
 import { TermsOfServicePage } from "./pages/legal/TermsOfServicePage";
 import { CookiePolicyPage } from "./pages/legal/CookiePolicyPage";
 import { DataDeletionInstructionsPage } from "./pages/legal/DataDeletionInstructionsPage";
+import { LegalNoticePage } from "./pages/legal/LegalNoticePage";
 import { DataDeletionCallbackPage } from "./pages/DataDeletionCallbackPage";
+import { DeletionStatusPage } from "./pages/DeletionStatusPage";
 import { SupportPage } from "./pages/legal/SupportPage";
 import { AboutPage } from "./pages/legal/AboutPage";
 import { RoadmapPage } from "./pages/RoadmapPage";
@@ -35,26 +37,79 @@ function App() {
   }, []);
 
   useEffect(() => {
+    // Fonction pour vérifier si l'utilisateur existe toujours dans la base
+    const checkUserExists = async (): Promise<boolean> => {
+      try {
+        // Essayer de récupérer l'utilisateur actuel depuis le serveur
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+
+        // Si erreur ou pas d'utilisateur, l'utilisateur n'existe plus
+        if (userError || !userData?.user) {
+          console.log('[App] User no longer exists, signing out...', userError?.message);
+          // Nettoyer et déconnecter
+          localStorage.clear();
+          sessionStorage.clear();
+          await supabase.auth.signOut();
+          setIsAuthenticated(false);
+          return false;
+        }
+
+        return true;
+      } catch (error) {
+        console.error('[App] Error checking user existence:', error);
+        // En cas d'erreur réseau, on garde l'utilisateur connecté
+        return true;
+      }
+    };
+
     // Check initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setIsAuthenticated(!!session);
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      if (session?.user) {
+        // Vérifier si l'utilisateur existe toujours sur le serveur
+        const exists = await checkUserExists();
+        if (exists) {
+          setIsAuthenticated(true);
+        }
+        // Si !exists, setIsAuthenticated(false) est déjà appelé dans checkUserExists
+      } else {
+        setIsAuthenticated(false);
+      }
     });
 
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      setIsAuthenticated(!!session);
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      console.log('[App] Auth state changed:', event);
 
-      // Rediriger vers le dashboard uniquement lors d'une nouvelle connexion
-      if (event === 'SIGNED_IN' && session) {
-        setShouldRedirectToDashboard(true);
-      } else if (event === 'SIGNED_OUT') {
+      if (event === 'SIGNED_OUT') {
+        setIsAuthenticated(false);
         setShouldRedirectToDashboard(false);
+        return;
       }
+
+      if (event === 'SIGNED_IN' && session) {
+        setIsAuthenticated(true);
+        setShouldRedirectToDashboard(true);
+        return;
+      }
+
+      // Pour les autres événements, mettre à jour l'état
+      setIsAuthenticated(!!session);
     });
 
-    return () => subscription.unsubscribe();
+    // Vérifier périodiquement si l'utilisateur existe toujours (toutes les 30 secondes)
+    const intervalId = setInterval(async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user) {
+        await checkUserExists();
+      }
+    }, 30000);
+
+    return () => {
+      subscription.unsubscribe();
+      clearInterval(intervalId);
+    };
   }, []);
 
   // Show loading state while checking authentication
@@ -172,7 +227,9 @@ function App() {
         <Route path="/terms-of-service" element={<TermsOfServicePage />} />
         <Route path="/cookies" element={<CookiePolicyPage />} />
         <Route path="/data-deletion-instructions" element={<DataDeletionInstructionsPage />} />
+        <Route path="/legal-notice" element={<LegalNoticePage />} />
         <Route path="/data-deletion" element={<DataDeletionCallbackPage />} />
+        <Route path="/deletion-status" element={<DeletionStatusPage />} />
         <Route path="/support" element={<SupportPage />} />
         <Route path="/about" element={<AboutPage />} />
 

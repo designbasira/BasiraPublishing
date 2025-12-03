@@ -936,7 +936,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "이메일: contact@basirapublishing.com",
-          "phone": "전화: +6285775094497",
+          "phone": "전화: +33757750439",
           "dpo": "데이터 보호 책임자: contact@basirapublishing.com"
         }
       }
@@ -1046,7 +1046,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "이메일: contact@basirapublishing.com",
-          "phone": "전화: +6285775094497"
+          "phone": "전화: +33757750439"
         }
       }
     },
@@ -1165,7 +1165,7 @@
         },
         "phone": {
           "title": "전화로",
-          "number": "+6285775094497",
+          "number": "+33757750439",
           "hours": "시간: 월-금 오전 9시-오후 6시 (GMT+7)"
         }
       },
@@ -1909,6 +1909,34 @@
       "title": "API에 관심이 있으신가요?",
       "description": "2025년 Q4 출시 시 알림을 받고 비공개 베타에 액세스하려면 대기자 명단에 가입하세요",
       "button": "대기자 명단 가입"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "라이트 모드로 전환",
+      "switch_to_dark": "다크 모드로 전환"
+    },
+    "language": {
+      "select": "언어 선택",
+      "menu": "언어 선택 메뉴"
+    },
+    "modal": {
+      "close": "닫기"
+    },
+    "scroll": {
+      "to_top": "맨 위로 이동"
+    },
+    "sidebar": {
+      "toggle": "사이드바 표시/숨기기",
+      "title": "사이드바",
+      "description": "모바일 사이드바 표시"
+    },
+    "pagination": {
+      "previous": "이전",
+      "next": "다음",
+      "go_to_previous": "이전 페이지로 이동",
+      "go_to_next": "다음 페이지로 이동",
+      "more_pages": "더 많은 페이지"
     }
   }
 }

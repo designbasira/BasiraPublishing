@@ -6,6 +6,7 @@ import { Input } from "../components/ui/input";
 import { Trash2, AlertCircle, CheckCircle, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import { getSupabaseClient } from "../api/supabaseClient";
 
 /**
  * Page de callback pour la suppression de données
@@ -19,31 +20,102 @@ export function DataDeletionCallbackPage() {
   const [confirmationCode, setConfirmationCode] = useState("");
   const [statusUrl, setStatusUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deletedData, setDeletedData] = useState<{
+    projects: number;
+    social_connections: number;
+    preferences: boolean;
+  } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      // TODO: Appeler votre Supabase Edge Function
-      // const response = await fetch('https://YOUR_PROJECT.supabase.co/functions/v1/data-deletion-request', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ email })
-      // });
-      // const data = await response.json();
-      // setConfirmationCode(data.confirmation_code);
-      // setStatusUrl(data.url);
+      const supabase = getSupabaseClient();
 
-      // Simulation pour le moment
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
+      // 1. Générer un code de confirmation unique
       const code = crypto.randomUUID();
       const url = `https://basirapublishing.com/deletion-status?code=${code}`;
 
+      // 2. Créer la demande de suppression dans la base de données
+      const { error: insertError } = await supabase
+        .from('deletion_requests')
+        .insert({
+          confirmation_code: code,
+          email: email.toLowerCase(),
+          status: 'processing',
+          created_at: new Date().toISOString()
+        });
+
+      if (insertError) {
+        console.error('Error creating deletion request:', insertError);
+      }
+
+      // 3. Appeler l'Edge Function pour supprimer l'utilisateur et toutes ses données
+      let deletionStats = {
+        projects: 0,
+        social_connections: 0,
+        preferences: false
+      };
+
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://cyyahmwjvfnyqjbekaom.supabase.co';
+      const response = await fetch(`${supabaseUrl}/functions/v1/delete-user`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: email.toLowerCase() })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        deletionStats = {
+          projects: result.data?.projects || 0,
+          social_connections: result.data?.social_connections || 0,
+          preferences: result.data?.preferences || false
+        };
+
+        // Mettre à jour le statut de la demande
+        await supabase
+          .from('deletion_requests')
+          .update({
+            status: 'completed',
+            completed_at: new Date().toISOString(),
+            data_deleted: { ...deletionStats, user_deleted: result.data?.user_deleted || false }
+          })
+          .eq('confirmation_code', code);
+
+        setDeletedData(deletionStats);
+        toast.success("Compte et données supprimés avec succès !");
+
+        // Déconnecter l'utilisateur si son compte a été supprimé
+        if (result.data?.user_deleted) {
+          // Nettoyer le localStorage
+          localStorage.clear();
+          sessionStorage.clear();
+
+          // Déconnecter de Supabase
+          await supabase.auth.signOut();
+        }
+      } else if (result.userNotFound) {
+        // Utilisateur non trouvé - marquer comme pending
+        await supabase
+          .from('deletion_requests')
+          .update({
+            status: 'pending',
+            error_message: 'Utilisateur non trouvé dans la base de données'
+          })
+          .eq('confirmation_code', code);
+
+        toast.info("Aucun compte trouvé avec cet email. Demande enregistrée.");
+      } else {
+        console.error('Error from Edge Function:', result.error);
+        toast.error("Erreur lors de la suppression. Veuillez réessayer.");
+      }
+
       setConfirmationCode(code);
       setStatusUrl(url);
-      toast.success("Demande de suppression enregistrée !");
 
     } catch (error) {
       console.error('Erreur lors de la demande de suppression:', error);

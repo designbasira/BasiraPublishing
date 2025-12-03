@@ -6,6 +6,47 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [Décembre 2025] - Conformité Facebook App Review
+
+### Ajouté
+
+#### Page Mentions Légales (Legal Notice)
+- **Nouvelle page** `/legal-notice` avec informations légales complètes
+- **Éditeur du site** : Baraka Digital Web
+- **Directeur de publication** : Saidou Soule
+- **Informations d'hébergement** : Vercel + Supabase
+- **Propriété intellectuelle** et limitations de responsabilité
+- **Traductions complètes** dans les 9 langues
+
+#### Edge Functions Supabase
+- **create-test-user** : Création d'utilisateur test pour Facebook App Review
+- **delete-user** : Suppression complète des données utilisateur (RGPD)
+
+### Modifié
+
+#### Informations de l'entreprise (`company-info.ts`)
+- **Nom légal** : Ajout de "Baraka Digital Web"
+- **Propriétaire** : Ajout de "Saidou Soule"
+- **Téléphone** : Mise à jour vers +33757750439
+
+#### Footer
+- Ajout du lien "Mentions légales" en première position
+- Copyright mis à jour : "© 2025 BasiraPublishing - Baraka Digital Web (Saidou Soule)"
+
+#### Fichiers de traduction
+- Ajout des clés `legal.legal_notice.*` dans toutes les langues
+- Mise à jour des `legal_links` du footer
+- Mise à jour du numéro de téléphone
+
+### Corrigé
+
+#### Page Paramètres (Settings)
+- Fix du chargement infini sur la page Settings
+- Correction des traductions pour le toggle de thème
+- Synchronisation du sélecteur de langue avec la langue active
+
+---
+
 ## [Novembre 2025] - Dernières mises à jour
 
 ### Ajouté

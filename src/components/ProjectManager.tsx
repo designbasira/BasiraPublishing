@@ -85,6 +85,7 @@ export function ProjectManager({
   const [formColor, setFormColor] = useState('#D4AF37');
   const [formImage, setFormImage] = useState<File | null>(null);
   const [formImagePreview, setFormImagePreview] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     loadData();
@@ -122,37 +123,47 @@ export function ProjectManager({
   };
 
   const handleCreateProject = async () => {
+    // Prevent double submission
+    if (isSubmitting) return;
+
     if (!formName.trim()) {
       alert(t('dashboard.project_manager.alerts.name_required'));
       return;
     }
 
-    let coverImageUrl: string | undefined = undefined;
+    setIsSubmitting(true);
 
-    // Upload image if one is selected
-    if (formImage) {
-      const uploadResult = await uploadProjectImage(formImage);
-      if (uploadResult.success && uploadResult.data) {
-        coverImageUrl = uploadResult.data;
-      } else {
-        alert(uploadResult.error || 'Failed to upload image');
-        return;
+    try {
+      let coverImageUrl: string | undefined = undefined;
+
+      // Upload image if one is selected
+      if (formImage) {
+        const uploadResult = await uploadProjectImage(formImage);
+        if (uploadResult.success && uploadResult.data) {
+          coverImageUrl = uploadResult.data;
+        } else {
+          alert(uploadResult.error || 'Failed to upload image');
+          setIsSubmitting(false);
+          return;
+        }
       }
-    }
 
-    const result = await createProject({
-      name: formName.trim(),
-      description: formDescription.trim() || undefined,
-      color: formColor,
-      cover_image: coverImageUrl,
-    });
+      const result = await createProject({
+        name: formName.trim(),
+        description: formDescription.trim() || undefined,
+        color: formColor,
+        cover_image: coverImageUrl,
+      });
 
-    if (result.success) {
-      await loadData();
-      setShowCreateDialog(false);
-      resetForm();
-    } else {
-      alert(result.error || t('dashboard.project_manager.alerts.create_error'));
+      if (result.success) {
+        await loadData();
+        setShowCreateDialog(false);
+        resetForm();
+      } else {
+        alert(result.error || t('dashboard.project_manager.alerts.create_error'));
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -587,19 +598,32 @@ export function ProjectManager({
                 {/* Actions */}
                 <div className="flex gap-3 pt-4">
                   <Button
+                    type="button"
                     onClick={editingProject ? handleUpdateProject : handleCreateProject}
                     className="flex-1 gold-gradient hover:gold-glow"
+                    disabled={isSubmitting || !formName.trim()}
                   >
-                    <Check className="w-4 h-4 mr-2" />
-                    {editingProject ? t('dashboard.project_manager.dialog.save_button') : t('dashboard.project_manager.dialog.create_button')}
+                    {isSubmitting ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                        {t('dashboard.project_manager.dialog.creating')}
+                      </>
+                    ) : (
+                      <>
+                        <Check className="w-4 h-4 mr-2" />
+                        {editingProject ? t('dashboard.project_manager.dialog.save_button') : t('dashboard.project_manager.dialog.create_button')}
+                      </>
+                    )}
                   </Button>
                   <Button
+                    type="button"
                     onClick={() => {
                       setShowCreateDialog(false);
                       cancelEdit();
                     }}
                     variant="outline"
                     className="border-red-500/30 hover:bg-red-500/10 text-red-400"
+                    disabled={isSubmitting}
                   >
                     <X className="w-4 h-4" />
                   </Button>

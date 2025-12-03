@@ -1481,7 +1481,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "Email: contact@basirapublishing.com",
-          "phone": "Telefono: +6285775094497",
+          "phone": "Telefono: +33757750439",
           "dpo": "Responsabile della Protezione dei Dati: contact@basirapublishing.com"
         }
       }
@@ -1591,7 +1591,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "Email: contact@basirapublishing.com",
-          "phone": "Telefono: +6285775094497"
+          "phone": "Telefono: +33757750439"
         }
       }
     },
@@ -1710,7 +1710,7 @@
         },
         "phone": {
           "title": "Tramite Telefono",
-          "number": "+6285775094497",
+          "number": "+33757750439",
           "hours": "Orari: Lun-Ven 9:00-18:00 (GMT+7)"
         }
       },
@@ -1909,6 +1909,34 @@
       "decline": "Rifiuta",
       "settings": "Impostazioni",
       "learn_more": "Scopri di più"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "Passa alla modalità chiara",
+      "switch_to_dark": "Passa alla modalità scura"
+    },
+    "language": {
+      "select": "Seleziona una lingua",
+      "menu": "Menu di selezione della lingua"
+    },
+    "modal": {
+      "close": "Chiudi"
+    },
+    "scroll": {
+      "to_top": "Torna in alto"
+    },
+    "sidebar": {
+      "toggle": "Mostra/Nascondi barra laterale",
+      "title": "Barra laterale",
+      "description": "Mostra la barra laterale mobile"
+    },
+    "pagination": {
+      "previous": "Precedente",
+      "next": "Successivo",
+      "go_to_previous": "Vai alla pagina precedente",
+      "go_to_next": "Vai alla pagina successiva",
+      "more_pages": "Altre pagine"
     }
   }
 }

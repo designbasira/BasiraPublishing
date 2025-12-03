@@ -22,7 +22,7 @@ interface LanguageSelectorProps {
 }
 
 export function LanguageSelector({ direction = 'down' }: LanguageSelectorProps) {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +73,7 @@ export function LanguageSelector({ direction = 'down' }: LanguageSelectorProps) 
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls="language-menu"
-        aria-label="Sélectionner une langue"
+        aria-label={t('accessibility.language.select')}
         className="flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors"
         style={{
           borderColor: theme === 'light' ? 'rgba(244, 175, 55, 0.35)' : 'rgba(212, 175, 55, 0.3)',
@@ -101,7 +101,7 @@ export function LanguageSelector({ direction = 'down' }: LanguageSelectorProps) 
               id="language-menu"
               ref={menuRef}
               role="menu"
-              aria-label="Menu de sélection de langue"
+              aria-label={t('accessibility.language.menu')}
               initial={{ opacity: 0, y: direction === 'up' ? 10 : -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: direction === 'up' ? 10 : -10 }}

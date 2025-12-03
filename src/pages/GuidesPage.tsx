@@ -380,7 +380,7 @@ export function GuidesPage() {
               Request a new guide or tutorial topic. We're constantly adding new content based on user feedback.
             </p>
             <a
-              href="mailto:guides@basirapublishing.com?subject=Guide Request"
+              href="mailto:contact@basirapublishing.com?subject=Guide Request"
               className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all"
               style={{
                 background: theme === 'light'

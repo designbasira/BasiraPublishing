@@ -326,7 +326,7 @@ export function DocumentationPage() {
               Can't find what you're looking for? Our support team is here to help you with any questions or issues.
             </p>
             <a
-              href="mailto:support@basirapublishing.com"
+              href="mailto:contact@basirapublishing.com"
               className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all"
               style={{
                 background: theme === 'light'

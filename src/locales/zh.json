@@ -1481,7 +1481,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "电子邮件：contact@basirapublishing.com",
-          "phone": "电话：+6285775094497",
+          "phone": "电话：+33757750439",
           "dpo": "数据保护官：contact@basirapublishing.com"
         }
       }
@@ -1591,7 +1591,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "电子邮件：contact@basirapublishing.com",
-          "phone": "电话：+6285775094497"
+          "phone": "电话：+33757750439"
         }
       }
     },
@@ -1710,7 +1710,7 @@
         },
         "phone": {
           "title": "通过电话",
-          "number": "+6285775094497",
+          "number": "+33757750439",
           "hours": "工作时间：周一至周五上午9点至下午6点（GMT+7）"
         }
       },
@@ -1909,6 +1909,34 @@
       "decline": "拒绝",
       "settings": "设置",
       "learn_more": "了解更多"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "切换到浅色模式",
+      "switch_to_dark": "切换到深色模式"
+    },
+    "language": {
+      "select": "选择语言",
+      "menu": "语言选择菜单"
+    },
+    "modal": {
+      "close": "关闭"
+    },
+    "scroll": {
+      "to_top": "返回顶部"
+    },
+    "sidebar": {
+      "toggle": "显示/隐藏侧边栏",
+      "title": "侧边栏",
+      "description": "显示移动端侧边栏"
+    },
+    "pagination": {
+      "previous": "上一页",
+      "next": "下一页",
+      "go_to_previous": "转到上一页",
+      "go_to_next": "转到下一页",
+      "more_pages": "更多页面"
     }
   }
 }

@@ -294,6 +294,10 @@
       "legal": "Légal",
       "legal_links": [
         {
+          "label": "Mentions légales",
+          "href": "/legal-notice"
+        },
+        {
           "label": "Confidentialité",
           "href": "/privacy-policy"
         },
@@ -310,7 +314,7 @@
           "href": "/data-deletion-instructions"
         }
       ],
-      "copyright": "© 2025 BasiraPublishing. Tous droits réservés."
+      "copyright": "© 2025 BasiraPublishing - Baraka Digital Web (Saidou Soule). Tous droits réservés."
     },
     "nav": {
       "features": "Fonctionnalités",
@@ -782,8 +786,10 @@
         "description_label": "Description (optionnelle)",
         "description_placeholder": "Décrivez votre projet...",
         "color_label": "Couleur",
+        "image_label": "Image de couverture",
         "create_button": "Créer",
-        "save_button": "Enregistrer"
+        "save_button": "Enregistrer",
+        "creating": "Création..."
       },
       "add_account_dialog": {
         "title": "Ajouter un compte à ce projet",
@@ -936,7 +942,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "Email : contact@basirapublishing.com",
-          "phone": "Téléphone : +6285775094497",
+          "phone": "Téléphone : +33757750439",
           "dpo": "Délégué à la Protection des Données : contact@basirapublishing.com"
         }
       }
@@ -1046,7 +1052,7 @@
           "company": "BasiraPublishing",
           "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
           "email": "Email : contact@basirapublishing.com",
-          "phone": "Téléphone : +6285775094497"
+          "phone": "Téléphone : +33757750439"
         }
       }
     },
@@ -1165,7 +1171,7 @@
         },
         "phone": {
           "title": "Par Téléphone",
-          "number": "+6285775094497",
+          "number": "+33757750439",
           "hours": "Horaires : Lun-Ven 9h-18h (GMT+7)"
         }
       },
@@ -1364,6 +1370,44 @@
       "decline": "Refuser",
       "settings": "Paramètres",
       "learn_more": "En savoir plus"
+    },
+    "legal_notice": {
+      "title": "Mentions Légales",
+      "last_updated": "Dernière mise à jour",
+      "sections": {
+        "publisher": {
+          "title": "Éditeur du Site",
+          "trading_as": "Exerçant sous le nom commercial",
+          "business_number": "Numéro d'entreprise",
+          "address": "Adresse"
+        },
+        "director": {
+          "title": "Directeur de la Publication"
+        },
+        "contact": {
+          "title": "Contact",
+          "email": "Email",
+          "phone": "Téléphone",
+          "website": "Site web"
+        },
+        "hosting": {
+          "title": "Hébergement",
+          "platform": "Plateforme Web",
+          "database": "Base de Données"
+        },
+        "intellectual_property": {
+          "title": "Propriété Intellectuelle",
+          "content": "L'ensemble du contenu de ce site (textes, images, logos, design, code source) est la propriété exclusive de Baraka Digital Web / Saidou Soule ou de ses partenaires. Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite sans l'autorisation écrite préalable de Baraka Digital Web."
+        },
+        "liability": {
+          "title": "Limitation de Responsabilité",
+          "content": "Baraka Digital Web s'efforce de fournir sur le site BasiraPublishing des informations aussi précises que possible. Toutefois, il ne pourra être tenu responsable des omissions, des inexactitudes et des carences dans la mise à jour, qu'elles soient de son fait ou du fait des tiers partenaires qui lui fournissent ces informations. L'utilisateur est seul responsable de l'utilisation qu'il fait des informations et contenus disponibles sur ce site."
+        },
+        "applicable_law": {
+          "title": "Droit Applicable",
+          "content": "Tout litige en relation avec l'utilisation du site BasiraPublishing est soumis au droit français et européen (RGPD). Il est fait attribution exclusive de juridiction aux tribunaux compétents français."
+        }
+      }
     }
   },
   "roadmap": {
@@ -1909,6 +1953,34 @@
       "title": "Intéressé par l'API ?",
       "description": "Rejoignez notre liste d'attente pour être notifié dès le lancement en Q4 2025 et accéder à la beta privée",
       "button": "Rejoindre la liste d'attente"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "Passer en mode clair",
+      "switch_to_dark": "Passer en mode sombre"
+    },
+    "language": {
+      "select": "Sélectionner une langue",
+      "menu": "Menu de sélection de langue"
+    },
+    "modal": {
+      "close": "Fermer"
+    },
+    "scroll": {
+      "to_top": "Remonter en haut de page"
+    },
+    "sidebar": {
+      "toggle": "Afficher/Masquer la barre latérale",
+      "title": "Barre latérale",
+      "description": "Affiche la barre latérale mobile"
+    },
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "go_to_previous": "Aller à la page précédente",
+      "go_to_next": "Aller à la page suivante",
+      "more_pages": "Plus de pages"
     }
   }
 }

@@ -13,6 +13,7 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   modalBackdropVariants,
   modalContentVariants,
@@ -53,6 +54,7 @@ export const AnimatedModal: React.FC<AnimatedModalProps> = ({
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
   const prefs = getAnimationPreferences();
+  const { t } = useTranslation();
 
   // Fermer sur Escape
   const handleKeyDown = useCallback(
@@ -161,7 +163,7 @@ export const AnimatedModal: React.FC<AnimatedModalProps> = ({
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     className="p-2 rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-gray-300 transition-colors"
-                    aria-label="Fermer"
+                    aria-label={t('accessibility.modal.close')}
                   >
                     <X className="w-5 h-5" />
                   </motion.button>

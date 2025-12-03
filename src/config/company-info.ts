@@ -6,8 +6,9 @@
 export const COMPANY_INFO = {
   // Informations générales
   name: "BasiraPublishing",
-  legalName: "BasiraPublishing",
+  legalName: "Baraka Digital Web",
   businessNumber: "1000000006838488",
+  owner: "Saidou Soule",
 
   // Adresse
   address: {
@@ -22,15 +23,15 @@ export const COMPANY_INFO = {
   // Contact
   contact: {
     email: "contact@basirapublishing.com",
-    phone: "+6285775094497",
+    phone: "+33757750439",
     supportEmail: "contact@basirapublishing.com",
     dpoEmail: "contact@basirapublishing.com" // Data Protection Officer
   },
 
   // Responsable légal
   legalRepresentative: {
-    name: "Soule Saidou",
-    title: "Developper web",
+    name: "Saidou Soule",
+    title: "Web Developer",
     email: "contact@basirapublishing.com"
   },
 
@@ -42,7 +43,8 @@ export const COMPANY_INFO = {
     dataDeletion: "https://basirapublishing.com/data-deletion",
     dataDeletionInstructions: "https://basirapublishing.com/data-deletion-instructions",
     support: "https://basirapublishing.com/support",
-    about: "https://basirapublishing.com/about"
+    about: "https://basirapublishing.com/about",
+    legalNotice: "https://basirapublishing.com/legal-notice"
   },
 
   // Description du service

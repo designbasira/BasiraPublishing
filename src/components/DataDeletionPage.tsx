@@ -48,7 +48,7 @@ export function DataDeletionPage() {
                 <h3 className="font-semibold text-foreground mb-2">2. Suppression par Email</h3>
                 <p className="mb-2">Envoyez un email à:</p>
                 <div className="bg-background p-3 rounded border border-border">
-                  <strong className="text-gold">privacy@basirapublishing.com</strong>
+                  <strong className="text-gold">contact@basirapublishing.com</strong>
                 </div>
                 <p className="mt-2 mb-2">Incluez les informations suivantes:</p>
                 <ul className="list-disc list-inside space-y-1 ml-4">
@@ -126,7 +126,7 @@ export function DataDeletionPage() {
               de confidentialité:
             </p>
             <div className="mt-3 p-4 bg-secondary/50 rounded-lg border border-border">
-              <p><strong>Email:</strong> privacy@basirapublishing.com</p>
+              <p><strong>Email:</strong> contact@basirapublishing.com</p>
               <p className="mt-1"><strong>Délai de réponse:</strong> 48 heures ouvrées</p>
             </div>
           </section>
