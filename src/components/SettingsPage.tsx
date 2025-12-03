@@ -98,10 +98,13 @@ export function SettingsPage() {
 
   // Récupérer la langue actuelle depuis i18n, localStorage ou défaut
   const getCurrentLanguage = () => {
-    // Priorité: i18n.language (actif) > localStorage > défaut "fr"
+    // Priorité: i18n.language (actif) > localStorage (clé utilisée par l'app) > défaut "fr"
     const i18nLang = i18n.language;
-    const storedLang = localStorage.getItem('i18nextLng');
-    return i18nLang || storedLang || "fr";
+    // La clé utilisée par l'application est 'basirapublishing_language' (voir src/lib/i18n.ts)
+    const storedLang = localStorage.getItem('basirapublishing_language');
+    const result = i18nLang || storedLang || "fr";
+    console.log('[Settings] getCurrentLanguage:', { i18nLang, storedLang, result });
+    return result;
   };
 
   const [preferences, setPreferences] = useState<UserPreferences>({
