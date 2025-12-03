@@ -202,14 +202,28 @@ export default function App() {
 
   // Fonction de déconnexion
   const handleLogout = useCallback(async () => {
+    console.log("[Dashboard] Logout button clicked");
     try {
       const supabase = getSupabaseClient();
-      await supabase.auth.signOut();
-      console.log("[Dashboard] User logged out");
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        console.error("[Dashboard] Supabase signOut error:", error);
+      }
+
+      console.log("[Dashboard] User logged out successfully");
+
+      // Nettoyer le localStorage
+      localStorage.removeItem('sb-auth-token');
+      localStorage.removeItem('supabase.auth.token');
+
       // Rediriger vers la page d'accueil
       window.location.href = '/';
     } catch (error) {
       console.error("[Dashboard] Error logging out:", error);
+      // Fallback: forcer la redirection même en cas d'erreur
+      localStorage.clear();
+      window.location.href = '/';
     }
   }, []);
 
