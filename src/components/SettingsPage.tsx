@@ -274,11 +274,23 @@ export function SettingsPage() {
 
         if (!error && dbPrefs) {
           loadedPrefs = {
-            language: dbPrefs.language || currentLanguage,
+            // IMPORTANT: Toujours utiliser la langue active de i18n (celle que l'utilisateur a sélectionnée)
+            // et non celle de la base de données qui peut être obsolète
+            language: currentLanguage,
             darkMode: dbPrefs.dark_mode ?? true,
             notifications: dbPrefs.notifications || preferences.notifications,
           };
-          console.log("[Settings] Loaded preferences from Supabase");
+          console.log("[Settings] Loaded preferences from Supabase, using i18n language:", currentLanguage);
+
+          // Mettre à jour la langue dans Supabase si elle diffère
+          if (dbPrefs.language !== currentLanguage) {
+            console.log("[Settings] Syncing language to Supabase:", currentLanguage);
+            supabase
+              .from("user_preferences")
+              .update({ language: currentLanguage })
+              .eq("user_id", user.id)
+              .then(() => console.log("[Settings] Language synced to Supabase"));
+          }
         }
       } catch (dbError) {
         console.warn("[Settings] Could not load from Supabase:", dbError);
