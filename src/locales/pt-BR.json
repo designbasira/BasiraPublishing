@@ -393,6 +393,10 @@
         "title": "Preferências",
         "dark_mode": "Modo escuro",
         "dark_mode_desc": "Ativar tema escuro",
+        "light_mode": "Modo claro",
+        "light_mode_desc": "Ativar tema claro",
+        "activate_light_theme": "Ativar tema claro",
+        "activate_dark_theme": "Ativar tema escuro",
         "language": "Idioma da interface",
         "language_desc": "Escolher idioma do aplicativo",
         "save": "Salvar preferências"

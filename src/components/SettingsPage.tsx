@@ -1196,10 +1196,10 @@ export function SettingsPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 style={{ color: theme === 'dark' ? '#FFFFFF' : '#2A1F12', marginBottom: '8px' }}>
-                      {theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
+                      {theme === 'dark' ? t('dashboard.settings.preferences.activate_light_theme') : t('dashboard.settings.preferences.activate_dark_theme')}
                     </h4>
                     <p className="text-sm" style={{ color: theme === 'dark' ? '#FFFFFF' : '#2A1F12' }}>
-                      {theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
+                      {theme === 'dark' ? t('dashboard.settings.preferences.light_mode_desc') : t('dashboard.settings.preferences.dark_mode_desc')}
                     </p>
                   </div>
                   <Switch
@@ -1212,7 +1212,7 @@ export function SettingsPage() {
                       backgroundColor: theme === 'light' ? '#FFC327' : '#4A4A4A',
                     }}
                     className={theme === 'light' ? 'data-[state=checked]:bg-[#E0AC14] data-[state=unchecked]:bg-[#FFC327]' : 'data-[state=checked]:bg-[#6B6B6B] data-[state=unchecked]:bg-[#4A4A4A]'}
-                    aria-label={theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
+                    aria-label={theme === 'dark' ? t('dashboard.settings.preferences.activate_light_theme') : t('dashboard.settings.preferences.activate_dark_theme')}
                   />
                 </div>
                 <div className="flex items-center justify-between">

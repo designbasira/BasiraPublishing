@@ -701,6 +701,10 @@
         "title": "Préférences",
         "dark_mode": "Mode sombre",
         "dark_mode_desc": "Activer le thème sombre",
+        "light_mode": "Mode clair",
+        "light_mode_desc": "Activer le thème clair",
+        "activate_light_theme": "Activer le thème clair",
+        "activate_dark_theme": "Activer le thème sombre",
         "language": "Langue de l'interface",
         "language_desc": "Choisir la langue de l'application",
         "save": "Enregistrer les préférences"

@@ -393,6 +393,10 @@
         "title": "환경 설정",
         "dark_mode": "다크 모드",
         "dark_mode_desc": "다크 테마 활성화",
+        "light_mode": "라이트 모드",
+        "light_mode_desc": "라이트 테마 활성화",
+        "activate_light_theme": "라이트 테마 활성화",
+        "activate_dark_theme": "다크 테마 활성화",
         "language": "인터페이스 언어",
         "language_desc": "앱 언어 선택",
         "save": "환경 설정 저장"

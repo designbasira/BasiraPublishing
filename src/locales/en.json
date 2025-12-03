@@ -393,6 +393,10 @@
         "title": "Preferences",
         "dark_mode": "Dark mode",
         "dark_mode_desc": "Enable dark theme",
+        "light_mode": "Light mode",
+        "light_mode_desc": "Enable light theme",
+        "activate_light_theme": "Enable light theme",
+        "activate_dark_theme": "Enable dark theme",
         "language": "Interface language",
         "language_desc": "Choose app language",
         "save": "Save preferences"

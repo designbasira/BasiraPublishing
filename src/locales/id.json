@@ -393,6 +393,10 @@
         "title": "Preferensi",
         "dark_mode": "Mode gelap",
         "dark_mode_desc": "Aktifkan tema gelap",
+        "light_mode": "Mode terang",
+        "light_mode_desc": "Aktifkan tema terang",
+        "activate_light_theme": "Aktifkan tema terang",
+        "activate_dark_theme": "Aktifkan tema gelap",
         "language": "Bahasa antarmuka",
         "language_desc": "Pilih bahasa aplikasi",
         "save": "Simpan preferensi"

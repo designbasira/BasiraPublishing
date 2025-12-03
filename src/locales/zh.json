@@ -393,6 +393,10 @@
         "title": "偏好设置",
         "dark_mode": "深色模式",
         "dark_mode_desc": "启用深色主题",
+        "light_mode": "浅色模式",
+        "light_mode_desc": "启用浅色主题",
+        "activate_light_theme": "启用浅色主题",
+        "activate_dark_theme": "启用深色主题",
         "language": "界面语言",
         "language_desc": "选择应用语言",
         "save": "保存偏好"

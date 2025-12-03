@@ -393,6 +393,10 @@
         "title": "Preferenze",
         "dark_mode": "Modalità scura",
         "dark_mode_desc": "Attiva tema scuro",
+        "light_mode": "Modalità chiara",
+        "light_mode_desc": "Attiva tema chiaro",
+        "activate_light_theme": "Attiva tema chiaro",
+        "activate_dark_theme": "Attiva tema scuro",
         "language": "Lingua dell'interfaccia",
         "language_desc": "Scegli la lingua dell'applicazione",
         "save": "Salva preferenze"

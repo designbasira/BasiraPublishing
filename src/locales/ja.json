@@ -393,6 +393,10 @@
         "title": "設定",
         "dark_mode": "ダークモード",
         "dark_mode_desc": "ダークテーマを有効にする",
+        "light_mode": "ライトモード",
+        "light_mode_desc": "ライトテーマを有効にする",
+        "activate_light_theme": "ライトテーマを有効にする",
+        "activate_dark_theme": "ダークテーマを有効にする",
         "language": "インターフェース言語",
         "language_desc": "アプリの言語を選択",
         "save": "設定を保存"
