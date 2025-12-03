@@ -96,8 +96,16 @@ export function SettingsPage() {
     avatar_url: "",
   });
 
+  // Récupérer la langue actuelle depuis i18n, localStorage ou défaut
+  const getCurrentLanguage = () => {
+    // Priorité: i18n.language (actif) > localStorage > défaut "fr"
+    const i18nLang = i18n.language;
+    const storedLang = localStorage.getItem('i18nextLng');
+    return i18nLang || storedLang || "fr";
+  };
+
   const [preferences, setPreferences] = useState<UserPreferences>({
-    language: i18n.language || "fr",
+    language: getCurrentLanguage(),
     darkMode: true,
     notifications: {
       scheduledPosts: true,
@@ -155,6 +163,14 @@ export function SettingsPage() {
       }
     };
   }, []);
+
+  // Synchroniser la langue des préférences avec i18n quand i18n change
+  useEffect(() => {
+    const currentLang = i18n.language;
+    if (currentLang && currentLang !== preferences.language) {
+      setPreferences(prev => ({ ...prev, language: currentLang }));
+    }
+  }, [i18n.language]);
 
   // Fonction de sauvegarde automatique des notifications (debounced)
   const autoSaveNotifications = useCallback(async (newPreferences: UserPreferences) => {
@@ -241,7 +257,8 @@ export function SettingsPage() {
       });
 
       // Charger les préférences - priorité: Supabase > localStorage > défaut
-      const currentLanguage = i18n.language || "fr";
+      // Utiliser la langue actuelle de i18n ou celle stockée dans localStorage
+      const currentLanguage = getCurrentLanguage();
       let loadedPrefs: UserPreferences | null = null;
 
       // 1. Essayer de charger depuis Supabase
