@@ -49,16 +49,27 @@ export function DataDeletionCallbackPage() {
 
       if (insertError) {
         console.error('Error creating deletion request:', insertError);
+        toast.error("Impossible d'enregistrer la demande. Veuillez réessayer plus tard.");
+        setIsSubmitting(false);
+        return;
       }
 
-      // 3. Appeler l'Edge Function pour supprimer l'utilisateur et toutes ses données
+      // 3. Vérifier que l'URL Supabase est configurée
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      if (!supabaseUrl) {
+        console.error('Supabase URL missing from environment');
+        toast.error("Configuration manquante. Veuillez contacter le support.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      // 4. Appeler l'Edge Function pour supprimer l'utilisateur et toutes ses données
       let deletionStats = {
         projects: 0,
         social_connections: 0,
         preferences: false
       };
 
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://cyyahmwjvfnyqjbekaom.supabase.co';
       const response = await fetch(`${supabaseUrl}/functions/v1/delete-user`, {
         method: 'POST',
         headers: {

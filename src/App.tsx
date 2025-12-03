@@ -63,18 +63,23 @@ function App() {
     };
 
     // Check initial session
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (session?.user) {
-        // Vérifier si l'utilisateur existe toujours sur le serveur
-        const exists = await checkUserExists();
-        if (exists) {
-          setIsAuthenticated(true);
+    supabase.auth.getSession()
+      .then(async ({ data: { session } }) => {
+        if (session?.user) {
+          // Vérifier si l'utilisateur existe toujours sur le serveur
+          const exists = await checkUserExists();
+          if (exists) {
+            setIsAuthenticated(true);
+          }
+          // Si !exists, setIsAuthenticated(false) est déjà appelé dans checkUserExists
+        } else {
+          setIsAuthenticated(false);
         }
-        // Si !exists, setIsAuthenticated(false) est déjà appelé dans checkUserExists
-      } else {
+      })
+      .catch((sessionError) => {
+        console.error('[App] Failed to fetch session:', sessionError);
         setIsAuthenticated(false);
-      }
-    });
+      });
 
     // Listen for auth changes
     const {
