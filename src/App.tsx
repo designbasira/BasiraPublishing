@@ -103,19 +103,23 @@ function App() {
     // Lancer l'initialisation
     initializeAuth();
 
-    // Écouter les changements d'auth SEULEMENT après l'initialisation
+    // Écouter les changements d'auth
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
-      // Ignorer les événements pendant l'initialisation
-      if (!authCheckCompleteRef.current) {
-        console.log('[App] Auth event ignored during init:', event);
-        return;
-      }
-
       if (!isMountedRef.current) return;
 
       console.log('[App] Auth state changed:', event);
+
+      // SIGNED_IN est critique - toujours le traiter (OAuth callback)
+      if (event === 'SIGNED_IN' && session) {
+        console.log('[App] User signed in via OAuth');
+        setIsAuthenticated(true);
+        setShouldRedirectToDashboard(true);
+        authCheckCompleteRef.current = true;
+        setAuthReady(true);
+        return;
+      }
 
       if (event === 'SIGNED_OUT') {
         setIsAuthenticated(false);
@@ -123,15 +127,19 @@ function App() {
         return;
       }
 
-      if (event === 'SIGNED_IN' && session) {
-        setIsAuthenticated(true);
-        setShouldRedirectToDashboard(true);
+      // Ignorer les autres événements pendant l'initialisation
+      if (!authCheckCompleteRef.current) {
+        console.log('[App] Auth event ignored during init:', event);
         return;
       }
 
-      // Pour les autres événements
+      // Pour les événements de maintenance, ne pas changer l'état
       if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
-        // Ne pas changer l'état d'auth pour ces événements
+        return;
+      }
+
+      // INITIAL_SESSION est géré par initializeAuth()
+      if (event === 'INITIAL_SESSION') {
         return;
       }
 
