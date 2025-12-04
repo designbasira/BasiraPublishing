@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, lazy, Suspense } from "react";
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -95,30 +95,39 @@ export default function App() {
   const [isMobile, setIsMobile] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [userLoading, setUserLoading] = useState(true);
+  const isMountedRef = useRef(true);
 
   // Récupérer l'utilisateur connecté
   useEffect(() => {
+    isMountedRef.current = true;
+
     async function loadUser() {
       try {
         const supabase = getSupabaseClient();
         const { data: { user } } = await supabase.auth.getUser();
+
+        if (!isMountedRef.current) return;
 
         if (user) {
           console.log("[Dashboard] User logged in:", user);
           setUser(user);
         } else {
           console.log("[Dashboard] No user logged in");
-          // Optionnel : rediriger vers la page de connexion
-          // window.location.href = '/';
         }
       } catch (error) {
         console.error("[Dashboard] Error loading user:", error);
       } finally {
-        setUserLoading(false);
+        if (isMountedRef.current) {
+          setUserLoading(false);
+        }
       }
     }
 
     loadUser();
+
+    return () => {
+      isMountedRef.current = false;
+    };
   }, []);
 
   useEffect(() => {

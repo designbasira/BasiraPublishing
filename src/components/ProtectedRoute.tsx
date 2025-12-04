@@ -6,7 +6,7 @@
  * Si non authentifié, redirige vers la landing page
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Navigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { TwoFactorVerification } from "./TwoFactorVerification";
@@ -22,40 +22,72 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [requires2FA, setRequires2FA] = useState(false);
   const [twoFAVerified, setTwoFAVerified] = useState(false);
+  const isMountedRef = useRef(true);
+  const initialCheckDoneRef = useRef(false);
 
   useEffect(() => {
+    isMountedRef.current = true;
+    initialCheckDoneRef.current = false;
+
     // Check if 2FA was already verified in this session
     const sessionVerified = sessionStorage.getItem("2fa_verified");
     if (sessionVerified === "true") {
       setTwoFAVerified(true);
     }
 
-    // Check current session
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (session) {
-        setAuthenticated(true);
-        setUserId(session.user.id);
-        setUserEmail(session.user.email || null);
+    // Check current session - une seule fois
+    const checkSession = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
 
-        // Check if user has 2FA enabled
-        const { data: twoFAData } = await supabase
-          .from("user_2fa_settings")
-          .select("enabled")
-          .eq("user_id", session.user.id)
-          .eq("enabled", true)
-          .single();
+        if (!isMountedRef.current) return;
 
-        if (twoFAData) {
-          setRequires2FA(true);
+        if (session) {
+          setAuthenticated(true);
+          setUserId(session.user.id);
+          setUserEmail(session.user.email || null);
+
+          // Check if user has 2FA enabled
+          try {
+            const { data: twoFAData } = await supabase
+              .from("user_2fa_settings")
+              .select("enabled")
+              .eq("user_id", session.user.id)
+              .eq("enabled", true)
+              .single();
+
+            if (isMountedRef.current && twoFAData) {
+              setRequires2FA(true);
+            }
+          } catch {
+            // 2FA not enabled or error - continue without 2FA
+          }
+        }
+      } catch (error) {
+        console.error('[ProtectedRoute] Session check error:', error);
+      } finally {
+        if (isMountedRef.current) {
+          initialCheckDoneRef.current = true;
+          setLoading(false);
         }
       }
-      setLoading(false);
-    });
+    };
 
-    // Listen for auth changes
+    checkSession();
+
+    // Listen for auth changes - seulement après le check initial
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Ignorer pendant l'initialisation
+      if (!initialCheckDoneRef.current) return;
+      if (!isMountedRef.current) return;
+
+      // Ignorer les événements de refresh token
+      if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        return;
+      }
+
       setAuthenticated(!!session);
 
       if (session) {
@@ -63,15 +95,19 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
         setUserEmail(session.user.email || null);
 
         // Check if user has 2FA enabled
-        const { data: twoFAData } = await supabase
-          .from("user_2fa_settings")
-          .select("enabled")
-          .eq("user_id", session.user.id)
-          .eq("enabled", true)
-          .single();
+        try {
+          const { data: twoFAData } = await supabase
+            .from("user_2fa_settings")
+            .select("enabled")
+            .eq("user_id", session.user.id)
+            .eq("enabled", true)
+            .single();
 
-        if (twoFAData) {
-          setRequires2FA(true);
+          if (isMountedRef.current && twoFAData) {
+            setRequires2FA(true);
+          }
+        } catch {
+          // 2FA not enabled
         }
       } else {
         // User logged out - clear 2FA session
@@ -80,11 +116,12 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
         setTwoFAVerified(false);
         setRequires2FA(false);
       }
-
-      setLoading(false);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      isMountedRef.current = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   // Handle 2FA verification success

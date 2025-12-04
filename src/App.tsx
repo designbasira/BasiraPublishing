@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { LandingPage } from "./pages/LandingPage";
 import DashboardLayout from "./components/DashboardLayout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -23,6 +23,9 @@ import { CookieConsentBanner } from "./components/CookieConsentBanner";
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [shouldRedirectToDashboard, setShouldRedirectToDashboard] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+  const isMountedRef = useRef(true);
+  const authCheckCompleteRef = useRef(false);
 
   // Handle Telegram OAuth redirect - Telegram returns data in hash fragment
   useEffect(() => {
@@ -36,55 +39,82 @@ function App() {
     }
   }, []);
 
-  useEffect(() => {
-    // Fonction pour vérifier si l'utilisateur existe toujours dans la base
-    const checkUserExists = async (): Promise<boolean> => {
-      try {
-        // Essayer de récupérer l'utilisateur actuel depuis le serveur
-        const { data: userData, error: userError } = await supabase.auth.getUser();
+  // Fonction stable pour vérifier si l'utilisateur existe
+  const checkUserExists = useCallback(async (): Promise<boolean> => {
+    if (!isMountedRef.current) return false;
 
-        // Si erreur ou pas d'utilisateur, l'utilisateur n'existe plus
-        if (userError || !userData?.user) {
-          console.log('[App] User no longer exists, signing out...', userError?.message);
-          // Nettoyer et déconnecter
-          localStorage.clear();
-          sessionStorage.clear();
-          await supabase.auth.signOut();
+    try {
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+
+      if (!isMountedRef.current) return false;
+
+      if (userError || !userData?.user) {
+        console.log('[App] User no longer exists, signing out...', userError?.message);
+        localStorage.clear();
+        sessionStorage.clear();
+        await supabase.auth.signOut();
+        if (isMountedRef.current) {
           setIsAuthenticated(false);
-          return false;
         }
-
-        return true;
-      } catch (error) {
-        console.error('[App] Error checking user existence:', error);
-        // En cas d'erreur réseau, on garde l'utilisateur connecté
-        return true;
+        return false;
       }
-    };
 
-    // Check initial session
-    supabase.auth.getSession()
-      .then(async ({ data: { session } }) => {
+      return true;
+    } catch (error) {
+      console.error('[App] Error checking user existence:', error);
+      return true;
+    }
+  }, []);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    authCheckCompleteRef.current = false;
+
+    // Initialisation de l'auth - une seule fois
+    const initializeAuth = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (!isMountedRef.current) return;
+
         if (session?.user) {
-          // Vérifier si l'utilisateur existe toujours sur le serveur
           const exists = await checkUserExists();
+          if (!isMountedRef.current) return;
+
           if (exists) {
             setIsAuthenticated(true);
           }
-          // Si !exists, setIsAuthenticated(false) est déjà appelé dans checkUserExists
         } else {
           setIsAuthenticated(false);
         }
-      })
-      .catch((sessionError) => {
-        console.error('[App] Failed to fetch session:', sessionError);
-        setIsAuthenticated(false);
-      });
+      } catch (error) {
+        console.error('[App] Failed to fetch session:', error);
+        if (isMountedRef.current) {
+          setIsAuthenticated(false);
+        }
+      } finally {
+        if (isMountedRef.current) {
+          authCheckCompleteRef.current = true;
+          setAuthReady(true);
+        }
+      }
+    };
 
-    // Listen for auth changes
+    // Lancer l'initialisation
+    initializeAuth();
+
+    // Écouter les changements d'auth SEULEMENT après l'initialisation
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Ignorer les événements pendant l'initialisation
+      if (!authCheckCompleteRef.current) {
+        console.log('[App] Auth event ignored during init:', event);
+        return;
+      }
+
+      if (!isMountedRef.current) return;
+
       console.log('[App] Auth state changed:', event);
 
       if (event === 'SIGNED_OUT') {
@@ -99,23 +129,31 @@ function App() {
         return;
       }
 
-      // Pour les autres événements, mettre à jour l'état
+      // Pour les autres événements
+      if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        // Ne pas changer l'état d'auth pour ces événements
+        return;
+      }
+
       setIsAuthenticated(!!session);
     });
 
-    // Vérifier périodiquement si l'utilisateur existe toujours (toutes les 30 secondes)
+    // Vérifier périodiquement si l'utilisateur existe (toutes les 60 secondes)
     const intervalId = setInterval(async () => {
+      if (!isMountedRef.current || !authCheckCompleteRef.current) return;
+
       const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
+      if (session?.user && isMountedRef.current) {
         await checkUserExists();
       }
-    }, 30000);
+    }, 60000);
 
     return () => {
+      isMountedRef.current = false;
       subscription.unsubscribe();
       clearInterval(intervalId);
     };
-  }, []);
+  }, [checkUserExists]);
 
   // Show loading state while checking authentication
   if (isAuthenticated === null) {
