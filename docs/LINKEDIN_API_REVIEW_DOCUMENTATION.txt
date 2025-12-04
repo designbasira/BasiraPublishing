@@ -1,0 +1,768 @@
+================================================================================
+BASIRA PUBLISHING - LINKEDIN API PRODUCTION REQUEST
+================================================================================
+
+Application Name: BasiraPublishing
+Client ID: 860ym3xzmi7qeo
+Website: https://basirapublishing.com
+Company: BasiraPublishing
+Category: Social Media Management / Content Publishing
+Submission Date: December 2025
+
+================================================================================
+1. APPLICATION OVERVIEW
+================================================================================
+
+BasiraPublishing is a comprehensive social media management platform that
+enables users to publish content across 12 different social networks from a
+single unified interface.
+
+The platform helps content creators, businesses, and social media managers
+save time by allowing them to:
+- Create content once and publish to multiple platforms simultaneously
+- Manage multiple social media accounts from one dashboard
+- Schedule posts for optimal engagement times
+- Track performance analytics across all connected platforms
+- Organize accounts by thematic projects (e.g., Beauty, Sports, Fashion)
+
+================================================================================
+2. LINKEDIN PRODUCTS REQUESTED
+================================================================================
+
+2.1 SIGN IN WITH LINKEDIN USING OPENID CONNECT
+----------------------------------------------
+
+Purpose: Authenticate users via LinkedIn and retrieve basic profile information
+
+Scopes Requested:
+- openid: OpenID Connect authentication
+- profile: Access to basic profile information (name, picture)
+- email: Access to user's email address
+
+Use Cases:
+- User authentication via LinkedIn Single Sign-On
+- Display user's name and profile picture in our dashboard
+- Identify which LinkedIn account is connected
+- Personalized user experience
+
+Data Retrieved:
+- sub (LinkedIn Member ID)
+- name (Full name)
+- given_name (First name)
+- family_name (Last name)
+- picture (Profile picture URL)
+- email (Email address)
+- email_verified (Email verification status)
+
+2.2 SHARE ON LINKEDIN
+---------------------
+
+Purpose: Enable users to publish posts to their LinkedIn profile
+
+Scope Requested:
+- w_member_social: Post, comment, and like on behalf of the member
+
+Use Cases:
+- Publish text posts to user's LinkedIn profile
+- Publish posts with images
+- Publish posts with article links
+- Cross-platform publishing (same content to LinkedIn + other platforms)
+- Scheduled posting to LinkedIn
+
+Capabilities:
+- Create UGC Posts (User Generated Content)
+- Upload and attach images to posts
+- Share articles with rich previews
+- Set post visibility (Public, Connections only)
+- Delete posts created through our app
+
+================================================================================
+3. HOW THE APPLICATION WORKS
+================================================================================
+
+3.1 USER FLOW - LINKEDIN CONNECTION
+-----------------------------------
+
+Step 1: User Registration
+- User creates an account on https://basirapublishing.com
+- Options: Email/Password OR Google OAuth
+- Account stored in Supabase authentication system
+
+Step 2: Navigate to Connected Accounts
+- User logs into their BasiraPublishing dashboard
+- Clicks on "Accounts" or "Comptes" in the navigation menu
+- Sees a list of 12 available social platforms including LinkedIn
+
+Step 3: Initiate LinkedIn Connection
+- User clicks "Connect" button on the LinkedIn card
+- Application generates OAuth URL with:
+  * Client ID: 860ym3xzmi7qeo
+  * Redirect URI: https://basirapublishing.com/auth/callback/linkedin
+  * Scope: openid profile w_member_social
+  * State: CSRF token for security
+- User is redirected to LinkedIn's authorization page
+
+Step 4: LinkedIn Authorization
+- User sees LinkedIn's permission dialog
+- Permissions requested:
+  * "Use your name and photo"
+  * "Post, comment, and like on LinkedIn on your behalf"
+- User clicks "Allow" to grant access
+- LinkedIn redirects back to our callback URL with authorization code
+
+Step 5: Token Exchange
+- Our backend exchanges the authorization code for access token
+- Request sent via Supabase Edge Function (CORS bypass)
+- Endpoint: https://www.linkedin.com/oauth/v2/accessToken
+- We receive: access_token, expires_in, refresh_token (if granted)
+
+Step 6: Profile Retrieval
+- We fetch user information using LinkedIn API:
+  GET https://api.linkedin.com/v2/userinfo
+- Retrieved data: sub (member ID), name, picture, email
+
+Step 7: Secure Storage
+- Access token is encrypted using AES-256
+- Stored in Supabase database table: social_connections
+- Fields stored:
+  * platform: "linkedin"
+  * user_id: (BasiraPublishing user ID)
+  * access_token: (encrypted)
+  * expires_at: (timestamp)
+  * external_account_id: (LinkedIn member sub)
+  * username: (Full name)
+  * connected: true
+  * profile_data: (JSON with profile info)
+
+Step 8: Confirmation
+- User sees success message: "LinkedIn connected successfully!"
+- LinkedIn card now shows "Connected" badge
+- User's LinkedIn name is displayed
+- Options to "Disconnect" or view "Settings" are available
+
+3.2 USER FLOW - PUBLISHING TO LINKEDIN
+--------------------------------------
+
+Step 1: Create Content
+- User navigates to "Create Post" or "Nouvelle Publication"
+- User writes post content (up to 3000 characters)
+- User optionally adds:
+  * Images (up to 9 images)
+  * Article link with title and description
+- User selects target platforms (LinkedIn checked)
+
+Step 2: Configure LinkedIn Options
+- Visibility: PUBLIC (default) or CONNECTIONS
+- Preview how the post will appear on LinkedIn
+
+Step 3: Publish
+- User clicks "Publish Now" or "Schedule"
+- For immediate publish:
+  1. If images included: Upload images via registerUpload API
+  2. Create UGC Post via POST /v2/ugcPosts
+  3. Return post URL to user
+- Success confirmation shown with LinkedIn post URL
+
+Step 4: Track Performance
+- Post appears in user's LinkedIn activity
+- Basic analytics available (likes, comments)
+
+3.3 DATA FLOW DIAGRAM
+----------------------
+
+[User Browser]
+    | (1. Click "Connect LinkedIn")
+    v
+[BasiraPublishing Frontend]
+    | (2. Generate OAuth URL)
+    v
+[LinkedIn OAuth Server]
+    | (3. User authorizes)
+    v
+[BasiraPublishing Callback]
+    | (4. Exchange code for token via Edge Function)
+    v
+[LinkedIn API]
+    | (5. Fetch profile with token)
+    v
+[BasiraPublishing Backend]
+    | (6. Encrypt & store token)
+    v
+[Supabase Database]
+    | (7. Confirmation to user)
+    v
+[User Dashboard - "Connected" status]
+
+================================================================================
+4. TECHNICAL IMPLEMENTATION
+================================================================================
+
+4.1 TECHNOLOGY STACK
+--------------------
+
+Frontend:
+- React 18 with TypeScript
+- Vite for build system
+- React Router for navigation
+- TailwindCSS for styling
+
+Backend/Infrastructure:
+- Supabase for authentication and database
+- Supabase Edge Functions for OAuth token exchange (CORS)
+- Vercel for hosting and deployment
+
+Security:
+- HTTPS enforced on all connections
+- OAuth 2.0 state parameter for CSRF protection
+- AES-256 encryption for token storage
+- Row Level Security (RLS) on Supabase tables
+- No sensitive data in frontend code
+- Client Secret stored only in Edge Functions
+
+4.2 API ENDPOINTS USED
+----------------------
+
+LinkedIn OAuth Flow:
+- Authorization: https://www.linkedin.com/oauth/v2/authorization
+- Token Exchange: https://www.linkedin.com/oauth/v2/accessToken
+
+LinkedIn API v2:
+- User Info: https://api.linkedin.com/v2/userinfo
+- Profile: https://api.linkedin.com/v2/me
+- UGC Posts: https://api.linkedin.com/v2/ugcPosts
+- Assets Upload: https://api.linkedin.com/v2/assets?action=registerUpload
+- Social Actions: https://api.linkedin.com/v2/socialActions/{postUrn}
+
+4.3 DATA STORAGE & SECURITY
+----------------------------
+
+Database: Supabase PostgreSQL
+
+Table: social_connections
+Schema:
+- id: UUID (primary key)
+- user_id: UUID (foreign key to auth.users)
+- platform: TEXT ('linkedin')
+- access_token: TEXT (encrypted with AES-256)
+- refresh_token: TEXT (encrypted, if available)
+- expires_at: TIMESTAMP
+- external_account_id: TEXT (LinkedIn member sub)
+- username: TEXT (Full name)
+- profile_data: JSONB (picture, headline)
+- connected: BOOLEAN
+- last_sync_at: TIMESTAMP
+- created_at: TIMESTAMP
+
+Security Policies:
+- Row Level Security (RLS) enabled
+- Users can only access their own connections
+- Tokens encrypted at rest
+- Encrypted in transit (SSL/TLS)
+- Automatic token refresh before expiration
+
+Data Processors:
+1. Supabase Inc. (USA) - Database hosting, SOC 2 Type 2 certified
+2. Vercel Inc. (USA) - Application hosting, GDPR compliant
+
+4.4 ERROR HANDLING
+------------------
+
+We handle these scenarios gracefully:
+
+- User denies permission: Show "Authorization cancelled" message
+- Invalid token: Prompt re-authentication
+- Expired token: Display "Reconnect" prompt
+- Network errors: Retry logic with exponential backoff
+- Rate limits: Queue system respecting LinkedIn limits
+- Post too long: Client-side validation (3000 char limit)
+- Image upload failure: Clear error with retry option
+
+================================================================================
+5. POST PUBLISHING IMPLEMENTATION
+================================================================================
+
+5.1 TEXT POST
+-------------
+
+Request:
+POST https://api.linkedin.com/v2/ugcPosts
+Authorization: Bearer {access_token}
+X-Restli-Protocol-Version: 2.0.0
+Content-Type: application/json
+
+{
+  "author": "urn:li:person:{member_id}",
+  "lifecycleState": "PUBLISHED",
+  "specificContent": {
+    "com.linkedin.ugc.ShareContent": {
+      "shareCommentary": {
+        "text": "Post content here..."
+      },
+      "shareMediaCategory": "NONE"
+    }
+  },
+  "visibility": {
+    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+  }
+}
+
+5.2 POST WITH IMAGE
+-------------------
+
+Step 1: Register Upload
+POST https://api.linkedin.com/v2/assets?action=registerUpload
+{
+  "registerUploadRequest": {
+    "recipes": ["urn:li:digitalmediaRecipe:feedshare-image"],
+    "owner": "urn:li:person:{member_id}",
+    "serviceRelationships": [{
+      "relationshipType": "OWNER",
+      "identifier": "urn:li:userGeneratedContent"
+    }]
+  }
+}
+
+Step 2: Upload Binary
+PUT {uploadUrl from step 1}
+Content-Type: image/jpeg
+{binary image data}
+
+Step 3: Create Post with Asset
+POST https://api.linkedin.com/v2/ugcPosts
+{
+  "author": "urn:li:person:{member_id}",
+  "lifecycleState": "PUBLISHED",
+  "specificContent": {
+    "com.linkedin.ugc.ShareContent": {
+      "shareCommentary": { "text": "Caption..." },
+      "shareMediaCategory": "IMAGE",
+      "media": [{
+        "status": "READY",
+        "media": "{asset_urn_from_step_1}"
+      }]
+    }
+  },
+  "visibility": {
+    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+  }
+}
+
+5.3 POST WITH ARTICLE LINK
+--------------------------
+
+POST https://api.linkedin.com/v2/ugcPosts
+{
+  "author": "urn:li:person:{member_id}",
+  "lifecycleState": "PUBLISHED",
+  "specificContent": {
+    "com.linkedin.ugc.ShareContent": {
+      "shareCommentary": { "text": "Check out this article!" },
+      "shareMediaCategory": "ARTICLE",
+      "media": [{
+        "status": "READY",
+        "originalUrl": "https://example.com/article",
+        "title": { "text": "Article Title" },
+        "description": { "text": "Article description..." }
+      }]
+    }
+  },
+  "visibility": {
+    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+  }
+}
+
+================================================================================
+6. PRIVACY & DATA PROTECTION
+================================================================================
+
+6.1 GDPR COMPLIANCE
+-------------------
+
+We are fully GDPR compliant:
+
+Privacy Policy: https://basirapublishing.com/privacy-policy
+Terms of Service: https://basirapublishing.com/terms-of-service
+Data Deletion Page: https://basirapublishing.com/data-deletion
+Deletion Status: https://basirapublishing.com/deletion-status
+
+User Rights:
+- Right to access: Users can view all stored data in Settings
+- Right to deletion: One-click account deletion
+- Right to portability: Data export feature available
+- Right to rectification: Users can update their information
+- Right to erasure: Complete data deletion within 30 days
+
+6.2 DATA RETENTION POLICY
+--------------------------
+
+LinkedIn Data Retention:
+- Access tokens: Stored while account is connected
+- Profile data: Cached, refreshed on login
+- Post content: Only stored during creation process, not persisted
+- When user disconnects: All LinkedIn data deleted immediately
+- When user deletes account: All data purged within 30 days
+
+6.3 DATA SHARING POLICY
+------------------------
+
+We NEVER:
+- Sell user data to third parties
+- Share data for advertising purposes
+- Use data for analytics beyond our platform
+- Transfer data outside our declared processors
+- Access user's LinkedIn connections or network
+- Read user's LinkedIn messages
+
+We ONLY share data with:
+- Supabase (database hosting - encrypted)
+- Vercel (application hosting - transient)
+- LinkedIn (to fulfill user's publishing requests)
+
+6.4 DATA DELETION PROCESS
+--------------------------
+
+User-Initiated Deletion via Web Form:
+1. User goes to: https://basirapublishing.com/data-deletion
+2. User enters their email address
+3. System deletes all user data immediately:
+   - User account from auth.users
+   - All projects
+   - All social connections (including LinkedIn tokens)
+   - All media files
+   - User preferences and settings
+4. Confirmation code is generated
+5. User can track status at: https://basirapublishing.com/deletion-status
+
+Alternative Deletion Methods:
+- Via Settings: Settings > Account > Delete Account
+- Via Email: Send request to contact@basirapublishing.com
+
+================================================================================
+7. TESTING INSTRUCTIONS FOR LINKEDIN REVIEWERS
+================================================================================
+
+7.1 TEST CREDENTIALS
+--------------------
+
+We have created a test account for LinkedIn reviewers:
+
+URL: https://basirapublishing.com
+Email: test@basirapublishing.com
+Password: TestLinkedIn2025!
+
+Alternative: You can register a new account using the signup form
+
+7.2 STEP-BY-STEP TESTING GUIDE
+-------------------------------
+
+Step 1: Access the Application
+- Go to: https://basirapublishing.com
+- Click "Login" or "Connexion" in the top navigation
+
+Step 2: Login
+- Enter test credentials above
+- Click "Se connecter" (Login)
+- You will be redirected to the dashboard
+
+Step 3: Navigate to Connected Accounts
+- Click "Projets" in the left sidebar
+- Create or select a project
+- You will see a grid of 12 social platforms
+
+Step 4: Test LinkedIn Connection
+- Find the "LinkedIn" card (blue with LinkedIn logo)
+- Click the "Connecter" (Connect) button
+- You will be redirected to LinkedIn's authorization page
+
+Step 5: Authorize on LinkedIn
+- You will see: "BasiraPublishing wants to access your account"
+- Permissions shown:
+  * Use your name and photo
+  * Post, comment, and like on LinkedIn
+- Click "Allow"
+
+Step 6: Callback & Storage
+- You will be redirected back to: basirapublishing.com/auth/callback/linkedin
+- You will see a loading spinner with messages:
+  - "Exchanging authorization code..."
+  - "Retrieving profile information..."
+  - "Saving connection..."
+- Success message: "Connection to LinkedIn successful!"
+
+Step 7: Verify Connection
+- You are redirected back to the project page
+- LinkedIn card now shows:
+  - Green "Connected" badge
+  - Your LinkedIn name displayed
+  - Last sync timestamp
+  - "Disconnect" and "Settings" buttons
+
+Step 8: Test Post Publishing
+- Navigate to "Nouvelle Publication" (Create Post)
+- Write a test message
+- Select LinkedIn as target platform
+- Click "Publish"
+- Verify the post appears on your LinkedIn profile
+
+Step 9: Test Disconnection (Optional)
+- Click "Déconnecter" (Disconnect) on the LinkedIn card
+- Confirm disconnection
+- LinkedIn data is immediately deleted from our database
+- Card returns to "Not Connected" state
+
+Expected Behavior:
+- OAuth flow completes successfully
+- User profile data retrieved correctly
+- Token stored securely (encrypted)
+- UI updates to show connected status
+- Posts publish successfully to LinkedIn
+- No errors in browser console
+- HTTPS used throughout the flow
+- CSRF protection via state parameter
+
+7.3 WHAT WE USE EACH SCOPE FOR
+-------------------------------
+
+openid:
+- OpenID Connect authentication
+- Obtain ID token for user verification
+
+profile:
+- Retrieve user's name (first and last)
+- Get profile picture URL
+- Display user identity in our dashboard
+
+w_member_social:
+- Create posts on user's LinkedIn profile
+- Upload images for posts
+- Share articles with previews
+- Allow users to delete posts they created through our app
+
+We DO NOT:
+- Access user's LinkedIn connections
+- Read user's private messages
+- Access user's company pages (unless w_organization_social is granted)
+- Post without explicit user action
+- Store post content after publishing
+
+================================================================================
+8. SUPPORT & CONTACT INFORMATION
+================================================================================
+
+Developer Contact:
+Email: contact@basirapublishing.com
+Company: BasiraPublishing
+Application: BasiraPublishing
+
+Technical Support:
+Email: contact@basirapublishing.com
+Website: https://basirapublishing.com
+
+Response Time:
+- Email inquiries: Within 48 hours
+- Critical issues: Within 24 hours
+- Data deletion requests: Processed immediately (automatic)
+
+================================================================================
+9. COMPLIANCE WITH LINKEDIN PLATFORM POLICIES
+================================================================================
+
+We confirm that BasiraPublishing complies with:
+
+- LinkedIn API Terms of Use
+- LinkedIn Developer Program Policies
+- LinkedIn Brand Guidelines
+- LinkedIn Privacy Policy requirements
+- GDPR and data protection regulations
+
+Specific Compliance Measures:
+- We only post content that users explicitly create and submit
+- We do not auto-post or schedule without user consent
+- We respect rate limits (1000 API calls per day)
+- We properly handle and store access tokens securely
+- We provide clear user consent flows before any action
+- We do not scrape LinkedIn data
+- We do not use data for recruiting, advertising, or profiling
+- We display LinkedIn branding according to guidelines
+
+================================================================================
+10. FREQUENTLY ASKED QUESTIONS (FOR REVIEWERS)
+================================================================================
+
+Q: Why do you need w_member_social permission?
+A: BasiraPublishing is a social media management platform. Our core feature
+   is allowing users to publish content to multiple platforms from one place.
+   The w_member_social scope enables users to share their content on LinkedIn
+   through our unified interface.
+
+Q: Do you post automatically without user consent?
+A: No. Users must explicitly create content and click "Publish" to post
+   to LinkedIn. We never auto-post or schedule without direct user action.
+   Even scheduled posts require user setup and confirmation.
+
+Q: How do you protect access tokens?
+A: All tokens are encrypted using AES-256 before storage, stored in Supabase
+   with Row Level Security, and transmitted only over HTTPS. Token exchange
+   happens server-side via Edge Functions to protect client secret.
+
+Q: What happens when a user disconnects LinkedIn?
+A: All LinkedIn-related data (access token, profile data) is immediately
+   deleted from our database. The user can reconnect at any time.
+
+Q: Do you access the user's LinkedIn network or connections?
+A: No. We only use the minimal scopes required for authentication and
+   posting. We do not request r_liteprofile, r_emailaddress (deprecated),
+   or any connection-related scopes.
+
+Q: Can users control post visibility?
+A: Yes. Users can choose between PUBLIC (visible to everyone) or
+   CONNECTIONS (visible only to their connections) for each post.
+
+Q: Do you store the content users post?
+A: We only temporarily store content during the creation and publishing
+   process. Once successfully posted to LinkedIn, we do not retain the
+   post content on our servers.
+
+Q: What is your rate limiting strategy?
+A: We implement client-side throttling and queue systems to respect
+   LinkedIn's 1000 daily API call limit. We also cache profile data
+   to reduce unnecessary API calls.
+
+================================================================================
+11. VIDEO DEMONSTRATION SCRIPT
+================================================================================
+
+For the screencast video submission, here is what we demonstrate:
+
+0:00 - 0:15  INTRODUCTION
+- Show the BasiraPublishing homepage
+- Briefly explain: "BasiraPublishing is a social media management platform"
+
+0:15 - 0:45  LOGIN & DASHBOARD
+- Login with test credentials
+- Show the main dashboard
+- Navigate to "Projects" / "Projets"
+
+0:45 - 1:30  LINKEDIN CONNECTION FLOW
+- Click "Connect" on LinkedIn card
+- Show redirect to LinkedIn authorization
+- Demonstrate the permissions dialog
+- Authorize and return to BasiraPublishing
+- Show "Connected" status with user name
+
+1:30 - 2:30  POST PUBLISHING DEMO
+- Navigate to "Create Post"
+- Write a sample post
+- Show LinkedIn-specific options
+- Select LinkedIn as target platform
+- Click "Publish"
+- Show success confirmation
+- (Optional) Show the post on LinkedIn
+
+2:30 - 3:00  DATA SECURITY & DISCONNECTION
+- Show Settings page with connected account info
+- Demonstrate "Disconnect" feature
+- Show immediate data deletion
+- Brief mention of privacy policy
+
+This demonstrates our complete LinkedIn integration workflow.
+
+================================================================================
+12. APPENDIX: CODE SNIPPETS (For Technical Review)
+================================================================================
+
+OAuth URL Generation:
+```javascript
+const authUrl = 'https://www.linkedin.com/oauth/v2/authorization?' +
+  `response_type=code` +
+  `&client_id=${CLIENT_ID}` +
+  `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
+  `&scope=openid%20profile%20w_member_social` +
+  `&state=${csrfToken}`;
+```
+
+Token Exchange (Edge Function):
+```javascript
+const response = await fetch('https://www.linkedin.com/oauth/v2/accessToken', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  body: new URLSearchParams({
+    grant_type: 'authorization_code',
+    code: authorizationCode,
+    client_id: CLIENT_ID,
+    client_secret: CLIENT_SECRET,
+    redirect_uri: REDIRECT_URI
+  })
+});
+```
+
+Profile Fetch:
+```javascript
+const response = await fetch('https://api.linkedin.com/v2/userinfo', {
+  headers: {
+    'Authorization': `Bearer ${accessToken}`
+  }
+});
+```
+
+Create UGC Post:
+```javascript
+const response = await fetch('https://api.linkedin.com/v2/ugcPosts', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
+    'X-Restli-Protocol-Version': '2.0.0'
+  },
+  body: JSON.stringify({
+    author: `urn:li:person:${memberId}`,
+    lifecycleState: 'PUBLISHED',
+    specificContent: {
+      'com.linkedin.ugc.ShareContent': {
+        shareCommentary: { text: postContent },
+        shareMediaCategory: 'NONE'
+      }
+    },
+    visibility: {
+      'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC'
+    }
+  })
+});
+```
+
+================================================================================
+13. ADDITIONAL NOTES
+================================================================================
+
+Business Justification:
+BasiraPublishing serves content creators, social media managers, and small
+businesses who need to maintain presence across multiple platforms. LinkedIn
+is a critical platform for professional content, and the ability to publish
+from our unified interface saves significant time for our users.
+
+User Value:
+- Save time by creating once, publishing everywhere
+- Maintain consistent messaging across platforms
+- Professional workflow for business content
+- Organized project-based account management
+
+Expected Usage:
+- Average 5-10 posts per user per week to LinkedIn
+- Primarily text and image posts
+- Professional/business content focus
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================
+
+Thank you for reviewing our application. We are committed to user privacy,
+data security, and compliance with all LinkedIn Platform policies.
+
+If you have any questions or need additional information, please contact us at:
+contact@basirapublishing.com
+
+We look forward to your approval.
+
+Best regards,
+BasiraPublishing Team
+================================================================================
