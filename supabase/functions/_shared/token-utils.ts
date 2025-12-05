@@ -27,6 +27,13 @@ export interface SocialConnection {
   expires_at?: string;
   connected: boolean;
   external_account_id?: string;
+  profile_data?: {
+    chat_id?: string;
+    chat_title?: string;
+    chat_username?: string;
+    chat_type?: string;
+    [key: string]: unknown;
+  };
 }
 
 // Platform-specific token refresh configurations

@@ -343,6 +343,117 @@ async function publishToThreads(
   };
 }
 
+// Telegram Publisher
+async function publishToTelegram(
+  connection: SocialConnection,
+  content: PublishRequest['content']
+): Promise<{ postId: string; postUrl?: string }> {
+  const BOT_TOKEN = Deno.env.get('TELEGRAM_BOT_TOKEN');
+
+  if (!BOT_TOKEN) {
+    throw new Error('TELEGRAM_BOT_TOKEN not configured');
+  }
+
+  // Get chat_id from profile_data (stored during connection)
+  const chatId = connection.profile_data?.chat_id;
+
+  if (!chatId) {
+    throw new Error('Chat ID non configuré. Veuillez reconnecter votre compte Telegram et spécifier un canal.');
+  }
+
+  const text = content.text || '';
+  const photoUrl = content.media_urls?.[0];
+
+  let result;
+
+  // Check if we have a valid photo URL (must be http/https, not base64 or blob)
+  const isValidPhotoUrl = photoUrl &&
+    (photoUrl.startsWith('http://') || photoUrl.startsWith('https://')) &&
+    !photoUrl.startsWith('data:') &&
+    !photoUrl.startsWith('blob:');
+
+  if (isValidPhotoUrl && content.media_type === 'image') {
+    // Try to send photo with caption
+    console.log(`[Telegram] Attempting to send photo: ${photoUrl.substring(0, 100)}...`);
+
+    const sendPhotoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+    const photoResponse = await fetch(sendPhotoUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        photo: photoUrl,
+        caption: text,
+        parse_mode: 'HTML',
+      }),
+    });
+
+    result = await photoResponse.json();
+
+    // If photo fails, fallback to text with link
+    if (!result.ok && result.description?.includes('wrong')) {
+      console.log(`[Telegram] Photo failed, falling back to text message`);
+
+      const textWithLink = text + (text ? '\n\n' : '') + '📷 ' + photoUrl;
+      const sendMessageUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      const messageResponse = await fetch(sendMessageUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: textWithLink,
+          parse_mode: 'HTML',
+          disable_web_page_preview: false,
+        }),
+      });
+
+      result = await messageResponse.json();
+    }
+  } else {
+    // Send text message (with image link if photo URL exists but isn't valid for Telegram)
+    let finalText = text;
+    if (photoUrl && !isValidPhotoUrl) {
+      console.log(`[Telegram] Photo URL not valid for Telegram API, sending as text`);
+    }
+
+    const sendMessageUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    const messageResponse = await fetch(sendMessageUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: finalText || 'Message from BasiraPublishing',
+        parse_mode: 'HTML',
+        disable_web_page_preview: false,
+      }),
+    });
+
+    result = await messageResponse.json();
+  }
+
+  if (!result.ok) {
+    let errorMessage = 'Échec de la publication Telegram';
+    if (result.description?.includes('chat not found')) {
+      errorMessage = 'Canal/groupe introuvable';
+    } else if (result.description?.includes('not enough rights')) {
+      errorMessage = 'Le bot n\'a pas les droits nécessaires pour publier';
+    } else if (result.description?.includes('CHAT_WRITE_FORBIDDEN')) {
+      errorMessage = 'Le bot ne peut pas écrire dans ce chat';
+    } else if (result.description) {
+      errorMessage = result.description;
+    }
+    throw new Error(errorMessage);
+  }
+
+  const chatTitle = connection.profile_data?.chat_title || connection.username;
+  const chatUsername = connection.profile_data?.chat_username;
+
+  return {
+    postId: result.result.message_id.toString(),
+    postUrl: chatUsername ? `https://t.me/${chatUsername}/${result.result.message_id}` : undefined,
+  };
+}
+
 // Main publisher dispatcher
 async function publishToplatform(
   connection: SocialConnection,
@@ -367,6 +478,8 @@ async function publishToplatform(
       return publishToReddit(connection, content);
     case 'threads':
       return publishToThreads(connection, content);
+    case 'telegram':
+      return publishToTelegram(connection, content);
     default:
       throw new Error(`Unsupported platform: ${connection.platform}`);
   }

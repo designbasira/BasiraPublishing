@@ -1,0 +1,1942 @@
+{
+  "landing": {
+    "hero": {
+      "title_line1": "Publikasikan ke 12 jaringan sosial",
+      "title_line2": "dengan satu klik",
+      "subtitle": "Kelola semua akun sosial Anda dari satu platform. Buat, jadwalkan, dan analisis postingan Anda dengan mudah.",
+      "cta_trial": "Uji coba gratis 14 hari",
+      "cta_demo": "Lihat demo",
+      "no_credit_card": "Tanpa kartu kredit • Batalkan kapan saja",
+      "one_post": "1 Postingan",
+      "platform_tagline": "1 postingan = 12 platform"
+    },
+    "features": {
+      "section_title": "Semua yang Anda butuhkan untuk menguasai media sosial",
+      "section_subtitle": "Platform lengkap untuk mengelola, mempublikasikan, dan menganalisis konten Anda di semua jaringan sosial",
+      "multi_platform": {
+        "title": "Publikasikan di mana saja dengan satu klik",
+        "description": "Buat konten Anda sekali dan publikasikan secara bersamaan di Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn, dan 7 platform lainnya.",
+        "stat": "12 platform terhubung"
+      },
+      "projects": {
+        "title": "Organisir berdasarkan proyek",
+        "description": "Buat proyek tematik (mis: Parfum, Olahraga, Mode) dan kaitkan akun sosial Anda. Publikasikan hanya ke jaringan dari proyek yang dipilih.",
+        "stat": "Proyek tak terbatas"
+      },
+      "media": {
+        "title": "Kelola semua media Anda",
+        "description": "Unggah, organisir, dan gunakan kembali gambar dan video Anda. Optimasi otomatis untuk setiap platform.",
+        "stat": "Penyimpanan tak terbatas"
+      },
+      "analytics": {
+        "title": "Lacak kinerja Anda",
+        "description": "KPI real-time: keterlibatan, jangkauan, tayangan, pengikut. Grafik terperinci per platform dan per proyek.",
+        "stat": "Analitik lanjutan"
+      },
+      "keywords": {
+        "title": "Temukan kata kunci yang tepat",
+        "description": "Analisis tren dan optimalkan postingan Anda untuk memaksimalkan visibilitas.",
+        "stat": "Database lengkap"
+      },
+      "scheduling": {
+        "title": "Rencanakan sebelumnya",
+        "description": "Jadwalkan postingan Anda untuk waktu terbaik. Otomasi lengkap.",
+        "stat": "Kalender pintar"
+      }
+    },
+    "visuals": {
+      "multi_platform": {
+        "title": "Satu publikasi, dua belas tujuan",
+        "subtitle": "Hemat waktu dan maksimalkan jangkauan Anda",
+        "time_saved": "Waktu yang dihemat",
+        "time_saved_value": "95%",
+        "reach_multiplied": "Jangkauan dilipat gandakan",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "Jangkau 12 kali lebih banyak audiens dengan upaya yang sama"
+      },
+      "dashboard": {
+        "title": "Visualisasikan semua kinerja Anda di satu tempat",
+        "subtitle": "Analitik real-time untuk semua jaringan sosial Anda",
+        "header_title": "Dashboard Analitik",
+        "header_subtitle": "Tinjauan kinerja Anda",
+        "all_projects": "Semua proyek",
+        "projects": {
+          "perfumes": "Parfum",
+          "sport": "Olahraga",
+          "fashion": "Mode"
+        },
+        "kpis": {
+          "total_engagement": "Keterlibatan total",
+          "total_reach": "Jangkauan total",
+          "total_followers": "Pengikut total",
+          "engagement_rate": "Tingkat keterlibatan"
+        },
+        "charts": {
+          "engagement_evolution": "Evolusi keterlibatan",
+          "platform_performance": "Kinerja per platform",
+          "accounts_distribution": "Distribusi akun per proyek",
+          "global_performance": "Kinerja global"
+        },
+        "metrics": {
+          "engagement": "Keterlibatan",
+          "reach": "Jangkauan",
+          "followers": "Pengikut",
+          "impressions": "Tayangan",
+          "shares": "Berbagi"
+        }
+      }
+    },
+    "testimonials_intro": "Temukan apa yang pelanggan kami katakan tentang BasiraPublishing",
+    "pricing": {
+      "section_title": "Pilih paket yang sesuai untuk Anda",
+      "section_subtitle": "Tanpa kartu kredit • Batalkan kapan saja",
+      "free": {
+        "name": "Gratis",
+        "price": "Rp0",
+        "period": "/bulan",
+        "description": "Sempurna untuk memulai",
+        "features": [
+          "1 proyek",
+          "3 akun sosial",
+          "10 postingan/bulan",
+          "Analitik dasar"
+        ],
+        "cta": "Mulai gratis"
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "Rp699.000",
+        "period": "/bulan",
+        "description": "Paling populer",
+        "badge": "Paling populer",
+        "features": [
+          "Proyek tak terbatas",
+          "Akun sosial tak terbatas",
+          "Postingan tak terbatas",
+          "Analitik lanjutan",
+          "Penjadwalan postingan",
+          "Riset kata kunci",
+          "Dukungan prioritas",
+          "Akses API"
+        ],
+        "cta": "Coba Premium",
+        "stat": "Hemat 20 jam/bulan"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Kustom",
+        "period": "",
+        "description": "Untuk tim besar",
+        "features": [
+          "Semua fitur Premium",
+          "Manajemen tim",
+          "White-label",
+          "Dukungan khusus",
+          "Integrasi kustom",
+          "Pelatihan kustom"
+        ],
+        "cta": "Hubungi kami"
+      },
+      "benefits_title": "Mengapa memilih BasiraPublishing Premium?",
+      "benefits": [
+        {
+          "title": "Hemat 20 jam per bulan",
+          "description": "Otomatiskan postingan Anda dan fokus pada kreasi"
+        },
+        {
+          "title": "Lipat gandakan audiens Anda hingga 12 kali",
+          "description": "Jangkau 12 platform secara bersamaan dengan satu postingan"
+        },
+        {
+          "title": "Organisasi sempurna",
+          "description": "Kelola beberapa proyek tanpa kebingungan dengan sistem proyek kami"
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "Apa kata pelanggan kami",
+      "items": [
+        {
+          "name": "Siti Nurhaliza",
+          "role": "Manajer Komunitas",
+          "company": "TechStart",
+          "text": "BasiraPublishing telah merevolusi cara saya mengelola media sosial. Saya menghemat 10 jam per minggu!"
+        },
+        {
+          "name": "Budi Santoso",
+          "role": "Pengusaha",
+          "company": "Santoso Consulting",
+          "text": "Penjadwalan pintar dan analitik terperinci memungkinkan saya meningkatkan keterlibatan sebesar 300%."
+        },
+        {
+          "name": "Dewi Lestari",
+          "role": "Direktur Pemasaran",
+          "company": "BeautyBrand",
+          "text": "Alat yang sangat diperlukan untuk setiap tim pemasaran. ROI-nya mengesankan!"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Pertanyaan yang sering diajukan",
+      "subtitle": "Semua yang perlu Anda ketahui tentang BasiraPublishing",
+      "items": [
+        {
+          "question": "Bagaimana cara kerja uji coba gratis 14 hari?",
+          "answer": "Anda dapat mencoba BasiraPublishing Premium secara gratis selama 14 hari tanpa memberikan kartu kredit. Anda akan memiliki akses ke semua fitur Premium tanpa batasan apa pun. Di akhir periode uji coba, Anda dapat memilih untuk melanjutkan dengan langganan berbayar atau kembali ke paket gratis."
+        },
+        {
+          "question": "Di jaringan sosial mana saya dapat mempublikasikan?",
+          "answer": "BasiraPublishing memungkinkan Anda mempublikasikan ke 12 platform berbeda: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, dan Telegram. Kami secara teratur menambahkan platform baru."
+        },
+        {
+          "question": "Bagaimana cara kerja proyek tematik?",
+          "answer": "Proyek memungkinkan Anda mengorganisir akun sosial berdasarkan tema. Misalnya, Anda dapat membuat proyek 'Parfum' dengan akun Instagram, TikTok, dan YouTube yang didedikasikan untuk parfum, dan proyek 'Olahraga' dengan akun lainnya. Saat mempublikasikan, Anda memilih proyek dan konten hanya dipublikasikan ke akun yang terkait."
+        },
+        {
+          "question": "Bisakah saya membatalkan langganan saya kapan saja?",
+          "answer": "Ya, tentu saja. Anda dapat membatalkan langganan Anda kapan saja dari pengaturan akun Anda. Tidak ada komitmen jangka waktu dan tidak ada biaya pembatalan. Akses Anda ke fitur Premium akan tetap aktif hingga akhir periode yang sudah dibayar."
+        },
+        {
+          "question": "Apakah analitik real-time?",
+          "answer": "Ya, analitik kami diperbarui secara real-time untuk sebagian besar metrik. Anda dapat melacak keterlibatan, jangkauan, tayangan, dan jumlah pengikut secara langsung. Beberapa platform mungkin memiliki sedikit penundaan sinkronisasi tergantung pada API mereka."
+        },
+        {
+          "question": "Berapa banyak akun sosial yang dapat saya hubungkan?",
+          "answer": "Dengan paket Gratis, Anda dapat menghubungkan hingga 3 akun sosial. Paket Premium memungkinkan Anda menghubungkan jumlah akun yang tidak terbatas di semua platform yang didukung. Anda dapat memiliki beberapa akun per platform."
+        },
+        {
+          "question": "Apakah data saya aman?",
+          "answer": "Tentu saja. Kami menggunakan enkripsi tingkat perbankan untuk melindungi data Anda. Kredensial login media sosial Anda disimpan dengan aman dan kami tidak pernah membagikan informasi Anda kepada pihak ketiga. Kami mematuhi GDPR."
+        },
+        {
+          "question": "Bisakah saya menjadwalkan postingan sebelumnya?",
+          "answer": "Ya, penjadwalan postingan termasuk dalam paket Premium. Anda dapat menjadwalkan postingan Anda untuk tanggal dan waktu apa pun di masa depan. Sistem kami akan secara otomatis mempublikasikan konten Anda pada waktu yang dipilih di semua platform yang dipilih."
+        }
+      ],
+      "contact_prefix": "Punya pertanyaan lain?",
+      "contact_link": "Hubungi kami"
+    },
+    "cta": {
+      "title": "Siap merevolusi kehadiran sosial Anda?",
+      "subtitle": "Bergabunglah dengan ribuan kreator dan bisnis yang mempercayai BasiraPublishing",
+      "button": "Mulai sekarang",
+      "features": [
+        "Uji coba gratis 14 hari",
+        "Tanpa kartu kredit",
+        "Batalkan kapan saja"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "Pengguna aktif"
+        },
+        {
+          "value": "500K+",
+          "label": "Postingan yang dibuat"
+        },
+        {
+          "value": "12",
+          "label": "Platform"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Platform all-in-one untuk mengelola jaringan sosial Anda",
+      "product": "Produk",
+      "product_links": [
+        {
+          "label": "Fitur",
+          "href": "#features"
+        },
+        {
+          "label": "Harga",
+          "href": "#pricing"
+        },
+        {
+          "label": "Roadmap",
+          "href": "/roadmap"
+        },
+        {
+          "label": "Changelog",
+          "href": "/changelog"
+        }
+      ],
+      "resources": "Sumber Daya",
+      "resources_links": [
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Dokumentasi",
+          "href": "/documentation"
+        },
+        {
+          "label": "Panduan",
+          "href": "/guides"
+        },
+        {
+          "label": "API",
+          "href": "/api"
+        }
+      ],
+      "about": "Tentang",
+      "about_links": [
+        {
+          "label": "Tentang",
+          "href": "/about"
+        },
+        {
+          "label": "Kontak",
+          "href": "/support"
+        }
+      ],
+      "legal": "Hukum",
+      "legal_links": [
+        {
+          "label": "Privasi",
+          "href": "/privacy-policy"
+        },
+        {
+          "label": "Ketentuan",
+          "href": "/terms-of-service"
+        },
+        {
+          "label": "Cookie",
+          "href": "/cookies"
+        },
+        {
+          "label": "Penghapusan data",
+          "href": "/data-deletion-instructions"
+        }
+      ],
+      "copyright": "© 2025 BasiraPublishing. Semua hak dilindungi."
+    },
+    "nav": {
+      "features": "Fitur",
+      "pricing": "Harga",
+      "faq": "FAQ",
+      "login": "Masuk",
+      "signup": "Daftar"
+    },
+    "auth": {
+      "login": {
+        "title": "Masuk",
+        "subtitle": "Selamat datang di BasiraPublishing"
+      },
+      "signup": {
+        "title": "Buat akun",
+        "subtitle": "Mulai gratis hari ini"
+      },
+      "google_signin": "Lanjutkan dengan Google",
+      "separator": "atau",
+      "fields": {
+        "first_name": "Nama depan",
+        "last_name": "Nama belakang",
+        "email": "Email",
+        "password": "Kata sandi",
+        "first_name_placeholder": "Budi",
+        "last_name_placeholder": "Santoso",
+        "email_placeholder": "anda@contoh.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "Lupa kata sandi?",
+      "accept_terms": "Saya menerima",
+      "terms": "Ketentuan Layanan",
+      "and": "dan",
+      "privacy": "Kebijakan Privasi",
+      "login_button": "Masuk",
+      "signup_button": "Buat akun saya",
+      "no_account": "Belum punya akun?",
+      "signup_link": "Daftar",
+      "have_account": "Sudah punya akun?",
+      "login_link": "Masuk"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Dasbor",
+      "create": "Buat",
+      "media": "Media",
+      "projects": "Proyek",
+      "analytics": "Analitik",
+      "keywords": "Kata Kunci",
+      "settings": "Pengaturan"
+    },
+    "welcome": "Selamat datang",
+    "new_post": "Postingan Baru",
+    "loading": "Memuat...",
+    "settings": {
+      "title": "Pengaturan",
+      "subtitle": "Kelola preferensi dan akun Anda",
+      "tabs": {
+        "profile": "Profil",
+        "notifications": "Notifikasi",
+        "security": "Keamanan",
+        "billing": "Langganan"
+      },
+      "profile": {
+        "title": "Informasi Profil",
+        "change_photo": "Ubah foto",
+        "photo_instructions": "JPG, PNG atau GIF. Maks 5MB.",
+        "first_name": "Nama depan",
+        "last_name": "Nama belakang",
+        "email": "Email",
+        "email_readonly": "Email tidak dapat diubah",
+        "company": "Perusahaan",
+        "cancel": "Batal",
+        "save": "Simpan",
+        "uploading": "Mengunggah...",
+        "saving": "Menyimpan..."
+      },
+      "preferences": {
+        "title": "Preferensi",
+        "dark_mode": "Mode gelap",
+        "dark_mode_desc": "Aktifkan tema gelap",
+        "light_mode": "Mode terang",
+        "light_mode_desc": "Aktifkan tema terang",
+        "activate_light_theme": "Aktifkan tema terang",
+        "activate_dark_theme": "Aktifkan tema gelap",
+        "language": "Bahasa antarmuka",
+        "language_desc": "Pilih bahasa aplikasi",
+        "save": "Simpan preferensi"
+      },
+      "notifications": {
+        "title": "Preferensi Notifikasi",
+        "email_title": "Notifikasi Email",
+        "push_title": "Notifikasi Push",
+        "scheduled_posts": "Postingan terjadwal",
+        "new_comments": "Komentar baru",
+        "social_mentions": "Sebutan sosial",
+        "weekly_reports": "Laporan mingguan",
+        "app_updates": "Pembaruan aplikasi",
+        "realtime_alerts": "Peringatan real-time",
+        "important_stats": "Statistik penting",
+        "publication_reminders": "Pengingat publikasi",
+        "save": "Simpan notifikasi",
+        "saved_auto": "Preferensi disimpan",
+        "saving_auto": "Menyimpan...",
+        "auto_save_info": "Perubahan disimpan secara otomatis"
+      },
+      "security": {
+        "password_title": "Ubah Kata Sandi",
+        "current_password": "Kata sandi saat ini",
+        "new_password": "Kata sandi baru",
+        "confirm_password": "Konfirmasi kata sandi",
+        "update_password": "Perbarui kata sandi",
+        "updating": "Memperbarui...",
+        "2fa_title": "Autentikasi Dua Faktor",
+        "enable_2fa": "Aktifkan 2FA",
+        "2fa_desc": "Tambahkan lapisan keamanan ekstra",
+        "coming_soon": "Fitur segera hadir",
+        "api_keys": "Kunci API",
+        "api_keys_desc": "Kelola kunci API Anda untuk integrasi",
+        "generate_key": "Buat kunci baru"
+      },
+      "billing": {
+        "plan": "Paket Premium",
+        "plan_desc": "Akses penuh ke semua fitur",
+        "price": "Rp 750.000/bulan",
+        "billing_period": "Tagihan bulanan",
+        "change_plan": "Ubah paket",
+        "manage_subscription": "Kelola langganan",
+        "history_title": "Riwayat Tagihan",
+        "paid": "Dibayar",
+        "download": "Unduh"
+      },
+      "messages": {
+        "profile_updated": "Profil berhasil diperbarui!",
+        "preferences_saved": "Preferensi disimpan!",
+        "password_updated": "Kata sandi berhasil diperbarui!",
+        "photo_updated": "Foto profil diperbarui!",
+        "image_too_large": "Gambar terlalu besar (maks 5MB)",
+        "passwords_mismatch": "Kata sandi tidak cocok",
+        "password_too_short": "Kata sandi harus minimal 6 karakter",
+        "error_saving": "Kesalahan saat menyimpan",
+        "error_uploading": "Kesalahan saat mengunggah"
+      }
+    },
+    "layout": {
+      "pro_edition": "Edisi Pro",
+      "user": "Pengguna",
+      "no_email": "Tidak ada email",
+      "logout": "Keluar"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "Dashboard",
+        "accounts_connected": "akun terhubung",
+        "media_count": "media",
+        "period_24h": "24 jam",
+        "period_7days": "7 hari",
+        "period_30days": "30 hari",
+        "period_90days": "90 hari",
+        "period_custom": "Kustom",
+        "period_invalid": "Periode tidak valid (maks 365 hari)",
+        "period_select_range": "Pilih periode",
+        "period_from": "Dari",
+        "period_to": "Sampai",
+        "period_apply": "Terapkan",
+        "stats": {
+          "total_engagement": "Total Engagement",
+          "total_reach": "Total Jangkauan",
+          "total_followers": "Total Pengikut",
+          "engagement_rate": "Tingkat Engagement"
+        },
+        "charts": {
+          "engagement_title": "Engagement",
+          "engagement_7days": "Engagement 7 Hari",
+          "platform_distribution": "Distribusi Platform",
+          "no_platform": "Tidak ada platform terhubung",
+          "no_data": "Tidak ada data tersedia untuk periode ini"
+        },
+        "recent_media": {
+          "title": "Media Terbaru",
+          "video": "Video",
+          "image": "Gambar",
+          "no_media": "Tidak ada media tersedia",
+          "upload_first": "Unggah media pertama Anda ke perpustakaan"
+        },
+        "days": {
+          "mon": "Sen",
+          "tue": "Sel",
+          "wed": "Rab",
+          "thu": "Kam",
+          "fri": "Jum",
+          "sat": "Sab",
+          "sun": "Min"
+        }
+      },
+      "create_post": {
+        "title": "Buat Posting",
+        "subtitle": "Publikasikan ke semua jaringan dengan satu klik",
+        "content": {
+          "upload_from_computer": "Unggah dari komputer Anda:",
+          "or_choose_from_library": "Atau pilih dari perpustakaan:",
+          "image_video": "Gambar/Video",
+          "title": "Konten",
+          "placeholder": "Tulis pesan Anda di sini...",
+          "image": "Gambar",
+          "video": "Video",
+          "carousel": "Korsel",
+          "ai_assistant": "Asisten AI"
+        },
+        "platforms": {
+          "only_connected": "Hanya akun yang terhubung yang dapat dipilih"
+        },
+        "scheduling": {
+          "scheduling": "Menjadwalkan...",
+          "publishing": "Mempublikasikan...",
+          "results": "Hasil:",
+          "title": "Jadwalkan",
+          "date_label": "Tanggal",
+          "time_label": "Waktu",
+          "schedule_button": "Jadwalkan",
+          "publish_now": "Publikasikan Sekarang"
+        },
+        "preview": {
+          "title": "Pratinjau",
+          "content_placeholder": "Konten Anda akan muncul di sini...",
+          "select_platform": "Pilih setidaknya satu platform"
+        },
+        "project": {
+          "title": "Publikasikan di proyek",
+          "targeted": "Publikasi tertarget",
+          "all_accounts": "Semua akun",
+          "all_my_accounts": "Semua akun saya",
+          "only_project_accounts": "Hanya akun dari proyek ini yang tersedia untuk publikasi"
+        },
+        "draft": {
+          "title": "Simpan sebagai Draft",
+          "name_placeholder": "Nama draft",
+          "saving": "Menyimpan...",
+          "save_button": "Simpan"
+        },
+        "ai": {
+          "title": "Asisten AI",
+          "description": "Hasilkan caption secara otomatis untuk postingan Anda menggunakan kecerdasan buatan.",
+          "generating": "Menghasilkan...",
+          "generate_button": "Hasilkan Caption"
+        },
+        "alerts": {
+          "account_not_in_project": "Akun ini tidak ada dalam proyek yang dipilih. Tambahkan terlebih dahulu di manajemen proyek.",
+          "connect_account_first": "Silakan hubungkan {{platform}} terlebih dahulu di halaman Akun.",
+          "video_size_limit": "Video harus kurang dari 100MB",
+          "carousel_max_images": "Maksimal 10 gambar untuk carousel",
+          "carousel_min_images": "Minimal 2 gambar untuk carousel",
+          "enter_draft_name": "Silakan masukkan nama untuk draft",
+          "draft_saved": "Draft berhasil disimpan!",
+          "save_error": "Kesalahan saat menyimpan",
+          "select_date_time": "Silakan pilih tanggal dan waktu",
+          "fill_content_and_platform": "Silakan isi konten dan pilih setidaknya satu platform",
+          "date_must_be_future": "Tanggal harus di masa depan",
+          "publish_scheduled": "Publikasi dijadwalkan untuk",
+          "schedule_error": "Kesalahan saat menjadwalkan",
+          "enter_content": "Silakan masukkan konten untuk postingan Anda.",
+          "select_platform": "Silakan pilih setidaknya satu platform.",
+          "account_not_found": "Akun tidak ditemukan atau tidak terhubung",
+          "facebook_needs_page": "Publikasi Facebook memerlukan pemilihan Halaman (izin App Review diperlukan)",
+          "instagram_coming_soon": "Publikasi Instagram dalam pengembangan",
+          "platform_not_implemented": "Platform belum diimplementasikan",
+          "publish_complete": "Publikasi selesai: {{successful}}/{{total}} berhasil",
+          "caption_generated": "Caption berhasil dibuat!",
+          "generation_error": "Kesalahan saat menghasilkan",
+          "general_error": "Terjadi kesalahan"
+        }
+      },
+      "media_library": {
+        "title": "Pustaka Media",
+        "subtitle": "Kelola gambar dan video Anda",
+        "upload_button": "Unggah",
+        "search_placeholder": "Cari media...",
+        "filters": {
+          "all": "Semua",
+          "images": "Gambar",
+          "videos": "Video"
+        },
+        "list_view": {
+          "video": "Video",
+          "image": "Gambar"
+        },
+        "file_count": "{{count}} file - {{size}}",
+        "no_media_found": "Tidak ada media ditemukan",
+        "try_another_search": "Coba pencarian lain",
+        "upload_first_media": "Unggah gambar atau video pertama Anda",
+        "preview": {
+          "type": "Tipe",
+          "size": "Ukuran",
+          "created_on": "Dibuat pada",
+          "actions": "Aksi",
+          "rename": "Ubah Nama",
+          "delete": "Hapus"
+        },
+        "alerts": {
+          "upload_success": "{{count}} file berhasil diunggah!",
+          "upload_error": "Kesalahan saat mengunggah",
+          "confirm_delete": "Apakah Anda yakin ingin menghapus file ini?",
+          "delete_success": "File berhasil dihapus",
+          "delete_error": "Kesalahan saat menghapus",
+          "enter_name": "Silakan masukkan nama",
+          "rename_success": "File berhasil diubah namanya",
+          "rename_error": "Kesalahan saat mengubah nama",
+          "select_at_least_one": "Silakan pilih setidaknya satu media"
+        },
+        "selector": {
+          "title": "Perpustakaan Media",
+          "select_single": "Pilih satu media",
+          "select_multiple": "Pilih satu atau lebih media",
+          "selected_count": "{{count}} media dipilih",
+          "select_button": "Pilih"
+        }
+      },
+      "accounts": {
+        "title": "Akun Terhubung",
+        "subtitle": "Kelola koneksi media sosial Anda",
+        "add_account": "Tambah akun",
+        "status": {
+          "connected": "Terhubung",
+          "disconnected": "Terputus"
+        },
+        "followers": "pengikut",
+        "actions": {
+          "refresh": "Segarkan",
+          "disconnect": "Putuskan",
+          "connect": "Hubungkan"
+        },
+        "info": {
+          "last_connection": "Koneksi terakhir",
+          "posts": "Posting",
+          "api_status": "Status API",
+          "active": "Aktif",
+          "ago": "yang lalu",
+          "hours": "jam"
+        },
+        "help": {
+          "title": "💡 Butuh bantuan?",
+          "description": "Untuk menghubungkan akun baru, pastikan Anda memiliki izin yang diperlukan dan ikuti instruksi autentikasi OAuth.",
+          "button": "Lihat dokumentasi"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "Analisis terperinci tentang kinerja Anda",
+        "all_projects": "Semua proyek",
+        "refresh_button": "Perbarui",
+        "export_button": "Ekspor",
+        "no_accounts_title": "Tidak ada akun terhubung",
+        "no_accounts_message": "Hubungkan akun media sosial Anda untuk melihat analitik",
+        "kpis": {
+          "total_followers": "Total Pengikut",
+          "engagement_rate": "Tingkat Engagement",
+          "total_reach": "Jangkauan Total",
+          "impressions": "Tayangan"
+        },
+        "account_stats_title": "Statistik per Akun",
+        "account_kpis": {
+          "followers": "Pengikut",
+          "engagement": "Engagement",
+          "reach": "Jangkauan",
+          "posts": "Postingan"
+        },
+        "top_post_label": "Postingan Terbaik",
+        "view_link": "Lihat",
+        "charts": {
+          "platform_performance": "Kinerja Platform (6 bulan)",
+          "engagement_comparison": "Perbandingan Engagement",
+          "monthly_growth": "Pertumbuhan Bulanan",
+          "top_posts": "Postingan Teratas"
+        },
+        "table": {
+          "post": "Postingan",
+          "platform": "Platform",
+          "likes": "Suka",
+          "comments": "Komentar",
+          "shares": "Berbagi",
+          "engagement": "Engagement",
+          "link": "Tautan"
+        },
+        "no_title": "Tanpa judul"
+      },
+      "keywords": {
+        "title": "Riset Kata Kunci",
+        "subtitle": "Temukan tren dan hashtag populer",
+        "search_placeholder": "Cari kata kunci...",
+        "all_platforms": "Semua platform",
+        "generate_ai": "Hasilkan dengan AI",
+        "trending_keywords": "Kata Kunci Trending",
+        "volume": "Volume",
+        "difficulty": "Kesulitan",
+        "recommended_hashtags": "Hashtag Direkomendasikan",
+        "copy_all": "Salin semua"
+      },
+      "connected_accounts": {
+        "title": "Proyek Saya",
+        "subtitle": "Kelola proyek dan akun sosial Anda",
+        "welcome_message": {
+          "title": "Selamat datang di BasiraPublishing!",
+          "description": "Inti dari alat ini adalah membuat proyek dan menghubungkan akun media sosial Anda. Setelah terhubung, Anda dapat menggunakan semua fitur: pembuatan postingan, analitik, penjadwalan, dan lainnya.",
+          "step1": "Buat proyek (contoh: Bisnis Saya, Brand Saya)",
+          "step2": "Hubungkan akun sosial ke proyek",
+          "step3": "Jelajahi fitur dashboard lainnya"
+        },
+        "add_account_button": "Tambah akun",
+        "all_accounts": "Semua akun",
+        "status": {
+          "connected": "Terhubung",
+          "disconnected": "Terputus"
+        },
+        "followers_count": "{{count}} pengikut",
+        "actions": {
+          "refresh": "Perbarui",
+          "disconnect": "Putuskan",
+          "connecting": "Menghubungkan...",
+          "connect": "Hubungkan"
+        },
+        "info": {
+          "last_connection": "Koneksi terakhir",
+          "hours_ago": "{{hours}} jam yang lalu",
+          "posts": "Postingan",
+          "api_status": "Status API",
+          "active": "Aktif"
+        },
+        "help": {
+          "title": "💡 Butuh bantuan?",
+          "description": "Untuk menghubungkan akun baru, pastikan Anda memiliki izin yang diperlukan dan ikuti instruksi autentikasi OAuth.",
+          "view_docs": "Lihat dokumentasi"
+        },
+        "add_dialog": {
+          "title": "Tambah akun",
+          "description": "Pilih jejaring sosial yang ingin Anda hubungkan",
+          "already_connected": "Sudah terhubung",
+          "note_label": "Catatan:",
+          "note_text": "Untuk menghubungkan akun, Anda akan diarahkan ke halaman autentikasi platform. Pastikan Anda memiliki izin yang diperlukan pada akun yang ingin Anda hubungkan."
+        },
+        "alerts": {
+          "platform_not_supported": "Platform tidak didukung: {{platform}}",
+          "oauth_config_help": "Untuk mengkonfigurasi kredensial OAuth:\n1. Kunjungi dokumentasi platform\n2. Buat aplikasi OAuth\n3. Tambahkan kredensial ke file .env Anda",
+          "connection_error": "Kesalahan koneksi: {{error}}",
+          "confirm_disconnect": "Apakah Anda yakin ingin memutuskan {{platform}}?",
+          "disconnect_error": "Kesalahan saat memutuskan.",
+          "disconnect_success": "{{platform}} berhasil diputuskan!",
+          "disconnect_success_demo": "{{platform}} berhasil diputuskan! (Mode demo)",
+          "generic_error": "Terjadi kesalahan.",
+          "refresh_error": "Kesalahan saat memperbarui."
+        }
+      }
+    },
+    "project_manager": {
+      "title": "Proyek Saya",
+      "new_project_button": "Proyek baru",
+      "no_projects_message": "Anda belum memiliki proyek. Buat satu untuk mengatur akun sosial Anda!",
+      "create_first_project": "Buat proyek pertama saya",
+      "accounts_count": "{{count}} akun",
+      "accounts_count_plural": "{{count}} akun",
+      "associated_accounts": "Akun terkait:",
+      "add_button": "Tambah",
+      "remove_button": "Hapus",
+      "dialog": {
+        "create_title": "Proyek baru",
+        "edit_title": "Edit proyek",
+        "name_label": "Nama proyek *",
+        "name_placeholder": "Contoh: Parfum, Olahraga, Mode...",
+        "description_label": "Deskripsi (opsional)",
+        "description_placeholder": "Jelaskan proyek Anda...",
+        "color_label": "Warna",
+        "create_button": "Buat",
+        "save_button": "Simpan"
+      },
+      "alerts": {
+        "name_required": "Nama proyek wajib diisi",
+        "create_error": "Kesalahan saat membuat proyek",
+        "update_error": "Kesalahan saat memperbarui",
+        "delete_error": "Kesalahan saat menghapus",
+        "confirm_delete": "Apakah Anda yakin ingin menghapus proyek \"{{name}}\"?",
+        "add_account_error": "Kesalahan saat menambah akun",
+        "remove_account_error": "Kesalahan saat menghapus akun",
+        "disconnect_not_implemented": "Fungsi pemutusan koneksi akan diimplementasikan di API",
+        "account_no_dbid": "Kesalahan: Akun {{platform}} tidak memiliki ID database. Harap hubungkan kembali akun ini."
+      },
+      "add_account_dialog": {
+        "title": "Tambahkan akun ke proyek ini",
+        "description": "Hubungkan akun media sosial baru atau tambahkan akun yang sudah ada ke proyek ini.",
+        "your_connected_accounts": "Akun terhubung Anda ({{count}})",
+        "connect_new_account": "Hubungkan akun baru",
+        "add_button": "Tambah",
+        "disconnect_button": "Putuskan",
+        "remove_button": "Hapus",
+        "add_tooltip": "Tambahkan akun ini ke proyek",
+        "disconnect_tooltip": "Putuskan koneksi akun ini sepenuhnya (penghapusan global)",
+        "remove_tooltip": "Hapus dari daftar ini (hanya terlihat)",
+        "confirm_disconnect": "Apakah Anda benar-benar ingin memutuskan koneksi {{platform}}? Tindakan ini akan menghapus akun sepenuhnya dari dasbor Anda."
+      }
+    }
+  },
+  "legal": {
+    "privacy_policy": {
+      "title": "Kebijakan Privasi",
+      "last_updated": "Terakhir diperbarui",
+      "sections": {
+        "introduction": {
+          "title": "Pendahuluan",
+          "content": "BasiraPublishing (\"kami\", \"milik kami\", \"kita\") berkomitmen untuk melindungi privasi data pribadi Anda. Kebijakan privasi ini menjelaskan informasi apa yang kami kumpulkan, bagaimana kami menggunakannya, dan hak Anda terkait data ini ketika Anda menggunakan platform manajemen multi-saluran kami untuk jejaring sosial."
+        },
+        "platforms": {
+          "title": "Platform Terintegrasi",
+          "intro": "BasiraPublishing memungkinkan Anda menghubungkan dan mengelola akun Anda di 12 jejaring sosial berikut:",
+          "list": "Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit dan Telegram"
+        },
+        "data_collected": {
+          "title": "Data yang Dikumpulkan",
+          "personal_info": {
+            "title": "Informasi Pribadi",
+            "items": [
+              "Email (hanya bila disediakan oleh platform OAuth)",
+              "Nama depan dan nama belakang (bila disediakan oleh Anda atau melalui OAuth)",
+              "Foto profil (bila tersedia melalui API media sosial)"
+            ]
+          },
+          "social_data": {
+            "title": "Data Jejaring Sosial",
+            "items": [
+              "Statistik publikasi (tayangan, tampilan, keterlibatan, CTR, tren)",
+              "Jumlah pelanggan/pengikut (hanya agregat, tidak pernah individual)",
+              "Identifier konten yang dipublikasikan dan metadata",
+              "Metrik kinerja per platform"
+            ]
+          },
+          "content_data": {
+            "title": "Data Konten",
+            "items": [
+              "Konten yang dibuat melalui Basira (draft, media yang diunggah, metadata)",
+              "Pengaturan proyek, tag, dan pengelompokan tim",
+              "Kalender publikasi terjadwal"
+            ]
+          },
+          "technical_data": {
+            "title": "Data Teknis",
+            "items": [
+              "Token akses OAuth (dienkripsi dengan AES-256 melalui pgcrypto di Supabase)",
+              "Riwayat tindakan minimal (log terenkripsi untuk audit)",
+              "Preferensi tampilan (tema terang/gelap, bahasa antarmuka)",
+              "Status pekerjaan dan antrian publikasi"
+            ]
+          }
+        },
+        "data_usage": {
+          "title": "Penggunaan Data",
+          "intro": "Kami menggunakan data Anda secara eksklusif untuk menyediakan layanan kami kepada Anda:",
+          "items": [
+            "Publikasi konten: Distribusi otomatis postingan Anda di platform yang diotorisasi",
+            "Analitik: Pembuatan dashboard, laporan komparatif, dan deteksi konten berkinerja tinggi",
+            "Manajemen kalender: Organisasi publikasi terjadwal dengan pengingat tenggat waktu",
+            "Riset kata kunci: Saran hashtag yang relevan dan pelacakan tren",
+            "Manajemen tim: Koordinasi proyek dengan hak pengguna yang dibedakan",
+            "Personalisasi: Meningkatkan pengalaman pengguna Anda (tema, bahasa)",
+            "Otomasi: Keandalan kampanye melalui antrian dan pemulihan kesalahan"
+          ],
+          "no_sell": "Kami TIDAK PERNAH menjual kembali data Anda atau membagikannya kepada pihak ketiga untuk tujuan komersial."
+        },
+        "data_storage": {
+          "title": "Penyimpanan dan Keamanan",
+          "items": [
+            "Hosting: Vercel (frontend) dan Supabase (database PostgreSQL)",
+            "Enkripsi: AES-256 at rest melalui pgcrypto untuk semua token dan data sensitif",
+            "Lokasi: Cloud terdistribusi multi-wilayah yang mematuhi GDPR",
+            "Akses: Terbatas pada server yang diotorisasi dengan autentikasi aman",
+            "Retensi: Data disimpan selama diperlukan untuk menyediakan layanan, penghapusan otomatis saat penutupan akun"
+          ]
+        },
+        "user_rights": {
+          "title": "Hak Anda (GDPR)",
+          "intro": "Sesuai dengan Peraturan Perlindungan Data Umum (GDPR), Anda memiliki hak-hak berikut:",
+          "items": [
+            "Hak akses: Dapatkan salinan data pribadi Anda",
+            "Hak pembetulan: Perbaiki data yang tidak akurat atau tidak lengkap",
+            "Hak penghapusan: Minta penghapusan data Anda (lihat halaman Penghapusan Data)",
+            "Hak portabilitas: Terima data Anda dalam format terstruktur",
+            "Hak menolak: Menolak pemrosesan data Anda",
+            "Hak pembatasan: Batasi pemrosesan data Anda"
+          ],
+          "contact": "Untuk menggunakan hak-hak ini, hubungi kami di: contact@basirapublishing.com"
+        },
+        "third_parties": {
+          "title": "Berbagi dengan Pihak Ketiga",
+          "intro": "Kami hanya membagikan data Anda dengan:",
+          "items": [
+            "Platform sosial: Untuk mempublikasikan konten sesuai instruksi Anda (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)",
+            "Penyedia infrastruktur: Vercel (hosting web) dan Supabase (database) - semua mematuhi GDPR",
+            "Otoritas hukum: Jika diwajibkan oleh hukum atau untuk melindungi hak kami"
+          ],
+          "no_marketing": "Kami TIDAK PERNAH membagikan data Anda dengan pengiklan atau pihak ketiga untuk tujuan pemasaran."
+        },
+        "cookies": {
+          "title": "Cookie dan Teknologi Serupa",
+          "items": [
+            "Cookie esensial: Diperlukan untuk operasi platform (autentikasi, sesi)",
+            "Cookie preferensi: Menyimpan bahasa, tema, dan pengaturan Anda",
+            "Cookie analitik: Pengukuran audiens anonim untuk meningkatkan layanan kami"
+          ],
+          "control": "Anda dapat mengontrol dan menghapus cookie melalui pengaturan browser Anda."
+        },
+        "international_transfers": {
+          "title": "Transfer Internasional",
+          "content": "Data Anda dapat ditransfer dan disimpan di berbagai negara tergantung pada infrastruktur cloud Vercel dan Supabase. Semua transfer aman dan mematuhi Klausul Kontrak Standar UE (SCC)."
+        },
+        "children": {
+          "title": "Perlindungan Anak di Bawah Umur",
+          "content": "BasiraPublishing tidak ditujukan untuk anak-anak di bawah usia 16 tahun. Kami tidak secara sadar mengumpulkan data pribadi dari anak-anak. Jika Anda adalah orang tua dan mengetahui bahwa anak Anda telah memberikan data kepada kami, hubungi kami segera."
+        },
+        "changes": {
+          "title": "Perubahan pada Kebijakan Ini",
+          "content": "Kami dapat memperbarui kebijakan privasi ini secara berkala. Perubahan signifikan akan diberitahukan melalui email atau melalui notifikasi di platform. Tanggal pembaruan terakhir ditunjukkan di bagian atas halaman ini."
+        },
+        "contact": {
+          "title": "Hubungi Kami",
+          "intro": "Untuk pertanyaan apa pun mengenai kebijakan privasi ini atau data pribadi Anda:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Email: contact@basirapublishing.com",
+          "phone": "Telepon: +33757750439",
+          "dpo": "Petugas Perlindungan Data: contact@basirapublishing.com"
+        }
+      }
+    },
+    "terms_of_service": {
+      "title": "Ketentuan Layanan",
+      "last_updated": "Terakhir diperbarui",
+      "sections": {
+        "acceptance": {
+          "title": "Penerimaan Ketentuan",
+          "content": "Dengan mengakses dan menggunakan BasiraPublishing, Anda setuju untuk terikat oleh Ketentuan Layanan ini dan Kebijakan Privasi kami. Jika Anda tidak menerima ketentuan ini, harap jangan gunakan layanan kami."
+        },
+        "service_description": {
+          "title": "Deskripsi Layanan",
+          "content": "BasiraPublishing adalah platform manajemen multi-saluran yang memungkinkan Anda menghubungkan, menjadwalkan, mempublikasikan, dan menganalisis konten Anda di 12 jejaring sosial: Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, dan Telegram.",
+          "features": [
+            "Publikasi multi-platform dengan satu klik",
+            "Manajemen proyek tematik",
+            "Kalender publikasi terjadwal",
+            "Analitik dan KPI real-time",
+            "Riset kata kunci dan hashtag",
+            "Perpustakaan media terpusat"
+          ]
+        },
+        "account": {
+          "title": "Akun Pengguna",
+          "items": [
+            "Anda harus membuat akun untuk menggunakan BasiraPublishing",
+            "Anda bertanggung jawab atas kerahasiaan kredensial Anda",
+            "Anda harus memberikan informasi yang akurat dan terkini",
+            "Akun tidak dapat dibagikan dengan beberapa orang",
+            "Anda bertanggung jawab atas semua aktivitas di akun Anda"
+          ]
+        },
+        "acceptable_use": {
+          "title": "Penggunaan yang Dapat Diterima",
+          "intro": "Anda setuju untuk TIDAK menggunakan BasiraPublishing untuk:",
+          "prohibited": [
+            "Mempublikasikan konten ilegal, fitnah, ofensif atau konten yang melanggar hak pihak ketiga",
+            "Mendistribusikan spam, virus, atau kode berbahaya",
+            "Meniru orang atau entitas",
+            "Melecehkan, mengancam, atau mengintimidasi pengguna lain",
+            "Melanggar ketentuan layanan platform sosial yang terhubung",
+            "Mengotomatisasi tindakan secara berlebihan (bot, scraping tidak sah)",
+            "Melewati batasan teknis atau keamanan"
+          ]
+        },
+        "intellectual_property": {
+          "title": "Kekayaan Intelektual",
+          "user_content": "Anda mempertahankan semua hak atas konten yang Anda publikasikan melalui BasiraPublishing. Dengan menggunakan layanan kami, Anda memberikan kami lisensi terbatas untuk memproses, menyimpan, dan mendistribusikan konten Anda semata-mata untuk tujuan menyediakan layanan kami.",
+          "platform_rights": "Kode, desain, merek dagang, dan semua elemen BasiraPublishing dilindungi oleh hukum kekayaan intelektual dan menjadi milik BasiraPublishing."
+        },
+        "third_party_platforms": {
+          "title": "Platform Pihak Ketiga",
+          "content": "BasiraPublishing terintegrasi dengan platform pihak ketiga (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram). Anda harus mematuhi ketentuan layanan setiap platform. Kami tidak bertanggung jawab atas perubahan API, penangguhan akun, atau modifikasi kebijakan oleh platform-platform ini."
+        },
+        "subscription": {
+          "title": "Langganan dan Pembayaran",
+          "items": [
+            "Paket Gratis: Gratis dengan batasan (1 proyek, 3 akun, 10 publikasi/bulan)",
+            "Paket Premium: Rp699.000/bulan - Proyek dan publikasi tak terbatas",
+            "Paket Enterprise: Harga kustom untuk tim besar",
+            "Penagihan bulanan otomatis melalui Stripe",
+            "Pembatalan dapat dilakukan kapan saja tanpa biaya pembatalan",
+            "TIDAK ADA PENGEMBALIAN DANA setelah pembayaran dilakukan",
+            "Harga dapat dimodifikasi dengan pemberitahuan 30 hari"
+          ]
+        },
+        "refund_policy": {
+          "title": "Kebijakan Pengembalian Dana",
+          "no_refund_title": "TIDAK ADA PENGEMBALIAN DANA",
+          "content": "PENTING: Semua pembayaran bersifat final dan tidak dapat dikembalikan. Setelah langganan Anda dibayar (bulanan atau tahunan), tidak ada pengembalian dana yang akan diberikan dalam keadaan apa pun.",
+          "details": [
+            "Tidak ada pengembalian dana parsial atau penuh setelah pembayaran",
+            "Tidak ada pengembalian dana dalam kasus pembatalan selama periode",
+            "Tidak ada pengembalian dana untuk tidak menggunakan layanan",
+            "Tidak ada pengembalian dana dalam kasus penangguhan akun karena pelanggaran Ketentuan",
+            "Akses ke layanan tetap aktif hingga akhir periode yang dibayar"
+          ],
+          "recommendation": "Kami sangat menyarankan untuk menguji paket Gratis atau uji coba gratis 14 hari sebelum berlangganan paket berbayar.",
+          "cancellation_note": "Anda dapat membatalkan langganan Anda kapan saja tanpa biaya pembatalan, tetapi Anda akan mempertahankan akses hingga akhir periode yang sudah dibayar. Tidak ada pengembalian dana yang akan dilakukan untuk periode saat ini."
+        },
+        "termination": {
+          "title": "Penghentian",
+          "by_user": "Anda dapat membatalkan langganan Anda kapan saja dari pengaturan akun Anda. Data Anda akan disimpan selama 30 hari kemudian dihapus secara permanen.",
+          "by_us": "Kami dapat menangguhkan atau menghentikan akun Anda dalam kasus pelanggaran ketentuan ini, dengan atau tanpa pemberitahuan tergantung pada tingkat keparahan."
+        },
+        "disclaimer": {
+          "title": "Batasan Tanggung Jawab",
+          "content": "BasiraPublishing disediakan \"sebagaimana adanya\" tanpa jaminan apa pun. Kami tidak menjamin bahwa layanan akan tidak terputus, bebas kesalahan, atau sepenuhnya aman. Kami tidak bertanggung jawab atas kehilangan data, kehilangan pendapatan, atau kerusakan tidak langsung yang diakibatkan oleh penggunaan atau ketidakmampuan untuk menggunakan layanan kami."
+        },
+        "data_security": {
+          "title": "Keamanan Data",
+          "content": "Kami menerapkan langkah-langkah keamanan yang ketat (enkripsi AES-256, autentikasi aman, audit reguler). Namun, tidak ada transmisi melalui Internet yang sepenuhnya aman. Anda menggunakan layanan ini dengan risiko Anda sendiri."
+        },
+        "changes": {
+          "title": "Perubahan pada Ketentuan",
+          "content": "Kami berhak untuk memodifikasi ketentuan ini kapan saja. Perubahan signifikan akan diberitahukan melalui email 30 hari sebelum berlaku. Penggunaan layanan yang berkelanjutan setelah modifikasi merupakan penerimaan Anda terhadap ketentuan baru."
+        },
+        "governing_law": {
+          "title": "Hukum yang Berlaku",
+          "content": "Ketentuan ini diatur oleh hukum Prancis dan Eropa (GDPR). Setiap sengketa akan tunduk pada yurisdiksi eksklusif pengadilan Prancis."
+        },
+        "contact": {
+          "title": "Hubungi Kami",
+          "content": "Untuk pertanyaan apa pun mengenai ketentuan ini:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Email: contact@basirapublishing.com",
+          "phone": "Telepon: +33757750439"
+        }
+      }
+    },
+    "data_deletion": {
+      "title": "Instruksi Penghapusan Data",
+      "subtitle": "Cara menghapus data Anda dari BasiraPublishing",
+      "intro": "Sesuai dengan GDPR dan persyaratan platform sosial (termasuk Facebook, Instagram, TikTok), kami menjelaskan cara menghapus data Anda secara permanen.",
+      "methods": {
+        "title": "Metode Penghapusan",
+        "account_settings": {
+          "title": "1. Melalui Pengaturan Akun",
+          "steps": [
+            "Masuk ke akun BasiraPublishing Anda",
+            "Buka Pengaturan > Akun",
+            "Klik \"Hapus akun saya\"",
+            "Konfirmasi permintaan Anda",
+            "Anda akan menerima email konfirmasi dalam waktu 24 jam"
+          ]
+        },
+        "email_request": {
+          "title": "2. Melalui Email",
+          "content": "Kirim email ke contact@basirapublishing.com dengan:",
+          "required": [
+            "Subjek: \"Permintaan penghapusan data\"",
+            "Alamat email Anda yang terkait dengan akun",
+            "Konfirmasi eksplisit permintaan Anda"
+          ],
+          "response": "Kami akan memproses permintaan Anda dalam waktu 48 jam kerja."
+        },
+        "data_deletion_url": {
+          "title": "3. Formulir Penghapusan (Facebook/Instagram)",
+          "content": "Untuk pengguna yang terhubung melalui Facebook/Instagram, gunakan URL penghapusan resmi kami:",
+          "url": "https://basirapublishing.com/data-deletion",
+          "note": "URL ini terdaftar dengan Meta untuk kepatuhan App Review."
+        }
+      },
+      "what_gets_deleted": {
+        "title": "Data yang Dihapus",
+        "intro": "Penghapusan akun secara permanen menghapus:",
+        "items": [
+          "Semua informasi pribadi Anda (nama, email, foto)",
+          "Semua token OAuth dan akses ke platform yang terhubung",
+          "Semua proyek, draft, dan publikasi terjadwal Anda",
+          "Semua media yang Anda unggah (gambar, video)",
+          "Semua riwayat pencarian kata kunci",
+          "Semua pengaturan dan preferensi",
+          "Semua log dan riwayat tindakan"
+        ],
+        "important": "PENTING: Tindakan ini tidak dapat dibatalkan. Postingan Anda yang sudah dipublikasikan di jejaring sosial TIDAK akan dihapus (mereka tetap di Instagram, TikTok, dll.)."
+      },
+      "timeline": {
+        "title": "Jadwal Penghapusan",
+        "items": [
+          "Konfirmasi permintaan: Dalam waktu 24-48 jam",
+          "Penghapusan data aktif: Segera setelah konfirmasi",
+          "Penghapusan cadangan: Maksimal 30 hari",
+          "Log keamanan: Disimpan 90 hari untuk kepatuhan hukum (dianonimkan)"
+        ]
+      },
+      "retain_info": {
+        "title": "Informasi yang Disimpan",
+        "intro": "Untuk alasan hukum, kami dapat sementara menyimpan:",
+        "items": [
+          "Data penagihan: 10 tahun (kewajiban pajak hukum)",
+          "Log keamanan anonim: 90 hari (pencegahan penipuan)",
+          "Data agregat non-pribadi: Statistik penggunaan anonim"
+        ]
+      },
+      "revoke_social_access": {
+        "title": "Cabut Akses Jejaring Sosial",
+        "intro": "Untuk penghapusan lengkap, cabut juga akses BasiraPublishing di setiap platform:",
+        "platforms": [
+          {
+            "name": "Facebook/Instagram",
+            "url": "facebook.com/settings?tab=business_tools",
+            "steps": "Pengaturan > Aplikasi dan Situs Web > Hapus BasiraPublishing"
+          },
+          {
+            "name": "TikTok",
+            "url": "www.tiktok.com/setting/privacy-and-safety",
+            "steps": "Pengaturan > Privasi > Izinkan Akses > Cabut BasiraPublishing"
+          },
+          {
+            "name": "YouTube/Google",
+            "url": "myaccount.google.com/permissions",
+            "steps": "Akun Google > Keamanan > Akses pihak ketiga > Hapus BasiraPublishing"
+          },
+          {
+            "name": "Twitter (X)",
+            "url": "twitter.com/settings/connected_apps",
+            "steps": "Pengaturan > Keamanan > Aplikasi > Cabut akses"
+          },
+          {
+            "name": "LinkedIn",
+            "url": "www.linkedin.com/psettings/permitted-services",
+            "steps": "Pengaturan > Privasi > Layanan yang Diizinkan > Hapus"
+          }
+        ]
+      },
+      "contact": {
+        "title": "Butuh Bantuan?",
+        "content": "Jika Anda mengalami kesulitan atau memiliki pertanyaan:",
+        "email": "Email: contact@basirapublishing.com",
+        "response": "Waktu respons: Maksimal 48 jam kerja"
+      }
+    },
+    "support": {
+      "title": "Dukungan & Kontak",
+      "subtitle": "Kami siap membantu Anda",
+      "contact_methods": {
+        "title": "Cara menghubungi kami",
+        "email": {
+          "title": "Melalui Email",
+          "address": "contact@basirapublishing.com",
+          "response": "Waktu respons: 24-48 jam"
+        },
+        "phone": {
+          "title": "Melalui Telepon",
+          "number": "+33757750439",
+          "hours": "Jam: Sen-Jum 9:00-18:00 (GMT+7)"
+        }
+      },
+      "form": {
+        "title": "Formulir Kontak",
+        "name": "Nama lengkap",
+        "email": "Email",
+        "subject": "Subjek",
+        "message": "Pesan",
+        "send": "Kirim",
+        "sending": "Mengirim...",
+        "success": "Pesan berhasil dikirim! Kami akan membalas dalam waktu 48 jam.",
+        "error": "Kesalahan pengiriman. Silakan coba lagi atau hubungi kami melalui email."
+      },
+      "faq_link": "Periksa FAQ kami untuk jawaban cepat",
+      "company_info": {
+        "title": "Informasi Hukum",
+        "company": "BasiraPublishing",
+        "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+        "business_number": "Nomor registrasi: 1000000006838488",
+        "representative": "Perwakilan: Soule Saidou"
+      }
+    },
+    "about": {
+      "title": "Tentang BasiraPublishing",
+      "subtitle": "Menara kontrol digital untuk jejaring sosial Anda",
+      "mission": {
+        "title": "Misi Kami",
+        "content": "Basira Publishing adalah platform manajemen multi-saluran yang memusatkan koneksi, penjadwalan, dan analisis akun sosial, mengubah KPI menjadi rencana yang dapat ditindaklanjuti. Ini mengotomatiskan orkestrasi publikasi sambil menghormati persyaratan setiap jejaring, memastikan konsistensi merek antara kampanye global dan aktivasi lokal."
+      },
+      "vision": {
+        "title": "Visi Kami",
+        "content": "Menjadi solusi terkemuka di dunia untuk kreator konten, tim pemasaran, dan agen komunikasi yang ingin memaksimalkan kehadiran media sosial mereka sambil menghemat waktu berharga."
+      },
+      "platforms": {
+        "title": "12 Platform Terintegrasi",
+        "intro": "Kelola semua akun Anda dari satu antarmuka:",
+        "list": [
+          "Instagram - Foto dan Reels",
+          "Facebook - Halaman dan grup",
+          "TikTok - Video pendek",
+          "YouTube - Video panjang",
+          "Twitter (X) - Tweet dan thread",
+          "LinkedIn - Jejaring profesional",
+          "Pinterest - Pin visual",
+          "Snapchat - Story singkat",
+          "WhatsApp - Pesan massal",
+          "Threads - Microblogging",
+          "Reddit - Komunitas",
+          "Telegram - Saluran dan grup"
+        ]
+      },
+      "features": {
+        "title": "Fitur Utama",
+        "items": [
+          "Publikasi multi-platform dalam 1 klik",
+          "Manajemen proyek tematik",
+          "Kalender publikasi terjadwal",
+          "Analitik dan KPI real-time",
+          "Riset kata kunci dan hashtag",
+          "Perpustakaan media terpusat",
+          "Kolaborasi tim dengan hak",
+          "Keamanan tingkat bank (AES-256)"
+        ]
+      },
+      "technology": {
+        "title": "Teknologi Kami",
+        "stack": [
+          "Frontend: React + TypeScript + Vite",
+          "Backend: Vercel Edge Functions",
+          "Database: Supabase (PostgreSQL)",
+          "Enkripsi: AES-256 melalui pgcrypto",
+          "Kepatuhan: GDPR + OAuth 2.0"
+        ]
+      },
+      "target_audience": {
+        "title": "Untuk Siapa?",
+        "intro": "BasiraPublishing dirancang untuk:",
+        "groups": [
+          "Kreator konten independen",
+          "Tim pemasaran dan komunikasi",
+          "Agen media sosial",
+          "UKM dan perusahaan besar",
+          "Influencer dan tokoh publik"
+        ]
+      },
+      "values": {
+        "title": "Nilai Kami",
+        "items": [
+          {
+            "name": "Privasi",
+            "description": "Data Anda milik Anda. Enkripsi end-to-end, tidak ada penjualan kembali."
+          },
+          {
+            "name": "Kesederhanaan",
+            "description": "Antarmuka intuitif, otomasi pintar, nol kurva pembelajaran."
+          },
+          {
+            "name": "Kinerja",
+            "description": "Analitik real-time, optimasi berkelanjutan, hasil terukur."
+          },
+          {
+            "name": "Dukungan",
+            "description": "Tim responsif, dokumentasi lengkap, komunitas aktif."
+          }
+        ]
+      },
+      "stats": {
+        "title": "BasiraPublishing dalam Angka",
+        "items": [
+          { "value": "12", "label": "Platform terintegrasi" },
+          { "value": "9", "label": "Bahasa yang didukung" },
+          { "value": "18", "label": "Negara target" },
+          { "value": "24/7", "label": "Ketersediaan" }
+        ]
+      },
+      "team": {
+        "title": "Tim",
+        "founder": {
+          "name": "Soule Saidou",
+          "role": "Pendiri & Pengembang Utama",
+          "bio": "Bersemangat tentang teknologi web dan optimasi kehadiran digital, saya menciptakan BasiraPublishing untuk memenuhi kebutuhan yang berkembang akan otomasi dan sentralisasi dalam manajemen media sosial."
+        }
+      },
+      "contact_cta": {
+        "title": "Ingin tahu lebih banyak?",
+        "button": "Hubungi Kami"
+      }
+    },
+    "cookie_policy": {
+      "title": "Kebijakan Cookie",
+      "subtitle": "Cara kami menggunakan cookie di BasiraPublishing",
+      "last_updated": "Terakhir diperbarui: Januari 2025",
+      "sections": {
+        "introduction": {
+          "title": "Pendahuluan",
+          "content": "Kebijakan Cookie ini menjelaskan cara BasiraPublishing menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda di platform kami. Dengan menggunakan BasiraPublishing, Anda menerima penggunaan cookie sesuai dengan kebijakan ini."
+        },
+        "what_are_cookies": {
+          "title": "Apa itu Cookie?",
+          "content": "Cookie adalah file teks kecil yang disimpan di perangkat Anda (komputer, smartphone, tablet) saat Anda mengunjungi situs web. Cookie memungkinkan situs untuk mengingat preferensi Anda dan meningkatkan pengalaman browsing Anda."
+        },
+        "types_of_cookies": {
+          "title": "Jenis Cookie yang Digunakan",
+          "items": [
+            {
+              "title": "Cookie Esensial (Diperlukan)",
+              "description": "Cookie ini sangat penting untuk fungsi platform. Mereka memungkinkan autentikasi, keamanan sesi, dan navigasi. Anda tidak dapat menonaktifkannya."
+            },
+            {
+              "title": "Cookie Preferensi",
+              "description": "Cookie ini mengingat pilihan Anda (bahasa antarmuka, tema terang/gelap, pengaturan tampilan). Mereka meningkatkan kenyamanan pengguna Anda."
+            },
+            {
+              "title": "Cookie Analitik",
+              "description": "Cookie ini membantu kami memahami cara Anda menggunakan platform (halaman yang dikunjungi, waktu kunjungan, kesalahan yang ditemui). Data dianonimkan dan hanya digunakan untuk meningkatkan layanan kami."
+            },
+            {
+              "title": "Cookie Kinerja",
+              "description": "Cookie ini mengumpulkan informasi tentang kinerja platform (waktu pemuatan, kesalahan teknis) untuk mengoptimalkan kecepatan dan keandalan."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "Tujuan Penggunaan",
+          "items": [
+            "Autentikasi dan keamanan: Mempertahankan sesi aktif Anda dan melindungi akun Anda",
+            "Preferensi pengguna: Mengingat pilihan Anda (bahasa, tema, pengaturan)",
+            "Analitik: Mengukur penggunaan platform (tampilan halaman, fitur yang digunakan)",
+            "Kinerja: Mengoptimalkan waktu pemuatan dan mendeteksi kesalahan teknis",
+            "Peningkatan berkelanjutan: Mengidentifikasi area untuk peningkatan dalam pengalaman pengguna",
+            "Kepatuhan OAuth: Menyimpan token autentikasi sementara untuk jejaring sosial yang terhubung"
+          ]
+        },
+        "duration": {
+          "title": "Periode Retensi",
+          "content": "• Cookie sesi: Dihapus otomatis saat Anda menutup browser Anda\n• Cookie persisten: Disimpan hingga maksimal 12 bulan\n• Cookie preferensi: Disimpan hingga dimodifikasi atau dihapus secara manual\n• Token OAuth: Disimpan selama Anda tetap terhubung ke akun sosial Anda"
+        },
+        "consent": {
+          "title": "Persetujuan Anda",
+          "content": "Selama kunjungan pertama Anda ke BasiraPublishing, kami menampilkan banner persetujuan. Anda dapat:\n• Menerima semua cookie (disarankan untuk pengalaman optimal)\n• Menolak cookie non-esensial (hanya cookie yang diperlukan akan diaktifkan)\n• Memodifikasi preferensi Anda kapan saja melalui pengaturan akun Anda\n\nCookie esensial tidak memerlukan persetujuan karena diperlukan untuk fungsi platform."
+        },
+        "manage_cookies": {
+          "title": "Kelola Cookie Anda",
+          "content": "Anda dapat mengontrol dan menghapus cookie dengan beberapa cara:\n\n1. Melalui Pengaturan BasiraPublishing:\n   • Buka Pengaturan > Privasi > Manajemen Cookie\n   • Aktifkan/nonaktifkan setiap kategori cookie\n\n2. Melalui Browser Anda:\n   • Chrome: Pengaturan > Privasi dan keamanan > Cookie\n   • Firefox: Opsi > Privasi dan keamanan > Cookie\n   • Safari: Preferensi > Privasi > Cookie\n   • Edge: Pengaturan > Privasi > Cookie\n\n3. Melalui Alat Pihak Ketiga:\n   • Ekstensi browser (Privacy Badger, uBlock Origin)\n   • Pengaturan privasi sistem operasi Anda\n\nPERINGATAN: Menonaktifkan cookie tertentu dapat mempengaruhi fungsionalitas platform (pemutusan koneksi yang sering, hilangnya preferensi, kesalahan pemuatan)."
+        }
+      },
+      "contact": {
+        "title": "Pertanyaan tentang Cookie?",
+        "description": "Jika Anda memiliki pertanyaan tentang penggunaan cookie kami, silakan hubungi kami:"
+      }
+    },
+    "cookie_consent": {
+      "message": "Kami menggunakan cookie esensial untuk memastikan fungsi platform dan cookie analitik untuk meningkatkan pengalaman Anda. Dengan melanjutkan, Anda menerima penggunaan cookie kami.",
+      "accept": "Terima",
+      "decline": "Tolak",
+      "settings": "Pengaturan",
+      "learn_more": "Pelajari lebih lanjut"
+    }
+  },
+  "roadmap": {
+    "title": "Peta Jalan",
+    "subtitle": "Temukan fitur mendatang dan visi kami untuk BasiraPublishing",
+    "status": {
+      "completed": "Selesai",
+      "in_progress": "Sedang Berlangsung",
+      "planned": "Direncanakan"
+    },
+    "items": [
+      {
+        "quarter": "Q1 2025 - Selesai",
+        "status": "completed",
+        "features": [
+          {
+            "title": "Koneksi 12 platform",
+            "description": "Integrasi lengkap Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "Manajemen proyek",
+            "description": "Buat proyek tematik untuk mengorganisir akun sosial Anda berdasarkan tema",
+            "status": "completed"
+          },
+          {
+            "title": "Perpustakaan media",
+            "description": "Upload dan manajemen terpusat untuk gambar dan video Anda",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "Q2 2025 - Sedang Berlangsung",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "Analitik lanjutan",
+            "description": "Dashboard interaktif dengan perbandingan lintas platform dan laporan kustom",
+            "status": "in_progress"
+          },
+          {
+            "title": "Riset kata kunci AI",
+            "description": "Saran hashtag pintar dan deteksi tren otomatis",
+            "status": "in_progress"
+          },
+          {
+            "title": "Kolaborasi tim",
+            "description": "Peran dan izin, alur kerja validasi, komentar internal",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "Q3 2025 - Direncanakan",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Pembuatan konten AI",
+            "description": "Pembuatan caption otomatis, saran visual, adaptasi multi-platform",
+            "status": "planned"
+          },
+          {
+            "title": "Kalender pintar",
+            "description": "Saran waktu terbaik untuk posting berdasarkan analitik Anda",
+            "status": "planned"
+          },
+          {
+            "title": "Kotak masuk sosial terpadu",
+            "description": "Balas pesan dan komentar dari semua platform di satu tempat",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "Q4 2025 - Direncanakan",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Kampanye iklan",
+            "description": "Kelola Meta Ads, TikTok Ads, Google Ads dari BasiraPublishing",
+            "status": "planned"
+          },
+          {
+            "title": "Laporan White-Label",
+            "description": "Buat laporan kustom dengan branding Anda untuk klien",
+            "status": "planned"
+          },
+          {
+            "title": "API Publik",
+            "description": "Integrasikan BasiraPublishing ke dalam alat dan alur kerja Anda sendiri",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Punya ide fitur?",
+      "description": "Kami mendengarkan pengguna kami! Bagikan ide perbaikan Anda dan pilih fitur yang ingin Anda lihat lebih dulu.",
+      "button": "Sarankan fitur"
+    }
+  },
+  "changelog": {
+    "title": "Log Perubahan",
+    "subtitle": "Ikuti evolusi BasiraPublishing versi demi versi",
+    "latest": "Versi terbaru",
+    "types": {
+      "new": "Baru",
+      "improvement": "Perbaikan",
+      "fix": "Perbaikan Bug",
+      "security": "Keamanan"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "17 Januari 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Ditambahkan halaman Riset Kata Kunci dengan dukungan multi-platform"
+          },
+          {
+            "type": "new",
+            "description": "Sistem manajemen proyek tematik untuk mengorganisir akun Anda"
+          },
+          {
+            "type": "improvement",
+            "description": "Redesain lengkap antarmuka Analytics dengan grafik interaktif"
+          },
+          {
+            "type": "fix",
+            "description": "Diperbaiki bug upload video untuk file >50MB"
+          },
+          {
+            "type": "security",
+            "description": "Enkripsi token OAuth yang ditingkatkan dengan AES-256"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "10 Januari 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Integrasi lengkap 12 platform sosial (Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "Kecepatan publikasi dioptimalkan (-40% latensi)"
+          },
+          {
+            "type": "fix",
+            "description": "Diselesaikan masalah sinkronisasi dengan Instagram API"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "1 Januari 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Perpustakaan media dengan dukungan untuk carousel Instagram"
+          },
+          {
+            "type": "new",
+            "description": "Mode gelap dan dukungan untuk 9 bahasa"
+          },
+          {
+            "type": "improvement",
+            "description": "Antarmuka pembuatan posting yang ditingkatkan dengan pratinjau real-time"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "Tetap terinformasi tentang fitur baru",
+      "description": "Terima notifikasi versi dan fitur baru langsung melalui email",
+      "button": "Berlangganan pembaruan"
+    }
+  },
+  "documentation": {
+    "title": "Dokumentasi Teknis",
+    "subtitle": "Panduan lengkap untuk menggunakan BasiraPublishing",
+    "sections": {
+      "getting_started": {
+        "title": "Mulai Cepat",
+        "items": [
+          {
+            "title": "Buat akun Anda",
+            "description": "Pendaftaran gratis dalam 2 menit, tanpa kartu kredit diperlukan"
+          },
+          {
+            "title": "Hubungkan jaringan Anda",
+            "description": "Izinkan BasiraPublishing untuk memposting di akun sosial Anda melalui OAuth 2.0"
+          },
+          {
+            "title": "Publikasikan postingan pertama Anda",
+            "description": "Buat konten dan siarkan secara bersamaan di semua platform Anda"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "Ikhtisar Platform",
+        "items": [
+          {
+            "title": "Dashboard",
+            "description": "Visualisasikan KPI Anda: keterlibatan, jangkauan, pengikut, statistik per platform"
+          },
+          {
+            "title": "Pembuatan konten",
+            "description": "Editor terintegrasi dengan dukungan untuk gambar, video, carousel dan generasi AI"
+          },
+          {
+            "title": "Perpustakaan media",
+            "description": "Penyimpanan tak terbatas untuk media Anda dengan pencarian dan filter lanjutan"
+          },
+          {
+            "title": "Akun terhubung",
+            "description": "Manajemen terpusat dari 12 platform sosial Anda dengan status real-time"
+          },
+          {
+            "title": "Analytics",
+            "description": "Laporan terperinci dengan perbandingan lintas platform dan ekspor CSV"
+          },
+          {
+            "title": "Kata kunci",
+            "description": "Riset hashtag trending dan saran yang dipersonalisasi berdasarkan niche"
+          }
+        ]
+      },
+      "features": {
+        "title": "Fitur Utama",
+        "items": [
+          {
+            "title": "Publikasi multi-platform",
+            "description": "Satu klik untuk memposting di Instagram, TikTok, YouTube dan 9 jaringan lainnya"
+          },
+          {
+            "title": "Proyek tematik",
+            "description": "Organisir akun Anda berdasarkan tema: Parfum, Olahraga, Mode, dll."
+          },
+          {
+            "title": "Penjadwalan pintar",
+            "description": "Jadwalkan posting Anda untuk waktu terbaik, otomasi lengkap"
+          },
+          {
+            "title": "Kolaborasi tim",
+            "description": "Kelola izin, validasi dan alur kerja tim"
+          },
+          {
+            "title": "Keamanan AES-256",
+            "description": "Enkripsi tingkat bank untuk semua token dan data sensitif Anda"
+          },
+          {
+            "title": "Dukungan 9 bahasa",
+            "description": "Antarmuka tersedia dalam FR, EN, ES, IT, PT-BR, ID, JA, KO, ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "Integrasi",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "Foto, Reels, carousel - Publikasi otomatis melalui Graph API"
+          },
+          {
+            "title": "TikTok",
+            "description": "Video pendek dengan hashtag - Integrasi Content Posting API"
+          },
+          {
+            "title": "YouTube",
+            "description": "Video panjang, Shorts - Upload melalui YouTube Data API v3"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "Halaman, grup, stories - Graph API dengan App Review tervalidasi"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "Tweet, thread, media - API v2 dengan OAuth 2.0"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "Posting profesional, artikel - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Topik Lanjutan",
+        "items": [
+          {
+            "title": "Manajemen OAuth",
+            "description": "Pemahaman token, refresh otomatis, penanganan kedaluwarsa"
+          },
+          {
+            "title": "Sistem antrian",
+            "description": "Sistem percobaan ulang otomatis jika publikasi gagal"
+          },
+          {
+            "title": "Enkripsi data",
+            "description": "Arsitektur keamanan AES-256 dengan pgcrypto di Supabase"
+          },
+          {
+            "title": "Pembatasan rate",
+            "description": "Menghormati batas API setiap platform, optimasi otomatis"
+          },
+          {
+            "title": "Webhooks",
+            "description": "Terima notifikasi untuk event penting (segera hadir)"
+          },
+          {
+            "title": "REST API",
+            "description": "Integrasikan BasiraPublishing ke dalam alat Anda sendiri (Q4 2025)"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Butuh bantuan tambahan?",
+      "description": "Tim dukungan kami tersedia 7/7 untuk menjawab pertanyaan teknis Anda",
+      "button": "Hubungi dukungan"
+    }
+  },
+  "guides": {
+    "title": "Panduan Praktis",
+    "subtitle": "Tutorial langkah demi langkah untuk menguasai BasiraPublishing",
+    "categories": {
+      "beginners": {
+        "title": "Memulai",
+        "guides": [
+          {
+            "title": "Buat proyek pertama Anda",
+            "description": "Organisir akun sosial Anda berdasarkan tema dalam 5 menit",
+            "duration": "5 menit"
+          },
+          {
+            "title": "Hubungkan Instagram dan TikTok",
+            "description": "Otorisasi OAuth langkah demi langkah untuk Meta dan ByteDance",
+            "duration": "10 menit"
+          },
+          {
+            "title": "Publikasikan postingan multi-platform pertama Anda",
+            "description": "Dari draft hingga publikasi simultan di 12 jaringan",
+            "duration": "8 menit"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "Kuasai Publikasi",
+        "guides": [
+          {
+            "title": "Optimalkan gambar Anda untuk setiap platform",
+            "description": "Format, resolusi dan rasio yang direkomendasikan per jejaring sosial",
+            "duration": "12 menit"
+          },
+          {
+            "title": "Jadwalkan posting Anda pada waktu terbaik",
+            "description": "Strategi timing berdasarkan analitik Anda",
+            "duration": "15 menit"
+          },
+          {
+            "title": "Buat carousel Instagram yang berdampak",
+            "description": "Desain, storytelling dan call-to-action yang efektif",
+            "duration": "20 menit"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics dan Kinerja",
+        "guides": [
+          {
+            "title": "Baca KPI Anda seperti profesional",
+            "description": "Engagement, reach, CTR: pahami dan ambil tindakan pada metrik",
+            "duration": "18 menit"
+          },
+          {
+            "title": "Bandingkan platform Anda",
+            "description": "Identifikasi jaringan dengan kinerja terbaik dan sesuaikan strategi Anda",
+            "duration": "15 menit"
+          },
+          {
+            "title": "Ekspor laporan Anda",
+            "description": "Buat laporan PDF dan CSV untuk klien atau tim Anda",
+            "duration": "10 menit"
+          }
+        ]
+      },
+      "team": {
+        "title": "Manajemen Tim",
+        "guides": [
+          {
+            "title": "Tambahkan anggota ke tim Anda",
+            "description": "Undangan, peran dan izin terperinci",
+            "duration": "12 menit"
+          },
+          {
+            "title": "Buat alur kerja validasi",
+            "description": "Persetujuan sebelum publikasi, riwayat modifikasi",
+            "duration": "20 menit"
+          },
+          {
+            "title": "Kelola beberapa klien dengan proyek",
+            "description": "Isolasi data, penagihan dan laporan terpisah",
+            "duration": "25 menit"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "Pemecahan Masalah",
+        "guides": [
+          {
+            "title": "Kegagalan publikasi: apa yang harus dilakukan?",
+            "description": "Diagnosis dan selesaikan kesalahan API paling umum",
+            "duration": "10 menit"
+          },
+          {
+            "title": "Otorisasi ulang akun yang terputus",
+            "description": "Tangani kedaluwarsa OAuth dan perubahan kata sandi",
+            "duration": "8 menit"
+          },
+          {
+            "title": "Pulihkan draft yang dihapus",
+            "description": "Riwayat versi dan pemulihan konten",
+            "duration": "5 menit"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Tidak menemukan yang Anda cari?",
+      "description": "Periksa dokumentasi lengkap kami atau hubungi tim dukungan kami",
+      "button": "Minta panduan"
+    }
+  },
+  "api": {
+    "title": "Dokumentasi API",
+    "subtitle": "Integrasikan BasiraPublishing ke dalam aplikasi Anda",
+    "sections": {
+      "introduction": {
+        "title": "Pendahuluan",
+        "content": "API BasiraPublishing memungkinkan Anda mengakses secara terprogram semua fitur platform: pembuatan posting, manajemen akun, analitik dan banyak lagi.",
+        "note": "REST API saat ini dalam pengembangan dan akan tersedia di Q4 2025. Dokumentasi ini adalah pratinjau fitur mendatang."
+      },
+      "authentication": {
+        "title": "Autentikasi",
+        "items": [
+          {
+            "title": "Kunci API",
+            "description": "Buat kunci API Anda dari Settings > Security > API Keys"
+          },
+          {
+            "title": "Format autentikasi",
+            "description": "Tambahkan header: Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "Keamanan",
+            "description": "JANGAN PERNAH berbagi kunci API Anda. Gunakan variabel lingkungan."
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "Endpoint Utama",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "Buat dan publikasikan konten di satu atau beberapa platform",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "Ambil statistik dan KPI Anda per platform atau proyek",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "Daftar semua akun terhubung Anda dengan statusnya",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "Upload gambar/video ke perpustakaan Anda",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "Cari kata kunci dan hashtag trending",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "Kelola proyek tematik Anda",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "Batas Penggunaan",
+        "items": [
+          {
+            "title": "Paket Gratis",
+            "description": "100 permintaan / jam"
+          },
+          {
+            "title": "Paket Premium",
+            "description": "1000 permintaan / jam"
+          },
+          {
+            "title": "Paket Enterprise",
+            "description": "10.000 permintaan / jam (dapat disesuaikan)"
+          },
+          {
+            "title": "Penanganan overflow",
+            "description": "Header X-RateLimit-Remaining untuk melacak kuota Anda"
+          }
+        ]
+      },
+      "examples": {
+        "title": "Contoh Kode",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "Publikasikan postingan multi-platform dengan fetch()"
+          },
+          {
+            "title": "Python",
+            "description": "Ambil analitik Anda dengan requests"
+          },
+          {
+            "title": "cURL",
+            "description": "Upload gambar melalui command line"
+          },
+          {
+            "title": "PHP",
+            "description": "Buat proyek dan kaitkan akun"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "Tertarik dengan API?",
+      "description": "Bergabunglah dengan daftar tunggu kami untuk diberi tahu segera setelah diluncurkan di Q4 2025 dan akses beta pribadi",
+      "button": "Bergabung dengan daftar tunggu"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "Beralih ke mode terang",
+      "switch_to_dark": "Beralih ke mode gelap"
+    },
+    "language": {
+      "select": "Pilih bahasa",
+      "menu": "Menu pilihan bahasa"
+    },
+    "modal": {
+      "close": "Tutup"
+    },
+    "scroll": {
+      "to_top": "Kembali ke atas"
+    },
+    "sidebar": {
+      "toggle": "Tampilkan/Sembunyikan sidebar",
+      "title": "Bilah sisi",
+      "description": "Menampilkan bilah sisi seluler"
+    },
+    "pagination": {
+      "previous": "Sebelumnya",
+      "next": "Selanjutnya",
+      "go_to_previous": "Ke halaman sebelumnya",
+      "go_to_next": "Ke halaman berikutnya",
+      "more_pages": "Halaman lainnya"
+    }
+  }
+}

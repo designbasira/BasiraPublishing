@@ -1,0 +1,1942 @@
+{
+  "landing": {
+    "hero": {
+      "title_line1": "一键发布到12个社交网络",
+      "title_line2": "只需点击一次",
+      "subtitle": "从单一平台管理您的所有社交账户。轻松创建、安排和分析您的帖子。",
+      "cta_trial": "14天免费试用",
+      "cta_demo": "查看演示",
+      "no_credit_card": "无需信用卡 • 随时取消",
+      "one_post": "1条帖子",
+      "platform_tagline": "1条帖子 = 12个平台"
+    },
+    "features": {
+      "section_title": "掌控社交媒体所需的一切",
+      "section_subtitle": "一个完整的平台，用于管理、发布和分析您在所有社交网络上的内容",
+      "multi_platform": {
+        "title": "一键发布到所有平台",
+        "description": "创建一次内容，同时发布到Instagram、TikTok、YouTube、Twitter、Facebook、LinkedIn和其他7个平台。",
+        "stat": "12个连接平台"
+      },
+      "projects": {
+        "title": "按项目组织",
+        "description": "创建主题项目（例如：香水、运动、时尚）并关联您的社交账户。仅发布到所选项目的网络。",
+        "stat": "无限项目"
+      },
+      "media": {
+        "title": "管理所有媒体",
+        "description": "上传、整理和重复使用您的图片和视频。为每个平台自动优化。",
+        "stat": "无限存储"
+      },
+      "analytics": {
+        "title": "跟踪您的表现",
+        "description": "实时KPI：参与度、覆盖范围、展示次数、粉丝数。按平台和项目的详细图表。",
+        "stat": "高级分析"
+      },
+      "keywords": {
+        "title": "找到合适的关键词",
+        "description": "分析趋势并优化您的帖子以最大化可见性。",
+        "stat": "完整数据库"
+      },
+      "scheduling": {
+        "title": "提前计划",
+        "description": "在最佳时间安排您的帖子。完全自动化。",
+        "stat": "智能日历"
+      }
+    },
+    "visuals": {
+      "multi_platform": {
+        "title": "一次发布，十二个目的地",
+        "subtitle": "节省时间，最大化您的覆盖范围",
+        "time_saved": "节省时间",
+        "time_saved_value": "95%",
+        "reach_multiplied": "覆盖范围倍增",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "以相同的努力覆盖12倍的受众"
+      },
+      "dashboard": {
+        "title": "在一个地方可视化所有性能",
+        "subtitle": "所有社交网络的实时分析",
+        "header_title": "分析仪表板",
+        "header_subtitle": "您的性能概览",
+        "all_projects": "所有项目",
+        "projects": {
+          "perfumes": "香水",
+          "sport": "运动",
+          "fashion": "时尚"
+        },
+        "kpis": {
+          "total_engagement": "总参与度",
+          "total_reach": "总覆盖范围",
+          "total_followers": "总粉丝数",
+          "engagement_rate": "参与率"
+        },
+        "charts": {
+          "engagement_evolution": "参与度演变",
+          "platform_performance": "平台性能",
+          "accounts_distribution": "按项目的账户分布",
+          "global_performance": "全球性能"
+        },
+        "metrics": {
+          "engagement": "参与度",
+          "reach": "覆盖范围",
+          "followers": "粉丝",
+          "impressions": "展示次数",
+          "shares": "分享"
+        }
+      }
+    },
+    "testimonials_intro": "了解我们的客户对BasiraPublishing的评价",
+    "pricing": {
+      "section_title": "选择适合您的计划",
+      "section_subtitle": "无需信用卡 • 随时取消",
+      "free": {
+        "name": "免费",
+        "price": "¥0",
+        "period": "/月",
+        "description": "完美的开始",
+        "features": [
+          "1个项目",
+          "3个社交账户",
+          "10条帖子/月",
+          "基本分析"
+        ],
+        "cta": "免费开始"
+      },
+      "premium": {
+        "name": "高级版",
+        "price": "¥328",
+        "period": "/月",
+        "description": "最受欢迎",
+        "badge": "最受欢迎",
+        "features": [
+          "无限项目",
+          "无限社交账户",
+          "无限帖子",
+          "高级分析",
+          "帖子安排",
+          "关键词研究",
+          "优先支持",
+          "API访问"
+        ],
+        "cta": "试用高级版",
+        "stat": "每月节省20小时"
+      },
+      "enterprise": {
+        "name": "企业版",
+        "price": "定制",
+        "period": "",
+        "description": "适合大型团队",
+        "features": [
+          "高级版的所有功能",
+          "团队管理",
+          "白标",
+          "专属支持",
+          "定制集成",
+          "定制培训"
+        ],
+        "cta": "联系我们"
+      },
+      "benefits_title": "为什么选择BasiraPublishing高级版？",
+      "benefits": [
+        {
+          "title": "每月节省20小时",
+          "description": "自动化您的帖子，专注于创作"
+        },
+        {
+          "title": "将受众扩大12倍",
+          "description": "一次发布，同时覆盖12个平台"
+        },
+        {
+          "title": "完美组织",
+          "description": "使用我们的项目系统管理多个项目而不会混淆"
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "客户评价",
+      "items": [
+        {
+          "name": "李明",
+          "role": "社区经理",
+          "company": "TechStart",
+          "text": "BasiraPublishing彻底改变了我管理社交媒体的方式。我每周节省10小时！"
+        },
+        {
+          "name": "王芳",
+          "role": "企业家",
+          "company": "王氏咨询",
+          "text": "智能调度和详细分析帮助我将参与度提高了300%。"
+        },
+        {
+          "name": "张伟",
+          "role": "营销总监",
+          "company": "BeautyBrand",
+          "text": "任何营销团队必不可少的工具。投资回报率令人印象深刻！"
+        }
+      ]
+    },
+    "faq": {
+      "title": "常见问题",
+      "subtitle": "关于BasiraPublishing您需要知道的一切",
+      "items": [
+        {
+          "question": "14天免费试用如何运作？",
+          "answer": "您可以免费试用BasiraPublishing高级版14天，无需提供信用卡。您将获得所有高级功能的访问权限，没有任何限制。试用期结束后，您可以选择继续付费订阅或返回免费计划。"
+        },
+        {
+          "question": "我可以发布到哪些社交网络？",
+          "answer": "BasiraPublishing允许您发布到12个不同的平台：Instagram、TikTok、YouTube、Twitter/X、Facebook、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit和Telegram。我们定期添加新平台。"
+        },
+        {
+          "question": "主题项目如何运作？",
+          "answer": "项目允许您按主题组织社交账户。例如，您可以创建一个'香水'项目，包含您专门用于香水的Instagram、TikTok和YouTube账户，以及一个'运动'项目，包含其他账户。发布时，您选择项目，内容仅发布到关联的账户。"
+        },
+        {
+          "question": "我可以随时取消订阅吗？",
+          "answer": "是的，当然可以。您可以随时从账户设置中取消订阅。没有承诺期，也没有取消费用。您的高级功能访问权限将保持活跃，直到已付费期结束。"
+        },
+        {
+          "question": "分析是实时的吗？",
+          "answer": "是的，我们的分析对大多数指标都是实时更新的。您可以实时跟踪参与度、覆盖范围、展示次数和粉丝数。某些平台可能会根据其API有轻微的同步延迟。"
+        },
+        {
+          "question": "我可以连接多少个社交账户？",
+          "answer": "使用免费计划，您最多可以连接3个社交账户。高级计划允许您在所有支持的平台上连接无限数量的账户。每个平台可以有多个账户。"
+        },
+        {
+          "question": "我的数据安全吗？",
+          "answer": "当然安全。我们使用银行级加密来保护您的数据。您的社交媒体登录凭据安全存储，我们绝不会与第三方共享您的信息。我们符合GDPR标准。"
+        },
+        {
+          "question": "我可以提前安排帖子吗？",
+          "answer": "是的，帖子调度包含在高级计划中。您可以为任何未来的日期和时间安排帖子。我们的系统将在选定的时间自动在所有选定的平台上发布您的内容。"
+        }
+      ],
+      "contact_prefix": "还有其他问题？",
+      "contact_link": "联系我们"
+    },
+    "cta": {
+      "title": "准备好革新您的社交影响力了吗？",
+      "subtitle": "加入数千名信任BasiraPublishing的创作者和企业",
+      "button": "立即开始",
+      "features": [
+        "14天免费试用",
+        "无需信用卡",
+        "随时取消"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "活跃用户"
+        },
+        {
+          "value": "500K+",
+          "label": "已创建的帖子"
+        },
+        {
+          "value": "12",
+          "label": "平台"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "管理社交媒体的一体化平台",
+      "product": "产品",
+      "product_links": [
+        {
+          "label": "功能",
+          "href": "#features"
+        },
+        {
+          "label": "定价",
+          "href": "#pricing"
+        },
+        {
+          "label": "路线图",
+          "href": "/roadmap"
+        },
+        {
+          "label": "更新日志",
+          "href": "/changelog"
+        }
+      ],
+      "resources": "资源",
+      "resources_links": [
+        {
+          "label": "博客",
+          "href": "#blog"
+        },
+        {
+          "label": "文档",
+          "href": "/documentation"
+        },
+        {
+          "label": "指南",
+          "href": "/guides"
+        },
+        {
+          "label": "API",
+          "href": "/api"
+        }
+      ],
+      "about": "关于",
+      "about_links": [
+        {
+          "label": "关于",
+          "href": "/about"
+        },
+        {
+          "label": "联系我们",
+          "href": "/support"
+        }
+      ],
+      "legal": "法律",
+      "legal_links": [
+        {
+          "label": "隐私",
+          "href": "/privacy-policy"
+        },
+        {
+          "label": "条款",
+          "href": "/terms-of-service"
+        },
+        {
+          "label": "Cookie",
+          "href": "/cookies"
+        },
+        {
+          "label": "数据删除",
+          "href": "/data-deletion-instructions"
+        }
+      ],
+      "copyright": "© 2025 BasiraPublishing. 保留所有权利。"
+    },
+    "nav": {
+      "features": "功能",
+      "pricing": "定价",
+      "faq": "常见问题",
+      "login": "登录",
+      "signup": "注册"
+    },
+    "auth": {
+      "login": {
+        "title": "登录",
+        "subtitle": "欢迎来到BasiraPublishing"
+      },
+      "signup": {
+        "title": "创建账户",
+        "subtitle": "今天免费开始"
+      },
+      "google_signin": "使用Google继续",
+      "separator": "或",
+      "fields": {
+        "first_name": "名字",
+        "last_name": "姓氏",
+        "email": "电子邮件",
+        "password": "密码",
+        "first_name_placeholder": "小明",
+        "last_name_placeholder": "王",
+        "email_placeholder": "你@示例.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "忘记密码?",
+      "accept_terms": "我接受",
+      "terms": "服务条款",
+      "and": "和",
+      "privacy": "隐私政策",
+      "login_button": "登录",
+      "signup_button": "创建我的账户",
+      "no_account": "还没有账户?",
+      "signup_link": "注册",
+      "have_account": "已有账户?",
+      "login_link": "登录"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "仪表板",
+      "create": "创建",
+      "media": "媒体",
+      "projects": "项目",
+      "analytics": "分析",
+      "keywords": "关键词",
+      "settings": "设置"
+    },
+    "welcome": "欢迎",
+    "new_post": "新帖子",
+    "loading": "加载中...",
+    "settings": {
+      "title": "设置",
+      "subtitle": "管理您的偏好和账户",
+      "tabs": {
+        "profile": "个人资料",
+        "notifications": "通知",
+        "security": "安全",
+        "billing": "订阅"
+      },
+      "profile": {
+        "title": "个人资料信息",
+        "change_photo": "更改照片",
+        "photo_instructions": "JPG、PNG或GIF。最大5MB。",
+        "first_name": "名字",
+        "last_name": "姓氏",
+        "email": "电子邮件",
+        "email_readonly": "无法更改电子邮件",
+        "company": "公司",
+        "cancel": "取消",
+        "save": "保存",
+        "uploading": "上传中...",
+        "saving": "保存中..."
+      },
+      "preferences": {
+        "title": "偏好设置",
+        "dark_mode": "深色模式",
+        "dark_mode_desc": "启用深色主题",
+        "light_mode": "浅色模式",
+        "light_mode_desc": "启用浅色主题",
+        "activate_light_theme": "启用浅色主题",
+        "activate_dark_theme": "启用深色主题",
+        "language": "界面语言",
+        "language_desc": "选择应用语言",
+        "save": "保存偏好"
+      },
+      "notifications": {
+        "title": "通知偏好",
+        "email_title": "电子邮件通知",
+        "push_title": "推送通知",
+        "scheduled_posts": "预定帖子",
+        "new_comments": "新评论",
+        "social_mentions": "社交提及",
+        "weekly_reports": "每周报告",
+        "app_updates": "应用更新",
+        "realtime_alerts": "实时警报",
+        "important_stats": "重要统计",
+        "publication_reminders": "发布提醒",
+        "save": "保存通知",
+        "saved_auto": "偏好已保存",
+        "saving_auto": "保存中...",
+        "auto_save_info": "更改会自动保存"
+      },
+      "security": {
+        "password_title": "更改密码",
+        "current_password": "当前密码",
+        "new_password": "新密码",
+        "confirm_password": "确认密码",
+        "update_password": "更新密码",
+        "updating": "更新中...",
+        "2fa_title": "双因素认证",
+        "enable_2fa": "启用2FA",
+        "2fa_desc": "添加额外的安全层",
+        "coming_soon": "功能即将推出",
+        "api_keys": "API密钥",
+        "api_keys_desc": "管理您的API密钥以进行集成",
+        "generate_key": "生成新密钥"
+      },
+      "billing": {
+        "plan": "高级计划",
+        "plan_desc": "完全访问所有功能",
+        "price": "¥349/月",
+        "billing_period": "按月计费",
+        "change_plan": "更改计划",
+        "manage_subscription": "管理订阅",
+        "history_title": "账单历史",
+        "paid": "已付",
+        "download": "下载"
+      },
+      "messages": {
+        "profile_updated": "个人资料更新成功！",
+        "preferences_saved": "偏好已保存！",
+        "password_updated": "密码更新成功！",
+        "photo_updated": "个人照片已更新！",
+        "image_too_large": "图片太大（最大5MB）",
+        "passwords_mismatch": "密码不匹配",
+        "password_too_short": "密码必须至少6个字符",
+        "error_saving": "保存错误",
+        "error_uploading": "上传错误"
+      }
+    },
+    "layout": {
+      "pro_edition": "专业版",
+      "user": "用户",
+      "no_email": "无邮箱",
+      "logout": "退出"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "仪表板",
+        "accounts_connected": "个已连接账户",
+        "media_count": "个媒体",
+        "period_24h": "24小时",
+        "period_7days": "7天",
+        "period_30days": "30天",
+        "period_90days": "90天",
+        "period_custom": "自定义",
+        "period_invalid": "无效的时间段（最多365天）",
+        "period_select_range": "选择时间段",
+        "period_from": "开始日期",
+        "period_to": "结束日期",
+        "period_apply": "应用",
+        "stats": {
+          "total_engagement": "总互动量",
+          "total_reach": "总触达量",
+          "total_followers": "总粉丝数",
+          "engagement_rate": "互动率"
+        },
+        "charts": {
+          "engagement_title": "互动量",
+          "engagement_7days": "7天互动量",
+          "platform_distribution": "平台分布",
+          "no_platform": "未连接平台",
+          "no_data": "该时间段暂无数据"
+        },
+        "recent_media": {
+          "title": "最近媒体",
+          "video": "视频",
+          "image": "图片",
+          "no_media": "暂无媒体",
+          "upload_first": "上传您的第一个媒体到库中"
+        },
+        "days": {
+          "mon": "周一",
+          "tue": "周二",
+          "wed": "周三",
+          "thu": "周四",
+          "fri": "周五",
+          "sat": "周六",
+          "sun": "周日"
+        }
+      },
+      "create_post": {
+        "title": "创建帖子",
+        "subtitle": "一键发布到所有网络",
+        "content": {
+          "upload_from_computer": "从您的计算机上传：",
+          "or_choose_from_library": "或从库中选择：",
+          "image_video": "图片/视频",
+          "title": "内容",
+          "placeholder": "在此处写下您的消息...",
+          "image": "图片",
+          "video": "视频",
+          "carousel": "轮播",
+          "ai_assistant": "AI助手"
+        },
+        "platforms": {
+          "only_connected": "只能选择已连接的账户"
+        },
+        "scheduling": {
+          "scheduling": "计划中...",
+          "publishing": "发布中...",
+          "results": "结果：",
+          "title": "日程安排",
+          "date_label": "日期",
+          "time_label": "时间",
+          "schedule_button": "安排",
+          "publish_now": "立即发布"
+        },
+        "preview": {
+          "title": "预览",
+          "content_placeholder": "您的内容将在此显示...",
+          "select_platform": "选择至少一个平台"
+        },
+        "project": {
+          "title": "在项目中发布",
+          "targeted": "定向发布",
+          "all_accounts": "所有账户",
+          "all_my_accounts": "我的所有账户",
+          "only_project_accounts": "只有此项目的账户可用于发布"
+        },
+        "draft": {
+          "title": "保存为草稿",
+          "name_placeholder": "草稿名称",
+          "saving": "保存中...",
+          "save_button": "保存"
+        },
+        "ai": {
+          "title": "AI助手",
+          "description": "使用人工智能自动生成您的帖子标题。",
+          "generating": "生成中...",
+          "generate_button": "生成标题"
+        },
+        "alerts": {
+          "account_not_in_project": "此账户不在所选项目中。请先在项目管理中添加。",
+          "connect_account_first": "请先在账户页面连接{{platform}}。",
+          "video_size_limit": "视频必须小于100MB",
+          "carousel_max_images": "轮播最多10张图片",
+          "carousel_min_images": "轮播最少2张图片",
+          "enter_draft_name": "请输入草稿名称",
+          "draft_saved": "草稿保存成功！",
+          "save_error": "保存时出错",
+          "select_date_time": "请选择日期和时间",
+          "fill_content_and_platform": "请填写内容并选择至少一个平台",
+          "date_must_be_future": "日期必须在未来",
+          "publish_scheduled": "计划发布时间：",
+          "schedule_error": "计划时出错",
+          "enter_content": "请输入您的发布内容。",
+          "select_platform": "请选择至少一个平台。",
+          "account_not_found": "找不到账户或未连接",
+          "facebook_needs_page": "Facebook发布需要选择页面（需要App Review权限）",
+          "instagram_coming_soon": "Instagram发布正在开发中",
+          "platform_not_implemented": "平台尚未实现",
+          "publish_complete": "发布完成：{{successful}}/{{total}}成功",
+          "caption_generated": "标题生成成功！",
+          "generation_error": "生成时出错",
+          "general_error": "发生错误"
+        }
+      },
+      "media_library": {
+        "title": "媒体库",
+        "subtitle": "管理您的图片和视频",
+        "upload_button": "上传",
+        "search_placeholder": "搜索媒体...",
+        "filters": {
+          "all": "全部",
+          "images": "图片",
+          "videos": "视频"
+        },
+        "list_view": {
+          "video": "视频",
+          "image": "图片"
+        },
+        "file_count": "{{count}}个文件 - {{size}}",
+        "no_media_found": "未找到媒体",
+        "try_another_search": "尝试其他搜索",
+        "upload_first_media": "上传您的第一张图片或视频",
+        "preview": {
+          "type": "类型",
+          "size": "大小",
+          "created_on": "创建于",
+          "actions": "操作",
+          "rename": "重命名",
+          "delete": "删除"
+        },
+        "alerts": {
+          "upload_success": "成功上传{{count}}个文件！",
+          "upload_error": "上传时出错",
+          "confirm_delete": "您确定要删除此文件吗？",
+          "delete_success": "文件已成功删除",
+          "delete_error": "删除时出错",
+          "enter_name": "请输入名称",
+          "rename_success": "文件已成功重命名",
+          "rename_error": "重命名时出错",
+          "select_at_least_one": "请至少选择一个媒体"
+        },
+        "selector": {
+          "title": "媒体库",
+          "select_single": "选择一个媒体",
+          "select_multiple": "选择一个或多个媒体",
+          "selected_count": "已选择{{count}}个媒体",
+          "select_button": "选择"
+        }
+      },
+      "accounts": {
+        "title": "已连接账户",
+        "subtitle": "管理您的社交网络连接",
+        "add_account": "添加账户",
+        "status": {
+          "connected": "已连接",
+          "disconnected": "未连接"
+        },
+        "followers": "关注者",
+        "actions": {
+          "refresh": "刷新",
+          "disconnect": "断开",
+          "connect": "连接"
+        },
+        "info": {
+          "last_connection": "最后连接",
+          "posts": "帖子",
+          "api_status": "API状态",
+          "active": "活跃",
+          "ago": "前",
+          "hours": "小时"
+        },
+        "help": {
+          "title": "💡 需要帮助？",
+          "description": "要连接新账户，请确保您拥有必要的权限并遵循OAuth身份验证说明。",
+          "button": "查看文档"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "您的绩效详细分析",
+        "all_projects": "所有项目",
+        "refresh_button": "刷新",
+        "export_button": "导出",
+        "no_accounts_title": "没有连接的账户",
+        "no_accounts_message": "连接您的社交媒体账户以查看分析",
+        "kpis": {
+          "total_followers": "总关注者",
+          "engagement_rate": "参与率",
+          "total_reach": "总覆盖",
+          "impressions": "展示次数"
+        },
+        "account_stats_title": "按账户统计",
+        "account_kpis": {
+          "followers": "关注者",
+          "engagement": "参与度",
+          "reach": "覆盖",
+          "posts": "帖子"
+        },
+        "top_post_label": "最佳帖子",
+        "view_link": "查看",
+        "charts": {
+          "platform_performance": "平台性能（6个月）",
+          "engagement_comparison": "参与度比较",
+          "monthly_growth": "月度增长",
+          "top_posts": "热门帖子"
+        },
+        "table": {
+          "post": "帖子",
+          "platform": "平台",
+          "likes": "点赞",
+          "comments": "评论",
+          "shares": "分享",
+          "engagement": "参与度",
+          "link": "链接"
+        },
+        "no_title": "无标题"
+      },
+      "keywords": {
+        "title": "关键词研究",
+        "subtitle": "发现趋势和热门标签",
+        "search_placeholder": "搜索关键词...",
+        "all_platforms": "所有平台",
+        "generate_ai": "用AI生成",
+        "trending_keywords": "热门关键词",
+        "volume": "搜索量",
+        "difficulty": "难度",
+        "recommended_hashtags": "推荐标签",
+        "copy_all": "全部复制"
+      },
+      "connected_accounts": {
+        "title": "我的项目",
+        "subtitle": "管理您的项目和社交账户",
+        "welcome_message": {
+          "title": "欢迎使用 BasiraPublishing！",
+          "description": "本工具的核心是创建项目并连接您的社交媒体账户。账户连接后，您可以使用所有功能：创建帖子、数据分析、定时发布等。",
+          "step1": "创建项目（例如：我的企业、我的品牌）",
+          "step2": "将社交账户连接到项目",
+          "step3": "探索仪表板的其他功能"
+        },
+        "add_account_button": "添加账户",
+        "all_accounts": "所有账户",
+        "status": {
+          "connected": "已连接",
+          "disconnected": "已断开"
+        },
+        "followers_count": "{{count}}个关注者",
+        "actions": {
+          "refresh": "刷新",
+          "disconnect": "断开连接",
+          "connecting": "连接中...",
+          "connect": "连接"
+        },
+        "info": {
+          "last_connection": "最后连接",
+          "hours_ago": "{{hours}}小时前",
+          "posts": "帖子",
+          "api_status": "API状态",
+          "active": "活跃"
+        },
+        "help": {
+          "title": "💡 需要帮助？",
+          "description": "要连接新账户，请确保您拥有必要的权限并遵循OAuth认证说明。",
+          "view_docs": "查看文档"
+        },
+        "add_dialog": {
+          "title": "添加账户",
+          "description": "选择您要连接的社交网络",
+          "already_connected": "已连接",
+          "note_label": "注意：",
+          "note_text": "要连接账户，您将被重定向到平台的认证页面。请确保您在要连接的账户上拥有必要的权限。"
+        },
+        "alerts": {
+          "platform_not_supported": "不支持的平台：{{platform}}",
+          "oauth_config_help": "要配置OAuth凭据：\n1. 访问平台文档\n2. 创建OAuth应用程序\n3. 在.env文件中添加凭据",
+          "connection_error": "连接错误：{{error}}",
+          "confirm_disconnect": "您确定要断开{{platform}}的连接吗？",
+          "disconnect_error": "断开连接时出错。",
+          "disconnect_success": "{{platform}}已成功断开连接！",
+          "disconnect_success_demo": "{{platform}}已成功断开连接！（演示模式）",
+          "generic_error": "发生错误。",
+          "refresh_error": "刷新时出错。"
+        }
+      }
+    },
+    "project_manager": {
+      "title": "我的项目",
+      "new_project_button": "新项目",
+      "no_projects_message": "您还没有项目。创建一个来组织您的社交账户！",
+      "create_first_project": "创建我的第一个项目",
+      "accounts_count": "{{count}}个账户",
+      "accounts_count_plural": "{{count}}个账户",
+      "associated_accounts": "关联账户：",
+      "add_button": "添加",
+      "remove_button": "移除",
+      "dialog": {
+        "create_title": "新项目",
+        "edit_title": "编辑项目",
+        "name_label": "项目名称 *",
+        "name_placeholder": "例如：香水、运动、时尚...",
+        "description_label": "描述（可选）",
+        "description_placeholder": "描述您的项目...",
+        "color_label": "颜色",
+        "create_button": "创建",
+        "save_button": "保存"
+      },
+      "alerts": {
+        "name_required": "项目名称是必需的",
+        "create_error": "创建项目时出错",
+        "update_error": "更新时出错",
+        "delete_error": "删除时出错",
+        "confirm_delete": "您确定要删除项目 \"{{name}}\" 吗？",
+        "add_account_error": "添加账户时出错",
+        "remove_account_error": "移除账户时出错",
+        "disconnect_not_implemented": "断开连接功能将在API中实现",
+        "account_no_dbid": "错误：{{platform}}账户没有数据库ID。请重新连接此账户。"
+      },
+      "add_account_dialog": {
+        "title": "将账户添加到此项目",
+        "description": "连接新的社交媒体账户或将现有账户添加到此项目。",
+        "your_connected_accounts": "您已连接的账户（{{count}}个）",
+        "connect_new_account": "连接新账户",
+        "add_button": "添加",
+        "disconnect_button": "断开连接",
+        "remove_button": "移除",
+        "add_tooltip": "将此账户添加到项目",
+        "disconnect_tooltip": "完全断开此账户的连接（全局删除）",
+        "remove_tooltip": "从此列表中删除（仅可见）",
+        "confirm_disconnect": "您确定要断开{{platform}}的连接吗？此操作将从您的仪表板中完全删除该账户。"
+      }
+    }
+  },
+  "roadmap": {
+    "title": "路线图",
+    "subtitle": "发现BasiraPublishing的未来功能和愿景",
+    "status": {
+      "completed": "已完成",
+      "in_progress": "进行中",
+      "planned": "已计划"
+    },
+    "items": [
+      {
+        "quarter": "2025年第1季度 - 已完成",
+        "status": "completed",
+        "features": [
+          {
+            "title": "连接12个平台",
+            "description": "完整集成Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "项目管理",
+            "description": "创建主题项目以按主题组织您的社交账户",
+            "status": "completed"
+          },
+          {
+            "title": "媒体库",
+            "description": "集中上传和管理您的图片和视频",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年第2季度 - 进行中",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "高级分析",
+            "description": "具有跨平台比较和自定义报告的交互式仪表板",
+            "status": "in_progress"
+          },
+          {
+            "title": "AI关键词研究",
+            "description": "智能标签建议和自动趋势检测",
+            "status": "in_progress"
+          },
+          {
+            "title": "团队协作",
+            "description": "角色和权限、验证工作流程、内部评论",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年第3季度 - 已计划",
+        "status": "planned",
+        "features": [
+          {
+            "title": "AI内容生成",
+            "description": "自动生成标题、视觉建议、多平台适配",
+            "status": "planned"
+          },
+          {
+            "title": "智能日历",
+            "description": "基于您的分析建议最佳发布时间",
+            "status": "planned"
+          },
+          {
+            "title": "统一社交收件箱",
+            "description": "在一个地方回复所有平台的消息和评论",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年第4季度 - 已计划",
+        "status": "planned",
+        "features": [
+          {
+            "title": "广告活动",
+            "description": "从BasiraPublishing管理Meta Ads、TikTok Ads、Google Ads",
+            "status": "planned"
+          },
+          {
+            "title": "白标报告",
+            "description": "为客户生成带有您品牌的自定义报告",
+            "status": "planned"
+          },
+          {
+            "title": "公共API",
+            "description": "将BasiraPublishing集成到您自己的工具和工作流程中",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "有功能想法吗？",
+      "description": "我们倾听用户的声音！分享您的改进想法并投票选择您想首先看到的功能。",
+      "button": "建议功能"
+    }
+  },
+  "changelog": {
+    "title": "更新日志",
+    "subtitle": "逐个版本跟踪BasiraPublishing的演变",
+    "latest": "最新版本",
+    "types": {
+      "new": "新功能",
+      "improvement": "改进",
+      "fix": "修复",
+      "security": "安全"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "2025年1月17日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "添加了支持多平台的关键词研究页面"
+          },
+          {
+            "type": "new",
+            "description": "用于组织账户的主题项目管理系统"
+          },
+          {
+            "type": "improvement",
+            "description": "带有交互式图表的Analytics界面完全重新设计"
+          },
+          {
+            "type": "fix",
+            "description": "修复了大于50MB文件的视频上传错误"
+          },
+          {
+            "type": "security",
+            "description": "使用AES-256增强OAuth令牌加密"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "2025年1月10日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "完整集成12个社交平台 (Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "优化了发布速度 (-40%延迟)"
+          },
+          {
+            "type": "fix",
+            "description": "解决了与Instagram API的同步问题"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "2025年1月1日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "支持Instagram轮播的媒体库"
+          },
+          {
+            "type": "new",
+            "description": "深色模式和9种语言支持"
+          },
+          {
+            "type": "improvement",
+            "description": "带有实时预览的帖子创建界面改进"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "了解新功能的信息",
+      "description": "通过电子邮件直接接收新版本和功能的通知",
+      "button": "订阅更新"
+    }
+  },
+  "documentation": {
+    "title": "技术文档",
+    "subtitle": "使用BasiraPublishing的完整指南",
+    "sections": {
+      "getting_started": {
+        "title": "快速入门",
+        "items": [
+          {
+            "title": "创建您的账户",
+            "description": "2分钟内免费注册，无需信用卡"
+          },
+          {
+            "title": "连接您的网络",
+            "description": "通过OAuth 2.0授权BasiraPublishing在您的社交账户上发布"
+          },
+          {
+            "title": "发布您的第一篇帖子",
+            "description": "创建内容并同时在所有平台上广播"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "平台概述",
+        "items": [
+          {
+            "title": "仪表板",
+            "description": "可视化您的KPI：参与度、覆盖范围、粉丝、每个平台的统计数据"
+          },
+          {
+            "title": "内容创建",
+            "description": "支持图片、视频、轮播和AI生成的集成编辑器"
+          },
+          {
+            "title": "媒体库",
+            "description": "具有高级搜索和过滤功能的媒体无限存储"
+          },
+          {
+            "title": "已连接账户",
+            "description": "具有实时状态的12个社交平台的集中管理"
+          },
+          {
+            "title": "Analytics",
+            "description": "具有跨平台比较和CSV导出功能的详细报告"
+          },
+          {
+            "title": "关键词",
+            "description": "趋势标签研究和按细分市场的个性化建议"
+          }
+        ]
+      },
+      "features": {
+        "title": "主要功能",
+        "items": [
+          {
+            "title": "多平台发布",
+            "description": "一键发布到Instagram、TikTok、YouTube和9个其他网络"
+          },
+          {
+            "title": "主题项目",
+            "description": "按主题组织您的账户：香水、运动、时尚等"
+          },
+          {
+            "title": "智能排程",
+            "description": "在最佳时间安排您的帖子，完全自动化"
+          },
+          {
+            "title": "团队协作",
+            "description": "管理权限、验证和团队工作流程"
+          },
+          {
+            "title": "AES-256安全",
+            "description": "所有令牌和敏感数据的银行级加密"
+          },
+          {
+            "title": "9种语言支持",
+            "description": "界面支持FR、EN、ES、IT、PT-BR、ID、JA、KO、ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "集成",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "照片、Reels、轮播 - 通过Graph API自动发布"
+          },
+          {
+            "title": "TikTok",
+            "description": "带标签的短视频 - Content Posting API集成"
+          },
+          {
+            "title": "YouTube",
+            "description": "长视频、Shorts - 通过YouTube Data API v3上传"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "页面、群组、故事 - 经过App Review验证的Graph API"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "推文、线程、媒体 - 带有OAuth 2.0的API v2"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "专业帖子、文章 - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "高级主题",
+        "items": [
+          {
+            "title": "OAuth管理",
+            "description": "令牌理解、自动刷新、过期处理"
+          },
+          {
+            "title": "队列系统",
+            "description": "发布失败时的自动重试系统"
+          },
+          {
+            "title": "数据加密",
+            "description": "使用Supabase中的pgcrypto的AES-256安全架构"
+          },
+          {
+            "title": "速率限制",
+            "description": "尊重每个平台的API限制，自动优化"
+          },
+          {
+            "title": "Webhooks",
+            "description": "接收重要事件的通知（即将推出）"
+          },
+          {
+            "title": "REST API",
+            "description": "将BasiraPublishing集成到您自己的工具中（2025年第4季度）"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "需要额外帮助？",
+      "description": "我们的支持团队24/7全天候回答您的技术问题",
+      "button": "联系支持"
+    }
+  },
+  "guides": {
+    "title": "实用指南",
+    "subtitle": "掌握BasiraPublishing的分步教程",
+    "categories": {
+      "beginners": {
+        "title": "入门",
+        "guides": [
+          {
+            "title": "创建您的第一个项目",
+            "description": "5分钟内按主题组织您的社交账户",
+            "duration": "5分钟"
+          },
+          {
+            "title": "连接Instagram和TikTok",
+            "description": "Meta和ByteDance的分步OAuth授权",
+            "duration": "10分钟"
+          },
+          {
+            "title": "发布您的第一个多平台帖子",
+            "description": "从草稿到在12个网络上同时发布",
+            "duration": "8分钟"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "掌握发布",
+        "guides": [
+          {
+            "title": "为每个平台优化您的图片",
+            "description": "每个社交网络推荐的格式、分辨率和比例",
+            "duration": "12分钟"
+          },
+          {
+            "title": "在最佳时间安排您的帖子",
+            "description": "基于您的分析的时间策略",
+            "duration": "15分钟"
+          },
+          {
+            "title": "创建有影响力的Instagram轮播",
+            "description": "设计、讲故事和有效的行动号召",
+            "duration": "20分钟"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics和性能",
+        "guides": [
+          {
+            "title": "像专业人士一样阅读您的KPI",
+            "description": "参与度、覆盖范围、CTR：理解并对指标采取行动",
+            "duration": "18分钟"
+          },
+          {
+            "title": "比较您的平台",
+            "description": "识别表现最佳的网络并调整您的策略",
+            "duration": "15分钟"
+          },
+          {
+            "title": "导出您的报告",
+            "description": "为客户或团队生成PDF和CSV报告",
+            "duration": "10分钟"
+          }
+        ]
+      },
+      "team": {
+        "title": "团队管理",
+        "guides": [
+          {
+            "title": "将成员添加到您的团队",
+            "description": "邀请、角色和详细权限",
+            "duration": "12分钟"
+          },
+          {
+            "title": "创建验证工作流程",
+            "description": "发布前批准、修改历史",
+            "duration": "20分钟"
+          },
+          {
+            "title": "使用项目管理多个客户",
+            "description": "数据隔离、计费和单独报告",
+            "duration": "25分钟"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "故障排除",
+        "guides": [
+          {
+            "title": "发布失败：该怎么办？",
+            "description": "诊断和解决最常见的API错误",
+            "duration": "10分钟"
+          },
+          {
+            "title": "重新授权断开的账户",
+            "description": "处理OAuth过期和密码更改",
+            "duration": "8分钟"
+          },
+          {
+            "title": "恢复已删除的草稿",
+            "description": "版本历史和内容恢复",
+            "duration": "5分钟"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "没有找到您要找的内容？",
+      "description": "查看我们的完整文档或联系我们的支持团队",
+      "button": "请求指南"
+    }
+  },
+  "api": {
+    "title": "API文档",
+    "subtitle": "将BasiraPublishing集成到您的应用程序中",
+    "sections": {
+      "introduction": {
+        "title": "介绍",
+        "content": "BasiraPublishing API允许您以编程方式访问平台的所有功能：帖子创建、账户管理、分析等。",
+        "note": "REST API目前正在开发中，将于2025年第4季度推出。本文档是未来功能的预览。"
+      },
+      "authentication": {
+        "title": "认证",
+        "items": [
+          {
+            "title": "API密钥",
+            "description": "从设置 > 安全 > API密钥生成您的API密钥"
+          },
+          {
+            "title": "认证格式",
+            "description": "添加标头：Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "安全",
+            "description": "永远不要共享您的API密钥。使用环境变量。"
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "主要端点",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "在一个或多个平台上创建和发布内容",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "按平台或项目检索您的统计数据和KPI",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "列出所有带状态的已连接账户",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "将图片/视频上传到您的库",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "搜索趋势关键词和标签",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "管理您的主题项目",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "使用限制",
+        "items": [
+          {
+            "title": "免费计划",
+            "description": "100请求 / 小时"
+          },
+          {
+            "title": "高级计划",
+            "description": "1000请求 / 小时"
+          },
+          {
+            "title": "企业计划",
+            "description": "10,000请求 / 小时（可定制）"
+          },
+          {
+            "title": "溢出处理",
+            "description": "X-RateLimit-Remaining标头用于跟踪您的配额"
+          }
+        ]
+      },
+      "examples": {
+        "title": "代码示例",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "使用fetch()发布多平台帖子"
+          },
+          {
+            "title": "Python",
+            "description": "使用requests检索您的分析"
+          },
+          {
+            "title": "cURL",
+            "description": "通过命令行上传图片"
+          },
+          {
+            "title": "PHP",
+            "description": "创建项目并关联账户"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "对API感兴趣？",
+      "description": "加入我们的候补名单，在2025年第4季度推出时获得通知并访问私人测试版",
+      "button": "加入候补名单"
+    }
+  },
+  "legal": {
+    "privacy_policy": {
+      "title": "隐私政策",
+      "last_updated": "最后更新",
+      "sections": {
+        "introduction": {
+          "title": "引言",
+          "content": "BasiraPublishing（我们、我方）致力于保护您的个人数据隐私。本隐私政策说明当您使用我们的社交网络多渠道管理平台时，我们收集哪些信息、如何使用这些信息，以及您对这些数据享有的权利。"
+        },
+        "platforms": {
+          "title": "集成平台",
+          "intro": "BasiraPublishing允许您连接和管理以下12个社交网络上的账户：",
+          "list": "Instagram、Facebook、TikTok、YouTube、Twitter (X)、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit和Telegram"
+        },
+        "data_collected": {
+          "title": "收集的数据",
+          "personal_info": {
+            "title": "个人信息",
+            "items": [
+              "电子邮件（仅在OAuth平台提供时）",
+              "姓名（当您提供或通过OAuth获取时）",
+              "个人资料图片（通过社交媒体API获取时）"
+            ]
+          },
+          "social_data": {
+            "title": "社交网络数据",
+            "items": [
+              "发布统计数据（展示次数、浏览量、参与度、点击率、趋势）",
+              "订阅者/关注者数量（仅汇总数据，绝不包含个人）",
+              "已发布内容的标识符和元数据",
+              "按平台的性能指标"
+            ]
+          },
+          "content_data": {
+            "title": "内容数据",
+            "items": [
+              "通过Basira创建的内容（草稿、上传的媒体、元数据）",
+              "项目设置、标签和团队分组",
+              "预定发布日历"
+            ]
+          },
+          "technical_data": {
+            "title": "技术数据",
+            "items": [
+              "OAuth访问令牌（在Supabase中通过pgcrypto使用AES-256加密）",
+              "最少的操作历史记录（用于审计的加密日志）",
+              "显示偏好（浅色/深色主题、界面语言）",
+              "作业状态和发布队列"
+            ]
+          }
+        },
+        "data_usage": {
+          "title": "数据使用",
+          "intro": "我们仅将您的数据用于向您提供服务：",
+          "items": [
+            "内容发布：在授权平台上自动分发您的帖子",
+            "分析：生成仪表板、比较报告和检测性能内容",
+            "日历管理：组织预定发布并提醒截止日期",
+            "关键词研究：相关话题标签建议和趋势跟踪",
+            "团队管理：具有差异化用户权限的项目协调",
+            "个性化：改善您的用户体验（主题、语言）",
+            "自动化：通过队列和错误恢复提高活动可靠性"
+          ],
+          "no_sell": "我们绝不会出售您的数据或出于商业目的与第三方共享。"
+        },
+        "data_storage": {
+          "title": "存储和安全",
+          "items": [
+            "托管：Vercel（前端）和Supabase（PostgreSQL数据库）",
+            "加密：所有令牌和敏感数据通过pgcrypto在静止状态下使用AES-256加密",
+            "位置：符合GDPR（通用数据保护条例）的多区域分布式云",
+            "访问：仅限具有安全身份验证的授权服务器",
+            "保留：数据保留至提供服务所需的时间，账户关闭时自动删除"
+          ]
+        },
+        "user_rights": {
+          "title": "您的权利（GDPR通用数据保护条例）",
+          "intro": "根据通用数据保护条例（GDPR），您享有以下权利：",
+          "items": [
+            "访问权：获取您个人数据的副本",
+            "更正权：更正不准确或不完整的数据",
+            "删除权：要求删除您的数据（请参阅数据删除页面）",
+            "可移植权：以结构化格式接收您的数据",
+            "反对权：反对处理您的数据",
+            "限制权：限制处理您的数据"
+          ],
+          "contact": "要行使这些权利，请通过以下方式联系我们：contact@basirapublishing.com"
+        },
+        "third_parties": {
+          "title": "与第三方共享",
+          "intro": "我们仅与以下方共享您的数据：",
+          "items": [
+            "社交平台：根据您的指示发布内容（Instagram、TikTok、Facebook、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）",
+            "基础设施提供商：Vercel（网站托管）和Supabase（数据库）- 均符合GDPR标准",
+            "法律机构：如法律要求或为保护我们的权利"
+          ],
+          "no_marketing": "我们绝不会出于营销目的与广告商或第三方共享您的数据。"
+        },
+        "cookies": {
+          "title": "Cookie和类似技术",
+          "items": [
+            "必要Cookie：平台运行所必需的（身份验证、会话）",
+            "偏好Cookie：保存您的语言、主题和设置",
+            "分析Cookie：匿名受众测量以改进我们的服务"
+          ],
+          "control": "您可以通过浏览器设置控制和删除Cookie。"
+        },
+        "international_transfers": {
+          "title": "国际传输",
+          "content": "根据Vercel和Supabase的云基础设施，您的数据可能会在不同国家之间传输和存储。所有传输都是安全的，并符合欧盟标准合同条款（SCC）。"
+        },
+        "children": {
+          "title": "未成年人保护",
+          "content": "BasiraPublishing不适用于16岁以下的儿童。我们不会故意收集儿童的个人数据。如果您是家长并发现您的孩子向我们提供了数据，请立即联系我们。"
+        },
+        "changes": {
+          "title": "本政策的变更",
+          "content": "我们可能会定期更新本隐私政策。重大变更将通过电子邮件或平台通知告知。最后更新日期显示在本页顶部。"
+        },
+        "contact": {
+          "title": "联系我们",
+          "intro": "如对本隐私政策或您的个人数据有任何疑问：",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "电子邮件：contact@basirapublishing.com",
+          "phone": "电话：+33757750439",
+          "dpo": "数据保护官：contact@basirapublishing.com"
+        }
+      }
+    },
+    "terms_of_service": {
+      "title": "服务条款",
+      "last_updated": "最后更新",
+      "sections": {
+        "acceptance": {
+          "title": "接受条款",
+          "content": "通过访问和使用BasiraPublishing，您同意受本服务条款和我们的隐私政策约束。如果您不接受这些条款，请不要使用我们的服务。"
+        },
+        "service_description": {
+          "title": "服务说明",
+          "content": "BasiraPublishing是一个多渠道管理平台，允许您在12个社交网络上连接、安排、发布和分析您的内容：Instagram、Facebook、TikTok、YouTube、Twitter (X)、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit和Telegram。",
+          "features": [
+            "一键多平台发布",
+            "主题项目管理",
+            "预定发布日历",
+            "实时分析和KPI",
+            "关键词和话题标签研究",
+            "集中式媒体库"
+          ]
+        },
+        "account": {
+          "title": "用户账户",
+          "items": [
+            "您必须创建一个账户才能使用BasiraPublishing",
+            "您对凭据的保密性负责",
+            "您必须提供准确和最新的信息",
+            "一个账户不能与多人共享",
+            "您对账户上的所有活动负责"
+          ]
+        },
+        "acceptable_use": {
+          "title": "可接受使用",
+          "intro": "您同意不将BasiraPublishing用于：",
+          "prohibited": [
+            "发布非法、诽谤、冒犯性内容或侵犯第三方权利的内容",
+            "分发垃圾邮件、病毒或恶意代码",
+            "冒充他人或实体",
+            "骚扰、威胁或恐吓其他用户",
+            "违反已连接社交平台的服务条款",
+            "滥用自动化操作（机器人、未经授权的抓取）",
+            "绕过技术或安全限制"
+          ]
+        },
+        "intellectual_property": {
+          "title": "知识产权",
+          "user_content": "您保留通过BasiraPublishing发布的内容的所有权利。通过使用我们的服务，您授予我们仅为提供服务目的而处理、存储和分发您的内容的有限许可。",
+          "platform_rights": "代码、设计、商标和BasiraPublishing的所有元素均受知识产权法保护，属于BasiraPublishing所有。"
+        },
+        "third_party_platforms": {
+          "title": "第三方平台",
+          "content": "BasiraPublishing与第三方平台（Instagram、TikTok、Facebook、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）集成。您必须遵守每个平台的服务条款。我们不对这些平台的API更改、账户暂停或政策修改负责。"
+        },
+        "subscription": {
+          "title": "订阅和付款",
+          "items": [
+            "免费计划：免费但有限制（1个项目、3个账户、10条发布/月）",
+            "高级计划：¥380/月 - 无限项目和发布",
+            "企业计划：大型团队的定制价格",
+            "通过Stripe自动按月计费",
+            "可随时取消，无取消费用",
+            "一旦付款完成概不退款",
+            "价格可能提前30天通知后修改"
+          ]
+        },
+        "refund_policy": {
+          "title": "退款政策",
+          "no_refund_title": "概不退款",
+          "content": "重要提示：所有付款均为最终付款且不可退款。一旦支付订阅费（按月或按年），在任何情况下均不予退款。",
+          "details": [
+            "付款后不予部分或全额退款",
+            "期间内取消不予退款",
+            "未使用服务不予退款",
+            "因违反条款而暂停账户不予退款",
+            "服务访问权限将保持活跃直到已付费期结束"
+          ],
+          "recommendation": "我们强烈建议在订阅付费计划之前测试免费计划或14天免费试用。",
+          "cancellation_note": "您可以随时取消订阅，无需支付取消费用，但您将保留访问权限直到已付费期结束。当前期间不予退款。"
+        },
+        "termination": {
+          "title": "终止",
+          "by_user": "您可以随时从账户设置中取消订阅。您的数据将保留30天，然后永久删除。",
+          "by_us": "如违反这些条款，我们可能会暂停或终止您的账户，根据严重程度决定是否通知。"
+        },
+        "disclaimer": {
+          "title": "责任限制",
+          "content": "BasiraPublishing按原样提供，不提供任何形式的保证。我们不保证服务将不间断、无错误或完全安全。我们不对使用或无法使用我们的服务导致的数据丢失、收入损失或间接损害负责。"
+        },
+        "data_security": {
+          "title": "数据安全",
+          "content": "我们实施严格的安全措施（AES-256加密、安全身份验证、定期审计）。但是，通过互联网传输的任何数据都不是完全安全的。您使用服务的风险由您自己承担。"
+        },
+        "changes": {
+          "title": "条款变更",
+          "content": "我们保留随时修改这些条款的权利。重大变更将在生效前30天通过电子邮件通知。修改后继续使用服务即表示您接受新条款。"
+        },
+        "governing_law": {
+          "title": "适用法律",
+          "content": "这些条款受法国和欧洲法律（GDPR通用数据保护条例）管辖。任何争议将由法国法院专属管辖。"
+        },
+        "contact": {
+          "title": "联系我们",
+          "content": "如对这些条款有任何疑问：",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "电子邮件：contact@basirapublishing.com",
+          "phone": "电话：+33757750439"
+        }
+      }
+    },
+    "data_deletion": {
+      "title": "数据删除说明",
+      "subtitle": "如何从BasiraPublishing删除您的数据",
+      "intro": "根据GDPR和社交平台要求（包括Facebook、Instagram、TikTok），我们说明如何永久删除您的数据。",
+      "methods": {
+        "title": "删除方法",
+        "account_settings": {
+          "title": "1. 通过账户设置",
+          "steps": [
+            "登录您的BasiraPublishing账户",
+            "转到设置 > 账户",
+            "点击删除我的账户",
+            "确认您的请求",
+            "您将在24小时内收到确认电子邮件"
+          ]
+        },
+        "email_request": {
+          "title": "2. 通过电子邮件",
+          "content": "发送电子邮件至contact@basirapublishing.com，包含：",
+          "required": [
+            "主题：数据删除请求",
+            "与账户关联的电子邮件地址",
+            "明确确认您的请求"
+          ],
+          "response": "我们将在48个工作小时内处理您的请求。"
+        },
+        "data_deletion_url": {
+          "title": "3. 删除表单（Facebook/Instagram）",
+          "content": "对于通过Facebook/Instagram连接的用户，请使用我们的官方删除URL：",
+          "url": "https://basirapublishing.com/data-deletion",
+          "note": "此URL已在Meta注册以符合App Review要求。"
+        }
+      },
+      "what_gets_deleted": {
+        "title": "删除的数据",
+        "intro": "删除账户将永久删除：",
+        "items": [
+          "所有您的个人信息（姓名、电子邮件、照片）",
+          "所有OAuth令牌和对已连接平台的访问",
+          "所有您的项目、草稿和预定发布",
+          "所有您上传的媒体（图片、视频）",
+          "所有关键词搜索历史",
+          "所有设置和偏好",
+          "所有日志和操作历史"
+        ],
+        "important": "重要提示：此操作不可逆。您已在社交网络上发布的帖子将不会被删除（它们仍保留在Instagram、TikTok等上）。"
+      },
+      "timeline": {
+        "title": "删除时间表",
+        "items": [
+          "请求确认：24-48小时内",
+          "活动数据删除：确认后立即",
+          "备份删除：最多30天",
+          "安全日志：因法律合规保留90天（已匿名化）"
+        ]
+      },
+      "retain_info": {
+        "title": "保留的信息",
+        "intro": "出于法律原因，我们可能临时保留：",
+        "items": [
+          "账单数据：10年（法定税务义务）",
+          "匿名化安全日志：90天（防欺诈）",
+          "非个人汇总数据：匿名化使用统计"
+        ]
+      },
+      "revoke_social_access": {
+        "title": "撤销社交网络访问",
+        "intro": "为了完全删除，还需在每个平台上撤销BasiraPublishing的访问权限：",
+        "platforms": [
+          {
+            "name": "Facebook/Instagram",
+            "url": "facebook.com/settings?tab=business_tools",
+            "steps": "设置 > 应用和网站 > 删除BasiraPublishing"
+          },
+          {
+            "name": "TikTok",
+            "url": "www.tiktok.com/setting/privacy-and-safety",
+            "steps": "设置 > 隐私 > 允许访问 > 撤销BasiraPublishing"
+          },
+          {
+            "name": "YouTube/Google",
+            "url": "myaccount.google.com/permissions",
+            "steps": "Google账户 > 安全 > 第三方访问 > 删除BasiraPublishing"
+          },
+          {
+            "name": "Twitter (X)",
+            "url": "twitter.com/settings/connected_apps",
+            "steps": "设置 > 安全 > 应用 > 撤销访问"
+          },
+          {
+            "name": "LinkedIn",
+            "url": "www.linkedin.com/psettings/permitted-services",
+            "steps": "设置 > 隐私 > 允许的服务 > 删除"
+          }
+        ]
+      },
+      "contact": {
+        "title": "需要帮助？",
+        "content": "如果您遇到困难或有疑问：",
+        "email": "电子邮件：contact@basirapublishing.com",
+        "response": "响应时间：最多48个工作小时"
+      }
+    },
+    "support": {
+      "title": "支持与联系",
+      "subtitle": "我们随时为您提供帮助",
+      "contact_methods": {
+        "title": "如何联系我们",
+        "email": {
+          "title": "通过电子邮件",
+          "address": "contact@basirapublishing.com",
+          "response": "响应时间：24-48小时"
+        },
+        "phone": {
+          "title": "通过电话",
+          "number": "+33757750439",
+          "hours": "工作时间：周一至周五上午9点至下午6点（GMT+7）"
+        }
+      },
+      "form": {
+        "title": "联系表单",
+        "name": "全名",
+        "email": "电子邮件",
+        "subject": "主题",
+        "message": "消息",
+        "send": "发送",
+        "sending": "发送中...",
+        "success": "消息发送成功！我们将在48小时内回复。",
+        "error": "发送错误。请重试或通过电子邮件联系我们。"
+      },
+      "faq_link": "查看我们的常见问题以获得快速答案",
+      "company_info": {
+        "title": "法律信息",
+        "company": "BasiraPublishing",
+        "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+        "business_number": "注册号：1000000006838488",
+        "representative": "代表人：Soule Saidou"
+      }
+    },
+    "about": {
+      "title": "关于BasiraPublishing",
+      "subtitle": "您的社交网络数字控制塔",
+      "mission": {
+        "title": "我们的使命",
+        "content": "Basira Publishing是一个多渠道管理平台，集中社交账户的连接、计划和分析，将KPI转化为可行动计划。它在尊重每个网络要求的同时自动化发布编排，确保全球活动和本地激活之间的品牌一致性。"
+      },
+      "vision": {
+        "title": "我们的愿景",
+        "content": "成为世界领先的解决方案，帮助内容创作者、营销团队和传播机构最大化社交媒体影响力，同时节省宝贵时间。"
+      },
+      "platforms": {
+        "title": "12个集成平台",
+        "intro": "从单一界面管理您的所有账户：",
+        "list": [
+          "Instagram - 照片和Reels",
+          "Facebook - 页面和群组",
+          "TikTok - 短视频",
+          "YouTube - 长视频",
+          "Twitter (X) - 推文和话题串",
+          "LinkedIn - 专业网络",
+          "Pinterest - 视觉图钉",
+          "Snapchat - 短暂故事",
+          "WhatsApp - 群发消息",
+          "Threads - 微博客",
+          "Reddit - 社区",
+          "Telegram - 频道和群组"
+        ]
+      },
+      "features": {
+        "title": "关键功能",
+        "items": [
+          "1键多平台发布",
+          "主题项目管理",
+          "预定发布日历",
+          "实时分析和KPI",
+          "关键词和话题标签研究",
+          "集中式媒体库",
+          "具有权限的团队协作",
+          "银行级安全（AES-256）"
+        ]
+      },
+      "technology": {
+        "title": "我们的技术",
+        "stack": [
+          "前端：React + TypeScript + Vite",
+          "后端：Vercel Edge Functions",
+          "数据库：Supabase（PostgreSQL）",
+          "加密：通过pgcrypto的AES-256",
+          "合规性：GDPR + OAuth 2.0"
+        ]
+      },
+      "target_audience": {
+        "title": "适用对象",
+        "intro": "BasiraPublishing专为以下人群设计：",
+        "groups": [
+          "独立内容创作者",
+          "营销和传播团队",
+          "社交媒体代理机构",
+          "中小企业和大型公司",
+          "网红和公众人物"
+        ]
+      },
+      "values": {
+        "title": "我们的价值观",
+        "items": [
+          {
+            "name": "隐私",
+            "description": "您的数据属于您。端到端加密，不转售。"
+          },
+          {
+            "name": "简单",
+            "description": "直观界面，智能自动化，零学习曲线。"
+          },
+          {
+            "name": "性能",
+            "description": "实时分析，持续优化，可衡量的结果。"
+          },
+          {
+            "name": "支持",
+            "description": "响应迅速的团队，完整文档，活跃社区。"
+          }
+        ]
+      },
+      "stats": {
+        "title": "BasiraPublishing数据",
+        "items": [
+          { "value": "12", "label": "集成平台" },
+          { "value": "9", "label": "支持的语言" },
+          { "value": "18", "label": "目标国家" },
+          { "value": "24/7", "label": "可用性" }
+        ]
+      },
+      "team": {
+        "title": "团队",
+        "founder": {
+          "name": "Soule Saidou",
+          "role": "创始人兼首席开发者",
+          "bio": "作为网络技术和数字影响力优化的热衷者，我创建了BasiraPublishing以满足社交媒体管理中不断增长的自动化和集中化需求。"
+        }
+      },
+      "contact_cta": {
+        "title": "想了解更多？",
+        "button": "联系我们"
+      }
+    },
+    "cookie_policy": {
+      "title": "Cookie政策",
+      "subtitle": "我们如何在BasiraPublishing上使用Cookie",
+      "last_updated": "最后更新：2025年1月",
+      "sections": {
+        "introduction": {
+          "title": "引言",
+          "content": "本Cookie政策说明BasiraPublishing如何使用Cookie和类似技术来增强您在我们平台上的体验。通过使用BasiraPublishing，您接受根据本政策使用Cookie。"
+        },
+        "what_are_cookies": {
+          "title": "什么是Cookie？",
+          "content": "Cookie是当您访问网站时存储在您的设备（计算机、智能手机、平板电脑）上的小文本文件。Cookie允许网站记住您的偏好并改善您的浏览体验。"
+        },
+        "types_of_cookies": {
+          "title": "使用的Cookie类型",
+          "items": [
+            {
+              "title": "必要Cookie（必需的）",
+              "description": "这些Cookie对平台功能至关重要。它们支持身份验证、会话安全和导航。您无法禁用它们。"
+            },
+            {
+              "title": "偏好Cookie",
+              "description": "这些Cookie记住您的选择（界面语言、浅色/深色主题、显示设置）。它们提高了您的用户舒适度。"
+            },
+            {
+              "title": "分析Cookie",
+              "description": "这些Cookie帮助我们了解您如何使用平台（访问的页面、访问时间、遇到的错误）。数据是匿名的，仅用于改进我们的服务。"
+            },
+            {
+              "title": "性能Cookie",
+              "description": "这些Cookie收集有关平台性能的信息（加载时间、技术错误），以优化速度和可靠性。"
+            }
+          ]
+        },
+        "purposes": {
+          "title": "使用目的",
+          "items": [
+            "身份验证和安全：维护您的活动会话并保护您的账户",
+            "用户偏好：记住您的选择（语言、主题、设置）",
+            "分析：衡量平台使用情况（页面浏览量、使用的功能）",
+            "性能：优化加载时间并检测技术错误",
+            "持续改进：识别用户体验中的改进领域",
+            "OAuth合规性：临时存储已连接社交网络的身份验证令牌"
+          ]
+        },
+        "duration": {
+          "title": "保留期限",
+          "content": "• 会话Cookie：关闭浏览器时自动删除\n• 持久性Cookie：最多保留12个月\n• 偏好Cookie：保留直到修改或手动删除\n• OAuth令牌：只要您保持连接到社交账户就保留"
+        },
+        "consent": {
+          "title": "您的同意",
+          "content": "在您首次访问BasiraPublishing时，我们会显示一个同意横幅。您可以：\n• 接受所有Cookie（建议以获得最佳体验）\n• 拒绝非必要Cookie（仅激活必要Cookie）\n• 随时通过账户设置修改您的偏好\n\n必要Cookie不需要同意，因为它们对平台功能是必需的。"
+        },
+        "manage_cookies": {
+          "title": "管理您的Cookie",
+          "content": "您可以通过多种方式控制和删除Cookie：\n\n1. 通过BasiraPublishing设置：\n   • 转到设置 > 隐私 > Cookie管理\n   • 启用/禁用每个Cookie类别\n\n2. 通过您的浏览器：\n   • Chrome：设置 > 隐私和安全 > Cookie\n   • Firefox：选项 > 隐私和安全 > Cookie\n   • Safari：偏好设置 > 隐私 > Cookie\n   • Edge：设置 > 隐私 > Cookie\n\n3. 通过第三方工具：\n   • 浏览器扩展（Privacy Badger、uBlock Origin）\n   • 您操作系统的隐私设置\n\n警告：禁用某些Cookie可能会影响平台功能（频繁断开连接、丢失偏好、加载错误）。"
+        }
+      },
+      "contact": {
+        "title": "关于Cookie的问题？",
+        "description": "如果您对我们使用Cookie有疑问，请联系我们："
+      }
+    },
+    "cookie_consent": {
+      "message": "我们使用必要的Cookie以确保平台功能和分析Cookie以改善您的体验。继续使用即表示您接受我们使用Cookie。",
+      "accept": "接受",
+      "decline": "拒绝",
+      "settings": "设置",
+      "learn_more": "了解更多"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "切换到浅色模式",
+      "switch_to_dark": "切换到深色模式"
+    },
+    "language": {
+      "select": "选择语言",
+      "menu": "语言选择菜单"
+    },
+    "modal": {
+      "close": "关闭"
+    },
+    "scroll": {
+      "to_top": "返回顶部"
+    },
+    "sidebar": {
+      "toggle": "显示/隐藏侧边栏",
+      "title": "侧边栏",
+      "description": "显示移动端侧边栏"
+    },
+    "pagination": {
+      "previous": "上一页",
+      "next": "下一页",
+      "go_to_previous": "转到上一页",
+      "go_to_next": "转到下一页",
+      "more_pages": "更多页面"
+    }
+  }
+}

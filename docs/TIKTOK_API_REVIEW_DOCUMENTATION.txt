@@ -1,749 +1,260 @@
 ================================================================================
-BASIRA PUBLISHING - TIKTOK API REVIEW DOCUMENTATION
+                    TIKTOK API PRODUCTION REQUEST
+                         BasiraPublishing
 ================================================================================
 
 Application Name: BasiraPublishing
-Client Key: sbawcwmqqdfczfstyo (Sandbox)
+Developer Portal: https://developers.tiktok.com/
+Current Status: Sandbox/Development Mode
+Requested Status: Production Access
+
+================================================================================
+                           1. APP INFORMATION
+================================================================================
+
+App Name: BasiraPublishing
 Website: https://basirapublishing.com
-Category: Social Media Management / Content Publishing
-Submission Date: December 2025
+Category: Social Media Management / Marketing Tools
+
+Description:
+BasiraPublishing is a comprehensive social media management platform designed
+for content creators, influencers, and businesses. Our platform enables users
+to manage multiple social media accounts from a single dashboard, schedule
+content, and analyze performance metrics.
 
 ================================================================================
-1. APPLICATION OVERVIEW
+                        2. TIKTOK INTEGRATION
 ================================================================================
 
-BasiraPublishing is a comprehensive social media management platform that
-enables users to publish content across 12 different social networks from a
-single unified interface.
+Purpose of Integration:
+-----------------------
+We integrate TikTok to allow our users to:
+1. Connect their TikTok accounts to our platform via Login Kit
+2. View their profile information and statistics
+3. Schedule and publish videos to TikTok (future feature via Content Posting API)
+4. Track video performance and engagement metrics
+5. Manage multiple TikTok accounts from one dashboard
 
-The platform helps content creators, businesses, and social media managers
-save time by allowing them to:
-- Create content once and publish to multiple platforms simultaneously
-- Manage multiple social media accounts from one dashboard
-- Schedule posts for optimal engagement times
-- Track performance analytics across all connected platforms
-- Organize accounts by thematic projects (e.g., Beauty, Sports, Fashion)
+Products Used:
+--------------
+- Login Kit: User authentication and profile access
+- Display API: Read user profile and video information (future)
+- Content Posting API: Post videos to TikTok (future)
 
-================================================================================
-2. WHY WE NEED TIKTOK PERMISSIONS
-================================================================================
-
-2.1 CURRENT PERMISSION REQUESTS
--------------------------------
-
-a) user.info.basic (Login Kit)
-   Purpose: Authenticate users and display their TikTok profile in our app
-   Use Cases:
-   - User authentication via TikTok Login
-   - Display username and avatar in the app dashboard
-   - Identify which TikTok account is connected
-   - Personalize the user experience
-
-   Data Retrieved:
-   - open_id (TikTok User ID)
-   - display_name
-   - avatar_url
-   - avatar_url_100
-   - union_id
-
-b) user.info.stats (Login Kit)
-   Purpose: Display user statistics in analytics dashboard
-   Use Cases:
-   - Show follower count in connected accounts
-   - Display video count statistics
-   - Provide account performance overview
-
-   Data Retrieved:
-   - follower_count
-   - following_count
-   - likes_count
-   - video_count
-
-c) video.upload (Content Posting API)
-   Purpose: Enable users to publish videos to TikTok from our platform
-   Use Cases:
-   - Upload videos created in BasiraPublishing
-   - Schedule TikTok video publications
-   - Cross-platform publishing (same content to TikTok + Instagram + YouTube)
-
-   Capabilities:
-   - Upload video via URL (PULL_FROM_URL)
-   - Upload video via direct file (FILE_UPLOAD with chunked upload)
-   - Set video privacy level
-   - Add captions/descriptions
-   - Configure interaction settings (comments, duets, stitches)
-
-2.2 FUTURE PERMISSION REQUESTS
-------------------------------
-
-We plan to request these additional scopes in future submissions:
-
-a) video.list
-   Purpose: Display user's published TikTok videos in our dashboard
-   Use: Analytics and content management
-
-b) video.insights
-   Purpose: Show video performance metrics
-   Use: Detailed analytics (views, likes, comments, shares)
+Requested Scopes:
+-----------------
+- user.info.basic - Read basic user profile information
+- user.info.profile - Read detailed profile data
+- user.info.stats - Read follower/following counts
+- video.list (future) - List user's videos
+- video.publish (future) - Publish videos
 
 ================================================================================
-3. HOW THE APPLICATION WORKS
+                         3. OAUTH CONFIGURATION
 ================================================================================
 
-3.1 USER FLOW - TIKTOK CONNECTION
----------------------------------
+Redirect URI:
+https://basirapublishing.com/auth/callback/tiktok
 
-Step 1: User Registration
-- User creates an account on https://basirapublishing.com
-- Options: Email/Password OR Google OAuth
-- Account stored in Supabase authentication system
+OAuth Flow: Authorization Code Flow
 
-Step 2: Navigate to Connected Accounts
-- User logs into their BasiraPublishing dashboard
-- Clicks on "Accounts" or "Comptes" in the navigation menu
-- Sees a list of 12 available social platforms including TikTok
-
-Step 3: Initiate TikTok Connection
-- User clicks "Connect" button on the TikTok card
-- Application generates OAuth URL with:
-  * Client Key: sbawcwmqqdfczfstyo
-  * Redirect URI: https://basirapublishing.com/auth/callback/tiktok
-  * Scope: user.info.basic,user.info.stats,video.upload
-  * State: CSRF token for security
-- User is redirected to TikTok's authorization page
-
-Step 4: TikTok Authorization
-- User sees TikTok's permission dialog
-- Permissions requested clearly displayed
-- User clicks "Authorize" to grant access
-- TikTok redirects back to our callback URL with authorization code
-
-Step 5: Token Exchange
-- Our backend exchanges the authorization code for access token
-- Request sent to: https://open.tiktokapis.com/v2/oauth/token/
-- We receive: access_token, refresh_token, expires_in, open_id
-
-Step 6: Profile Retrieval
-- We fetch user information using TikTok API:
-  GET https://open.tiktokapis.com/v2/user/info/
-  ?fields=open_id,display_name,avatar_url,follower_count,video_count
-- Retrieved data displayed in the dashboard
-
-Step 7: Secure Storage
-- Access token is encrypted using AES-256
-- Stored in Supabase database table: social_connections
-- Fields stored:
-  * platform: "tiktok"
-  * user_id: (BasiraPublishing user ID)
-  * access_token: (encrypted)
-  * refresh_token: (encrypted)
-  * expires_at: (timestamp)
-  * external_account_id: (open_id)
-  * username: (display_name)
-  * connected: true
-  * profile_data: (JSON with avatar, stats)
-
-Step 8: Confirmation
-- User sees success message: "TikTok connected successfully!"
-- TikTok card now shows "Connected" badge
-- User's TikTok username is displayed
-- Follower count and video count shown
-
-3.2 USER FLOW - VIDEO PUBLISHING
---------------------------------
-
-Step 1: Create Content
-- User navigates to "Create Post" or "Nouvelle Publication"
-- User enters video URL or uploads video file
-- User writes caption (max 2200 characters)
-- User selects target platforms (TikTok checked)
-
-Step 2: Configure TikTok Options
-- Privacy level: PUBLIC_TO_EVERYONE (default) or SELF_ONLY
-- Disable comments: Optional
-- Disable duet: Optional
-- Disable stitch: Optional
-- Brand content toggle: If applicable
-
-Step 3: Publish
-- User clicks "Publish Now" or "Schedule"
-- For immediate publish:
-  1. Initialize upload via POST /v2/post/publish/video/init/
-  2. Upload video (via URL or chunked file upload)
-  3. Poll status via POST /v2/post/publish/status/fetch/
-  4. Wait for PUBLISH_COMPLETE status
-- Success confirmation shown with TikTok video URL
-
-Step 4: Track Performance
-- Video appears in user's TikTok videos list
-- Analytics available in BasiraPublishing dashboard
-- Views, likes, comments tracked over time
-
-3.3 DATA FLOW DIAGRAM
-----------------------
-
-[User Browser]
-    | (1. Click "Connect TikTok")
-    v
-[BasiraPublishing Frontend]
-    | (2. Generate OAuth URL)
-    v
-[TikTok OAuth Server]
-    | (3. User authorizes)
-    v
-[BasiraPublishing Callback]
-    | (4. Exchange code for token)
-    v
-[TikTok API]
-    | (5. Fetch profile with token)
-    v
-[BasiraPublishing Backend]
-    | (6. Encrypt & store token)
-    v
-[Supabase Database]
-    | (7. Confirmation to user)
-    v
-[User Dashboard - "Connected" status]
+Authorization Endpoint: https://www.tiktok.com/v2/auth/authorize/
+Token Endpoint: https://open.tiktokapis.com/v2/oauth/token/
 
 ================================================================================
-4. TECHNICAL IMPLEMENTATION
+                          4. DATA USAGE & PRIVACY
 ================================================================================
 
-4.1 TECHNOLOGY STACK
---------------------
+Data We Collect:
+----------------
+1. User Profile Information
+   - TikTok username (display_name)
+   - Open ID (unique identifier)
+   - Profile picture (avatar_url)
+   - Bio description
 
-Frontend:
+2. Statistics Data
+   - Follower count
+   - Following count
+   - Video count
+   - Likes count
+
+How We Use This Data:
+---------------------
+- Display connected TikTok account info in user dashboard
+- Show analytics and metrics for the account
+- Enable content scheduling features
+- Provide cross-platform performance comparisons
+
+Data Storage & Security:
+------------------------
+- All data is stored securely in Supabase (PostgreSQL) with encryption at rest
+- Access tokens are encrypted before storage
+- We use HTTPS for all API communications
+- Row Level Security (RLS) ensures users only access their own data
+- OAuth tokens are refreshed automatically when expired
+
+Data Retention:
+---------------
+- User data is retained while the account is active
+- Users can disconnect their TikTok account at any time
+- Upon disconnection, we delete all associated TikTok data
+- Full data deletion available at: https://basirapublishing.com/data-deletion
+
+================================================================================
+                      5. USER EXPERIENCE FLOW
+================================================================================
+
+Step 1: User navigates to Connected Accounts page
+Step 2: User clicks "Connect TikTok" button
+Step 3: User is redirected to TikTok OAuth consent screen
+Step 4: User authorizes BasiraPublishing to access their TikTok data
+Step 5: User is redirected back to our platform
+Step 6: We exchange the authorization code for access tokens via Edge Function
+Step 7: We fetch user profile using /v2/user/info/ endpoint
+Step 8: User can now view their TikTok data in our dashboard
+
+================================================================================
+                        6. TECHNICAL IMPLEMENTATION
+================================================================================
+
+Frontend Technology:
 - React 18 with TypeScript
-- Vite for build system
-- React Router for navigation
-- TailwindCSS for styling
+- Vite build system
+- Framer Motion for animations
 
-Backend/Infrastructure:
-- Supabase for authentication and database
-- Vercel for hosting and deployment
-- Supabase Edge Functions for server-side API calls
+Backend Technology:
+- Supabase Edge Functions (Deno)
+- PostgreSQL database
+- Row Level Security
 
-Security:
-- HTTPS enforced on all connections
-- OAuth 2.0 state parameter for CSRF protection
-- AES-256 encryption for token storage
-- Row Level Security (RLS) on Supabase tables
-- No sensitive data in frontend code
+OAuth Implementation:
+- Server-side token exchange via Edge Function (CORS handling)
+- Secure token storage with encryption
+- Automatic token refresh mechanism
 
-4.2 API ENDPOINTS USED
-----------------------
-
-TikTok OAuth Flow:
-- Authorization: https://www.tiktok.com/v2/auth/authorize/
-- Token Exchange: https://open.tiktokapis.com/v2/oauth/token/
-- Token Refresh: https://open.tiktokapis.com/v2/oauth/token/ (with refresh_token)
-
-TikTok User API:
-- User Info: https://open.tiktokapis.com/v2/user/info/
-
-TikTok Content Posting API:
-- Initialize Upload: https://open.tiktokapis.com/v2/post/publish/video/init/
-- Check Status: https://open.tiktokapis.com/v2/post/publish/status/fetch/
-- Video Query: https://open.tiktokapis.com/v2/video/query/
-- Video List: https://open.tiktokapis.com/v2/video/list/
-
-4.3 DATA STORAGE & SECURITY
-----------------------------
-
-Database: Supabase PostgreSQL
-
-Table: social_connections
-Schema:
-- id: UUID (primary key)
-- user_id: UUID (foreign key to auth.users)
-- platform: TEXT ('tiktok')
-- access_token: TEXT (encrypted)
-- refresh_token: TEXT (encrypted)
-- expires_at: TIMESTAMP
-- external_account_id: TEXT (open_id)
-- username: TEXT (display_name)
-- profile_data: JSONB (avatar, stats)
-- connected: BOOLEAN
-- last_sync_at: TIMESTAMP
-- created_at: TIMESTAMP
-
-Security Policies:
-- Row Level Security (RLS) enabled
-- Users can only access their own connections
-- Tokens encrypted at rest (AES-256)
-- Encrypted in transit (SSL/TLS)
-- Automatic token refresh before expiration
-
-Data Processors:
-1. Supabase Inc. (USA) - Database hosting, SOC 2 Type 2 certified
-2. Vercel Inc. (USA) - Application hosting, GDPR compliant
-
-4.4 ERROR HANDLING
-------------------
-
-We handle these scenarios gracefully:
-
-- User denies permission: Show "Authorization cancelled" message
-- Invalid token: Prompt re-authentication
-- Expired token: Auto-refresh using refresh_token
-- Network errors: Retry logic with exponential backoff
-- Upload failures: Clear error messages with retry option
-- Rate limits: Queue system respecting TikTok rate limits
-- Processing errors: Poll status and handle timeouts
+API Endpoints Used:
+- POST /v2/oauth/token/ - Exchange code for tokens
+- GET /v2/user/info/ - Get user profile (fields: open_id, display_name, avatar_url, follower_count, etc.)
+- GET /v2/video/list/ - List user's videos (future)
+- POST /v2/post/publish/video/init/ - Initialize video upload (future)
 
 ================================================================================
-5. VIDEO UPLOAD IMPLEMENTATION
+                         7. COMPLIANCE & POLICIES
 ================================================================================
-
-5.1 UPLOAD VIA URL (PULL_FROM_URL)
-----------------------------------
-
-Used when: User provides a publicly accessible video URL
-
-Request:
-POST https://open.tiktokapis.com/v2/post/publish/video/init/
-Authorization: Bearer {access_token}
-Content-Type: application/json
-
-{
-  "post_info": {
-    "title": "Video caption here",
-    "privacy_level": "PUBLIC_TO_EVERYONE",
-    "disable_comment": false,
-    "disable_duet": false,
-    "disable_stitch": false
-  },
-  "source_info": {
-    "source": "PULL_FROM_URL",
-    "video_url": "https://example.com/video.mp4"
-  }
-}
-
-Response:
-{
-  "data": {
-    "publish_id": "v_pub_xxx"
-  },
-  "error": {
-    "code": "ok",
-    "message": "Success"
-  }
-}
-
-5.2 UPLOAD VIA FILE (FILE_UPLOAD)
----------------------------------
-
-Used when: User uploads a video file directly
-
-Step 1: Initialize upload
-POST /v2/post/publish/video/init/
-{
-  "post_info": { ... },
-  "source_info": {
-    "source": "FILE_UPLOAD",
-    "video_size": 10485760,
-    "chunk_size": 10485760,
-    "total_chunk_count": 1
-  }
-}
-
-Step 2: Upload chunks
-PUT {upload_url}
-Content-Range: bytes 0-10485759/10485760
-Content-Type: video/mp4
-
-{binary video data}
-
-Step 3: Poll status until complete
-
-5.3 STATUS POLLING
-------------------
-
-After initiating upload, we poll for completion:
-
-POST https://open.tiktokapis.com/v2/post/publish/status/fetch/
-{
-  "publish_id": "v_pub_xxx"
-}
-
-Status values:
-- PROCESSING_DOWNLOAD: Video being downloaded
-- PROCESSING_UPLOAD: Video being processed
-- SEND_TO_USER_INBOX: Waiting in user's drafts
-- PUBLISH_COMPLETE: Successfully published
-- FAILED: Upload failed (check error.code)
-
-================================================================================
-6. PRIVACY & DATA PROTECTION
-================================================================================
-
-6.1 GDPR COMPLIANCE
--------------------
-
-We are fully GDPR compliant:
 
 Privacy Policy: https://basirapublishing.com/privacy-policy
 Terms of Service: https://basirapublishing.com/terms-of-service
-Data Deletion Page: https://basirapublishing.com/data-deletion
-Deletion Status: https://basirapublishing.com/deletion-status
+Data Deletion Instructions: https://basirapublishing.com/data-deletion-instructions
 
-User Rights:
-- Right to access: Users can view all stored data in Settings
-- Right to deletion: One-click account deletion
-- Right to portability: Data export feature available
-- Right to rectification: Users can update their information
-- Right to erasure: Complete data deletion within 30 days
+GDPR Compliance:
+- Users can request data export
+- Users can request data deletion
+- Clear consent mechanisms
+- Data processing transparency
 
-6.2 DATA RETENTION POLICY
---------------------------
-
-TikTok Data Retention:
-- Access tokens: Stored while account is connected
-- Refresh tokens: Stored for token renewal
-- Profile data: Cached, refreshed on each sync
-- When user disconnects: All TikTok data deleted immediately
-- When user deletes account: All data purged within 30 days
-
-6.3 DATA SHARING POLICY
-------------------------
-
-We NEVER:
-- Sell user data to third parties
-- Share data for advertising purposes
-- Use data for analytics beyond our platform
-- Transfer data outside our declared processors
-- Store videos on our servers (only pass-through to TikTok)
-
-We ONLY share data with:
-- Supabase (database hosting - encrypted)
-- Vercel (application hosting - transient)
-- TikTok (to fulfill user's publishing requests)
-
-6.4 DATA DELETION PROCESS
---------------------------
-
-User-Initiated Deletion via Web Form:
-1. User goes to: https://basirapublishing.com/data-deletion
-2. User enters their email address
-3. System deletes all user data immediately:
-   - User account from auth.users
-   - All projects
-   - All social connections (including TikTok tokens)
-   - All media files
-   - User preferences and settings
-4. Confirmation code is generated
-5. User can track status at: https://basirapublishing.com/deletion-status
-
-Alternative Deletion Methods:
-- Via Settings: Settings > Account > Delete Account
-- Via Email: Send request to contact@basirapublishing.com
+TikTok Developer Guidelines Compliance:
+- We comply with TikTok's Developer Guidelines
+- We do not sell user data
+- We do not share data with third parties
+- We display TikTok branding appropriately
+- We provide sandbox testing environment
 
 ================================================================================
-7. TESTING INSTRUCTIONS FOR TIKTOK REVIEWERS
+                        8. CONTACT INFORMATION
 ================================================================================
 
-7.1 TEST CREDENTIALS
---------------------
-
-We have created a test account for TikTok reviewers:
-
-URL: https://basirapublishing.com
-Email: test@basirapublishing.com
-Password: TestTikTok2025!
-
-Alternative: You can register a new account using the signup form
-
-7.2 STEP-BY-STEP TESTING GUIDE
--------------------------------
-
-Step 1: Access the Application
-- Go to: https://basirapublishing.com
-- Click "Login" or "Connexion" in the top navigation
-
-Step 2: Login
-- Enter test credentials above
-- Click "Se connecter" (Login)
-- You will be redirected to the dashboard
-
-Step 3: Navigate to Connected Accounts
-- Click "Comptes" or "Accounts" in the left sidebar
-- You will see a grid of 12 social platforms
-
-Step 4: Test TikTok Connection
-- Find the "TikTok" card (black with TikTok logo)
-- Click the "Connecter" (Connect) button
-- You will be redirected to TikTok's authorization page
-
-Step 5: Authorize on TikTok
-- You will see: "BasiraPublishing wants to access your account"
-- Permissions shown:
-  * Access your public profile
-  * View your account statistics
-  * Post videos on your behalf
-- Click "Authorize"
-
-Step 6: Callback & Storage
-- You will be redirected back to: basirapublishing.com/auth/callback/tiktok
-- You will see a loading spinner with messages:
-  - "Exchanging authorization code..."
-  - "Retrieving profile information..."
-  - "Saving connection..."
-- Success message: "Connection to TikTok successful!"
-
-Step 7: Verify Connection
-- You are redirected back to /comptes
-- TikTok card now shows:
-  - Green "Connected" badge
-  - Your TikTok username displayed
-  - Follower count
-  - Last sync timestamp
-  - "Disconnect" and "Settings" buttons
-
-Step 8: Test Video Publishing (Sandbox)
-- Navigate to "Nouvelle Publication" (Create Post)
-- Enter a video URL or upload a video file
-- Write a caption
-- Select TikTok as target platform
-- Click "Publish" (in Sandbox, video goes to drafts)
-- Verify success message appears
-
-Step 9: Test Disconnection (Optional)
-- Click "Deconnecter" (Disconnect) on the TikTok card
-- Confirm disconnection
-- TikTok data is immediately deleted from our database
-- Card returns to "Not Connected" state
-
-Expected Behavior:
-- OAuth flow completes successfully
-- User profile data retrieved correctly
-- Token stored securely (encrypted)
-- UI updates to show connected status
-- Video upload initiates successfully (Sandbox = drafts)
-- No errors in browser console
-- HTTPS used throughout the flow
-- CSRF protection via state parameter
-
-7.3 WHAT WE USE EACH SCOPE FOR
--------------------------------
-
-user.info.basic:
-- Authenticate the user via TikTok Login
-- Retrieve user's display name and avatar
-- Store open_id to identify the TikTok account
-- Display "Connected as @username" in the UI
-
-user.info.stats:
-- Show follower count in the account card
-- Display video count for analytics
-- Provide quick account overview
-
-video.upload:
-- Enable the "Publish to TikTok" feature
-- Upload user's video content to their TikTok account
-- Cross-platform publishing from our unified interface
-
-We DO NOT:
-- Download or store users' existing TikTok videos
-- Access users' private messages
-- Follow/unfollow accounts on behalf of users
-- Like or comment on other users' content
-- Access any data not explicitly authorized
-
-================================================================================
-8. SUPPORT & CONTACT INFORMATION
-================================================================================
-
-Developer Contact:
-Email: contact@basirapublishing.com
-Company: BasiraPublishing
-Application: BasiraPublishing
-
-Technical Support:
+Developer/Company: BasiraPublishing
 Email: contact@basirapublishing.com
 Website: https://basirapublishing.com
-
-Response Time:
-- Email inquiries: Within 48 hours
-- Critical issues: Within 24 hours
-- Data deletion requests: Processed immediately (automatic)
+Support: https://basirapublishing.com/support
 
 ================================================================================
-9. COMPLIANCE WITH TIKTOK PLATFORM POLICIES
+                      9. DEMO VIDEO REQUIREMENTS
 ================================================================================
 
-We confirm that BasiraPublishing complies with:
+TikTok Demo Video Guidelines:
+-----------------------------
+- Maximum 5 videos allowed
+- Maximum 50 MB per video
+- No specific length requirement (focus on complete flow)
+- Must show end-to-end integration flow
 
-- TikTok Developer Terms of Service
-- TikTok Community Guidelines
-- TikTok Brand Guidelines
-- Data privacy and security requirements
-- Content moderation policies
+Recommended Demo Video Content (60-90 seconds):
+-----------------------------------------------
+1. Show the Connected Accounts page with TikTok button
+2. Click "Connect TikTok" button
+3. Show the TikTok OAuth consent screen
+4. Authorize the application
+5. Show redirect back to BasiraPublishing
+6. Display the connected TikTok account with:
+   - Username
+   - Profile picture
+   - Follower count
+   - Any other displayed data
 
-Specific Compliance Measures:
-- We only upload content that users explicitly choose to publish
-- We do not modify or alter user content without consent
-- We respect rate limits and API usage guidelines
-- We properly handle and store access tokens securely
-- We provide clear user consent flows before any action
-- We implement proper error handling and user feedback
-- We do not engage in spam, fake engagement, or manipulation
-
-================================================================================
-10. FREQUENTLY ASKED QUESTIONS (FOR REVIEWERS)
-================================================================================
-
-Q: Why do you need video.upload permission?
-A: BasiraPublishing is a social media management platform. Our core feature
-   is allowing users to publish content to multiple platforms from one place.
-   The video.upload scope enables users to publish their TikTok content
-   through our unified interface.
-
-Q: Do you store users' TikTok videos?
-A: No. We only pass video URLs or uploaded files directly to TikTok's API.
-   We do not download, cache, or store any video content on our servers.
-
-Q: How do you protect access tokens?
-A: All tokens are encrypted using AES-256 before storage, stored in Supabase
-   with Row Level Security, and transmitted only over HTTPS. Tokens are
-   automatically refreshed before expiration.
-
-Q: What happens when a user disconnects TikTok?
-A: All TikTok-related data (access token, refresh token, profile data) is
-   immediately deleted from our database. The user can reconnect at any time.
-
-Q: Can users control what gets published to their TikTok?
-A: Absolutely. Users must explicitly create content and click "Publish" to
-   post to TikTok. We never auto-post or publish without direct user action.
-
-Q: Do you support TikTok Analytics?
-A: Currently we display basic stats (followers, video count) from the
-   user.info.stats scope. We plan to request additional analytics scopes
-   in future submissions for detailed video insights.
-
-Q: Why is your app in Sandbox mode?
-A: We are submitting this review to transition from Sandbox to Live mode.
-   This will allow all TikTok users to connect their accounts.
-
-Q: What privacy levels do you support for video uploads?
-A: We support all TikTok privacy levels:
-   - PUBLIC_TO_EVERYONE (default)
-   - MUTUAL_FOLLOW_FRIENDS
-   - FOLLOWER_OF_CREATOR
-   - SELF_ONLY (private/drafts)
+Demo Account:
+-------------
+If requested, we will provide a demo account with:
+- Full access to the platform
+- Pre-connected test accounts
+- All features enabled
 
 ================================================================================
-11. VIDEO DEMONSTRATION SCRIPT
+                    10. PRODUCTION CHECKLIST
 ================================================================================
 
-For the screencast video submission, here is what we demonstrate:
+Before submitting for production:
 
-0:00 - 0:15  INTRODUCTION
-- Show the BasiraPublishing homepage
-- Briefly explain: "BasiraPublishing is a social media management platform"
-
-0:15 - 0:45  LOGIN & DASHBOARD
-- Login with test credentials
-- Show the main dashboard
-- Navigate to "Connected Accounts"
-
-0:45 - 1:30  TIKTOK CONNECTION FLOW
-- Click "Connect" on TikTok card
-- Show redirect to TikTok authorization
-- Demonstrate the permissions dialog
-- Authorize and return to BasiraPublishing
-- Show "Connected" status with username and stats
-
-1:30 - 2:30  VIDEO PUBLISHING DEMO
-- Navigate to "Create Post"
-- Enter a sample video URL (or upload)
-- Write a caption
-- Show TikTok-specific options (privacy, comments, etc.)
-- Select TikTok as target platform
-- Click "Publish"
-- Show processing status
-- Display success confirmation
-
-2:30 - 3:00  DATA SECURITY & DISCONNECTION
-- Show Settings page with connected account info
-- Demonstrate "Disconnect" feature
-- Show immediate data deletion
-- Brief mention of privacy policy
-
-This demonstrates our complete TikTok integration workflow.
+[ ] App ID and Client Key configured correctly
+[ ] Client Secret stored securely in Supabase secrets
+[ ] Redirect URI matches exactly: https://basirapublishing.com/auth/callback/tiktok
+[ ] Privacy Policy URL is accessible
+[ ] Terms of Service URL is accessible
+[ ] Data deletion endpoint is working
+[ ] OAuth flow tested end-to-end in Sandbox mode
+[ ] Error handling implemented
+[ ] Token refresh mechanism working
+[ ] Rate limiting handled
+[ ] TikTok branding guidelines followed
+[ ] Demo video uploaded (under 50 MB)
 
 ================================================================================
-12. APPENDIX: CODE SNIPPETS (For Technical Review)
+                     11. EDGE FUNCTION CONFIGURATION
 ================================================================================
 
-OAuth URL Generation:
-```javascript
-const authUrl = 'https://www.tiktok.com/v2/auth/authorize/?' +
-  `client_key=${CLIENT_KEY}` +
-  `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
-  `&response_type=code` +
-  `&scope=user.info.basic,user.info.stats,video.upload` +
-  `&state=${csrfToken}`;
-```
+TikTok OAuth uses client_key/client_secret in the request body.
+Our Edge Function (oauth-exchange) handles this:
 
-Token Exchange:
-```javascript
-const response = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-  body: new URLSearchParams({
-    client_key: CLIENT_KEY,
-    client_secret: CLIENT_SECRET,
-    code: authorizationCode,
-    grant_type: 'authorization_code',
-    redirect_uri: REDIRECT_URI
-  })
-});
-```
+- Endpoint: https://cyyahmwjvfnyqjbekaom.supabase.co/functions/v1/oauth-exchange
+- Method: POST
+- Body: code, redirect_uri, grant_type, client_key, client_secret
 
-User Info Fetch:
-```javascript
-const response = await fetch(
-  'https://open.tiktokapis.com/v2/user/info/' +
-  '?fields=open_id,display_name,avatar_url,follower_count,video_count',
-  {
-    headers: { 'Authorization': `Bearer ${accessToken}` }
-  }
-);
-```
-
-Video Upload Initiation:
-```javascript
-const response = await fetch('https://open.tiktokapis.com/v2/post/publish/video/init/', {
-  method: 'POST',
-  headers: {
-    'Authorization': `Bearer ${accessToken}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    post_info: {
-      title: caption,
-      privacy_level: 'PUBLIC_TO_EVERYONE'
-    },
-    source_info: {
-      source: 'PULL_FROM_URL',
-      video_url: videoUrl
-    }
-  })
-});
-```
+Supabase Secrets Required:
+- TIKTOK_CLIENT_ID: [configured in Supabase]
+- TIKTOK_CLIENT_SECRET: [configured in Supabase]
 
 ================================================================================
-END OF DOCUMENTATION
+                     12. SCOPE EXPLANATION
 ================================================================================
 
-Thank you for reviewing our application. We are committed to user privacy,
-data security, and compliance with all TikTok Platform policies.
+For the TikTok review, explain each scope:
 
-If you have any questions or need additional information, please contact us at:
-contact@basirapublishing.com
+user.info.basic:
+- Purpose: Read the user's basic profile information
+- Usage: Display username and avatar in our dashboard
+- User Benefit: Users can verify their correct account is connected
 
-We look forward to your approval.
+user.info.profile:
+- Purpose: Read detailed profile information
+- Usage: Show bio and additional profile details
+- User Benefit: Complete profile view in unified dashboard
 
-Best regards,
-BasiraPublishing Team
+user.info.stats:
+- Purpose: Read follower and following counts
+- Usage: Display statistics and analytics
+- User Benefit: Track growth across all platforms
+
+================================================================================
+                           END OF DOCUMENT
 ================================================================================

@@ -1,15 +1,9 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import HttpBackend from 'i18next-http-backend';
 
-import en from '../locales/en.json';
+// Only import French as default/fallback - others loaded dynamically
 import fr from '../locales/fr.json';
-import es from '../locales/es.json';
-import it from '../locales/it.json';
-import ptBR from '../locales/pt-BR.json';
-import zh from '../locales/zh.json';
-import ja from '../locales/ja.json';
-import ko from '../locales/ko.json';
-import id from '../locales/id.json';
 
 /**
  * Clé localStorage pour la langue
@@ -17,23 +11,25 @@ import id from '../locales/id.json';
  */
 export const LANGUAGE_STORAGE_KEY = 'basirapublishing_language';
 
+// Supported languages
+export const SUPPORTED_LANGUAGES = ['fr', 'en', 'es', 'it', 'pt-BR', 'zh', 'ja', 'ko', 'id'] as const;
+export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
+
 /**
  * Récupère la langue sauvegardée ou détecte la langue du navigateur
  */
-function getInitialLanguage(): string {
+function getInitialLanguage(): SupportedLanguage {
   // 1. Priorité: langue sauvegardée dans localStorage
   const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  if (savedLanguage) {
-    console.log('[i18n] Langue chargée depuis localStorage:', savedLanguage);
-    return savedLanguage;
+  if (savedLanguage && SUPPORTED_LANGUAGES.includes(savedLanguage as SupportedLanguage)) {
+    return savedLanguage as SupportedLanguage;
   }
 
   // 2. Détecter la langue du navigateur
   const browserLang = navigator.language.toLowerCase();
-  console.log('[i18n] Langue du navigateur:', browserLang);
 
   // Mapper les codes langue du navigateur vers nos codes
-  const languageMap: Record<string, string> = {
+  const languageMap: Record<string, SupportedLanguage> = {
     'fr': 'fr',
     'fr-fr': 'fr',
     'en': 'en',
@@ -56,7 +52,6 @@ function getInitialLanguage(): string {
   };
 
   const detectedLang = languageMap[browserLang] || languageMap[browserLang.split('-')[0]] || 'fr';
-  console.log('[i18n] Langue détectée:', detectedLang);
 
   // Sauvegarder la langue détectée
   localStorage.setItem(LANGUAGE_STORAGE_KEY, detectedLang);
@@ -77,29 +72,30 @@ export function changeLanguage(languageCode: string): Promise<void> {
 const initialLanguage = getInitialLanguage();
 
 i18n
+  .use(HttpBackend) // Load translations from /locales/*.json dynamically
   .use(initReactI18next)
   .init({
+    // Preload French as it's the default - others loaded on demand
     resources: {
-      en: { translation: en },
       fr: { translation: fr },
-      es: { translation: es },
-      it: { translation: it },
-      'pt-BR': { translation: ptBR },
-      zh: { translation: zh },
-      ja: { translation: ja },
-      ko: { translation: ko },
-      id: { translation: id },
     },
-    lng: initialLanguage, // Utiliser la langue déterminée
+    // Backend configuration for dynamic loading
+    backend: {
+      loadPath: '/locales/{{lng}}.json',
+    },
+    lng: initialLanguage,
     fallbackLng: 'fr',
+    supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
+    // Only load current language, not all
+    load: 'currentOnly',
+    // Preload only French, load others on demand
+    preload: ['fr'],
     interpolation: {
       escapeValue: false,
     },
     react: {
-      useSuspense: false, // Éviter les problèmes de chargement
+      useSuspense: false,
     },
   });
-
-console.log('[i18n] Initialisé avec la langue:', initialLanguage);
 
 export default i18n;

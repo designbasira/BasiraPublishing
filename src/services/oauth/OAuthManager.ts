@@ -221,7 +221,7 @@ export class OAuthManager {
       }
 
       // Plateformes qui nécessitent l'Edge Function (problèmes CORS)
-      const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads'];
+      const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads', 'snapchat'];
 
       // Twitter requires code_verifier for PKCE
       let codeVerifier: string | null = null;
@@ -318,7 +318,8 @@ export class OAuthManager {
     try {
       // Plateformes nécessitant l'Edge Function (CORS)
       // Note: LinkedIn userinfo endpoint ne supporte PAS CORS, donc Edge Function requise
-      const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads'];
+      // Note: Snapchat Login Kit API aussi nécessite Edge Function
+      const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads', 'snapchat'];
 
       console.log(`[OAuth] Fetching profile for ${platform}`, {
         hasAccessToken: !!accessToken,

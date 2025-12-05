@@ -366,6 +366,19 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
             total_karma: profile.total_karma
           };
           break;
+        case 'snapchat':
+          // Snapchat Login Kit /v1/me response
+          // Structure: { data: { me: { externalId, displayName, bitmoji: { avatar } } } }
+          console.log('[OAuth Callback] Snapchat profile structure:', profile);
+          const snapchatMe = profile.data?.me || profile.me || profile;
+          username = snapchatMe.displayName || snapchatMe.display_name || '';
+          externalAccountId = snapchatMe.externalId || snapchatMe.external_id || snapchatMe.id || '';
+          profileData = {
+            displayName: snapchatMe.displayName || snapchatMe.display_name,
+            externalId: snapchatMe.externalId || snapchatMe.external_id,
+            bitmoji: snapchatMe.bitmoji
+          };
+          break;
         default:
           username = 'Unknown';
           externalAccountId = '';

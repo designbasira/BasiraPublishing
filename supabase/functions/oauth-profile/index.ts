@@ -23,6 +23,9 @@ const profileUrls: Record<string, string> = {
   pinterest: 'https://api.pinterest.com/v5/user_account',
   reddit: 'https://oauth.reddit.com/api/v1/me',
   threads: 'https://graph.threads.net/me?fields=id,username,threads_profile_picture_url',
+  // Snapchat Login Kit - uses /v1/me endpoint for user info
+  // Returns: externalId, displayName, bitmoji (avatar)
+  snapchat: 'https://kit.snapchat.com/v1/me',
 };
 
 serve(async (req: Request) => {
@@ -61,10 +64,26 @@ serve(async (req: Request) => {
 
     console.log(`[oauth-profile] Calling ${profileUrl}`);
 
-    const response = await fetch(profileUrl, {
-      method: 'GET',
-      headers,
-    });
+    let response;
+
+    // Snapchat uses GraphQL POST request
+    if (platform === 'snapchat') {
+      response = await fetch(profileUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${access_token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          query: '{me{displayName bitmoji{avatar} externalId}}'
+        }),
+      });
+    } else {
+      response = await fetch(profileUrl, {
+        method: 'GET',
+        headers,
+      });
+    }
 
     const responseText = await response.text();
     console.log(`[oauth-profile] Response status: ${response.status}`);

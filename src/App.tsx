@@ -1,24 +1,40 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { useEffect, useState, useRef, useCallback } from "react";
-import { LandingPage } from "./pages/LandingPage";
-import DashboardLayout from "./components/DashboardLayout";
-import { ProtectedRoute } from "./components/ProtectedRoute";
+import { useEffect, useState, useRef, useCallback, lazy, Suspense } from "react";
 import { supabase } from "./lib/supabase";
-import { PrivacyPolicyPage } from "./pages/legal/PrivacyPolicyPage";
-import { TermsOfServicePage } from "./pages/legal/TermsOfServicePage";
-import { CookiePolicyPage } from "./pages/legal/CookiePolicyPage";
-import { DataDeletionInstructionsPage } from "./pages/legal/DataDeletionInstructionsPage";
-import { LegalNoticePage } from "./pages/legal/LegalNoticePage";
-import { DataDeletionCallbackPage } from "./pages/DataDeletionCallbackPage";
-import { DeletionStatusPage } from "./pages/DeletionStatusPage";
-import { SupportPage } from "./pages/legal/SupportPage";
-import { AboutPage } from "./pages/legal/AboutPage";
-import { RoadmapPage } from "./pages/RoadmapPage";
-import { ChangelogPage } from "./pages/ChangelogPage";
-import { DocumentationPage } from "./pages/DocumentationPage";
-import { GuidesPage } from "./pages/GuidesPage";
-import { APIPage } from "./pages/APIPage";
 import { CookieConsentBanner } from "./components/CookieConsentBanner";
+
+// Lazy load all pages for better code splitting
+const LandingPage = lazy(() => import("./pages/LandingPage").then(m => ({ default: m.LandingPage })));
+const DashboardLayout = lazy(() => import("./components/DashboardLayout"));
+const ProtectedRoute = lazy(() => import("./components/ProtectedRoute").then(m => ({ default: m.ProtectedRoute })));
+
+// Legal pages - lazy loaded
+const PrivacyPolicyPage = lazy(() => import("./pages/legal/PrivacyPolicyPage").then(m => ({ default: m.PrivacyPolicyPage })));
+const TermsOfServicePage = lazy(() => import("./pages/legal/TermsOfServicePage").then(m => ({ default: m.TermsOfServicePage })));
+const CookiePolicyPage = lazy(() => import("./pages/legal/CookiePolicyPage").then(m => ({ default: m.CookiePolicyPage })));
+const DataDeletionInstructionsPage = lazy(() => import("./pages/legal/DataDeletionInstructionsPage").then(m => ({ default: m.DataDeletionInstructionsPage })));
+const LegalNoticePage = lazy(() => import("./pages/legal/LegalNoticePage").then(m => ({ default: m.LegalNoticePage })));
+const SupportPage = lazy(() => import("./pages/legal/SupportPage").then(m => ({ default: m.SupportPage })));
+const AboutPage = lazy(() => import("./pages/legal/AboutPage").then(m => ({ default: m.AboutPage })));
+
+// Public pages - lazy loaded
+const DataDeletionCallbackPage = lazy(() => import("./pages/DataDeletionCallbackPage").then(m => ({ default: m.DataDeletionCallbackPage })));
+const DeletionStatusPage = lazy(() => import("./pages/DeletionStatusPage").then(m => ({ default: m.DeletionStatusPage })));
+const RoadmapPage = lazy(() => import("./pages/RoadmapPage").then(m => ({ default: m.RoadmapPage })));
+const ChangelogPage = lazy(() => import("./pages/ChangelogPage").then(m => ({ default: m.ChangelogPage })));
+const DocumentationPage = lazy(() => import("./pages/DocumentationPage").then(m => ({ default: m.DocumentationPage })));
+const GuidesPage = lazy(() => import("./pages/GuidesPage").then(m => ({ default: m.GuidesPage })));
+const APIPage = lazy(() => import("./pages/APIPage").then(m => ({ default: m.APIPage })));
+
+// Page loading spinner
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-screen bg-background">
+    <div className="text-center">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold mx-auto mb-4"></div>
+      <p className="text-muted-foreground">Chargement...</p>
+    </div>
+  </div>
+);
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -175,129 +191,69 @@ function App() {
     );
   }
 
+  // Protected dashboard route element
+  const protectedDashboard = (
+    <Suspense fallback={<PageLoader />}>
+      <ProtectedRoute>
+        <DashboardLayout />
+      </ProtectedRoute>
+    </Suspense>
+  );
+
   return (
     <BrowserRouter>
-      <Routes>
-        {/* Landing Page - Always accessible, but redirect to projects after login */}
-        <Route
-          path="/"
-          element={
-            shouldRedirectToDashboard ? <Navigate to="/projets" replace /> : <LandingPage />
-          }
-        />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          {/* Landing Page - Always accessible, but redirect to projects after login */}
+          <Route
+            path="/"
+            element={
+              shouldRedirectToDashboard ? <Navigate to="/projets" replace /> : <LandingPage />
+            }
+          />
 
-        {/* Dashboard Routes - Protected */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/creer"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/media"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/projets"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/projets/:projectId"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        {/* Redirect old /comptes URL to /projets */}
-        <Route path="/comptes" element={<Navigate to="/projets" replace />} />
-        <Route path="/comptes/:projectId" element={<Navigate to="/projets" replace />} />
-        <Route
-          path="/analytics"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/mots-cles"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/parametres"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/api-docs"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
+          {/* Dashboard Routes - Protected (all use same layout) */}
+          <Route path="/dashboard" element={protectedDashboard} />
+          <Route path="/creer" element={protectedDashboard} />
+          <Route path="/media" element={protectedDashboard} />
+          <Route path="/projets" element={protectedDashboard} />
+          <Route path="/projets/:projectId" element={protectedDashboard} />
+          <Route path="/analytics" element={protectedDashboard} />
+          <Route path="/mots-cles" element={protectedDashboard} />
+          <Route path="/parametres" element={protectedDashboard} />
+          <Route path="/api-docs" element={protectedDashboard} />
+          <Route path="/auth/callback/:platform" element={protectedDashboard} />
 
-        {/* OAuth Callback - requires authentication to complete */}
-        <Route
-          path="/auth/callback/:platform"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout />
-            </ProtectedRoute>
-          }
-        />
+          {/* Redirect old /comptes URL to /projets */}
+          <Route path="/comptes" element={<Navigate to="/projets" replace />} />
+          <Route path="/comptes/:projectId" element={<Navigate to="/projets" replace />} />
 
-        {/* Public Legal Pages - accessible sans authentification */}
-        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-        <Route path="/terms-of-service" element={<TermsOfServicePage />} />
-        <Route path="/cookies" element={<CookiePolicyPage />} />
-        <Route path="/data-deletion-instructions" element={<DataDeletionInstructionsPage />} />
-        <Route path="/legal-notice" element={<LegalNoticePage />} />
-        <Route path="/data-deletion" element={<DataDeletionCallbackPage />} />
-        <Route path="/deletion-status" element={<DeletionStatusPage />} />
-        <Route path="/support" element={<SupportPage />} />
-        <Route path="/about" element={<AboutPage />} />
+          {/* Public Legal Pages - accessible sans authentification */}
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+          <Route path="/cookies" element={<CookiePolicyPage />} />
+          <Route path="/data-deletion-instructions" element={<DataDeletionInstructionsPage />} />
+          <Route path="/legal-notice" element={<LegalNoticePage />} />
+          <Route path="/data-deletion" element={<DataDeletionCallbackPage />} />
+          <Route path="/deletion-status" element={<DeletionStatusPage />} />
+          <Route path="/support" element={<SupportPage />} />
+          <Route path="/about" element={<AboutPage />} />
 
-        {/* Public Resource Pages */}
-        <Route path="/roadmap" element={<RoadmapPage />} />
-        <Route path="/changelog" element={<ChangelogPage />} />
-        <Route path="/documentation" element={<DocumentationPage />} />
-        <Route path="/guides" element={<GuidesPage />} />
-        <Route path="/api" element={<APIPage />} />
+          {/* Public Resource Pages */}
+          <Route path="/roadmap" element={<RoadmapPage />} />
+          <Route path="/changelog" element={<ChangelogPage />} />
+          <Route path="/documentation" element={<DocumentationPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/api" element={<APIPage />} />
 
-        {/* Redirects for old URLs */}
-        <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
-        <Route path="/terms" element={<Navigate to="/terms-of-service" replace />} />
+          {/* Redirects for old URLs */}
+          <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+          <Route path="/terms" element={<Navigate to="/terms-of-service" replace />} />
 
-        {/* Catch all - redirect to landing */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          {/* Catch all - redirect to landing */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
 
       {/* Cookie Consent Banner - Affiché sur toutes les pages */}
       <CookieConsentBanner />

@@ -1,0 +1,231 @@
+================================================================================
+                    PINTEREST API PRODUCTION REQUEST
+                         BasiraPublishing
+================================================================================
+
+Application Name: BasiraPublishing
+Developer Portal: https://developers.pinterest.com/
+Current Status: Trial Mode
+Requested Status: Production Access
+
+================================================================================
+                           1. APP INFORMATION
+================================================================================
+
+App Name: BasiraPublishing
+App ID: 1538215
+Website: https://basirapublishing.com
+Category: Social Media Management / Marketing Tools
+
+Description:
+BasiraPublishing is a comprehensive social media management platform designed
+for content creators, influencers, and businesses. Our platform enables users
+to manage multiple social media accounts from a single dashboard, schedule
+content, and analyze performance metrics.
+
+================================================================================
+                        2. PINTEREST INTEGRATION
+================================================================================
+
+Purpose of Integration:
+-----------------------
+We integrate Pinterest to allow our users to:
+1. Connect their Pinterest accounts to our platform
+2. View their boards and pins
+3. Schedule and publish pins to their boards (future feature)
+4. Track pin performance and engagement metrics
+5. Manage multiple Pinterest accounts from one dashboard
+
+Requested Scopes:
+-----------------
+- boards:read - Read user's boards information
+- pins:read - Read user's pins data
+- user_accounts:read - Read basic user profile information
+- boards:write (future) - Create and manage boards
+- pins:write (future) - Create and publish pins
+
+================================================================================
+                         3. OAUTH CONFIGURATION
+================================================================================
+
+Redirect URI:
+https://basirapublishing.com/auth/callback/pinterest
+
+OAuth Flow: Authorization Code Flow with Basic Auth
+
+Token Endpoint: https://api.pinterest.com/v5/oauth/token
+Authorization Endpoint: https://www.pinterest.com/oauth/
+
+================================================================================
+                          4. DATA USAGE & PRIVACY
+================================================================================
+
+Data We Collect:
+----------------
+1. User Profile Information
+   - Pinterest username
+   - Account ID
+   - Profile picture URL
+   - Follower count
+
+2. Boards Data
+   - Board names and IDs
+   - Board descriptions
+   - Board privacy settings
+
+3. Pins Data
+   - Pin IDs
+   - Pin descriptions
+   - Pin images
+   - Engagement metrics (saves, clicks)
+
+How We Use This Data:
+---------------------
+- Display connected Pinterest account info in user dashboard
+- Show analytics and metrics for pins
+- Enable content scheduling features
+- Provide cross-platform performance comparisons
+
+Data Storage & Security:
+------------------------
+- All data is stored securely in Supabase (PostgreSQL) with encryption at rest
+- Access tokens are encrypted before storage
+- We use HTTPS for all API communications
+- Row Level Security (RLS) ensures users only access their own data
+- OAuth tokens are refreshed automatically when expired
+
+Data Retention:
+---------------
+- User data is retained while the account is active
+- Users can disconnect their Pinterest account at any time
+- Upon disconnection, we delete all associated Pinterest data
+- Full data deletion available at: https://basirapublishing.com/data-deletion
+
+================================================================================
+                      5. USER EXPERIENCE FLOW
+================================================================================
+
+Step 1: User navigates to Connected Accounts page
+Step 2: User clicks "Connect Pinterest" button
+Step 3: User is redirected to Pinterest OAuth consent screen
+Step 4: User authorizes BasiraPublishing to access their Pinterest data
+Step 5: User is redirected back to our platform
+Step 6: We exchange the authorization code for access tokens
+Step 7: We fetch user profile and display the connected account
+Step 8: User can now view their Pinterest data in our dashboard
+
+================================================================================
+                        6. TECHNICAL IMPLEMENTATION
+================================================================================
+
+Frontend Technology:
+- React 18 with TypeScript
+- Vite build system
+- Framer Motion for animations
+
+Backend Technology:
+- Supabase Edge Functions (Deno)
+- PostgreSQL database
+- Row Level Security
+
+OAuth Implementation:
+- Server-side token exchange via Edge Function (CORS handling)
+- Secure token storage with encryption
+- Automatic token refresh mechanism
+
+API Endpoints Used:
+- GET /v5/user_account - Get user profile
+- GET /v5/boards - List user's boards (future)
+- GET /v5/pins - List user's pins (future)
+- POST /v5/pins - Create pins (future)
+
+================================================================================
+                         7. COMPLIANCE & POLICIES
+================================================================================
+
+Privacy Policy: https://basirapublishing.com/privacy-policy
+Terms of Service: https://basirapublishing.com/terms-of-service
+Data Deletion Instructions: https://basirapublishing.com/data-deletion-instructions
+
+GDPR Compliance:
+- Users can request data export
+- Users can request data deletion
+- Clear consent mechanisms
+- Data processing transparency
+
+Pinterest API Terms:
+- We comply with Pinterest's API Terms of Use
+- We do not sell user data
+- We do not share data with third parties
+- We display Pinterest branding appropriately
+
+================================================================================
+                        8. CONTACT INFORMATION
+================================================================================
+
+Developer/Company: BasiraPublishing
+Email: contact@basirapublishing.com
+Website: https://basirapublishing.com
+Support: https://basirapublishing.com/support
+
+================================================================================
+                      9. SCREENSHOTS & DEMO VIDEO
+================================================================================
+
+For the Pinterest Developer review, please provide:
+
+1. Screenshot of Connect Pinterest Button:
+   - Location: Connected Accounts page
+   - Shows Pinterest icon with "Connect" button
+
+2. Screenshot of Connected Account:
+   - Shows Pinterest username and profile info
+   - Shows follower count and pin count
+
+3. Screenshot of Pinterest Analytics (if applicable):
+   - Shows pin performance metrics
+   - Shows engagement data
+
+4. Demo Video Script (30-60 seconds):
+   - Show the user clicking "Connect Pinterest"
+   - Show the Pinterest OAuth consent screen
+   - Show the redirect back to BasiraPublishing
+   - Show the connected Pinterest account in the dashboard
+   - Show any analytics or data displayed
+
+================================================================================
+                    10. PRODUCTION CHECKLIST
+================================================================================
+
+Before submitting for production:
+
+[ ] App ID and Secret configured correctly
+[ ] Redirect URI matches exactly: https://basirapublishing.com/auth/callback/pinterest
+[ ] Privacy Policy URL is accessible
+[ ] Terms of Service URL is accessible
+[ ] Data deletion endpoint is working
+[ ] OAuth flow tested end-to-end
+[ ] Error handling implemented
+[ ] Token refresh mechanism working
+[ ] Rate limiting handled
+[ ] Pinterest branding guidelines followed
+
+================================================================================
+                     11. EDGE FUNCTION CONFIGURATION
+================================================================================
+
+Pinterest OAuth requires Basic Auth for token exchange.
+Our Edge Function (oauth-exchange) handles this:
+
+- Endpoint: https://cyyahmwjvfnyqjbekaom.supabase.co/functions/v1/oauth-exchange
+- Method: POST
+- Auth: Basic Auth (base64 encoded client_id:client_secret)
+- Body: code, redirect_uri, grant_type
+
+Supabase Secrets Required:
+- PINTEREST_CLIENT_ID: 1538215
+- PINTEREST_CLIENT_SECRET: [configured in Supabase]
+
+================================================================================
+                           END OF DOCUMENT
+================================================================================

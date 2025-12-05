@@ -1,0 +1,1942 @@
+{
+  "landing": {
+    "hero": {
+      "title_line1": "12のソーシャルネットワークに",
+      "title_line2": "ワンクリックで投稿",
+      "subtitle": "すべてのソーシャルアカウントを一つのプラットフォームで管理。投稿の作成、スケジュール、分析を簡単に。",
+      "cta_trial": "14日間無料トライアル",
+      "cta_demo": "デモを見る",
+      "no_credit_card": "クレジットカード不要 • いつでもキャンセル可能",
+      "one_post": "1つの投稿",
+      "platform_tagline": "1つの投稿 = 12のプラットフォーム"
+    },
+    "features": {
+      "section_title": "ソーシャルメディアを制覇するために必要なすべて",
+      "section_subtitle": "すべてのソーシャルネットワークでコンテンツを管理、投稿、分析するための完全なプラットフォーム",
+      "multi_platform": {
+        "title": "ワンクリックでどこにでも投稿",
+        "description": "コンテンツを一度作成すれば、Instagram、TikTok、YouTube、Twitter、Facebook、LinkedIn、その他7つのプラットフォームに同時に投稿できます。",
+        "stat": "12のプラットフォームに接続"
+      },
+      "projects": {
+        "title": "プロジェクトごとに整理",
+        "description": "テーマ別プロジェクト（例：香水、スポーツ、ファッション）を作成し、ソーシャルアカウントを関連付けます。選択したプロジェクトのネットワークにのみ投稿します。",
+        "stat": "無制限のプロジェクト"
+      },
+      "media": {
+        "title": "すべてのメディアを管理",
+        "description": "画像と動画をアップロード、整理、再利用。各プラットフォームに自動最適化。",
+        "stat": "無制限のストレージ"
+      },
+      "analytics": {
+        "title": "パフォーマンスを追跡",
+        "description": "リアルタイムKPI：エンゲージメント、リーチ、インプレッション、フォロワー。プラットフォームとプロジェクトごとの詳細なグラフ。",
+        "stat": "高度な分析"
+      },
+      "keywords": {
+        "title": "適切なキーワードを見つける",
+        "description": "トレンドを分析し、投稿を最適化して可視性を最大化。",
+        "stat": "完全なデータベース"
+      },
+      "scheduling": {
+        "title": "事前にスケジュール",
+        "description": "最適なタイミングで投稿をスケジュール。完全な自動化。",
+        "stat": "スマートカレンダー"
+      }
+    },
+    "visuals": {
+      "multi_platform": {
+        "title": "1つの投稿、12の目的地",
+        "subtitle": "時間を節約し、リーチを最大化",
+        "time_saved": "節約時間",
+        "time_saved_value": "95%",
+        "reach_multiplied": "リーチの倍増",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "同じ労力で12倍のオーディエンスにリーチ"
+      },
+      "dashboard": {
+        "title": "すべてのパフォーマンスを一箇所で可視化",
+        "subtitle": "すべてのソーシャルネットワークのリアルタイム分析",
+        "header_title": "分析ダッシュボード",
+        "header_subtitle": "パフォーマンスの概要",
+        "all_projects": "すべてのプロジェクト",
+        "projects": {
+          "perfumes": "香水",
+          "sport": "スポーツ",
+          "fashion": "ファッション"
+        },
+        "kpis": {
+          "total_engagement": "総エンゲージメント",
+          "total_reach": "総リーチ",
+          "total_followers": "総フォロワー数",
+          "engagement_rate": "エンゲージメント率"
+        },
+        "charts": {
+          "engagement_evolution": "エンゲージメントの推移",
+          "platform_performance": "プラットフォームのパフォーマンス",
+          "accounts_distribution": "プロジェクト別アカウント分布",
+          "global_performance": "グローバルパフォーマンス"
+        },
+        "metrics": {
+          "engagement": "エンゲージメント",
+          "reach": "リーチ",
+          "followers": "フォロワー",
+          "impressions": "インプレッション",
+          "shares": "シェア"
+        }
+      }
+    },
+    "testimonials_intro": "BasiraPublishingに対するお客様の声をご覧ください",
+    "pricing": {
+      "section_title": "あなたに合ったプランを選択",
+      "section_subtitle": "クレジットカード不要 • いつでもキャンセル可能",
+      "free": {
+        "name": "無料",
+        "price": "¥0",
+        "period": "/月",
+        "description": "始めるのに最適",
+        "features": [
+          "1プロジェクト",
+          "3つのソーシャルアカウント",
+          "月10投稿",
+          "基本的な分析"
+        ],
+        "cta": "無料で始める"
+      },
+      "premium": {
+        "name": "プレミアム",
+        "price": "¥7,500",
+        "period": "/月",
+        "description": "最も人気",
+        "badge": "最も人気",
+        "features": [
+          "無制限のプロジェクト",
+          "無制限のソーシャルアカウント",
+          "無制限の投稿",
+          "高度な分析",
+          "投稿のスケジューリング",
+          "キーワード検索",
+          "優先サポート",
+          "APIアクセス"
+        ],
+        "cta": "プレミアムを試す",
+        "stat": "月20時間節約"
+      },
+      "enterprise": {
+        "name": "エンタープライズ",
+        "price": "カスタム",
+        "period": "",
+        "description": "大規模チーム向け",
+        "features": [
+          "プレミアムのすべて",
+          "チーム管理",
+          "ホワイトラベル",
+          "専任サポート",
+          "カスタム統合",
+          "カスタムトレーニング"
+        ],
+        "cta": "お問い合わせ"
+      },
+      "benefits_title": "BasiraPublishing プレミアムを選ぶ理由",
+      "benefits": [
+        {
+          "title": "月20時間節約",
+          "description": "投稿を自動化し、創作に集中"
+        },
+        {
+          "title": "オーディエンスを12倍に",
+          "description": "1つの投稿で12のプラットフォームに同時にリーチ"
+        },
+        {
+          "title": "完璧な整理",
+          "description": "プロジェクトシステムで混乱なく複数のプロジェクトを管理"
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "お客様の声",
+      "items": [
+        {
+          "name": "田中美咲",
+          "role": "コミュニティマネージャー",
+          "company": "TechStart",
+          "text": "BasiraPublishingはソーシャルメディア管理の方法を革命的に変えました。週10時間節約できています！"
+        },
+        {
+          "name": "佐藤健太",
+          "role": "起業家",
+          "company": "佐藤コンサルティング",
+          "text": "スマートスケジューリングと詳細な分析により、エンゲージメントが300％増加しました。"
+        },
+        {
+          "name": "鈴木優子",
+          "role": "マーケティングディレクター",
+          "company": "BeautyBrand",
+          "text": "すべてのマーケティングチームに欠かせないツール。ROIが素晴らしい！"
+        }
+      ]
+    },
+    "faq": {
+      "title": "よくある質問",
+      "subtitle": "BasiraPublishingについて知っておくべきすべて",
+      "items": [
+        {
+          "question": "14日間の無料トライアルはどのように機能しますか？",
+          "answer": "クレジットカードを提供することなく、14日間BasiraPublishing プレミアムを無料で試すことができます。すべてのプレミアム機能に制限なくアクセスできます。トライアル期間の終了時に、有料サブスクリプションを継続するか、無料プランに戻るかを選択できます。"
+        },
+        {
+          "question": "どのソーシャルネットワークに投稿できますか？",
+          "answer": "BasiraPublishingでは、12の異なるプラットフォームに投稿できます：Instagram、TikTok、YouTube、Twitter/X、Facebook、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram。定期的に新しいプラットフォームを追加しています。"
+        },
+        {
+          "question": "テーマ別プロジェクトはどのように機能しますか？",
+          "answer": "プロジェクトを使用すると、テーマ別にソーシャルアカウントを整理できます。例えば、香水専用のInstagram、TikTok、YouTubeアカウントで「香水」プロジェクトを作成し、他のアカウントで「スポーツ」プロジェクトを作成できます。投稿時にプロジェクトを選択すると、関連するアカウントにのみコンテンツが投稿されます。"
+        },
+        {
+          "question": "いつでもサブスクリプションをキャンセルできますか？",
+          "answer": "はい、もちろんです。アカウント設定からいつでもサブスクリプションをキャンセルできます。期間の約束やキャンセル料はありません。すでに支払われた期間の終了まで、プレミアム機能へのアクセスは有効です。"
+        },
+        {
+          "question": "分析はリアルタイムですか？",
+          "answer": "はい、ほとんどの指標でリアルタイムに更新されます。エンゲージメント、リーチ、インプレッション、フォロワー数をライブで追跡できます。一部のプラットフォームでは、APIに応じて若干の同期遅延がある場合があります。"
+        },
+        {
+          "question": "いくつのソーシャルアカウントを接続できますか？",
+          "answer": "無料プランでは最大3つのソーシャルアカウントを接続できます。プレミアムプランでは、サポートされているすべてのプラットフォームで無制限のアカウントを接続できます。プラットフォームごとに複数のアカウントを持つことができます。"
+        },
+        {
+          "question": "私のデータは安全ですか？",
+          "answer": "絶対に安全です。データを保護するために銀行レベルの暗号化を使用しています。ソーシャルネットワークへのログイン情報は安全に保存され、第三者と情報を共有することはありません。GDPRに準拠しています。"
+        },
+        {
+          "question": "投稿を事前にスケジュールできますか？",
+          "answer": "はい、投稿のスケジューリングはプレミアムプランに含まれています。将来の任意の日時に投稿をスケジュールできます。システムは選択したすべてのプラットフォームで、選択した時刻にコンテンツを自動的に投稿します。"
+        }
+      ],
+      "contact_prefix": "他に質問がありますか？",
+      "contact_link": "お問い合わせ"
+    },
+    "cta": {
+      "title": "ソーシャルプレゼンスを革新する準備はできていますか？",
+      "subtitle": "BasiraPublishingを信頼する何千ものクリエイターと企業に参加",
+      "button": "今すぐ始める",
+      "features": [
+        "14日間無料トライアル",
+        "クレジットカード不要",
+        "いつでもキャンセル可能"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "アクティブユーザー"
+        },
+        {
+          "value": "500K+",
+          "label": "作成された投稿"
+        },
+        {
+          "value": "12",
+          "label": "プラットフォーム"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "ソーシャルネットワークを管理するオールインワンプラットフォーム",
+      "product": "製品",
+      "product_links": [
+        {
+          "label": "機能",
+          "href": "#features"
+        },
+        {
+          "label": "料金",
+          "href": "#pricing"
+        },
+        {
+          "label": "ロードマップ",
+          "href": "/roadmap"
+        },
+        {
+          "label": "変更履歴",
+          "href": "/changelog"
+        }
+      ],
+      "resources": "リソース",
+      "resources_links": [
+        {
+          "label": "ブログ",
+          "href": "#blog"
+        },
+        {
+          "label": "ドキュメント",
+          "href": "/documentation"
+        },
+        {
+          "label": "ガイド",
+          "href": "/guides"
+        },
+        {
+          "label": "API",
+          "href": "/api"
+        }
+      ],
+      "about": "会社概要",
+      "about_links": [
+        {
+          "label": "会社概要",
+          "href": "/about"
+        },
+        {
+          "label": "お問い合わせ",
+          "href": "/support"
+        }
+      ],
+      "legal": "法的情報",
+      "legal_links": [
+        {
+          "label": "プライバシー",
+          "href": "/privacy-policy"
+        },
+        {
+          "label": "利用規約",
+          "href": "/terms-of-service"
+        },
+        {
+          "label": "クッキー",
+          "href": "/cookies"
+        },
+        {
+          "label": "データ削除",
+          "href": "/data-deletion-instructions"
+        }
+      ],
+      "copyright": "© 2025 BasiraPublishing. 全著作権所有。"
+    },
+    "nav": {
+      "features": "機能",
+      "pricing": "料金",
+      "faq": "よくある質問",
+      "login": "ログイン",
+      "signup": "登録"
+    },
+    "auth": {
+      "login": {
+        "title": "ログイン",
+        "subtitle": "BasiraPublishingへようこそ"
+      },
+      "signup": {
+        "title": "アカウントを作成",
+        "subtitle": "今日から無料で始めましょう"
+      },
+      "google_signin": "Googleで続ける",
+      "separator": "または",
+      "fields": {
+        "first_name": "名",
+        "last_name": "姓",
+        "email": "メールアドレス",
+        "password": "パスワード",
+        "first_name_placeholder": "太郎",
+        "last_name_placeholder": "田中",
+        "email_placeholder": "you@example.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "パスワードをお忘れですか?",
+      "accept_terms": "に同意します",
+      "terms": "利用規約",
+      "and": "と",
+      "privacy": "プライバシーポリシー",
+      "login_button": "ログイン",
+      "signup_button": "アカウントを作成",
+      "no_account": "アカウントをお持ちでないですか?",
+      "signup_link": "新規登録",
+      "have_account": "既にアカウントをお持ちですか?",
+      "login_link": "ログイン"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "ダッシュボード",
+      "create": "作成",
+      "media": "メディア",
+      "projects": "プロジェクト",
+      "analytics": "分析",
+      "keywords": "キーワード",
+      "settings": "設定"
+    },
+    "welcome": "ようこそ",
+    "new_post": "新規投稿",
+    "loading": "読み込み中...",
+    "settings": {
+      "title": "設定",
+      "subtitle": "設定とアカウントを管理",
+      "tabs": {
+        "profile": "プロフィール",
+        "notifications": "通知",
+        "security": "セキュリティ",
+        "billing": "サブスクリプション"
+      },
+      "profile": {
+        "title": "プロフィール情報",
+        "change_photo": "写真を変更",
+        "photo_instructions": "JPG、PNGまたはGIF。最大5MB。",
+        "first_name": "名",
+        "last_name": "姓",
+        "email": "メールアドレス",
+        "email_readonly": "メールアドレスは変更できません",
+        "company": "会社",
+        "cancel": "キャンセル",
+        "save": "保存",
+        "uploading": "アップロード中...",
+        "saving": "保存中..."
+      },
+      "preferences": {
+        "title": "設定",
+        "dark_mode": "ダークモード",
+        "dark_mode_desc": "ダークテーマを有効にする",
+        "light_mode": "ライトモード",
+        "light_mode_desc": "ライトテーマを有効にする",
+        "activate_light_theme": "ライトテーマを有効にする",
+        "activate_dark_theme": "ダークテーマを有効にする",
+        "language": "インターフェース言語",
+        "language_desc": "アプリの言語を選択",
+        "save": "設定を保存"
+      },
+      "notifications": {
+        "title": "通知設定",
+        "email_title": "メール通知",
+        "push_title": "プッシュ通知",
+        "scheduled_posts": "予約投稿",
+        "new_comments": "新しいコメント",
+        "social_mentions": "ソーシャルメンション",
+        "weekly_reports": "週次レポート",
+        "app_updates": "アプリの更新",
+        "realtime_alerts": "リアルタイムアラート",
+        "important_stats": "重要な統計",
+        "publication_reminders": "投稿リマインダー",
+        "save": "通知を保存",
+        "saved_auto": "設定を保存しました",
+        "saving_auto": "保存中...",
+        "auto_save_info": "変更は自動的に保存されます"
+      },
+      "security": {
+        "password_title": "パスワードの変更",
+        "current_password": "現在のパスワード",
+        "new_password": "新しいパスワード",
+        "confirm_password": "パスワードを確認",
+        "update_password": "パスワードを更新",
+        "updating": "更新中...",
+        "2fa_title": "二要素認証",
+        "enable_2fa": "2FAを有効にする",
+        "2fa_desc": "追加のセキュリティ層を追加",
+        "coming_soon": "機能は近日公開",
+        "api_keys": "APIキー",
+        "api_keys_desc": "統合用のAPIキーを管理",
+        "generate_key": "新しいキーを生成"
+      },
+      "billing": {
+        "plan": "プレミアムプラン",
+        "plan_desc": "すべての機能へのフルアクセス",
+        "price": "¥6,900/月",
+        "billing_period": "月額請求",
+        "change_plan": "プランを変更",
+        "manage_subscription": "サブスクリプションを管理",
+        "history_title": "請求履歴",
+        "paid": "支払済",
+        "download": "ダウンロード"
+      },
+      "messages": {
+        "profile_updated": "プロフィールが正常に更新されました！",
+        "preferences_saved": "設定が保存されました！",
+        "password_updated": "パスワードが正常に更新されました！",
+        "photo_updated": "プロフィール写真が更新されました！",
+        "image_too_large": "画像が大きすぎます（最大5MB）",
+        "passwords_mismatch": "パスワードが一致しません",
+        "password_too_short": "パスワードは少なくとも6文字である必要があります",
+        "error_saving": "保存エラー",
+        "error_uploading": "アップロードエラー"
+      }
+    },
+    "layout": {
+      "pro_edition": "プロエディション",
+      "user": "ユーザー",
+      "no_email": "メールアドレスなし",
+      "logout": "ログアウト"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "ダッシュボード",
+        "accounts_connected": "個の接続済みアカウント",
+        "media_count": "個のメディア",
+        "period_24h": "24時間",
+        "period_7days": "7日間",
+        "period_30days": "30日間",
+        "period_90days": "90日間",
+        "period_custom": "カスタム",
+        "period_invalid": "無効な期間（最大365日）",
+        "period_select_range": "期間を選択",
+        "period_from": "開始日",
+        "period_to": "終了日",
+        "period_apply": "適用",
+        "stats": {
+          "total_engagement": "総エンゲージメント",
+          "total_reach": "総リーチ",
+          "total_followers": "総フォロワー数",
+          "engagement_rate": "エンゲージメント率"
+        },
+        "charts": {
+          "engagement_title": "エンゲージメント",
+          "engagement_7days": "7日間のエンゲージメント",
+          "platform_distribution": "プラットフォーム分布",
+          "no_platform": "接続されたプラットフォームなし",
+          "no_data": "この期間のデータはありません"
+        },
+        "recent_media": {
+          "title": "最近のメディア",
+          "video": "動画",
+          "image": "画像",
+          "no_media": "メディアがありません",
+          "upload_first": "最初のメディアをライブラリにアップロード"
+        },
+        "days": {
+          "mon": "月",
+          "tue": "火",
+          "wed": "水",
+          "thu": "木",
+          "fri": "金",
+          "sat": "土",
+          "sun": "日"
+        }
+      },
+      "create_post": {
+        "title": "投稿を作成",
+        "subtitle": "ワンクリックですべてのネットワークに公開",
+        "content": {
+          "upload_from_computer": "コンピュータからアップロード：",
+          "or_choose_from_library": "またはライブラリから選択：",
+          "image_video": "画像/動画",
+          "title": "コンテンツ",
+          "placeholder": "メッセージをここに書いてください...",
+          "image": "画像",
+          "video": "動画",
+          "carousel": "カルーセル",
+          "ai_assistant": "AIアシスタント"
+        },
+        "platforms": {
+          "only_connected": "接続済みアカウントのみ選択できます"
+        },
+        "scheduling": {
+          "scheduling": "スケジュール中...",
+          "publishing": "投稿中...",
+          "results": "結果：",
+          "title": "スケジュール",
+          "date_label": "日付",
+          "time_label": "時刻",
+          "schedule_button": "スケジュール",
+          "publish_now": "今すぐ投稿"
+        },
+        "preview": {
+          "title": "プレビュー",
+          "content_placeholder": "コンテンツがここに表示されます...",
+          "select_platform": "少なくとも1つのプラットフォームを選択"
+        },
+        "project": {
+          "title": "プロジェクトに投稿",
+          "targeted": "ターゲット投稿",
+          "all_accounts": "すべてのアカウント",
+          "all_my_accounts": "すべてのマイアカウント",
+          "only_project_accounts": "このプロジェクトのアカウントのみが投稿に使用できます"
+        },
+        "draft": {
+          "title": "下書きとして保存",
+          "name_placeholder": "下書き名",
+          "saving": "保存中...",
+          "save_button": "保存"
+        },
+        "ai": {
+          "title": "AIアシスタント",
+          "description": "人工知能を使用して投稿のキャプションを自動生成します。",
+          "generating": "生成中...",
+          "generate_button": "キャプションを生成"
+        },
+        "alerts": {
+          "account_not_in_project": "このアカウントは選択されたプロジェクトにありません。まずプロジェクト管理で追加してください。",
+          "connect_account_first": "まず{{platform}}をアカウントページで接続してください。",
+          "video_size_limit": "動画は100MB未満である必要があります",
+          "carousel_max_images": "カルーセルの最大画像数は10枚です",
+          "carousel_min_images": "カルーセルの最小画像数は2枚です",
+          "enter_draft_name": "下書きの名前を入力してください",
+          "draft_saved": "下書きが正常に保存されました！",
+          "save_error": "保存中にエラーが発生しました",
+          "select_date_time": "日付と時刻を選択してください",
+          "fill_content_and_platform": "コンテンツを入力し、少なくとも1つのプラットフォームを選択してください",
+          "date_must_be_future": "日付は未来でなければなりません",
+          "publish_scheduled": "投稿予定：",
+          "schedule_error": "スケジュール中にエラーが発生しました",
+          "enter_content": "投稿のコンテンツを入力してください。",
+          "select_platform": "少なくとも1つのプラットフォームを選択してください。",
+          "account_not_found": "アカウントが見つからないか接続されていません",
+          "facebook_needs_page": "Facebook投稿にはページ選択が必要です（App Review権限が必要）",
+          "instagram_coming_soon": "Instagram投稿は開発中です",
+          "platform_not_implemented": "プラットフォームはまだ実装されていません",
+          "publish_complete": "投稿完了：{{successful}}/{{total}}件成功",
+          "caption_generated": "キャプションが正常に生成されました！",
+          "generation_error": "生成中にエラーが発生しました",
+          "general_error": "エラーが発生しました"
+        }
+      },
+      "media_library": {
+        "title": "メディアライブラリ",
+        "subtitle": "画像と動画を管理",
+        "upload_button": "アップロード",
+        "search_placeholder": "メディアを検索...",
+        "filters": {
+          "all": "すべて",
+          "images": "画像",
+          "videos": "動画"
+        },
+        "list_view": {
+          "video": "動画",
+          "image": "画像"
+        },
+        "file_count": "{{count}}個のファイル - {{size}}",
+        "no_media_found": "メディアが見つかりません",
+        "try_another_search": "別の検索を試してください",
+        "upload_first_media": "最初の画像または動画をアップロード",
+        "preview": {
+          "type": "タイプ",
+          "size": "サイズ",
+          "created_on": "作成日",
+          "actions": "アクション",
+          "rename": "名前を変更",
+          "delete": "削除"
+        },
+        "alerts": {
+          "upload_success": "{{count}}個のファイルが正常にアップロードされました!",
+          "upload_error": "アップロード中にエラーが発生しました",
+          "confirm_delete": "このファイルを削除してもよろしいですか？",
+          "delete_success": "ファイルが正常に削除されました",
+          "delete_error": "削除中にエラーが発生しました",
+          "enter_name": "名前を入力してください",
+          "rename_success": "ファイル名が正常に変更されました",
+          "rename_error": "名前変更中にエラーが発生しました",
+          "select_at_least_one": "少なくとも1つのメディアを選択してください"
+        },
+        "selector": {
+          "title": "メディアライブラリ",
+          "select_single": "メディアを選択",
+          "select_multiple": "1つ以上のメディアを選択",
+          "selected_count": "{{count}}個のメディアを選択中",
+          "select_button": "選択"
+        }
+      },
+      "accounts": {
+        "title": "接続済みアカウント",
+        "subtitle": "ソーシャルネットワーク接続を管理",
+        "add_account": "アカウントを追加",
+        "status": {
+          "connected": "接続済み",
+          "disconnected": "未接続"
+        },
+        "followers": "フォロワー",
+        "actions": {
+          "refresh": "更新",
+          "disconnect": "切断",
+          "connect": "接続"
+        },
+        "info": {
+          "last_connection": "最終接続",
+          "posts": "投稿",
+          "api_status": "APIステータス",
+          "active": "アクティブ",
+          "ago": "前",
+          "hours": "時間"
+        },
+        "help": {
+          "title": "💡 ヘルプが必要ですか？",
+          "description": "新しいアカウントを接続するには、必要な権限があることを確認し、OAuth認証の指示に従ってください。",
+          "button": "ドキュメントを見る"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "パフォーマンスの詳細分析",
+        "all_projects": "すべてのプロジェクト",
+        "refresh_button": "更新",
+        "export_button": "エクスポート",
+        "no_accounts_title": "接続されたアカウントがありません",
+        "no_accounts_message": "ソーシャルメディアアカウントを接続して分析を表示",
+        "kpis": {
+          "total_followers": "総フォロワー数",
+          "engagement_rate": "エンゲージメント率",
+          "total_reach": "総リーチ",
+          "impressions": "インプレッション"
+        },
+        "account_stats_title": "アカウント別統計",
+        "account_kpis": {
+          "followers": "フォロワー",
+          "engagement": "エンゲージメント",
+          "reach": "リーチ",
+          "posts": "投稿"
+        },
+        "top_post_label": "ベスト投稿",
+        "view_link": "表示",
+        "charts": {
+          "platform_performance": "プラットフォームパフォーマンス（6ヶ月）",
+          "engagement_comparison": "エンゲージメント比較",
+          "monthly_growth": "月次成長",
+          "top_posts": "トップ投稿"
+        },
+        "table": {
+          "post": "投稿",
+          "platform": "プラットフォーム",
+          "likes": "いいね",
+          "comments": "コメント",
+          "shares": "シェア",
+          "engagement": "エンゲージメント",
+          "link": "リンク"
+        },
+        "no_title": "タイトルなし"
+      },
+      "keywords": {
+        "title": "キーワード調査",
+        "subtitle": "トレンドと人気ハッシュタグを発見",
+        "search_placeholder": "キーワードを検索...",
+        "all_platforms": "すべてのプラットフォーム",
+        "generate_ai": "AIで生成",
+        "trending_keywords": "トレンドキーワード",
+        "volume": "ボリューム",
+        "difficulty": "難易度",
+        "recommended_hashtags": "おすすめハッシュタグ",
+        "copy_all": "すべてコピー"
+      },
+      "connected_accounts": {
+        "title": "マイプロジェクト",
+        "subtitle": "プロジェクトとソーシャルアカウントを管理",
+        "welcome_message": {
+          "title": "BasiraPublishing へようこそ！",
+          "description": "このツールの核心は、プロジェクトを作成し、ソーシャルメディアアカウントを接続することです。アカウントを接続すると、投稿作成、アナリティクス、スケジュール投稿など、すべての機能をご利用いただけます。",
+          "step1": "プロジェクトを作成（例：マイビジネス、マイブランド）",
+          "step2": "ソーシャルアカウントをプロジェクトに接続",
+          "step3": "ダッシュボードの他の機能を探索"
+        },
+        "add_account_button": "アカウントを追加",
+        "all_accounts": "すべてのアカウント",
+        "status": {
+          "connected": "接続済み",
+          "disconnected": "切断済み"
+        },
+        "followers_count": "{{count}}人のフォロワー",
+        "actions": {
+          "refresh": "更新",
+          "disconnect": "切断",
+          "connecting": "接続中...",
+          "connect": "接続"
+        },
+        "info": {
+          "last_connection": "最終接続",
+          "hours_ago": "{{hours}}時間前",
+          "posts": "投稿",
+          "api_status": "APIステータス",
+          "active": "アクティブ"
+        },
+        "help": {
+          "title": "💡 ヘルプが必要ですか？",
+          "description": "新しいアカウントを接続するには、必要な権限があることを確認し、OAuth認証の手順に従ってください。",
+          "view_docs": "ドキュメントを表示"
+        },
+        "add_dialog": {
+          "title": "アカウントを追加",
+          "description": "接続したいソーシャルネットワークを選択してください",
+          "already_connected": "すでに接続済み",
+          "note_label": "注意:",
+          "note_text": "アカウントを接続するには、プラットフォームの認証ページにリダイレクトされます。接続したいアカウントに必要な権限があることを確認してください。"
+        },
+        "alerts": {
+          "platform_not_supported": "サポートされていないプラットフォーム: {{platform}}",
+          "oauth_config_help": "OAuth認証情報を設定するには:\n1. プラットフォームのドキュメントを参照\n2. OAuthアプリケーションを作成\n3. .envファイルに認証情報を追加",
+          "connection_error": "接続エラー: {{error}}",
+          "confirm_disconnect": "{{platform}}を切断してもよろしいですか？",
+          "disconnect_error": "切断中にエラーが発生しました。",
+          "disconnect_success": "{{platform}}が正常に切断されました！",
+          "disconnect_success_demo": "{{platform}}が正常に切断されました！（デモモード）",
+          "generic_error": "エラーが発生しました。",
+          "refresh_error": "更新中にエラーが発生しました。"
+        }
+      }
+    },
+    "project_manager": {
+      "title": "マイプロジェクト",
+      "new_project_button": "新規プロジェクト",
+      "no_projects_message": "まだプロジェクトがありません。ソーシャルアカウントを整理するために作成しましょう！",
+      "create_first_project": "最初のプロジェクトを作成",
+      "accounts_count": "{{count}}個のアカウント",
+      "accounts_count_plural": "{{count}}個のアカウント",
+      "associated_accounts": "関連アカウント：",
+      "add_button": "追加",
+      "remove_button": "削除",
+      "dialog": {
+        "create_title": "新規プロジェクト",
+        "edit_title": "プロジェクトを編集",
+        "name_label": "プロジェクト名 *",
+        "name_placeholder": "例：香水、スポーツ、ファッション...",
+        "description_label": "説明（オプション）",
+        "description_placeholder": "プロジェクトを説明...",
+        "color_label": "色",
+        "create_button": "作成",
+        "save_button": "保存"
+      },
+      "alerts": {
+        "name_required": "プロジェクト名は必須です",
+        "create_error": "プロジェクト作成中にエラーが発生しました",
+        "update_error": "更新中にエラーが発生しました",
+        "delete_error": "削除中にエラーが発生しました",
+        "confirm_delete": "プロジェクト \"{{name}}\" を削除してもよろしいですか？",
+        "add_account_error": "アカウント追加中にエラーが発生しました",
+        "remove_account_error": "アカウント削除中にエラーが発生しました",
+        "disconnect_not_implemented": "切断機能はAPIで実装予定です",
+        "account_no_dbid": "エラー：{{platform}}アカウントにデータベースIDがありません。このアカウントを再接続してください。"
+      },
+      "add_account_dialog": {
+        "title": "このプロジェクトにアカウントを追加",
+        "description": "新しいソーシャルメディアアカウントを接続するか、既存のアカウントをこのプロジェクトに追加します。",
+        "your_connected_accounts": "接続済みアカウント（{{count}}）",
+        "connect_new_account": "新しいアカウントを接続",
+        "add_button": "追加",
+        "disconnect_button": "切断",
+        "remove_button": "削除",
+        "add_tooltip": "このアカウントをプロジェクトに追加",
+        "disconnect_tooltip": "このアカウントを完全に切断（グローバル削除）",
+        "remove_tooltip": "このリストから削除（表示のみ）",
+        "confirm_disconnect": "本当に{{platform}}を切断しますか？この操作により、ダッシュボードからアカウントが完全に削除されます。"
+      }
+    }
+  },
+  "roadmap": {
+    "title": "ロードマップ",
+    "subtitle": "今後の機能とBasiraPublishingのビジョンを発見",
+    "status": {
+      "completed": "完了",
+      "in_progress": "進行中",
+      "planned": "計画中"
+    },
+    "items": [
+      {
+        "quarter": "2025年Q1 - 完了",
+        "status": "completed",
+        "features": [
+          {
+            "title": "12プラットフォーム接続",
+            "description": "Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegramの完全統合",
+            "status": "completed"
+          },
+          {
+            "title": "プロジェクト管理",
+            "description": "テーマ別プロジェクトを作成してソーシャルアカウントを整理",
+            "status": "completed"
+          },
+          {
+            "title": "メディアライブラリ",
+            "description": "画像と動画の一元的なアップロードと管理",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年Q2 - 進行中",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "高度な分析",
+            "description": "プラットフォーム間比較とカスタムレポートを備えたインタラクティブダッシュボード",
+            "status": "in_progress"
+          },
+          {
+            "title": "AIキーワード検索",
+            "description": "スマートハッシュタグ提案と自動トレンド検出",
+            "status": "in_progress"
+          },
+          {
+            "title": "チームコラボレーション",
+            "description": "役割と権限、承認ワークフロー、内部コメント",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年Q3 - 計画中",
+        "status": "planned",
+        "features": [
+          {
+            "title": "AIコンテンツ生成",
+            "description": "自動キャプション作成、ビジュアル提案、マルチプラットフォーム適応",
+            "status": "planned"
+          },
+          {
+            "title": "スマートカレンダー",
+            "description": "分析に基づいた最適な投稿時間の提案",
+            "status": "planned"
+          },
+          {
+            "title": "統合ソーシャル受信トレイ",
+            "description": "すべてのプラットフォームのメッセージとコメントに一か所で返信",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "2025年Q4 - 計画中",
+        "status": "planned",
+        "features": [
+          {
+            "title": "広告キャンペーン",
+            "description": "BasiraPublishingからMeta Ads、TikTok Ads、Google Adsを管理",
+            "status": "planned"
+          },
+          {
+            "title": "ホワイトラベルレポート",
+            "description": "クライアント向けにブランディングされたカスタムレポートを生成",
+            "status": "planned"
+          },
+          {
+            "title": "パブリックAPI",
+            "description": "BasiraPublishingを独自のツールとワークフローに統合",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "機能のアイデアはありますか？",
+      "description": "ユーザーの声を聞いています！改善のアイデアを共有し、最初に見たい機能に投票してください。",
+      "button": "機能を提案"
+    }
+  },
+  "changelog": {
+    "title": "変更履歴",
+    "subtitle": "バージョンごとにBasiraPublishingの進化を追跡",
+    "latest": "最新バージョン",
+    "types": {
+      "new": "新機能",
+      "improvement": "改善",
+      "fix": "修正",
+      "security": "セキュリティ"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "2025年1月17日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "マルチプラットフォーム対応のキーワード検索ページを追加"
+          },
+          {
+            "type": "new",
+            "description": "アカウント整理のためのテーマ別プロジェクト管理システム"
+          },
+          {
+            "type": "improvement",
+            "description": "インタラクティブチャート付きAnalyticsインターフェースの完全リデザイン"
+          },
+          {
+            "type": "fix",
+            "description": "50MB以上のビデオアップロードのバグを修正"
+          },
+          {
+            "type": "security",
+            "description": "AES-256によるOAuthトークン暗号化の強化"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "2025年1月10日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "12のソーシャルプラットフォームの完全統合（Instagram、Facebook、TikTok、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）"
+          },
+          {
+            "type": "improvement",
+            "description": "公開速度の最適化（レイテンシ-40%）"
+          },
+          {
+            "type": "fix",
+            "description": "Instagram APIとの同期問題を解決"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "2025年1月1日",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Instagramカルーセル対応のメディアライブラリ"
+          },
+          {
+            "type": "new",
+            "description": "ダークモードと9言語サポート"
+          },
+          {
+            "type": "improvement",
+            "description": "リアルタイムプレビュー付き投稿作成インターフェースの改善"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "新機能について情報を受け取る",
+      "description": "新しいバージョンと機能の通知をメールで直接受け取る",
+      "button": "更新を購読"
+    }
+  },
+  "documentation": {
+    "title": "技術ドキュメント",
+    "subtitle": "BasiraPublishing使用の完全ガイド",
+    "sections": {
+      "getting_started": {
+        "title": "クイックスタート",
+        "items": [
+          {
+            "title": "アカウントを作成",
+            "description": "2分で無料登録、クレジットカード不要"
+          },
+          {
+            "title": "ネットワークを接続",
+            "description": "OAuth 2.0を介してソーシャルアカウントへの投稿をBasiraPublishingに承認"
+          },
+          {
+            "title": "最初の投稿を公開",
+            "description": "コンテンツを作成し、すべてのプラットフォームに同時配信"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "プラットフォーム概要",
+        "items": [
+          {
+            "title": "ダッシュボード",
+            "description": "KPIを可視化：エンゲージメント、リーチ、フォロワー、プラットフォーム別統計"
+          },
+          {
+            "title": "コンテンツ作成",
+            "description": "画像、動画、カルーセル、AI生成に対応した統合エディター"
+          },
+          {
+            "title": "メディアライブラリ",
+            "description": "高度な検索とフィルタリング機能を備えたメディアの無制限ストレージ"
+          },
+          {
+            "title": "接続済みアカウント",
+            "description": "リアルタイムステータスを備えた12のソーシャルプラットフォームの一元管理"
+          },
+          {
+            "title": "Analytics",
+            "description": "プラットフォーム間比較とCSVエクスポート機能を備えた詳細レポート"
+          },
+          {
+            "title": "キーワード",
+            "description": "トレンドハッシュタグ検索とニッチ別のパーソナライズされた提案"
+          }
+        ]
+      },
+      "features": {
+        "title": "主な機能",
+        "items": [
+          {
+            "title": "マルチプラットフォーム投稿",
+            "description": "ワンクリックでInstagram、TikTok、YouTubeと9つの他のネットワークに投稿"
+          },
+          {
+            "title": "テーマ別プロジェクト",
+            "description": "テーマ別にアカウントを整理：香水、スポーツ、ファッションなど"
+          },
+          {
+            "title": "スマートスケジューリング",
+            "description": "最適な時間に投稿をスケジュール、完全な自動化"
+          },
+          {
+            "title": "チームコラボレーション",
+            "description": "権限、承認、チームワークフローを管理"
+          },
+          {
+            "title": "AES-256セキュリティ",
+            "description": "すべてのトークンと機密データのための銀行レベルの暗号化"
+          },
+          {
+            "title": "9言語サポート",
+            "description": "FR、EN、ES、IT、PT-BR、ID、JA、KO、ZHで利用可能なインターフェース"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "統合",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "写真、Reels、カルーセル - Graph API経由の自動投稿"
+          },
+          {
+            "title": "TikTok",
+            "description": "ハッシュタグ付き短編動画 - Content Posting API統合"
+          },
+          {
+            "title": "YouTube",
+            "description": "長編動画、Shorts - YouTube Data API v3経由のアップロード"
+          },
+          {
+            "title": "Meta（Facebook）",
+            "description": "ページ、グループ、ストーリー - 検証済みApp ReviewのGraph API"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "ツイート、スレッド、メディア - OAuth 2.0対応API v2"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "プロフェッショナル投稿、記事 - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "高度なトピック",
+        "items": [
+          {
+            "title": "OAuth管理",
+            "description": "トークンの理解、自動更新、有効期限処理"
+          },
+          {
+            "title": "キューシステム",
+            "description": "公開失敗時の自動リトライシステム"
+          },
+          {
+            "title": "データ暗号化",
+            "description": "SupabaseのpgcryptoによるAES-256セキュリティアーキテクチャ"
+          },
+          {
+            "title": "レート制限",
+            "description": "各プラットフォームのAPI制限の尊重、自動最適化"
+          },
+          {
+            "title": "Webhooks",
+            "description": "重要なイベントの通知を受信（近日公開）"
+          },
+          {
+            "title": "REST API",
+            "description": "BasiraPublishingを独自のツールに統合（2025年Q4）"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "追加のヘルプが必要ですか？",
+      "description": "サポートチームが技術的な質問に24時間365日対応",
+      "button": "サポートに連絡"
+    }
+  },
+  "guides": {
+    "title": "実用ガイド",
+    "subtitle": "BasiraPublishingをマスターするためのステップバイステップチュートリアル",
+    "categories": {
+      "beginners": {
+        "title": "はじめに",
+        "guides": [
+          {
+            "title": "最初のプロジェクトを作成",
+            "description": "5分でテーマ別にソーシャルアカウントを整理",
+            "duration": "5分"
+          },
+          {
+            "title": "InstagramとTikTokを接続",
+            "description": "MetaとByteDanceのステップバイステップOAuth承認",
+            "duration": "10分"
+          },
+          {
+            "title": "最初のマルチプラットフォーム投稿を公開",
+            "description": "下書きから12ネットワークへの同時公開まで",
+            "duration": "8分"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "公開をマスター",
+        "guides": [
+          {
+            "title": "各プラットフォーム用に画像を最適化",
+            "description": "ソーシャルネットワーク別の推奨フォーマット、解像度、アスペクト比",
+            "duration": "12分"
+          },
+          {
+            "title": "最適な時間に投稿をスケジュール",
+            "description": "分析に基づいたタイミング戦略",
+            "duration": "15分"
+          },
+          {
+            "title": "インパクトのあるInstagramカルーセルを作成",
+            "description": "デザイン、ストーリーテリング、効果的な行動喚起",
+            "duration": "20分"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Analytics とパフォーマンス",
+        "guides": [
+          {
+            "title": "プロのようにKPIを読む",
+            "description": "エンゲージメント、リーチ、CTR：メトリクスを理解し行動する",
+            "duration": "18分"
+          },
+          {
+            "title": "プラットフォームを比較",
+            "description": "最高のパフォーマンスを発揮するネットワークを特定し、戦略を調整",
+            "duration": "15分"
+          },
+          {
+            "title": "レポートをエクスポート",
+            "description": "クライアントやチーム向けにPDFとCSVレポートを生成",
+            "duration": "10分"
+          }
+        ]
+      },
+      "team": {
+        "title": "チーム管理",
+        "guides": [
+          {
+            "title": "チームにメンバーを追加",
+            "description": "招待、役割、詳細な権限",
+            "duration": "12分"
+          },
+          {
+            "title": "承認ワークフローを作成",
+            "description": "公開前の承認、変更履歴",
+            "duration": "20分"
+          },
+          {
+            "title": "プロジェクトで複数のクライアントを管理",
+            "description": "データの分離、請求、個別レポート",
+            "duration": "25分"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "トラブルシューティング",
+        "guides": [
+          {
+            "title": "公開失敗：どうする？",
+            "description": "最も一般的なAPIエラーを診断して解決",
+            "duration": "10分"
+          },
+          {
+            "title": "切断されたアカウントを再承認",
+            "description": "OAuth有効期限切れとパスワード変更に対処",
+            "duration": "8分"
+          },
+          {
+            "title": "削除された下書きを復元",
+            "description": "バージョン履歴とコンテンツ復元",
+            "duration": "5分"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "お探しのものが見つかりませんか？",
+      "description": "完全なドキュメントを確認するか、サポートチームにお問い合わせください",
+      "button": "ガイドをリクエスト"
+    }
+  },
+  "api": {
+    "title": "APIドキュメント",
+    "subtitle": "アプリケーションにBasiraPublishingを統合",
+    "sections": {
+      "introduction": {
+        "title": "はじめに",
+        "content": "BasiraPublishing APIを使用すると、プラットフォームのすべての機能にプログラムでアクセスできます：投稿作成、アカウント管理、分析など。",
+        "note": "REST APIは現在開発中で、2025年Q4に利用可能になります。このドキュメントは今後の機能のプレビューです。"
+      },
+      "authentication": {
+        "title": "認証",
+        "items": [
+          {
+            "title": "APIキー",
+            "description": "設定 > セキュリティ > APIキーからAPIキーを生成"
+          },
+          {
+            "title": "認証形式",
+            "description": "ヘッダーを追加：Authorization: Bearer YOUR_API_KEY"
+          },
+          {
+            "title": "セキュリティ",
+            "description": "APIキーを絶対に共有しないでください。環境変数を使用してください。"
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "主なエンドポイント",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "1つまたは複数のプラットフォームでコンテンツを作成して公開",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "プラットフォームまたはプロジェクト別の統計とKPIを取得",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "ステータス付きで接続されているすべてのアカウントをリスト",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "ライブラリに画像/動画をアップロード",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "トレンドキーワードとハッシュタグを検索",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "テーマ別プロジェクトを管理",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "使用制限",
+        "items": [
+          {
+            "title": "無料プラン",
+            "description": "100リクエスト/時間"
+          },
+          {
+            "title": "プレミアムプラン",
+            "description": "1000リクエスト/時間"
+          },
+          {
+            "title": "エンタープライズプラン",
+            "description": "10,000リクエスト/時間（カスタマイズ可能）"
+          },
+          {
+            "title": "オーバーフロー処理",
+            "description": "クォータを追跡するためのX-RateLimit-Remainingヘッダー"
+          }
+        ]
+      },
+      "examples": {
+        "title": "コード例",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "fetch()でマルチプラットフォーム投稿を公開"
+          },
+          {
+            "title": "Python",
+            "description": "requestsで分析を取得"
+          },
+          {
+            "title": "cURL",
+            "description": "コマンドラインで画像をアップロード"
+          },
+          {
+            "title": "PHP",
+            "description": "プロジェクトを作成してアカウントを関連付け"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "APIに興味がありますか？",
+      "description": "2025年Q4のローンチ時に通知を受け取り、プライベートベータにアクセスするためにウェイティングリストに参加",
+      "button": "ウェイティングリストに参加"
+    }
+  },
+  "legal": {
+    "privacy_policy": {
+      "title": "プライバシーポリシー",
+      "last_updated": "最終更新日",
+      "sections": {
+        "introduction": {
+          "title": "はじめに",
+          "content": "BasiraPublishing（以下「当社」）は、お客様の個人データのプライバシーを保護することをお約束いたします。本プライバシーポリシーは、お客様が当社のソーシャルネットワーク向けマルチチャネル管理プラットフォームをご利用になる際に、当社が収集する情報、その使用方法、およびお客様のデータに関する権利について説明するものです。"
+        },
+        "platforms": {
+          "title": "統合プラットフォーム",
+          "intro": "BasiraPublishingでは、以下の12のソーシャルネットワークでアカウントを接続・管理できます：",
+          "list": "Instagram、Facebook、TikTok、YouTube、Twitter（X）、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram"
+        },
+        "data_collected": {
+          "title": "収集するデータ",
+          "personal_info": {
+            "title": "個人情報",
+            "items": [
+              "メールアドレス（OAuthプラットフォームから提供された場合のみ）",
+              "氏名（お客様またはOAuth経由で提供された場合）",
+              "プロフィール写真（ソーシャルメディアAPI経由で利用可能な場合）"
+            ]
+          },
+          "social_data": {
+            "title": "ソーシャルネットワークデータ",
+            "items": [
+              "投稿統計（インプレッション、ビュー、エンゲージメント、CTR、トレンド）",
+              "購読者/フォロワー数（集計のみ、個人は対象外）",
+              "公開コンテンツの識別子とメタデータ",
+              "プラットフォーム別パフォーマンス指標"
+            ]
+          },
+          "content_data": {
+            "title": "コンテンツデータ",
+            "items": [
+              "Basira経由で作成されたコンテンツ（下書き、アップロードされたメディア、メタデータ）",
+              "プロジェクト設定、タグ、チームグループ",
+              "予約投稿カレンダー"
+            ]
+          },
+          "technical_data": {
+            "title": "技術データ",
+            "items": [
+              "OAuthアクセストークン（Supabaseのpgcryptoを使用してAES-256で暗号化）",
+              "最小限のアクション履歴（監査用の暗号化ログ）",
+              "表示設定（ライト/ダークテーマ、インターフェース言語）",
+              "ジョブステータスと投稿キュー"
+            ]
+          }
+        },
+        "data_usage": {
+          "title": "データの使用目的",
+          "intro": "当社は、お客様のデータをサービス提供のためのみに使用いたします：",
+          "items": [
+            "コンテンツ投稿：承認されたプラットフォームへの投稿の自動配信",
+            "分析：ダッシュボード生成、比較レポート、パフォーマンスコンテンツの検出",
+            "カレンダー管理：期限リマインダー付きの予約投稿の整理",
+            "キーワード検索：関連性の高いハッシュタグ提案とトレンド追跡",
+            "チーム管理：差別化されたユーザー権限によるプロジェクト調整",
+            "パーソナライゼーション：ユーザー体験の向上（テーマ、言語）",
+            "自動化：キューとエラー回復によるキャンペーンの信頼性"
+          ],
+          "no_sell": "当社は、お客様のデータを販売したり、商業目的で第三者と共有することは決してございません。"
+        },
+        "data_storage": {
+          "title": "保存とセキュリティ",
+          "items": [
+            "ホスティング：Vercel（フロントエンド）およびSupabase（PostgreSQLデータベース）",
+            "暗号化：すべてのトークンと機密データに対してpgcrypto経由でAES-256保存時暗号化",
+            "保存場所：GDPR準拠のマルチリージョン分散クラウド",
+            "アクセス：セキュアな認証を備えた承認済みサーバーに制限",
+            "保持期間：サービス提供に必要な期間、アカウント閉鎖時に自動削除"
+          ]
+        },
+        "user_rights": {
+          "title": "お客様の権利（GDPR：一般データ保護規則）",
+          "intro": "一般データ保護規則（GDPR）に従い、お客様には以下の権利がございます：",
+          "items": [
+            "アクセス権：個人データのコピーを取得する",
+            "訂正権：不正確または不完全なデータを訂正する",
+            "削除権：データの削除を要求する（データ削除ページを参照）",
+            "データポータビリティ権：構造化された形式でデータを受け取る",
+            "異議申立権：データの処理に異議を申し立てる",
+            "制限権：データの処理を制限する"
+          ],
+          "contact": "これらの権利を行使するには、contact@basirapublishing.comまでご連絡ください"
+        },
+        "third_parties": {
+          "title": "第三者との共有",
+          "intro": "当社は、以下の場合にのみお客様のデータを共有いたします：",
+          "items": [
+            "ソーシャルプラットフォーム：お客様の指示に従ってコンテンツを投稿するため（Instagram、TikTok、Facebook、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）",
+            "インフラストラクチャプロバイダー：Vercel（Webホスティング）およびSupabase（データベース） - すべてGDPR準拠",
+            "法的機関：法律で要求された場合、または当社の権利を保護するため"
+          ],
+          "no_marketing": "当社は、広告主やマーケティング目的の第三者とお客様のデータを共有することは決してございません。"
+        },
+        "cookies": {
+          "title": "クッキーおよび類似技術",
+          "items": [
+            "必須クッキー：プラットフォームの動作に必要（認証、セッション）",
+            "設定クッキー：お客様の言語、テーマ、設定の保存",
+            "分析クッキー：当社サービス改善のための匿名化されたオーディエンス測定"
+          ],
+          "control": "ブラウザ設定からクッキーを制御および削除できます。"
+        },
+        "international_transfers": {
+          "title": "国際転送",
+          "content": "お客様のデータは、VercelおよびSupabaseのクラウドインフラストラクチャに応じて、異なる国に転送および保存される場合がございます。すべての転送は安全であり、EU標準契約条項（SCC）に準拠しております。"
+        },
+        "children": {
+          "title": "未成年者の保護",
+          "content": "BasiraPublishingは16歳未満の児童を対象としておりません。当社は、児童から故意に個人データを収集することはございません。保護者の方で、お子様が当社にデータを提供したことを発見された場合は、直ちにご連絡ください。"
+        },
+        "changes": {
+          "title": "本ポリシーの変更",
+          "content": "当社は、本プライバシーポリシーを定期的に更新する場合がございます。重大な変更については、メールまたはプラットフォーム上の通知でお知らせいたします。最終更新日は本ページの上部に記載されております。"
+        },
+        "contact": {
+          "title": "お問い合わせ",
+          "intro": "本プライバシーポリシーまたはお客様の個人データに関するご質問は：",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "メールアドレス：contact@basirapublishing.com",
+          "phone": "電話番号：+33757750439",
+          "dpo": "データ保護責任者：contact@basirapublishing.com"
+        }
+      }
+    },
+    "terms_of_service": {
+      "title": "利用規約",
+      "last_updated": "最終更新日",
+      "sections": {
+        "acceptance": {
+          "title": "規約の承諾",
+          "content": "BasiraPublishingにアクセスし、使用することにより、お客様は本利用規約および当社のプライバシーポリシーに拘束されることに同意されたものとみなされます。これらの規約を承諾されない場合は、当社のサービスをご利用にならないでください。"
+        },
+        "service_description": {
+          "title": "サービス説明",
+          "content": "BasiraPublishingは、12のソーシャルネットワーク（Instagram、Facebook、TikTok、YouTube、Twitter（X）、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）でコンテンツを接続、スケジュール、投稿、分析できるマルチチャネル管理プラットフォームです。",
+          "features": [
+            "ワンクリックでのマルチプラットフォーム投稿",
+            "テーマ別プロジェクト管理",
+            "予約投稿カレンダー",
+            "リアルタイム分析とKPI",
+            "キーワードとハッシュタグの検索",
+            "一元化されたメディアライブラリ"
+          ]
+        },
+        "account": {
+          "title": "ユーザーアカウント",
+          "items": [
+            "BasiraPublishingを使用するには、アカウントを作成する必要があります",
+            "お客様は、認証情報の機密性について責任を負います",
+            "正確かつ最新の情報を提供する必要があります",
+            "アカウントは複数の人と共有することはできません",
+            "お客様のアカウントでのすべての活動について責任を負います"
+          ]
+        },
+        "acceptable_use": {
+          "title": "許容される使用",
+          "intro": "お客様は、BasiraPublishingを以下の目的で使用しないことに同意されます：",
+          "prohibited": [
+            "違法、中傷的、攻撃的、または第三者の権利を侵害するコンテンツの投稿",
+            "スパム、ウイルス、または悪意のあるコードの配布",
+            "個人または団体になりすますこと",
+            "他のユーザーに対する嫌がらせ、脅迫、または威嚇",
+            "接続されたソーシャルプラットフォームの利用規約への違反",
+            "アクションの不正な自動化（ボット、無許可のスクレイピング）",
+            "技術的またはセキュリティ上の制限の回避"
+          ]
+        },
+        "intellectual_property": {
+          "title": "知的財産",
+          "user_content": "お客様は、BasiraPublishing経由で投稿するコンテンツに対するすべての権利を保持します。当社のサービスを使用することにより、お客様は、当社のサービス提供の目的のためにのみ、お客様のコンテンツを処理、保存、配布するための限定的なライセンスを当社に付与します。",
+          "platform_rights": "コード、デザイン、商標、およびBasiraPublishingのすべての要素は、知的財産法によって保護されており、BasiraPublishingに帰属します。"
+        },
+        "third_party_platforms": {
+          "title": "第三者プラットフォーム",
+          "content": "BasiraPublishingは、第三者プラットフォーム（Instagram、TikTok、Facebook、YouTube、Twitter、LinkedIn、Pinterest、Snapchat、WhatsApp、Threads、Reddit、Telegram）と統合されています。お客様は、各プラットフォームの利用規約を遵守する必要があります。当社は、API変更、アカウント停止、またはこれらのプラットフォームによるポリシー変更について責任を負いません。"
+        },
+        "subscription": {
+          "title": "サブスクリプションと支払い",
+          "items": [
+            "無料プラン：制限付きで無料（1プロジェクト、3アカウント、月10投稿）",
+            "プレミアムプラン：¥7,900/月 - 無制限のプロジェクトと投稿",
+            "エンタープライズプラン：大規模チーム向けのカスタム価格",
+            "Stripe経由の自動月額請求",
+            "キャンセル料なしでいつでもキャンセル可能",
+            "支払い後の返金は一切致しません",
+            "価格は30日前の通知により変更される場合があります"
+          ]
+        },
+        "refund_policy": {
+          "title": "返金ポリシー",
+          "no_refund_title": "返金不可",
+          "content": "重要：すべての支払いは最終的なものであり、返金不可です。サブスクリプション（月額または年額）の支払い後、いかなる状況においても返金は致しません。",
+          "details": [
+            "支払い後の部分的または全額返金なし",
+            "期間中のキャンセルの場合でも返金なし",
+            "サービスの非使用による返金なし",
+            "規約違反によるアカウント停止の場合でも返金なし",
+            "支払い済み期間の終了まで、サービスへのアクセスは有効です"
+          ],
+          "recommendation": "有料プランにサブスクライブする前に、無料プランまたは14日間の無料トライアルをテストすることを強くお勧めいたします。",
+          "cancellation_note": "サブスクリプションはいつでもキャンセル料なしでキャンセルできますが、すでに支払い済みの期間の終了までアクセスは保持されます。現在の期間については返金されません。"
+        },
+        "termination": {
+          "title": "終了",
+          "by_user": "アカウント設定からいつでもサブスクリプションをキャンセルできます。お客様のデータは30日間保持され、その後完全に削除されます。",
+          "by_us": "当社は、本規約違反の場合、重大度に応じて予告の有無にかかわらず、お客様のアカウントを停止または終了することができます。"
+        },
+        "disclaimer": {
+          "title": "責任の制限",
+          "content": "BasiraPublishingは、いかなる種類の保証もなく「現状のまま」提供されます。当社は、サービスが中断されない、エラーがない、または完全に安全であることを保証いたしません。当社は、当社のサービスの使用または使用不能に起因するデータ損失、収益損失、または間接的損害について責任を負いません。"
+        },
+        "data_security": {
+          "title": "データセキュリティ",
+          "content": "当社は、厳格なセキュリティ対策（AES-256暗号化、セキュアな認証、定期的な監査）を実施しております。ただし、インターネット上の送信は完全に安全ではありません。お客様は自己の責任においてサービスを使用します。"
+        },
+        "changes": {
+          "title": "規約の変更",
+          "content": "当社は、いつでも本規約を変更する権利を留保します。重大な変更については、発効の30日前にメールで通知いたします。変更後も引き続きサービスを使用することにより、新しい規約への同意とみなされます。"
+        },
+        "governing_law": {
+          "title": "準拠法",
+          "content": "本規約は、フランス法および欧州法（GDPR：一般データ保護規則）に準拠します。すべての紛争は、フランスの裁判所の専属管轄に従うものとします。"
+        },
+        "contact": {
+          "title": "お問い合わせ",
+          "content": "本規約に関するご質問は：",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "メールアドレス：contact@basirapublishing.com",
+          "phone": "電話番号：+33757750439"
+        }
+      }
+    },
+    "data_deletion": {
+      "title": "データ削除手順",
+      "subtitle": "BasiraPublishingからデータを削除する方法",
+      "intro": "GDPR（一般データ保護規則）およびソーシャルプラットフォーム（Facebook、Instagram、TikTokを含む）の要件に従い、データを完全に削除する方法を説明いたします。",
+      "methods": {
+        "title": "削除方法",
+        "account_settings": {
+          "title": "1. アカウント設定から",
+          "steps": [
+            "BasiraPublishingアカウントにログイン",
+            "設定 > アカウントに移動",
+            "「アカウントを削除」をクリック",
+            "リクエストを確認",
+            "24時間以内に確認メールが届きます"
+          ]
+        },
+        "email_request": {
+          "title": "2. メールで",
+          "content": "contact@basirapublishing.comにメールを送信：",
+          "required": [
+            "件名：「データ削除リクエスト」",
+            "アカウントに関連付けられたメールアドレス",
+            "リクエストの明示的な確認"
+          ],
+          "response": "営業日2日以内にリクエストを処理いたします。"
+        },
+        "data_deletion_url": {
+          "title": "3. 削除フォーム（Facebook/Instagram）",
+          "content": "Facebook/Instagram経由で接続されたユーザーは、公式削除URLを使用してください：",
+          "url": "https://basirapublishing.com/data-deletion",
+          "note": "このURLは、App Review準拠のためにMetaに登録されています。"
+        }
+      },
+      "what_gets_deleted": {
+        "title": "削除されるデータ",
+        "intro": "アカウント削除により、以下が完全に削除されます：",
+        "items": [
+          "すべての個人情報（氏名、メールアドレス、写真）",
+          "すべてのOAuthトークンおよび接続されたプラットフォームへのアクセス",
+          "すべてのプロジェクト、下書き、予約投稿",
+          "すべてのアップロードされたメディア（画像、動画）",
+          "すべてのキーワード検索履歴",
+          "すべての設定と設定",
+          "すべてのログとアクション履歴"
+        ],
+        "important": "重要：このアクションは元に戻せません。ソーシャルネットワークにすでに投稿された投稿は削除されません（Instagram、TikTokなどに残ります）。"
+      },
+      "timeline": {
+        "title": "削除スケジュール",
+        "items": [
+          "リクエストの確認：24〜48時間以内",
+          "アクティブデータの削除：確認後直ちに",
+          "バックアップの削除：最大30日",
+          "セキュリティログ：法的コンプライアンスのため90日間保持（匿名化）"
+        ]
+      },
+      "retain_info": {
+        "title": "保持される情報",
+        "intro": "法的理由により、以下を一時的に保持する場合があります：",
+        "items": [
+          "請求データ：10年間（法的税務義務）",
+          "匿名化されたセキュリティログ：90日間（不正防止）",
+          "個人情報を含まない集計データ：匿名化された使用統計"
+        ]
+      },
+      "revoke_social_access": {
+        "title": "ソーシャルネットワークアクセスの取り消し",
+        "intro": "完全な削除のため、各プラットフォームでBasiraPublishingアクセスも取り消してください：",
+        "platforms": [
+          {
+            "name": "Facebook/Instagram",
+            "url": "facebook.com/settings?tab=business_tools",
+            "steps": "設定 > アプリとウェブサイト > BasiraPublishingを削除"
+          },
+          {
+            "name": "TikTok",
+            "url": "www.tiktok.com/setting/privacy-and-safety",
+            "steps": "設定 > プライバシー > アクセスを許可 > BasiraPublishingを取り消し"
+          },
+          {
+            "name": "YouTube/Google",
+            "url": "myaccount.google.com/permissions",
+            "steps": "Googleアカウント > セキュリティ > サードパーティアクセス > BasiraPublishingを削除"
+          },
+          {
+            "name": "Twitter（X）",
+            "url": "twitter.com/settings/connected_apps",
+            "steps": "設定 > セキュリティ > アプリ > アクセスを取り消し"
+          },
+          {
+            "name": "LinkedIn",
+            "url": "www.linkedin.com/psettings/permitted-services",
+            "steps": "設定 > プライバシー > 許可されたサービス > 削除"
+          }
+        ]
+      },
+      "contact": {
+        "title": "ヘルプが必要ですか？",
+        "content": "問題が発生した場合や質問がある場合：",
+        "email": "メールアドレス：contact@basirapublishing.com",
+        "response": "回答時間：営業日最大48時間"
+      }
+    },
+    "support": {
+      "title": "サポート & お問い合わせ",
+      "subtitle": "お手伝いいたします",
+      "contact_methods": {
+        "title": "お問い合わせ方法",
+        "email": {
+          "title": "メールで",
+          "address": "contact@basirapublishing.com",
+          "response": "回答時間：24〜48時間"
+        },
+        "phone": {
+          "title": "電話で",
+          "number": "+33757750439",
+          "hours": "営業時間：月〜金 9時〜18時（GMT+7）"
+        }
+      },
+      "form": {
+        "title": "お問い合わせフォーム",
+        "name": "氏名",
+        "email": "メールアドレス",
+        "subject": "件名",
+        "message": "メッセージ",
+        "send": "送信",
+        "sending": "送信中...",
+        "success": "メッセージが正常に送信されました！48時間以内に返信いたします。",
+        "error": "送信エラー。再度お試しいただくか、メールでお問い合わせください。"
+      },
+      "faq_link": "よくある質問で簡単な回答を確認",
+      "company_info": {
+        "title": "法的情報",
+        "company": "BasiraPublishing",
+        "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+        "business_number": "登録番号：1000000006838488",
+        "representative": "代表者：Soule Saidou"
+      }
+    },
+    "about": {
+      "title": "BasiraPublishingについて",
+      "subtitle": "ソーシャルネットワークのためのデジタルコントロールタワー",
+      "mission": {
+        "title": "私たちの使命",
+        "content": "Basira Publishingは、ソーシャルアカウントの接続、スケジューリング、分析を一元化し、KPIを実行可能な計画に変換するマルチチャネル管理プラットフォームです。各ネットワークの要件を尊重しながら投稿オーケストレーションを自動化し、グローバルキャンペーンとローカルアクティベーション間のブランド一貫性を確保します。"
+      },
+      "vision": {
+        "title": "私たちのビジョン",
+        "content": "貴重な時間を節約しながらソーシャルメディアプレゼンスを最大化したいコンテンツクリエイター、マーケティングチーム、コミュニケーションエージェンシーのための世界有数のソリューションになることです。"
+      },
+      "platforms": {
+        "title": "12の統合プラットフォーム",
+        "intro": "単一のインターフェースからすべてのアカウントを管理：",
+        "list": [
+          "Instagram - 写真とReels",
+          "Facebook - ページとグループ",
+          "TikTok - 短編動画",
+          "YouTube - 長編動画",
+          "Twitter（X） - ツイートとスレッド",
+          "LinkedIn - プロフェッショナルネットワーク",
+          "Pinterest - ビジュアルピン",
+          "Snapchat - エフェメラルストーリー",
+          "WhatsApp - 一斉メッセージ",
+          "Threads - マイクロブログ",
+          "Reddit - コミュニティ",
+          "Telegram - チャンネルとグループ"
+        ]
+      },
+      "features": {
+        "title": "主な機能",
+        "items": [
+          "1クリックでマルチプラットフォーム投稿",
+          "テーマ別プロジェクト管理",
+          "予約投稿カレンダー",
+          "リアルタイム分析とKPI",
+          "キーワードとハッシュタグの検索",
+          "一元化されたメディアライブラリ",
+          "権限付きチームコラボレーション",
+          "銀行レベルのセキュリティ（AES-256）"
+        ]
+      },
+      "technology": {
+        "title": "私たちの技術",
+        "stack": [
+          "フロントエンド：React + TypeScript + Vite",
+          "バックエンド：Vercel Edge Functions",
+          "データベース：Supabase（PostgreSQL）",
+          "暗号化：pgcrypto経由のAES-256",
+          "コンプライアンス：GDPR + OAuth 2.0"
+        ]
+      },
+      "target_audience": {
+        "title": "誰のため？",
+        "intro": "BasiraPublishingは以下の方々のために設計されています：",
+        "groups": [
+          "個人コンテンツクリエイター",
+          "マーケティングおよびコミュニケーションチーム",
+          "ソーシャルメディアエージェンシー",
+          "中小企業および大企業",
+          "インフルエンサーおよび公人"
+        ]
+      },
+      "values": {
+        "title": "私たちの価値観",
+        "items": [
+          {
+            "name": "プライバシー",
+            "description": "お客様のデータはお客様のものです。エンドツーエンドの暗号化、再販なし。"
+          },
+          {
+            "name": "シンプルさ",
+            "description": "直感的なインターフェース、スマート自動化、学習曲線ゼロ。"
+          },
+          {
+            "name": "パフォーマンス",
+            "description": "リアルタイム分析、継続的な最適化、測定可能な結果。"
+          },
+          {
+            "name": "サポート",
+            "description": "迅速なチーム、完全なドキュメント、アクティブなコミュニティ。"
+          }
+        ]
+      },
+      "stats": {
+        "title": "BasiraPublishingの数字",
+        "items": [
+          { "value": "12", "label": "統合プラットフォーム" },
+          { "value": "9", "label": "サポート言語" },
+          { "value": "18", "label": "対象国" },
+          { "value": "24/7", "label": "可用性" }
+        ]
+      },
+      "team": {
+        "title": "チーム",
+        "founder": {
+          "name": "Soule Saidou",
+          "role": "創設者兼リード開発者",
+          "bio": "Web技術とデジタルプレゼンス最適化に情熱を注ぎ、ソーシャルメディア管理における自動化と一元化の高まるニーズに応えるためにBasiraPublishingを作成しました。"
+        }
+      },
+      "contact_cta": {
+        "title": "詳しく知りたいですか？",
+        "button": "お問い合わせ"
+      }
+    },
+    "cookie_policy": {
+      "title": "クッキーポリシー",
+      "subtitle": "BasiraPublishingでのクッキーの使用方法",
+      "last_updated": "最終更新日：2025年1月",
+      "sections": {
+        "introduction": {
+          "title": "はじめに",
+          "content": "本クッキーポリシーは、BasiraPublishingがプラットフォームでの体験を向上させるためにクッキーおよび類似技術をどのように使用するかを説明します。BasiraPublishingを使用することにより、お客様は本ポリシーに従ったクッキーの使用を承諾されたものとみなされます。"
+        },
+        "what_are_cookies": {
+          "title": "クッキーとは？",
+          "content": "クッキーは、ウェブサイトを訪問したときにデバイス（コンピュータ、スマートフォン、タブレット）に保存される小さなテキストファイルです。クッキーにより、サイトはお客様の設定を記憶し、ブラウジング体験を向上させることができます。"
+        },
+        "types_of_cookies": {
+          "title": "使用されるクッキーの種類",
+          "items": [
+            {
+              "title": "必須クッキー（必要）",
+              "description": "これらのクッキーは、プラットフォームが機能するために不可欠です。認証、セッションセキュリティ、ナビゲーションを可能にします。これらは無効にできません。"
+            },
+            {
+              "title": "設定クッキー",
+              "description": "これらのクッキーは、お客様の選択（インターフェース言語、ライト/ダークテーマ、表示設定）を記憶します。ユーザーの快適性を向上させます。"
+            },
+            {
+              "title": "分析クッキー",
+              "description": "これらのクッキーは、プラットフォームの使用方法（訪問されたページ、訪問時間、発生したエラー）を理解するのに役立ちます。データは匿名化され、サービス向上のためにのみ使用されます。"
+            },
+            {
+              "title": "パフォーマンスクッキー",
+              "description": "これらのクッキーは、プラットフォームのパフォーマンス（読み込み時間、技術的エラー）に関する情報を収集し、速度と信頼性を最適化します。"
+            }
+          ]
+        },
+        "purposes": {
+          "title": "使用目的",
+          "items": [
+            "認証とセキュリティ：アクティブセッションを維持し、アカウントを保護",
+            "ユーザー設定：選択（言語、テーマ、設定）を記憶",
+            "分析：プラットフォーム使用の測定（ページビュー、使用された機能）",
+            "パフォーマンス：読み込み時間を最適化し、技術的エラーを検出",
+            "継続的改善：ユーザー体験の改善領域を特定",
+            "OAuth準拠：接続されたソーシャルネットワークの認証トークンを一時的に保存"
+          ]
+        },
+        "duration": {
+          "title": "保持期間",
+          "content": "• セッションクッキー：ブラウザを閉じると自動的に削除\n• 永続的クッキー：最大12ヶ月間保持\n• 設定クッキー：変更または手動削除まで保持\n• OAuthトークン：ソーシャルアカウントに接続されている限り保持"
+        },
+        "consent": {
+          "title": "お客様の同意",
+          "content": "BasiraPublishingへの最初の訪問時に、同意バナーを表示します。お客様は以下を選択できます：\n• すべてのクッキーを受け入れる（最適な体験のために推奨）\n• 必須でないクッキーを拒否する（必要なクッキーのみが有効化されます）\n• アカウント設定からいつでも設定を変更\n\n必須クッキーは、プラットフォームの機能に必要であるため、同意は不要です。"
+        },
+        "manage_cookies": {
+          "title": "クッキーの管理",
+          "content": "クッキーを制御および削除する方法はいくつかあります：\n\n1. BasiraPublishing設定経由：\n   • 設定 > プライバシー > クッキー管理に移動\n   • 各カテゴリのクッキーを有効/無効化\n\n2. ブラウザ経由：\n   • Chrome：設定 > プライバシーとセキュリティ > クッキー\n   • Firefox：オプション > プライバシーとセキュリティ > クッキー\n   • Safari：環境設定 > プライバシー > クッキー\n   • Edge：設定 > プライバシー > クッキー\n\n3. サードパーティツール経由：\n   • ブラウザ拡張機能（Privacy Badger、uBlock Origin）\n   • オペレーティングシステムのプライバシー設定\n\n警告：特定のクッキーを無効にすると、プラットフォームの機能に影響を与える可能性があります（頻繁な切断、設定の喪失、読み込みエラー）。"
+        }
+      },
+      "contact": {
+        "title": "クッキーについて質問がありますか？",
+        "description": "クッキーの使用について質問がある場合は、お問い合わせください："
+      }
+    },
+    "cookie_consent": {
+      "message": "プラットフォームの機能を確保するために必須クッキーを使用し、体験を向上させるために分析クッキーを使用しています。続行することにより、クッキーの使用に同意されたものとみなされます。",
+      "accept": "同意する",
+      "decline": "拒否",
+      "settings": "設定",
+      "learn_more": "詳細"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "ライトモードに切り替え",
+      "switch_to_dark": "ダークモードに切り替え"
+    },
+    "language": {
+      "select": "言語を選択",
+      "menu": "言語選択メニュー"
+    },
+    "modal": {
+      "close": "閉じる"
+    },
+    "scroll": {
+      "to_top": "トップに戻る"
+    },
+    "sidebar": {
+      "toggle": "サイドバーの表示/非表示",
+      "title": "サイドバー",
+      "description": "モバイルサイドバーを表示"
+    },
+    "pagination": {
+      "previous": "前へ",
+      "next": "次へ",
+      "go_to_previous": "前のページへ",
+      "go_to_next": "次のページへ",
+      "more_pages": "その他のページ"
+    }
+  }
+}

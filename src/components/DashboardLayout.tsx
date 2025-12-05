@@ -36,15 +36,44 @@ const PrivacyPolicyPage = lazy(() => import("./PrivacyPolicyPage").then(m => ({ 
 const TermsOfServicePage = lazy(() => import("./TermsOfServicePage").then(m => ({ default: m.TermsOfServicePage })));
 const DataDeletionPage = lazy(() => import("./DataDeletionPage").then(m => ({ default: m.DataDeletionPage })));
 
-// Loading spinner component for Suspense fallback
-const PageLoader = () => (
-  <div className="flex items-center justify-center h-full min-h-[400px]">
-    <div className="text-center">
-      <Loader2 className="w-8 h-8 animate-spin mx-auto mb-3" style={{ color: 'var(--accent-primary)' }} />
-      <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Chargement...</p>
+// Loading spinner component for Suspense fallback with timeout
+const PageLoader = () => {
+  const [showRetry, setShowRetry] = useState(false);
+
+  useEffect(() => {
+    // If loading takes more than 8 seconds, show retry button
+    const timeout = setTimeout(() => {
+      setShowRetry(true);
+    }, 8000);
+
+    return () => clearTimeout(timeout);
+  }, []);
+
+  const handleRetry = () => {
+    window.location.reload();
+  };
+
+  return (
+    <div className="flex items-center justify-center h-full min-h-[400px]">
+      <div className="text-center">
+        <Loader2 className="w-8 h-8 animate-spin mx-auto mb-3" style={{ color: 'var(--accent-primary)' }} />
+        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Chargement...</p>
+        {showRetry && (
+          <button
+            onClick={handleRetry}
+            className="mt-4 px-4 py-2 rounded-lg text-sm font-medium"
+            style={{
+              backgroundColor: 'var(--accent-primary)',
+              color: 'var(--bg-primary)',
+            }}
+          >
+            Actualiser la page
+          </button>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 type Page =
   | "dashboard"

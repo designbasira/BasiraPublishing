@@ -437,4 +437,60 @@ export class TelegramPublisher {
       return false;
     }
   }
+
+  /**
+   * Publie un message via l'Edge Function (recommandé pour le client)
+   * Utilise l'Edge Function pour ne pas exposer le token bot côté client
+   */
+  async publishViaEdgeFunction(
+    chatId: string,
+    message: string,
+    photoUrl?: string
+  ): Promise<PublishResult> {
+    try {
+      logger.info('Publishing to Telegram via Edge Function', { chatId });
+
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+      if (!supabaseUrl || !supabaseKey) {
+        throw new Error('Supabase non configuré');
+      }
+
+      const response = await fetch(
+        `${supabaseUrl}/functions/v1/telegram-publish`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${supabaseKey}`,
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            message: message,
+            photo_url: photoUrl,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Échec de la publication');
+      }
+
+      logger.info('Message published successfully via Edge Function', { messageId: result.message_id });
+
+      return {
+        success: true,
+        messageId: result.message_id,
+      };
+    } catch (error) {
+      logger.error('Error publishing via Edge Function', error);
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Erreur inconnue',
+      };
+    }
+  }
 }

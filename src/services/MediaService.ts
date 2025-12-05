@@ -97,12 +97,14 @@ export class MediaService {
       // Créer l'entrée dans la base de données
       const mediaRecord: Record<string, unknown> = {
         name: file.name,
+        original_name: file.name,
         type: fileType,
+        mime_type: file.type,
         url: urlData.publicUrl,
         size: file.size,
         storage_path: filePath,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
+        storage_bucket: this.bucketName,
+        status: 'active',
       };
 
       // Ajouter project_id si fourni
@@ -110,28 +112,37 @@ export class MediaService {
         mediaRecord.project_id = projectId;
       }
 
-      const { data: dbData, error: dbError } = await supabase
-        .from('media_files')
-        .insert(mediaRecord)
-        .select()
-        .single();
+      // Try to save to database, but don't fail if it doesn't work
+      // The important thing is we have the public URL for publishing
+      let dbId = `storage_${Date.now()}_${Math.random().toString(36).substring(7)}`;
 
-      if (dbError) {
-        log.warn('Could not save to database, using local storage', { error: dbError.message });
-        return this.saveToLocalStorage(file, fileType, projectId);
+      try {
+        const { data: dbData, error: dbError } = await supabase
+          .from('media_files')
+          .insert(mediaRecord)
+          .select()
+          .single();
+
+        if (!dbError && dbData) {
+          dbId = dbData.id;
+          log.info('File uploaded and saved to database', { fileId: dbId });
+        } else {
+          log.warn('Could not save to database, but file is uploaded to storage', { error: dbError?.message });
+        }
+      } catch (dbErr) {
+        log.warn('Database insert failed, but file is uploaded to storage', { error: dbErr });
       }
 
-      log.info('File uploaded successfully', { fileId: dbData.id });
-
+      // Return the media file with the public URL - this is what matters for publishing
       return {
-        id: dbData.id,
-        name: dbData.name,
-        type: dbData.type,
-        url: dbData.url,
-        size: dbData.size,
-        created_at: dbData.created_at,
-        updated_at: dbData.updated_at,
-        project_id: dbData.project_id,
+        id: dbId,
+        name: file.name,
+        type: fileType,
+        url: urlData.publicUrl,
+        size: file.size,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        project_id: projectId || null,
       };
     } catch (err) {
       log.error('Error uploading file', err);

@@ -52,6 +52,34 @@
     build: {
       target: 'esnext',
       outDir: 'build',
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            // React core - loaded everywhere
+            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            // Animation library - large, can be deferred
+            'vendor-motion': ['motion'],
+            // Charts - only used in analytics/dashboard
+            'vendor-charts': ['recharts'],
+            // Supabase - auth and API
+            'vendor-supabase': ['@supabase/supabase-js'],
+            // i18n - translations
+            'vendor-i18n': ['i18next', 'react-i18next'],
+            // Radix UI primitives
+            'vendor-radix': [
+              '@radix-ui/react-dialog',
+              '@radix-ui/react-dropdown-menu',
+              '@radix-ui/react-popover',
+              '@radix-ui/react-select',
+              '@radix-ui/react-tabs',
+              '@radix-ui/react-tooltip',
+              '@radix-ui/react-switch',
+              '@radix-ui/react-checkbox',
+              '@radix-ui/react-scroll-area',
+            ],
+          },
+        },
+      },
     },
     server: {
       port: 3000,

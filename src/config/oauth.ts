@@ -43,9 +43,9 @@ if (typeof window !== 'undefined' && (!FACEBOOK_APP_ID || !FACEBOOK_APP_SECRET))
   console.warn('[OAuth] Facebook credentials not configured. Set VITE_FACEBOOK_APP_ID and VITE_FACEBOOK_APP_SECRET in .env');
 }
 
-// TikTok credentials - SANDBOX (Mode Développement)
-const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'sbawcwmqqdfczfstyo';
-const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'XN4KEjiQSghhipMLkCZj5G1sJcNotV93';
+// TikTok credentials - PRODUCTION
+const TIKTOK_CLIENT_KEY = import.meta.env.VITE_TIKTOK_CLIENT_KEY || 'aw6p0ajx3j6setlx';
+const TIKTOK_CLIENT_SECRET = import.meta.env.VITE_TIKTOK_CLIENT_SECRET || 'Eq8DWS3JjADt6w10wKyhnyO2TVgkb5Kp';
 
 // Twitter/X credentials - FREE PLAN (Lecture seule)
 const TWITTER_CLIENT_ID = 'UnQ2MWdBNmhjWVhtQUNCdlBMRUU6MTpjaQ';
@@ -84,13 +84,13 @@ export const instagramConfig: OAuthConfig = {
 };
 
 /**
- * Configuration TikTok - SANDBOX (Mode Développement)
- * App: Basirapublishing (Sandbox)
+ * Configuration TikTok - PRODUCTION
+ * App: BasiraPublishing
  * Documentation: https://developers.tiktok.com/doc/login-kit-web
  *
- * IMPORTANT: Configuration Sandbox dans TikTok Developer Portal:
- * 1. Products → "Login Kit" activé (Sandbox mode)
- * 2. Scopes → user.info.basic, video.upload
+ * CONFIGURATION dans TikTok Developer Portal:
+ * 1. Products → "Login Kit" activé
+ * 2. Scopes → user.info.basic, video.upload, video.publish
  * 3. Redirect URIs configurés:
  *    - https://basirapublishing.com/auth/callback/tiktok
  * 4. Webhooks → https://basirapublishing.com/api/webhooks/tiktok
@@ -251,8 +251,9 @@ export const pinterestConfig: OAuthConfig = {
  * NOTE: L'app doit être en mode "Staging" avec un Demo User configuré pour tester
  */
 export const snapchatConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_SNAPCHAT_CLIENT_ID || '4ce39c57-1e32-4cca-9f68-ccb0b48b8af4',
-  clientSecret: import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || 'bdbShQy9rFqjM5QrHv9hSocsCkdzp8jd7x3zSNDdFj4',
+  // IMPORTANT: trim() pour éviter les caractères invisibles (\n, espaces) qui causent "Something Went Wrong"
+  clientId: (import.meta.env.VITE_SNAPCHAT_CLIENT_ID || '4ce39c57-1e32-4cca-9f68-ccb0b48b8af4').trim(),
+  clientSecret: (import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || 'bdbShQy9rFqjM5QrHv9hSocsCkdzp8jd7x3zSNDdFj4').trim(),
   redirectUri: getRedirectUri('snapchat'),
   authorizationUrl: 'https://accounts.snapchat.com/accounts/oauth2/auth',
   tokenUrl: 'https://accounts.snapchat.com/accounts/oauth2/token',

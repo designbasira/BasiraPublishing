@@ -10,7 +10,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
 import { MediaSelector } from "./MediaSelector";
-import { MediaFile } from "../services/MediaService";
+import { MediaFile, MediaService } from "../services/MediaService";
 import { ProjectSelector } from "./ProjectSelector";
 import { getProjectWithAccounts } from "../api/projectsApi";
 import { useTranslation } from "react-i18next";
@@ -20,7 +20,8 @@ import { NotificationService } from "../services/NotificationService";
 import { getSupabaseClient } from "../api/supabaseClient";
 import { PostService, Draft, ScheduledPost } from "../services/PostService";
 import { PlatformFormatSelector } from "./PlatformFormatSelector";
-import { publishToConnections } from "../services/PublishService";
+import { publishWithProgress, registerTemporaryFile, cleanupTemporaryFiles, PlatformProgressUpdate } from "../services/PublishService";
+import { PublishProgressBars } from "./PublishProgressBars";
 import { TokenStatusAlert } from "./TokenStatusAlert";
 import { useTokenRefresh } from "../hooks/useTokenRefresh";
 
@@ -85,6 +86,7 @@ export function CreatePostPage() {
   // Publishing
   const [publishing, setPublishing] = useState(false);
   const [publishResults, setPublishResults] = useState<Record<string, { success: boolean; message: string }>>({});
+  const [platformProgress, setPlatformProgress] = useState<PlatformProgressUpdate[]>([]);
 
   // Scheduling
   const [scheduledDate, setScheduledDate] = useState("");
@@ -596,20 +598,80 @@ export function CreatePostPage() {
 
     setPublishing(true);
     setPublishResults({});
+    setPlatformProgress([]);
 
     const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
 
     try {
       console.log('[CreatePostPage] Publishing via secure Edge Function...');
 
-      // Use the new secure PublishService
-      const response = await publishToConnections(
+      // Convert Data URLs to public URLs if needed
+      let finalMediaUrls: string[] | undefined = undefined;
+
+      if (imagePreviews.length > 0) {
+        finalMediaUrls = [];
+        const mediaService = new MediaService();
+
+        for (let i = 0; i < imagePreviews.length; i++) {
+          const preview = imagePreviews[i];
+
+          // Check if it's a Data URL (base64) - needs to be uploaded first
+          if (preview.startsWith('data:')) {
+            console.log(`[CreatePostPage] Uploading image ${i + 1}/${imagePreviews.length} to storage...`);
+
+            // Convert Data URL to File
+            const response = await fetch(preview);
+            const blob = await response.blob();
+            const file = new File([blob], `publish_${Date.now()}_${i}.jpg`, { type: blob.type || 'image/jpeg' });
+
+            // Upload to Supabase Storage
+            const uploadedMedia = await mediaService.uploadFile(file, undefined, selectedProjectId);
+
+            if (uploadedMedia?.url) {
+              finalMediaUrls.push(uploadedMedia.url);
+              // Register for cleanup after publishing (to save storage space)
+              registerTemporaryFile(uploadedMedia.url);
+              console.log(`[CreatePostPage] Image uploaded: ${uploadedMedia.url}`);
+            } else {
+              console.error(`[CreatePostPage] Failed to upload image ${i + 1}`);
+              toast.error(`Échec de l'upload de l'image ${i + 1}`);
+            }
+          } else {
+            // Already a public URL (from Media Library)
+            finalMediaUrls.push(preview);
+          }
+        }
+      } else if (videoPreview) {
+        // Handle video upload if it's a Data URL
+        if (videoPreview.startsWith('data:') || videoPreview.startsWith('blob:')) {
+          console.log('[CreatePostPage] Uploading video to storage...');
+          const mediaService = new MediaService();
+
+          if (videoFile) {
+            const uploadedMedia = await mediaService.uploadFile(videoFile, undefined, selectedProjectId);
+            if (uploadedMedia?.url) {
+              finalMediaUrls = [uploadedMedia.url];
+              // Register for cleanup after publishing (to save storage space)
+              registerTemporaryFile(uploadedMedia.url);
+              console.log(`[CreatePostPage] Video uploaded: ${uploadedMedia.url}`);
+            }
+          }
+        } else {
+          finalMediaUrls = [videoPreview];
+        }
+      }
+
+      // Use the new secure PublishService with progress tracking
+      const response = await publishWithProgress(
         selectedAccountIds,
         {
           text: content,
-          mediaUrls: imagePreviews.length > 0 ? imagePreviews : (videoPreview ? [videoPreview] : undefined),
+          mediaUrls: finalMediaUrls,
           mediaType: mediaType === 'none' ? undefined : mediaType,
           platformFormats,
+        },
+        (progress) => {
+          setPlatformProgress(progress);
         }
       );
 
@@ -679,6 +741,21 @@ export function CreatePostPage() {
       } else if (total > 0) {
         toast.error(t('dashboard.pages.create_post.alerts.publish_failed',
           'Échec de la publication sur toutes les plateformes'));
+      }
+
+      // Cleanup temporary files after publishing to save storage space
+      // We wait a bit to ensure platforms have downloaded the images
+      if (successful > 0) {
+        setTimeout(async () => {
+          try {
+            const cleanup = await cleanupTemporaryFiles();
+            if (cleanup.deleted > 0) {
+              console.log(`[CreatePostPage] Cleaned up ${cleanup.deleted} temporary files to save storage`);
+            }
+          } catch (cleanupError) {
+            console.error('[CreatePostPage] Cleanup error:', cleanupError);
+          }
+        }, 5000); // Wait 5 seconds before cleanup
       }
 
     } catch (error) {
@@ -1314,8 +1391,14 @@ export function CreatePostPage() {
                 </Button>
               </div>
 
-              {/* Publish Results */}
-              {Object.keys(publishResults).length > 0 && (
+              {/* Publishing Progress Bars */}
+              <PublishProgressBars
+                platforms={platformProgress}
+                isVisible={publishing || platformProgress.length > 0}
+              />
+
+              {/* Publish Results - shown after progress completes */}
+              {!publishing && Object.keys(publishResults).length > 0 && platformProgress.every(p => p.status === 'success' || p.status === 'error') && (
                 <div className="mt-4 space-y-2">
                   <h4 className="text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
                     {t('dashboard.pages.create_post.scheduling.results')}

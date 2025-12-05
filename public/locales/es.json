@@ -1,0 +1,1942 @@
+{
+  "landing": {
+    "hero": {
+      "title_line1": "Publica en 12 redes sociales",
+      "title_line2": "con un solo clic",
+      "subtitle": "Gestiona todas tus cuentas sociales desde una sola plataforma. Crea, programa y analiza tus publicaciones con facilidad.",
+      "cta_trial": "Prueba gratuita de 14 días",
+      "cta_demo": "Ver demo",
+      "no_credit_card": "Sin tarjeta de crédito • Cancela en cualquier momento",
+      "one_post": "1 Publicación",
+      "platform_tagline": "1 publicación = 12 plataformas"
+    },
+    "features": {
+      "section_title": "Todo lo que necesitas para dominar las redes sociales",
+      "section_subtitle": "Una plataforma completa para gestionar, publicar y analizar tu contenido en todas tus redes sociales",
+      "multi_platform": {
+        "title": "Publica en todas partes con un clic",
+        "description": "Crea tu contenido una vez y publícalo simultáneamente en Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn y 7 plataformas más.",
+        "stat": "12 plataformas conectadas"
+      },
+      "projects": {
+        "title": "Organiza por proyectos",
+        "description": "Crea proyectos temáticos (ej: Perfumes, Deporte, Moda) y asocia tus cuentas sociales. Publica solo en las redes del proyecto seleccionado.",
+        "stat": "Proyectos ilimitados"
+      },
+      "media": {
+        "title": "Gestiona todos tus medios",
+        "description": "Sube, organiza y reutiliza tus imágenes y vídeos. Optimización automática para cada plataforma.",
+        "stat": "Almacenamiento ilimitado"
+      },
+      "analytics": {
+        "title": "Sigue tu rendimiento",
+        "description": "KPIs en tiempo real: engagement, alcance, impresiones, seguidores. Gráficos detallados por plataforma y proyecto.",
+        "stat": "Análisis avanzados"
+      },
+      "keywords": {
+        "title": "Encuentra las palabras clave correctas",
+        "description": "Analiza tendencias y optimiza tus publicaciones para maximizar la visibilidad.",
+        "stat": "Base de datos completa"
+      },
+      "scheduling": {
+        "title": "Planifica con antelación",
+        "description": "Programa tus publicaciones para el mejor momento. Automatización completa.",
+        "stat": "Calendario inteligente"
+      }
+    },
+    "visuals": {
+      "multi_platform": {
+        "title": "Una publicación, doce destinos",
+        "subtitle": "Ahorre tiempo y maximice su alcance",
+        "time_saved": "Tiempo ahorrado",
+        "time_saved_value": "95%",
+        "reach_multiplied": "Alcance multiplicado",
+        "reach_multiplied_value": "× 12",
+        "reach_description": "Alcance 12 veces más audiencia con el mismo esfuerzo"
+      },
+      "dashboard": {
+        "title": "Visualice todo su rendimiento en un solo lugar",
+        "subtitle": "Análisis en tiempo real para todas sus redes sociales",
+        "header_title": "Panel de Análisis",
+        "header_subtitle": "Vista general de su rendimiento",
+        "all_projects": "Todos los proyectos",
+        "projects": {
+          "perfumes": "Perfumes",
+          "sport": "Deporte",
+          "fashion": "Moda"
+        },
+        "kpis": {
+          "total_engagement": "Engagement total",
+          "total_reach": "Alcance total",
+          "total_followers": "Seguidores totales",
+          "engagement_rate": "Tasa de engagement"
+        },
+        "charts": {
+          "engagement_evolution": "Evolución del engagement",
+          "platform_performance": "Rendimiento por plataforma",
+          "accounts_distribution": "Distribución de cuentas por proyecto",
+          "global_performance": "Rendimiento global"
+        },
+        "metrics": {
+          "engagement": "Engagement",
+          "reach": "Alcance",
+          "followers": "Seguidores",
+          "impressions": "Impresiones",
+          "shares": "Compartidos"
+        }
+      }
+    },
+    "testimonials_intro": "Descubra lo que dicen nuestros clientes sobre BasiraPublishing",
+    "pricing": {
+      "section_title": "Elige el plan que te conviene",
+      "section_subtitle": "Sin tarjeta de crédito • Cancela en cualquier momento",
+      "free": {
+        "name": "Gratis",
+        "price": "0€",
+        "period": "/mes",
+        "description": "Perfecto para empezar",
+        "features": [
+          "1 proyecto",
+          "3 cuentas sociales",
+          "10 publicaciones/mes",
+          "Análisis básicos"
+        ],
+        "cta": "Comenzar gratis"
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "49€",
+        "period": "/mes",
+        "description": "El más popular",
+        "badge": "El más popular",
+        "features": [
+          "Proyectos ilimitados",
+          "Cuentas sociales ilimitadas",
+          "Publicaciones ilimitadas",
+          "Análisis avanzados",
+          "Programación de posts",
+          "Búsqueda de palabras clave",
+          "Soporte prioritario",
+          "Acceso API"
+        ],
+        "cta": "Probar Premium",
+        "stat": "Ahorra 20h/mes"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Personalizado",
+        "period": "",
+        "description": "Para grandes equipos",
+        "features": [
+          "Todo de Premium",
+          "Gestión de equipo",
+          "Marca blanca",
+          "Soporte dedicado",
+          "Integraciones personalizadas",
+          "Formación personalizada"
+        ],
+        "cta": "Contáctanos"
+      },
+      "benefits_title": "¿Por qué elegir BasiraPublishing Premium?",
+      "benefits": [
+        {
+          "title": "Ahorra 20 horas al mes",
+          "description": "Automatiza tus publicaciones y concéntrate en la creación"
+        },
+        {
+          "title": "Multiplica tu audiencia por 12",
+          "description": "Alcanza 12 plataformas simultáneamente con una sola publicación"
+        },
+        {
+          "title": "Organización perfecta",
+          "description": "Gestiona varios proyectos sin confusión con nuestro sistema de proyectos"
+        }
+      ]
+    },
+    "testimonials": {
+      "title": "Lo que dicen nuestros clientes",
+      "items": [
+        {
+          "name": "María García",
+          "role": "Community Manager",
+          "company": "TechStart",
+          "text": "BasiraPublishing ha revolucionado mi forma de gestionar las redes sociales. ¡Ahorro 10 horas a la semana!"
+        },
+        {
+          "name": "Carlos Rodríguez",
+          "role": "Emprendedor",
+          "company": "Rodríguez Consultoría",
+          "text": "La programación inteligente y los análisis detallados me han permitido aumentar mi engagement en un 300%."
+        },
+        {
+          "name": "Laura Fernández",
+          "role": "Directora de Marketing",
+          "company": "BeautyBrand",
+          "text": "¡Una herramienta indispensable para cualquier equipo de marketing. El ROI es impresionante!"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "subtitle": "Todo lo que necesitas saber sobre BasiraPublishing",
+      "items": [
+        {
+          "question": "¿Cómo funciona la prueba gratuita de 14 días?",
+          "answer": "Puedes probar BasiraPublishing Premium gratis durante 14 días sin proporcionar tarjeta de crédito. Tendrás acceso a todas las funciones Premium sin ninguna limitación. Al final del período de prueba, puedes elegir continuar con una suscripción de pago o volver al plan gratuito."
+        },
+        {
+          "question": "¿En qué redes sociales puedo publicar?",
+          "answer": "BasiraPublishing te permite publicar en 12 plataformas diferentes: Instagram, TikTok, YouTube, Twitter/X, Facebook, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit y Telegram. Añadimos nuevas plataformas regularmente."
+        },
+        {
+          "question": "¿Cómo funcionan los proyectos temáticos?",
+          "answer": "Los proyectos te permiten organizar tus cuentas sociales por temática. Por ejemplo, puedes crear un proyecto 'Perfumes' con tus cuentas de Instagram, TikTok y YouTube dedicadas a perfumes, y un proyecto 'Deporte' con otras cuentas. Al publicar, eliges el proyecto y el contenido se publica solo en las cuentas asociadas."
+        },
+        {
+          "question": "¿Puedo cancelar mi suscripción en cualquier momento?",
+          "answer": "Sí, absolutamente. Puedes cancelar tu suscripción en cualquier momento desde la configuración de tu cuenta. No hay compromiso de duración ni costes de cancelación. Tu acceso a las funciones Premium permanecerá activo hasta el final del período ya pagado."
+        },
+        {
+          "question": "¿Los análisis son en tiempo real?",
+          "answer": "Sí, nuestros análisis se actualizan en tiempo real para la mayoría de las métricas. Puedes seguir el engagement, alcance, impresiones y número de seguidores en directo. Algunas plataformas pueden tener un ligero retraso de sincronización según sus APIs."
+        },
+        {
+          "question": "¿Cuántas cuentas sociales puedo conectar?",
+          "answer": "Con el plan Gratis, puedes conectar hasta 3 cuentas sociales. El plan Premium te permite conectar un número ilimitado de cuentas en todas las plataformas soportadas. Puedes tener varias cuentas por plataforma."
+        },
+        {
+          "question": "¿Están seguros mis datos?",
+          "answer": "Absolutamente. Utilizamos cifrado de nivel bancario para proteger tus datos. Tus credenciales de inicio de sesión de redes sociales se almacenan de forma segura y nunca compartimos tu información con terceros. Cumplimos con el RGPD."
+        },
+        {
+          "question": "¿Puedo programar publicaciones con antelación?",
+          "answer": "Sí, la programación de posts está incluida en el plan Premium. Puedes programar tus publicaciones para cualquier fecha y hora futura. Nuestro sistema publicará automáticamente tu contenido en el momento elegido en todas las plataformas seleccionadas."
+        }
+      ],
+      "contact_prefix": "¿Tienes más preguntas?",
+      "contact_link": "Contáctanos"
+    },
+    "cta": {
+      "title": "¿Listo para revolucionar tu presencia social?",
+      "subtitle": "Únete a miles de creadores y empresas que confían en BasiraPublishing",
+      "button": "Comenzar ahora",
+      "features": [
+        "Prueba gratuita de 14 días",
+        "Sin tarjeta de crédito",
+        "Cancela en cualquier momento"
+      ],
+      "stats": [
+        {
+          "value": "10K+",
+          "label": "Usuarios activos"
+        },
+        {
+          "value": "500K+",
+          "label": "Publicaciones creadas"
+        },
+        {
+          "value": "12",
+          "label": "Plataformas"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "La plataforma todo-en-uno para gestionar tus redes sociales",
+      "product": "Producto",
+      "product_links": [
+        {
+          "label": "Características",
+          "href": "#features"
+        },
+        {
+          "label": "Precios",
+          "href": "#pricing"
+        },
+        {
+          "label": "Hoja de ruta",
+          "href": "/roadmap"
+        },
+        {
+          "label": "Registro de cambios",
+          "href": "/changelog"
+        }
+      ],
+      "resources": "Recursos",
+      "resources_links": [
+        {
+          "label": "Blog",
+          "href": "#blog"
+        },
+        {
+          "label": "Documentación",
+          "href": "/documentation"
+        },
+        {
+          "label": "Guías",
+          "href": "/guides"
+        },
+        {
+          "label": "API",
+          "href": "/api"
+        }
+      ],
+      "about": "Acerca de",
+      "about_links": [
+        {
+          "label": "Acerca de",
+          "href": "/about"
+        },
+        {
+          "label": "Contacto",
+          "href": "/support"
+        }
+      ],
+      "legal": "Legal",
+      "legal_links": [
+        {
+          "label": "Privacidad",
+          "href": "/privacy-policy"
+        },
+        {
+          "label": "Términos",
+          "href": "/terms-of-service"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies"
+        },
+        {
+          "label": "Eliminación de datos",
+          "href": "/data-deletion-instructions"
+        }
+      ],
+      "copyright": "© 2025 BasiraPublishing. Todos los derechos reservados."
+    },
+    "nav": {
+      "features": "Características",
+      "pricing": "Precios",
+      "faq": "FAQ",
+      "login": "Iniciar sesión",
+      "signup": "Registrarse"
+    },
+    "auth": {
+      "login": {
+        "title": "Iniciar sesión",
+        "subtitle": "Bienvenido a BasiraPublishing"
+      },
+      "signup": {
+        "title": "Crear una cuenta",
+        "subtitle": "Comienza gratis hoy"
+      },
+      "google_signin": "Continuar con Google",
+      "separator": "o",
+      "fields": {
+        "first_name": "Nombre",
+        "last_name": "Apellido",
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "first_name_placeholder": "Juan",
+        "last_name_placeholder": "García",
+        "email_placeholder": "tu@ejemplo.com",
+        "password_placeholder": "••••••••"
+      },
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "accept_terms": "Acepto los",
+      "terms": "Términos de servicio",
+      "and": "y la",
+      "privacy": "Política de privacidad",
+      "login_button": "Iniciar sesión",
+      "signup_button": "Crear mi cuenta",
+      "no_account": "¿No tienes cuenta?",
+      "signup_link": "Regístrate",
+      "have_account": "¿Ya tienes cuenta?",
+      "login_link": "Iniciar sesión"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "create": "Crear",
+      "media": "Medios",
+      "projects": "Proyectos",
+      "analytics": "Análisis",
+      "keywords": "Palabras clave",
+      "settings": "Configuración"
+    },
+    "welcome": "Bienvenido",
+    "new_post": "Nueva publicación",
+    "loading": "Cargando...",
+    "settings": {
+      "title": "Configuración",
+      "subtitle": "Gestiona tus preferencias y tu cuenta",
+      "tabs": {
+        "profile": "Perfil",
+        "notifications": "Notificaciones",
+        "security": "Seguridad",
+        "billing": "Suscripción"
+      },
+      "profile": {
+        "title": "Información del Perfil",
+        "change_photo": "Cambiar foto",
+        "photo_instructions": "JPG, PNG o GIF. Máx 5MB.",
+        "first_name": "Nombre",
+        "last_name": "Apellido",
+        "email": "Correo electrónico",
+        "email_readonly": "El correo no se puede modificar",
+        "company": "Empresa",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "uploading": "Subiendo...",
+        "saving": "Guardando..."
+      },
+      "preferences": {
+        "title": "Preferencias",
+        "dark_mode": "Modo oscuro",
+        "dark_mode_desc": "Activar tema oscuro",
+        "light_mode": "Modo claro",
+        "light_mode_desc": "Activar tema claro",
+        "activate_light_theme": "Activar tema claro",
+        "activate_dark_theme": "Activar tema oscuro",
+        "language": "Idioma de la interfaz",
+        "language_desc": "Elegir idioma de la aplicación",
+        "save": "Guardar preferencias"
+      },
+      "notifications": {
+        "title": "Preferencias de Notificaciones",
+        "email_title": "Notificaciones por Correo",
+        "push_title": "Notificaciones Push",
+        "scheduled_posts": "Publicaciones programadas",
+        "new_comments": "Nuevos comentarios",
+        "social_mentions": "Menciones en redes",
+        "weekly_reports": "Informes semanales",
+        "app_updates": "Actualizaciones de la aplicación",
+        "realtime_alerts": "Alertas en tiempo real",
+        "important_stats": "Estadísticas importantes",
+        "publication_reminders": "Recordatorios de publicación",
+        "save": "Guardar notificaciones",
+        "saved_auto": "Preferencias guardadas",
+        "saving_auto": "Guardando...",
+        "auto_save_info": "Los cambios se guardan automáticamente"
+      },
+      "security": {
+        "password_title": "Cambiar Contraseña",
+        "current_password": "Contraseña actual",
+        "new_password": "Nueva contraseña",
+        "confirm_password": "Confirmar contraseña",
+        "update_password": "Actualizar contraseña",
+        "updating": "Actualizando...",
+        "2fa_title": "Autenticación de Dos Factores",
+        "enable_2fa": "Activar 2FA",
+        "2fa_desc": "Añadir una capa extra de seguridad",
+        "coming_soon": "Funcionalidad próximamente",
+        "api_keys": "Claves API",
+        "api_keys_desc": "Gestiona tus claves API para integraciones",
+        "generate_key": "Generar nueva clave"
+      },
+      "billing": {
+        "plan": "Plan Premium",
+        "plan_desc": "Acceso completo a todas las funciones",
+        "price": "49€/mes",
+        "billing_period": "Facturación mensual",
+        "change_plan": "Cambiar plan",
+        "manage_subscription": "Gestionar suscripción",
+        "history_title": "Historial de Facturación",
+        "paid": "Pagado",
+        "download": "Descargar"
+      },
+      "messages": {
+        "profile_updated": "¡Perfil actualizado con éxito!",
+        "preferences_saved": "¡Preferencias guardadas!",
+        "password_updated": "¡Contraseña actualizada con éxito!",
+        "photo_updated": "¡Foto de perfil actualizada!",
+        "image_too_large": "La imagen es demasiado grande (máx 5MB)",
+        "passwords_mismatch": "Las contraseñas no coinciden",
+        "password_too_short": "La contraseña debe tener al menos 6 caracteres",
+        "error_saving": "Error al guardar",
+        "error_uploading": "Error al subir"
+      }
+    },
+    "layout": {
+      "pro_edition": "Edición Pro",
+      "user": "Usuario",
+      "no_email": "Sin correo",
+      "logout": "Cerrar sesión"
+    },
+    "pages": {
+      "dashboard": {
+        "title": "Dashboard",
+        "accounts_connected": "cuenta(s) conectada(s)",
+        "media_count": "medio(s)",
+        "period_24h": "24 horas",
+        "period_7days": "7 días",
+        "period_30days": "30 días",
+        "period_90days": "90 días",
+        "period_custom": "Personalizado",
+        "period_invalid": "Período inválido (máx 365 días)",
+        "period_select_range": "Seleccionar período",
+        "period_from": "Desde",
+        "period_to": "Hasta",
+        "period_apply": "Aplicar",
+        "stats": {
+          "total_engagement": "Engagement Total",
+          "total_reach": "Alcance Total",
+          "total_followers": "Seguidores Totales",
+          "engagement_rate": "Tasa de Engagement"
+        },
+        "charts": {
+          "engagement_title": "Engagement",
+          "engagement_7days": "Engagement en 7 días",
+          "platform_distribution": "Distribución por Plataforma",
+          "no_platform": "Ninguna plataforma conectada",
+          "no_data": "No hay datos disponibles para este período"
+        },
+        "recent_media": {
+          "title": "Medios Recientes",
+          "video": "Vídeo",
+          "image": "Imagen",
+          "no_media": "No hay medios disponibles",
+          "upload_first": "Sube tus primeros medios a la biblioteca"
+        },
+        "days": {
+          "mon": "Lun",
+          "tue": "Mar",
+          "wed": "Mié",
+          "thu": "Jue",
+          "fri": "Vie",
+          "sat": "Sáb",
+          "sun": "Dom"
+        }
+      },
+      "create_post": {
+        "title": "Crear una Publicación",
+        "subtitle": "Publica en todas tus redes con un clic",
+        "content": {
+          "upload_from_computer": "Subir desde tu ordenador:",
+          "or_choose_from_library": "O elegir de la biblioteca:",
+          "image_video": "Imagen/Video",
+          "title": "Contenido",
+          "placeholder": "Escribe tu mensaje aquí...",
+          "image": "Imagen",
+          "video": "Video",
+          "carousel": "Carrusel",
+          "ai_assistant": "Asistente IA"
+        },
+        "platforms": {
+          "only_connected": "Solo se pueden seleccionar cuentas conectadas"
+        },
+        "scheduling": {
+          "scheduling": "Programando...",
+          "publishing": "Publicando...",
+          "results": "Resultados:",
+          "title": "Programar",
+          "date_label": "Fecha",
+          "time_label": "Hora",
+          "schedule_button": "Programar",
+          "publish_now": "Publicar ahora"
+        },
+        "preview": {
+          "title": "Vista previa",
+          "content_placeholder": "Tu contenido aparecerá aquí...",
+          "select_platform": "Selecciona al menos una plataforma"
+        },
+        "project": {
+          "title": "Publicar en un proyecto",
+          "targeted": "Publicación dirigida",
+          "all_accounts": "Todas las cuentas",
+          "all_my_accounts": "Todas mis cuentas",
+          "only_project_accounts": "Solo las cuentas de este proyecto están disponibles para publicación"
+        },
+        "draft": {
+          "title": "Guardar como Borrador",
+          "name_placeholder": "Nombre del borrador",
+          "saving": "Guardando...",
+          "save_button": "Guardar"
+        },
+        "ai": {
+          "title": "Asistente IA",
+          "description": "Generar automáticamente un título para tu publicación usando inteligencia artificial.",
+          "generating": "Generando...",
+          "generate_button": "Generar Título"
+        },
+        "alerts": {
+          "account_not_in_project": "Esta cuenta no está en el proyecto seleccionado. Agrégala primero en la gestión de proyectos.",
+          "connect_account_first": "Por favor conecta {{platform}} primero en la página de Cuentas.",
+          "video_size_limit": "El video debe ser menor de 100MB",
+          "carousel_max_images": "Máximo 10 imágenes para un carrusel",
+          "carousel_min_images": "Mínimo 2 imágenes para un carrusel",
+          "enter_draft_name": "Por favor ingresa un nombre para el borrador",
+          "draft_saved": "¡Borrador guardado con éxito!",
+          "save_error": "Error al guardar",
+          "select_date_time": "Por favor selecciona una fecha y hora",
+          "fill_content_and_platform": "Por favor completa el contenido y selecciona al menos una plataforma",
+          "date_must_be_future": "La fecha debe estar en el futuro",
+          "publish_scheduled": "Publicación programada para",
+          "schedule_error": "Error al programar",
+          "enter_content": "Por favor ingresa contenido para tu publicación.",
+          "select_platform": "Por favor selecciona al menos una plataforma.",
+          "account_not_found": "Cuenta no encontrada o no conectada",
+          "facebook_needs_page": "Publicación en Facebook requiere selección de Página (permisos App Review requeridos)",
+          "instagram_coming_soon": "Publicación en Instagram en desarrollo",
+          "platform_not_implemented": "Plataforma aún no implementada",
+          "publish_complete": "Publicación completada: {{successful}}/{{total}} exitosas",
+          "caption_generated": "¡Título generado con éxito!",
+          "generation_error": "Error durante la generación",
+          "general_error": "Ocurrió un error"
+        }
+      },
+      "media_library": {
+        "title": "Biblioteca de Medios",
+        "subtitle": "Gestiona tus imágenes y videos",
+        "upload_button": "Subir",
+        "search_placeholder": "Buscar medios...",
+        "filters": {
+          "all": "Todos",
+          "images": "Imágenes",
+          "videos": "Videos"
+        },
+        "list_view": {
+          "video": "Video",
+          "image": "Imagen"
+        },
+        "file_count": "{{count}} archivo(s) - {{size}}",
+        "no_media_found": "No se encontraron medios",
+        "try_another_search": "Intenta otra búsqueda",
+        "upload_first_media": "Sube tus primeras imágenes o videos",
+        "preview": {
+          "type": "Tipo",
+          "size": "Tamaño",
+          "created_on": "Creado el",
+          "actions": "Acciones",
+          "rename": "Renombrar",
+          "delete": "Eliminar"
+        },
+        "alerts": {
+          "upload_success": "{{count}} archivo(s) subido(s) con éxito!",
+          "upload_error": "Error durante la carga",
+          "confirm_delete": "¿Estás seguro de que quieres eliminar este archivo?",
+          "delete_success": "Archivo eliminado con éxito",
+          "delete_error": "Error durante la eliminación",
+          "enter_name": "Por favor ingresa un nombre",
+          "rename_success": "Archivo renombrado con éxito",
+          "rename_error": "Error durante el renombrado",
+          "select_at_least_one": "Por favor selecciona al menos un medio"
+        },
+        "selector": {
+          "title": "Biblioteca de Medios",
+          "select_single": "Selecciona un medio",
+          "select_multiple": "Selecciona uno o más medios",
+          "selected_count": "{{count}} medio(s) seleccionado(s)",
+          "select_button": "Seleccionar"
+        }
+      },
+      "accounts": {
+        "title": "Cuentas Conectadas",
+        "subtitle": "Gestiona tus conexiones de redes sociales",
+        "add_account": "Agregar cuenta",
+        "status": {
+          "connected": "Conectado",
+          "disconnected": "Desconectado"
+        },
+        "followers": "seguidores",
+        "actions": {
+          "refresh": "Actualizar",
+          "disconnect": "Desconectar",
+          "connect": "Conectar"
+        },
+        "info": {
+          "last_connection": "Última conexión",
+          "posts": "Publicaciones",
+          "api_status": "Estado API",
+          "active": "Activa",
+          "ago": "hace",
+          "hours": "horas"
+        },
+        "help": {
+          "title": "💡 ¿Necesitas ayuda?",
+          "description": "Para conectar una nueva cuenta, asegúrate de tener los permisos necesarios y sigue las instrucciones de autenticación OAuth.",
+          "button": "Ver documentación"
+        }
+      },
+      "analytics": {
+        "title": "Analytics & KPI",
+        "subtitle": "Análisis detallado de tu rendimiento",
+        "all_projects": "Todos los proyectos",
+        "refresh_button": "Actualizar",
+        "export_button": "Exportar",
+        "no_accounts_title": "Sin cuenta conectada",
+        "no_accounts_message": "Conecta tus cuentas de redes sociales para ver tus análisis",
+        "kpis": {
+          "total_followers": "Seguidores Totales",
+          "engagement_rate": "Tasa de Engagement",
+          "total_reach": "Alcance Total",
+          "impressions": "Impresiones"
+        },
+        "account_stats_title": "Estadísticas por Cuenta",
+        "account_kpis": {
+          "followers": "Seguidores",
+          "engagement": "Engagement",
+          "reach": "Alcance",
+          "posts": "Publicaciones"
+        },
+        "top_post_label": "Mejor Publicación",
+        "view_link": "Ver",
+        "charts": {
+          "platform_performance": "Rendimiento por Plataforma (6 meses)",
+          "engagement_comparison": "Comparación de Engagement",
+          "monthly_growth": "Crecimiento Mensual",
+          "top_posts": "Mejores Publicaciones"
+        },
+        "table": {
+          "post": "Publicación",
+          "platform": "Plataforma",
+          "likes": "Me gusta",
+          "comments": "Comentarios",
+          "shares": "Compartidos",
+          "engagement": "Engagement",
+          "link": "Enlace"
+        },
+        "no_title": "Sin título"
+      },
+      "keywords": {
+        "title": "Investigación de Palabras Clave",
+        "subtitle": "Descubre tendencias y hashtags populares",
+        "search_placeholder": "Buscar palabras clave...",
+        "all_platforms": "Todas las plataformas",
+        "generate_ai": "Generar con IA",
+        "trending_keywords": "Palabras Clave en Tendencia",
+        "volume": "Volumen",
+        "difficulty": "Dificultad",
+        "recommended_hashtags": "Hashtags Recomendados",
+        "copy_all": "Copiar todo"
+      },
+      "connected_accounts": {
+        "title": "Mis Proyectos",
+        "subtitle": "Gestiona tus proyectos y cuentas sociales",
+        "welcome_message": {
+          "title": "¡Bienvenido a BasiraPublishing!",
+          "description": "El corazón de esta herramienta es crear proyectos y conectar tus cuentas de redes sociales. Una vez conectadas, podrás usar todas las funciones: creación de posts, analytics, programación y más.",
+          "step1": "Crea un proyecto (ej: Mi Negocio, Mi Marca)",
+          "step2": "Conecta tus cuentas sociales al proyecto",
+          "step3": "Explora las demás funciones del dashboard"
+        },
+        "add_account_button": "Agregar una cuenta",
+        "all_accounts": "Todas las cuentas",
+        "status": {
+          "connected": "Conectado",
+          "disconnected": "Desconectado"
+        },
+        "followers_count": "{{count}} seguidores",
+        "actions": {
+          "refresh": "Actualizar",
+          "disconnect": "Desconectar",
+          "connecting": "Conectando...",
+          "connect": "Conectar"
+        },
+        "info": {
+          "last_connection": "Última conexión",
+          "hours_ago": "Hace {{hours}} horas",
+          "posts": "Publicaciones",
+          "api_status": "Estado de API",
+          "active": "Activo"
+        },
+        "help": {
+          "title": "💡 ¿Necesitas ayuda?",
+          "description": "Para conectar una nueva cuenta, asegúrate de tener los permisos necesarios y sigue las instrucciones de autenticación OAuth.",
+          "view_docs": "Ver documentación"
+        },
+        "add_dialog": {
+          "title": "Agregar una cuenta",
+          "description": "Selecciona la red social que deseas conectar",
+          "already_connected": "Ya conectado",
+          "note_label": "Nota:",
+          "note_text": "Para conectar una cuenta, serás redirigido a la página de autenticación de la plataforma. Asegúrate de tener los permisos necesarios en la cuenta que deseas conectar."
+        },
+        "alerts": {
+          "platform_not_supported": "Plataforma no compatible: {{platform}}",
+          "oauth_config_help": "Para configurar las credenciales OAuth:\n1. Visita la documentación de la plataforma\n2. Crea una aplicación OAuth\n3. Agrega las credenciales en tu archivo .env",
+          "connection_error": "Error de conexión: {{error}}",
+          "confirm_disconnect": "¿Estás seguro de que quieres desconectar {{platform}}?",
+          "disconnect_error": "Error durante la desconexión.",
+          "disconnect_success": "{{platform}} desconectado exitosamente!",
+          "disconnect_success_demo": "{{platform}} desconectado exitosamente! (Modo demo)",
+          "generic_error": "Ocurrió un error.",
+          "refresh_error": "Error durante la actualización."
+        }
+      }
+    },
+    "project_manager": {
+      "title": "Mis Proyectos",
+      "new_project_button": "Nuevo proyecto",
+      "no_projects_message": "Aún no tienes un proyecto. ¡Crea uno para organizar tus cuentas sociales!",
+      "create_first_project": "Crear mi primer proyecto",
+      "accounts_count": "{{count}} cuenta",
+      "accounts_count_plural": "{{count}} cuentas",
+      "associated_accounts": "Cuentas asociadas:",
+      "add_button": "Agregar",
+      "remove_button": "Quitar",
+      "dialog": {
+        "create_title": "Nuevo proyecto",
+        "edit_title": "Editar proyecto",
+        "name_label": "Nombre del proyecto *",
+        "name_placeholder": "Ej: Perfumes, Deporte, Moda...",
+        "description_label": "Descripción (opcional)",
+        "description_placeholder": "Describe tu proyecto...",
+        "color_label": "Color",
+        "create_button": "Crear",
+        "save_button": "Guardar"
+      },
+      "add_account_dialog": {
+        "title": "Agregar una cuenta a este proyecto",
+        "description": "Conecta una nueva cuenta de red social o agrega una existente a este proyecto.",
+        "your_connected_accounts": "Tus cuentas conectadas ({{count}})",
+        "connect_new_account": "Conectar una nueva cuenta",
+        "add_button": "Agregar",
+        "disconnect_button": "Desconectar",
+        "remove_button": "Quitar",
+        "add_tooltip": "Agregar esta cuenta al proyecto",
+        "disconnect_tooltip": "Desconectar completamente esta cuenta (eliminación global)",
+        "remove_tooltip": "Quitar de esta lista (visible solamente)",
+        "confirm_disconnect": "¿Realmente deseas desconectar {{platform}}? Esta acción eliminará completamente la cuenta de tu panel."
+      },
+      "alerts": {
+        "name_required": "El nombre del proyecto es obligatorio",
+        "create_error": "Error al crear el proyecto",
+        "update_error": "Error al actualizar",
+        "delete_error": "Error al eliminar",
+        "confirm_delete": "¿Estás seguro de que quieres eliminar el proyecto \"{{name}}\"?",
+        "add_account_error": "Error al agregar cuenta",
+        "remove_account_error": "Error al quitar cuenta",
+        "disconnect_not_implemented": "Funcionalidad de desconexión a implementar en la API",
+        "account_no_dbid": "Error: La cuenta {{platform}} no tiene ID de base de datos. Por favor reconnecta esta cuenta."
+      }
+    }
+  },
+  "roadmap": {
+    "title": "Hoja de Ruta",
+    "subtitle": "Descubre las próximas funcionalidades y nuestra visión para BasiraPublishing",
+    "status": {
+      "completed": "Completado",
+      "in_progress": "En Progreso",
+      "planned": "Planificado"
+    },
+    "items": [
+      {
+        "quarter": "Q1 2025 - Completado",
+        "status": "completed",
+        "features": [
+          {
+            "title": "Conexión de 12 plataformas",
+            "description": "Integración completa de Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram",
+            "status": "completed"
+          },
+          {
+            "title": "Gestión de proyectos",
+            "description": "Crear proyectos temáticos para organizar tus cuentas sociales por tema",
+            "status": "completed"
+          },
+          {
+            "title": "Biblioteca de medios",
+            "description": "Carga y gestión centralizadas de tus imágenes y vídeos",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "quarter": "Q2 2025 - En Progreso",
+        "status": "in_progress",
+        "features": [
+          {
+            "title": "Análisis avanzados",
+            "description": "Paneles interactivos con comparaciones multiplataforma e informes personalizados",
+            "status": "in_progress"
+          },
+          {
+            "title": "Investigación de palabras clave con IA",
+            "description": "Sugerencias inteligentes de hashtags y detección automática de tendencias",
+            "status": "in_progress"
+          },
+          {
+            "title": "Colaboración en equipo",
+            "description": "Roles y permisos, flujos de validación, comentarios internos",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "quarter": "Q3 2025 - Planificado",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Generación de contenido con IA",
+            "description": "Creación automática de títulos, sugerencias visuales, adaptación multiplataforma",
+            "status": "planned"
+          },
+          {
+            "title": "Calendario inteligente",
+            "description": "Sugerencias del mejor momento para publicar según tus análisis",
+            "status": "planned"
+          },
+          {
+            "title": "Buzón social unificado",
+            "description": "Responde a mensajes y comentarios de todas las plataformas en un solo lugar",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "quarter": "Q4 2025 - Planificado",
+        "status": "planned",
+        "features": [
+          {
+            "title": "Campañas publicitarias",
+            "description": "Gestiona Meta Ads, TikTok Ads, Google Ads desde BasiraPublishing",
+            "status": "planned"
+          },
+          {
+            "title": "Informes de marca blanca",
+            "description": "Genera informes personalizados con tu marca para tus clientes",
+            "status": "planned"
+          },
+          {
+            "title": "API pública",
+            "description": "Integra BasiraPublishing en tus propias herramientas y flujos de trabajo",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "¿Tienes una idea de funcionalidad?",
+      "description": "¡Escuchamos a nuestros usuarios! Comparte tus ideas de mejora y vota por las funciones que quieres ver primero.",
+      "button": "Sugerir una función"
+    }
+  },
+  "changelog": {
+    "title": "Registro de Cambios",
+    "subtitle": "Sigue la evolución de BasiraPublishing versión por versión",
+    "latest": "Última versión",
+    "types": {
+      "new": "Nuevo",
+      "improvement": "Mejora",
+      "fix": "Corrección",
+      "security": "Seguridad"
+    },
+    "entries": [
+      {
+        "version": "v1.5.0",
+        "date": "17 de enero de 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Añadida página de Investigación de Palabras Clave con soporte multiplataforma"
+          },
+          {
+            "type": "new",
+            "description": "Sistema de gestión de proyectos temáticos para organizar tus cuentas"
+          },
+          {
+            "type": "improvement",
+            "description": "Rediseño completo de la interfaz de Analytics con gráficos interactivos"
+          },
+          {
+            "type": "fix",
+            "description": "Corrección del error de carga de vídeos para archivos >50MB"
+          },
+          {
+            "type": "security",
+            "description": "Cifrado mejorado de tokens OAuth con AES-256"
+          }
+        ]
+      },
+      {
+        "version": "v1.4.0",
+        "date": "10 de enero de 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Integración completa de 12 plataformas sociales (Instagram, Facebook, TikTok, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)"
+          },
+          {
+            "type": "improvement",
+            "description": "Velocidad de publicación optimizada (-40% de latencia)"
+          },
+          {
+            "type": "fix",
+            "description": "Resueltos problemas de sincronización con la API de Instagram"
+          }
+        ]
+      },
+      {
+        "version": "v1.3.0",
+        "date": "1 de enero de 2025",
+        "changes": [
+          {
+            "type": "new",
+            "description": "Biblioteca de medios con soporte para carruseles de Instagram"
+          },
+          {
+            "type": "new",
+            "description": "Modo oscuro y soporte para 9 idiomas"
+          },
+          {
+            "type": "improvement",
+            "description": "Interfaz de creación de publicaciones mejorada con vista previa en tiempo real"
+          }
+        ]
+      }
+    ],
+    "subscribe": {
+      "title": "Mantente informado sobre las nuevas funciones",
+      "description": "Recibe notificaciones de nuevas versiones y funciones directamente por correo electrónico",
+      "button": "Suscribirse a actualizaciones"
+    }
+  },
+  "documentation": {
+    "title": "Documentación Técnica",
+    "subtitle": "Guía completa para usar BasiraPublishing",
+    "sections": {
+      "getting_started": {
+        "title": "Inicio Rápido",
+        "items": [
+          {
+            "title": "Crea tu cuenta",
+            "description": "Registro gratuito en 2 minutos, sin tarjeta de crédito requerida"
+          },
+          {
+            "title": "Conecta tus redes",
+            "description": "Autoriza a BasiraPublishing a publicar en tus cuentas sociales mediante OAuth 2.0"
+          },
+          {
+            "title": "Publica tu primera publicación",
+            "description": "Crea contenido y difúndelo simultáneamente en todas tus plataformas"
+          }
+        ]
+      },
+      "platform_overview": {
+        "title": "Vista General de la Plataforma",
+        "items": [
+          {
+            "title": "Dashboard",
+            "description": "Visualiza tus KPIs: engagement, alcance, seguidores, estadísticas por plataforma"
+          },
+          {
+            "title": "Creación de contenido",
+            "description": "Editor integrado con soporte para imágenes, vídeos, carruseles y generación con IA"
+          },
+          {
+            "title": "Biblioteca de medios",
+            "description": "Almacenamiento ilimitado para tus medios con búsqueda y filtrado avanzados"
+          },
+          {
+            "title": "Cuentas conectadas",
+            "description": "Gestión centralizada de tus 12 plataformas sociales con estados en tiempo real"
+          },
+          {
+            "title": "Analytics",
+            "description": "Informes detallados con comparaciones multiplataforma y exportación CSV"
+          },
+          {
+            "title": "Palabras clave",
+            "description": "Investigación de hashtags en tendencia y sugerencias personalizadas por nicho"
+          }
+        ]
+      },
+      "features": {
+        "title": "Funciones Clave",
+        "items": [
+          {
+            "title": "Publicación multiplataforma",
+            "description": "Un clic para publicar en Instagram, TikTok, YouTube y 9 redes más"
+          },
+          {
+            "title": "Proyectos temáticos",
+            "description": "Organiza tus cuentas por tema: Perfumes, Deporte, Moda, etc."
+          },
+          {
+            "title": "Programación inteligente",
+            "description": "Programa tus publicaciones para el mejor momento, automatización completa"
+          },
+          {
+            "title": "Colaboración en equipo",
+            "description": "Gestiona permisos, validaciones y flujos de trabajo en equipo"
+          },
+          {
+            "title": "Seguridad AES-256",
+            "description": "Cifrado de nivel bancario para todos tus tokens y datos sensibles"
+          },
+          {
+            "title": "Soporte de 9 idiomas",
+            "description": "Interfaz disponible en FR, EN, ES, IT, PT-BR, ID, JA, KO, ZH"
+          }
+        ]
+      },
+      "integrations": {
+        "title": "Integraciones",
+        "items": [
+          {
+            "title": "Instagram",
+            "description": "Fotos, Reels, carruseles - Publicación automática vía Graph API"
+          },
+          {
+            "title": "TikTok",
+            "description": "Vídeos cortos con hashtags - Integración Content Posting API"
+          },
+          {
+            "title": "YouTube",
+            "description": "Vídeos largos, Shorts - Carga vía YouTube Data API v3"
+          },
+          {
+            "title": "Meta (Facebook)",
+            "description": "Páginas, grupos, historias - Graph API con App Review validado"
+          },
+          {
+            "title": "Twitter / X",
+            "description": "Tweets, hilos, medios - API v2 con OAuth 2.0"
+          },
+          {
+            "title": "LinkedIn",
+            "description": "Publicaciones profesionales, artículos - Share & UGC Posts API"
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Temas Avanzados",
+        "items": [
+          {
+            "title": "Gestión OAuth",
+            "description": "Comprensión de tokens, actualización automática, manejo de expiración"
+          },
+          {
+            "title": "Sistema de cola",
+            "description": "Sistema de reintentos automático en caso de fallo de publicación"
+          },
+          {
+            "title": "Cifrado de datos",
+            "description": "Arquitectura de seguridad AES-256 con pgcrypto en Supabase"
+          },
+          {
+            "title": "Limitación de velocidad",
+            "description": "Respeto de los límites de API de cada plataforma, optimización automática"
+          },
+          {
+            "title": "Webhooks",
+            "description": "Recibe notificaciones de eventos importantes (próximamente)"
+          },
+          {
+            "title": "API REST",
+            "description": "Integra BasiraPublishing en tus propias herramientas (Q4 2025)"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "¿Necesitas ayuda adicional?",
+      "description": "Nuestro equipo de soporte está disponible 7/7 para responder a tus preguntas técnicas",
+      "button": "Contactar con soporte"
+    }
+  },
+  "guides": {
+    "title": "Guías Prácticas",
+    "subtitle": "Tutoriales paso a paso para dominar BasiraPublishing",
+    "categories": {
+      "beginners": {
+        "title": "Primeros Pasos",
+        "guides": [
+          {
+            "title": "Crea tu primer proyecto",
+            "description": "Organiza tus cuentas sociales por tema en 5 minutos",
+            "duration": "5 min"
+          },
+          {
+            "title": "Conecta Instagram y TikTok",
+            "description": "Autorizaciones OAuth paso a paso para Meta y ByteDance",
+            "duration": "10 min"
+          },
+          {
+            "title": "Publica tu primera publicación multiplataforma",
+            "description": "Desde el borrador hasta la publicación simultánea en 12 redes",
+            "duration": "8 min"
+          }
+        ]
+      },
+      "publishing": {
+        "title": "Domina la Publicación",
+        "guides": [
+          {
+            "title": "Optimiza tus imágenes para cada plataforma",
+            "description": "Formatos, resoluciones y proporciones recomendadas por red social",
+            "duration": "12 min"
+          },
+          {
+            "title": "Programa tus publicaciones en el mejor momento",
+            "description": "Estrategias de timing basadas en tus análisis",
+            "duration": "15 min"
+          },
+          {
+            "title": "Crea carruseles impactantes de Instagram",
+            "description": "Diseño, storytelling y llamada a la acción efectiva",
+            "duration": "20 min"
+          }
+        ]
+      },
+      "analytics": {
+        "title": "Análisis y Rendimiento",
+        "guides": [
+          {
+            "title": "Lee tus KPIs como un profesional",
+            "description": "Engagement, alcance, CTR: entender y actuar sobre las métricas",
+            "duration": "18 min"
+          },
+          {
+            "title": "Compara tus plataformas",
+            "description": "Identifica tus redes de mejor rendimiento y ajusta tu estrategia",
+            "duration": "15 min"
+          },
+          {
+            "title": "Exporta tus informes",
+            "description": "Genera informes PDF y CSV para tus clientes o equipos",
+            "duration": "10 min"
+          }
+        ]
+      },
+      "team": {
+        "title": "Gestión de Equipo",
+        "guides": [
+          {
+            "title": "Añade miembros a tu equipo",
+            "description": "Invitaciones, roles y permisos detallados",
+            "duration": "12 min"
+          },
+          {
+            "title": "Crea flujos de validación",
+            "description": "Aprobación antes de la publicación, historial de modificaciones",
+            "duration": "20 min"
+          },
+          {
+            "title": "Gestiona múltiples clientes con proyectos",
+            "description": "Aislamiento de datos, facturación e informes separados",
+            "duration": "25 min"
+          }
+        ]
+      },
+      "troubleshooting": {
+        "title": "Resolución de Problemas",
+        "guides": [
+          {
+            "title": "Fallo de publicación: ¿qué hacer?",
+            "description": "Diagnostica y resuelve los errores de API más comunes",
+            "duration": "10 min"
+          },
+          {
+            "title": "Reautoriza una cuenta desconectada",
+            "description": "Gestiona expiraciones OAuth y cambios de contraseña",
+            "duration": "8 min"
+          },
+          {
+            "title": "Recupera un borrador eliminado",
+            "description": "Historial de versiones y restauración de contenido",
+            "duration": "5 min"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "¿No encuentras lo que buscas?",
+      "description": "Consulta nuestra documentación completa o contacta con nuestro equipo de soporte",
+      "button": "Solicitar una guía"
+    }
+  },
+  "legal": {
+    "privacy_policy": {
+      "title": "Política de Privacidad",
+      "last_updated": "Última actualización",
+      "sections": {
+        "introduction": {
+          "title": "Introducción",
+          "content": "BasiraPublishing (\"nosotros\", \"nuestro\", \"nuestra\") se compromete a proteger la privacidad de sus datos personales. Esta política de privacidad explica qué información recopilamos, cómo la utilizamos y sus derechos respecto a estos datos cuando utiliza nuestra plataforma de gestión multicanal para redes sociales."
+        },
+        "platforms": {
+          "title": "Plataformas Integradas",
+          "intro": "BasiraPublishing le permite conectar y gestionar sus cuentas en las siguientes 12 redes sociales:",
+          "list": "Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit y Telegram"
+        },
+        "data_collected": {
+          "title": "Datos Recopilados",
+          "personal_info": {
+            "title": "Información Personal",
+            "items": [
+              "Correo electrónico (únicamente cuando lo proporciona la plataforma OAuth)",
+              "Nombre y apellidos (cuando usted los proporciona o vía OAuth)",
+              "Foto de perfil (cuando está disponible vía las APIs de redes sociales)"
+            ]
+          },
+          "social_data": {
+            "title": "Datos de Redes Sociales",
+            "items": [
+              "Estadísticas de publicaciones (impresiones, visualizaciones, engagement, CTR, tendencias)",
+              "Recuento de suscriptores/seguidores (únicamente agregados, nunca individuales)",
+              "Identificadores y metadatos del contenido publicado",
+              "Métricas de rendimiento por plataforma"
+            ]
+          },
+          "content_data": {
+            "title": "Datos de Contenido",
+            "items": [
+              "Contenido creado vía Basira (borradores, medios subidos, metadatos)",
+              "Configuración de proyectos, etiquetas y agrupaciones de equipo",
+              "Calendario de publicación programada"
+            ]
+          },
+          "technical_data": {
+            "title": "Datos Técnicos",
+            "items": [
+              "Tokens de acceso OAuth (cifrados con AES-256 vía pgcrypto en Supabase)",
+              "Historial mínimo de acciones (logs cifrados para auditoría)",
+              "Preferencias de visualización (tema claro/oscuro, idioma de la interfaz)",
+              "Estados de trabajos y colas de publicación"
+            ]
+          }
+        },
+        "data_usage": {
+          "title": "Uso de los Datos",
+          "intro": "Utilizamos sus datos exclusivamente para proporcionarle nuestros servicios:",
+          "items": [
+            "Publicación de contenido: Distribución automática de sus publicaciones en las plataformas autorizadas",
+            "Análisis: Generación de paneles, informes comparativos y detección de contenido de alto rendimiento",
+            "Gestión de calendario: Organización de publicaciones programadas con recordatorios de plazos",
+            "Investigación de palabras clave: Sugerencias de hashtags relevantes y seguimiento de tendencias",
+            "Gestión de equipos: Coordinación de proyectos con derechos de usuario diferenciados",
+            "Personalización: Mejora de su experiencia de usuario (tema, idioma)",
+            "Automatización: Fiabilidad de campañas vía colas y recuperación de errores"
+          ],
+          "no_sell": "NUNCA revendemos sus datos ni los compartimos con terceros con fines comerciales."
+        },
+        "data_storage": {
+          "title": "Almacenamiento y Seguridad",
+          "items": [
+            "Alojamiento: Vercel (frontend) y Supabase (base de datos PostgreSQL)",
+            "Cifrado: AES-256 en reposo vía pgcrypto para todos los tokens y datos sensibles",
+            "Ubicación: Nube distribuida en múltiples regiones conforme al RGPD",
+            "Acceso: Limitado a servidores autorizados con autenticación segura",
+            "Retención: Datos conservados el tiempo necesario para proporcionar el servicio, eliminación automática al cerrar cuenta"
+          ]
+        },
+        "user_rights": {
+          "title": "Sus Derechos (RGPD)",
+          "intro": "De conformidad con el Reglamento General de Protección de Datos (RGPD), usted dispone de los siguientes derechos:",
+          "items": [
+            "Derecho de acceso: Obtener una copia de sus datos personales",
+            "Derecho de rectificación: Corregir datos inexactos o incompletos",
+            "Derecho de supresión: Solicitar la eliminación de sus datos (ver página de Eliminación de Datos)",
+            "Derecho a la portabilidad: Recibir sus datos en un formato estructurado",
+            "Derecho de oposición: Oponerse al tratamiento de sus datos",
+            "Derecho de limitación: Limitar el tratamiento de sus datos"
+          ],
+          "contact": "Para ejercer estos derechos, contáctenos en: contact@basirapublishing.com"
+        },
+        "third_parties": {
+          "title": "Compartir con Terceros",
+          "intro": "Únicamente compartimos sus datos con:",
+          "items": [
+            "Plataformas sociales: Para publicar contenido según sus instrucciones (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram)",
+            "Proveedores de infraestructura: Vercel (alojamiento web) y Supabase (base de datos) - todos conformes al RGPD",
+            "Autoridades legales: Si lo exige la ley o para proteger nuestros derechos"
+          ],
+          "no_marketing": "NUNCA compartimos sus datos con anunciantes o terceros con fines de marketing."
+        },
+        "cookies": {
+          "title": "Cookies y Tecnologías Similares",
+          "items": [
+            "Cookies esenciales: Necesarias para el funcionamiento de la plataforma (autenticación, sesiones)",
+            "Cookies de preferencias: Guardar su idioma, tema y configuración",
+            "Cookies analíticas: Medición anónima de audiencia para mejorar nuestros servicios"
+          ],
+          "control": "Puede controlar y eliminar las cookies a través de la configuración de su navegador."
+        },
+        "international_transfers": {
+          "title": "Transferencias Internacionales",
+          "content": "Sus datos pueden ser transferidos y almacenados en diferentes países según la infraestructura en la nube de Vercel y Supabase. Todas las transferencias son seguras y cumplen con las Cláusulas Contractuales Tipo (SCC) de la UE."
+        },
+        "children": {
+          "title": "Protección de Menores",
+          "content": "BasiraPublishing no está destinado a menores de 16 años. No recopilamos conscientemente datos personales de menores. Si usted es padre o madre y descubre que su hijo nos ha proporcionado datos, contáctenos inmediatamente."
+        },
+        "changes": {
+          "title": "Cambios en esta Política",
+          "content": "Podemos actualizar esta política de privacidad periódicamente. Los cambios significativos se notificarán por correo electrónico o mediante una notificación en la plataforma. La fecha de última actualización se indica en la parte superior de esta página."
+        },
+        "contact": {
+          "title": "Contáctenos",
+          "intro": "Para cualquier pregunta sobre esta política de privacidad o sus datos personales:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Correo electrónico: contact@basirapublishing.com",
+          "phone": "Teléfono: +33757750439",
+          "dpo": "Delegado de Protección de Datos: contact@basirapublishing.com"
+        }
+      }
+    },
+    "terms_of_service": {
+      "title": "Términos de Servicio",
+      "last_updated": "Última actualización",
+      "sections": {
+        "acceptance": {
+          "title": "Aceptación de los Términos",
+          "content": "Al acceder y utilizar BasiraPublishing, usted acepta quedar vinculado por estos Términos de Servicio y nuestra Política de Privacidad. Si no acepta estos términos, por favor no utilice nuestros servicios."
+        },
+        "service_description": {
+          "title": "Descripción del Servicio",
+          "content": "BasiraPublishing es una plataforma de gestión multicanal que le permite conectar, programar, publicar y analizar su contenido en 12 redes sociales: Instagram, Facebook, TikTok, YouTube, Twitter (X), LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit y Telegram.",
+          "features": [
+            "Publicación multiplataforma con un solo clic",
+            "Gestión de proyectos temáticos",
+            "Calendario de publicación programada",
+            "Análisis y KPIs en tiempo real",
+            "Investigación de palabras clave y hashtags",
+            "Biblioteca de medios centralizada"
+          ]
+        },
+        "account": {
+          "title": "Cuenta de Usuario",
+          "items": [
+            "Debe crear una cuenta para utilizar BasiraPublishing",
+            "Usted es responsable de la confidencialidad de sus credenciales",
+            "Debe proporcionar información precisa y actualizada",
+            "Una cuenta no puede ser compartida con varias personas",
+            "Usted es responsable de todas las actividades en su cuenta"
+          ]
+        },
+        "acceptable_use": {
+          "title": "Uso Aceptable",
+          "intro": "Usted acepta NO utilizar BasiraPublishing para:",
+          "prohibited": [
+            "Publicar contenido ilegal, difamatorio, ofensivo o que viole derechos de terceros",
+            "Distribuir spam, virus o código malicioso",
+            "Hacerse pasar por una persona o entidad",
+            "Acosar, amenazar o intimidar a otros usuarios",
+            "Violar los términos de servicio de las plataformas sociales conectadas",
+            "Automatizar abusivamente acciones (bot, scraping no autorizado)",
+            "Eludir limitaciones técnicas o de seguridad"
+          ]
+        },
+        "intellectual_property": {
+          "title": "Propiedad Intelectual",
+          "user_content": "Usted conserva todos los derechos sobre el contenido que publica a través de BasiraPublishing. Al utilizar nuestro servicio, nos otorga una licencia limitada para procesar, almacenar y distribuir su contenido únicamente con el fin de proporcionar nuestros servicios.",
+          "platform_rights": "El código, diseño, marcas comerciales y todos los elementos de BasiraPublishing están protegidos por las leyes de propiedad intelectual y pertenecen a BasiraPublishing."
+        },
+        "third_party_platforms": {
+          "title": "Plataformas de Terceros",
+          "content": "BasiraPublishing se integra con plataformas de terceros (Instagram, TikTok, Facebook, YouTube, Twitter, LinkedIn, Pinterest, Snapchat, WhatsApp, Threads, Reddit, Telegram). Usted debe cumplir con los términos de servicio de cada plataforma. No somos responsables de cambios en las APIs, suspensiones de cuentas o modificaciones de políticas por parte de estas plataformas."
+        },
+        "subscription": {
+          "title": "Suscripciones y Pagos",
+          "items": [
+            "Plan Gratuito: Gratuito con limitaciones (1 proyecto, 3 cuentas, 10 publicaciones/mes)",
+            "Plan Premium: 49€/mes - Proyectos y publicaciones ilimitados",
+            "Plan Enterprise: Precios personalizados para grandes equipos",
+            "Facturación mensual automática vía Stripe",
+            "Cancelación posible en cualquier momento sin gastos de cancelación",
+            "SIN REEMBOLSO una vez realizado el pago",
+            "Los precios pueden modificarse con un aviso de 30 días"
+          ]
+        },
+        "refund_policy": {
+          "title": "Política de Reembolso",
+          "no_refund_title": "SIN REEMBOLSO",
+          "content": "IMPORTANTE: Todos los pagos son definitivos y no reembolsables. Una vez que su suscripción esté pagada (mensual o anual), no se otorgará ningún reembolso bajo ninguna circunstancia.",
+          "details": [
+            "Sin reembolso parcial o total después del pago",
+            "Sin reembolso en caso de cancelación durante el período",
+            "Sin reembolso por no utilización del servicio",
+            "Sin reembolso en caso de suspensión de cuenta por violación de los Términos",
+            "El acceso al servicio permanece activo hasta el final del período pagado"
+          ],
+          "recommendation": "Le recomendamos encarecidamente probar el plan Gratuito o la prueba gratuita de 14 días antes de suscribirse a un plan de pago.",
+          "cancellation_note": "Puede cancelar su suscripción en cualquier momento sin gastos de cancelación, pero conservará el acceso hasta el final del período ya pagado. No se realizará ningún reembolso por el período actual."
+        },
+        "termination": {
+          "title": "Terminación",
+          "by_user": "Puede cancelar su suscripción en cualquier momento desde la configuración de su cuenta. Sus datos se conservarán durante 30 días y luego se eliminarán permanentemente.",
+          "by_us": "Podemos suspender o terminar su cuenta en caso de violación de estos términos, con o sin previo aviso según la gravedad."
+        },
+        "disclaimer": {
+          "title": "Limitación de Responsabilidad",
+          "content": "BasiraPublishing se proporciona \"tal cual\" sin garantía de ningún tipo. No garantizamos que el servicio sea ininterrumpido, libre de errores o completamente seguro. No somos responsables de pérdida de datos, pérdida de ingresos o daños indirectos resultantes del uso o imposibilidad de usar nuestros servicios."
+        },
+        "data_security": {
+          "title": "Seguridad de Datos",
+          "content": "Implementamos medidas de seguridad estrictas (cifrado AES-256, autenticación segura, auditorías regulares). Sin embargo, ninguna transmisión por Internet es completamente segura. Usted utiliza el servicio bajo su propio riesgo."
+        },
+        "changes": {
+          "title": "Cambios en los Términos",
+          "content": "Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios significativos se notificarán por correo electrónico 30 días antes de que entren en vigor. Su uso continuado del servicio después de las modificaciones constituye su aceptación de los nuevos términos."
+        },
+        "governing_law": {
+          "title": "Ley Aplicable",
+          "content": "Estos términos se rigen por las leyes francesas y europeas (RGPD). Cualquier disputa estará sujeta a la jurisdicción exclusiva de los tribunales franceses."
+        },
+        "contact": {
+          "title": "Contáctenos",
+          "content": "Para cualquier pregunta sobre estos términos:",
+          "company": "BasiraPublishing",
+          "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+          "email": "Correo electrónico: contact@basirapublishing.com",
+          "phone": "Teléfono: +33757750439"
+        }
+      }
+    },
+    "data_deletion": {
+      "title": "Instrucciones de Eliminación de Datos",
+      "subtitle": "Cómo eliminar sus datos de BasiraPublishing",
+      "intro": "De conformidad con el RGPD y los requisitos de las plataformas sociales (incluidos Facebook, Instagram, TikTok), explicamos cómo eliminar permanentemente sus datos.",
+      "methods": {
+        "title": "Métodos de Eliminación",
+        "account_settings": {
+          "title": "1. Vía Configuración de Cuenta",
+          "steps": [
+            "Inicie sesión en su cuenta de BasiraPublishing",
+            "Vaya a Configuración > Cuenta",
+            "Haga clic en \"Eliminar mi cuenta\"",
+            "Confirme su solicitud",
+            "Recibirá un correo de confirmación en un plazo de 24 horas"
+          ]
+        },
+        "email_request": {
+          "title": "2. Por Correo Electrónico",
+          "content": "Envíe un correo electrónico a contact@basirapublishing.com con:",
+          "required": [
+            "Asunto: \"Solicitud de eliminación de datos\"",
+            "Su dirección de correo electrónico asociada a la cuenta",
+            "Confirmación explícita de su solicitud"
+          ],
+          "response": "Procesaremos su solicitud en un plazo de 48 horas laborables."
+        },
+        "data_deletion_url": {
+          "title": "3. Formulario de Eliminación (Facebook/Instagram)",
+          "content": "Para usuarios conectados vía Facebook/Instagram, utilice nuestra URL oficial de eliminación:",
+          "url": "https://basirapublishing.com/data-deletion",
+          "note": "Esta URL está registrada en Meta para el cumplimiento de App Review."
+        }
+      },
+      "what_gets_deleted": {
+        "title": "Datos Eliminados",
+        "intro": "La eliminación de cuenta elimina permanentemente:",
+        "items": [
+          "Toda su información personal (nombre, correo electrónico, foto)",
+          "Todos los tokens OAuth y accesos a plataformas conectadas",
+          "Todos sus proyectos, borradores y publicaciones programadas",
+          "Todos sus medios subidos (imágenes, vídeos)",
+          "Todo el historial de búsqueda de palabras clave",
+          "Todas las configuraciones y preferencias",
+          "Todos los logs e historial de acciones"
+        ],
+        "important": "IMPORTANTE: Esta acción es irreversible. Sus publicaciones ya publicadas en redes sociales NO serán eliminadas (permanecen en Instagram, TikTok, etc.)."
+      },
+      "timeline": {
+        "title": "Cronograma de Eliminación",
+        "items": [
+          "Confirmación de solicitud: En un plazo de 24-48 horas",
+          "Eliminación de datos activos: Inmediata tras confirmación",
+          "Eliminación de copias de seguridad: Máximo 30 días",
+          "Logs de seguridad: Conservados 90 días por cumplimiento legal (anonimizados)"
+        ]
+      },
+      "retain_info": {
+        "title": "Información Conservada",
+        "intro": "Por razones legales, podemos conservar temporalmente:",
+        "items": [
+          "Datos de facturación: 10 años (obligación legal fiscal)",
+          "Logs de seguridad anonimizados: 90 días (prevención de fraude)",
+          "Datos agregados no personales: Estadísticas de uso anonimizadas"
+        ]
+      },
+      "revoke_social_access": {
+        "title": "Revocar Acceso a Redes Sociales",
+        "intro": "Para una eliminación completa, revoque también el acceso de BasiraPublishing en cada plataforma:",
+        "platforms": [
+          {
+            "name": "Facebook/Instagram",
+            "url": "facebook.com/settings?tab=business_tools",
+            "steps": "Configuración > Aplicaciones y Sitios Web > Eliminar BasiraPublishing"
+          },
+          {
+            "name": "TikTok",
+            "url": "www.tiktok.com/setting/privacy-and-safety",
+            "steps": "Configuración > Privacidad > Permitir Acceso > Revocar BasiraPublishing"
+          },
+          {
+            "name": "YouTube/Google",
+            "url": "myaccount.google.com/permissions",
+            "steps": "Cuenta de Google > Seguridad > Acceso de terceros > Eliminar BasiraPublishing"
+          },
+          {
+            "name": "Twitter (X)",
+            "url": "twitter.com/settings/connected_apps",
+            "steps": "Configuración > Seguridad > Aplicaciones > Revocar acceso"
+          },
+          {
+            "name": "LinkedIn",
+            "url": "www.linkedin.com/psettings/permitted-services",
+            "steps": "Configuración > Privacidad > Servicios Permitidos > Eliminar"
+          }
+        ]
+      },
+      "contact": {
+        "title": "¿Necesita Ayuda?",
+        "content": "Si encuentra dificultades o tiene preguntas:",
+        "email": "Correo electrónico: contact@basirapublishing.com",
+        "response": "Tiempo de respuesta: Máximo 48 horas laborables"
+      }
+    },
+    "support": {
+      "title": "Soporte y Contacto",
+      "subtitle": "Estamos aquí para ayudarle",
+      "contact_methods": {
+        "title": "Cómo contactarnos",
+        "email": {
+          "title": "Por Correo Electrónico",
+          "address": "contact@basirapublishing.com",
+          "response": "Tiempo de respuesta: 24-48 horas"
+        },
+        "phone": {
+          "title": "Por Teléfono",
+          "number": "+33757750439",
+          "hours": "Horario: Lun-Vie 9h-18h (GMT+7)"
+        }
+      },
+      "form": {
+        "title": "Formulario de Contacto",
+        "name": "Nombre completo",
+        "email": "Correo electrónico",
+        "subject": "Asunto",
+        "message": "Mensaje",
+        "send": "Enviar",
+        "sending": "Enviando...",
+        "success": "¡Mensaje enviado con éxito! Responderemos en un plazo de 48 horas.",
+        "error": "Error al enviar. Por favor, inténtelo de nuevo o contáctenos por correo electrónico."
+      },
+      "faq_link": "Consulte nuestras preguntas frecuentes para respuestas rápidas",
+      "company_info": {
+        "title": "Información Legal",
+        "company": "BasiraPublishing",
+        "address": "JERUK RT. 03 RW. 11 TEPUS, TEPUS, GUNUNGKIDUL, YOGYAKARTA, INDONESIA 55881",
+        "business_number": "Número de registro: 1000000006838488",
+        "representative": "Representante: Soule Saidou"
+      }
+    },
+    "about": {
+      "title": "Acerca de BasiraPublishing",
+      "subtitle": "La torre de control digital para sus redes sociales",
+      "mission": {
+        "title": "Nuestra Misión",
+        "content": "Basira Publishing es una plataforma de gestión multicanal que centraliza la conexión, programación y análisis de cuentas sociales, transformando los KPIs en planes de acción. Automatiza la orquestación de publicaciones respetando los requisitos de cada red, asegurando la coherencia de marca entre campañas globales y activaciones locales."
+      },
+      "vision": {
+        "title": "Nuestra Visión",
+        "content": "Convertirnos en la solución líder mundial para creadores de contenido, equipos de marketing y agencias de comunicación que desean maximizar su presencia en redes sociales ahorrando tiempo valioso."
+      },
+      "platforms": {
+        "title": "12 Plataformas Integradas",
+        "intro": "Gestione todas sus cuentas desde una única interfaz:",
+        "list": [
+          "Instagram - Fotos y Reels",
+          "Facebook - Páginas y grupos",
+          "TikTok - Vídeos cortos",
+          "YouTube - Vídeos largos",
+          "Twitter (X) - Tweets e hilos",
+          "LinkedIn - Red profesional",
+          "Pinterest - Pines visuales",
+          "Snapchat - Historias efímeras",
+          "WhatsApp - Mensajería masiva",
+          "Threads - Microblogging",
+          "Reddit - Comunidades",
+          "Telegram - Canales y grupos"
+        ]
+      },
+      "features": {
+        "title": "Funciones Clave",
+        "items": [
+          "Publicación multiplataforma en 1 clic",
+          "Gestión de proyectos temáticos",
+          "Calendario de publicación programada",
+          "Análisis y KPIs en tiempo real",
+          "Investigación de palabras clave y hashtags",
+          "Biblioteca de medios centralizada",
+          "Colaboración en equipo con derechos",
+          "Seguridad de nivel bancario (AES-256)"
+        ]
+      },
+      "technology": {
+        "title": "Nuestra Tecnología",
+        "stack": [
+          "Frontend: React + TypeScript + Vite",
+          "Backend: Vercel Edge Functions",
+          "Base de datos: Supabase (PostgreSQL)",
+          "Cifrado: AES-256 vía pgcrypto",
+          "Cumplimiento: RGPD + OAuth 2.0"
+        ]
+      },
+      "target_audience": {
+        "title": "¿Para Quién?",
+        "intro": "BasiraPublishing está diseñado para:",
+        "groups": [
+          "Creadores de contenido independientes",
+          "Equipos de marketing y comunicación",
+          "Agencias de redes sociales",
+          "PYMEs y grandes empresas",
+          "Influencers y figuras públicas"
+        ]
+      },
+      "values": {
+        "title": "Nuestros Valores",
+        "items": [
+          {
+            "name": "Privacidad",
+            "description": "Sus datos le pertenecen. Cifrado de extremo a extremo, sin reventa."
+          },
+          {
+            "name": "Simplicidad",
+            "description": "Interfaz intuitiva, automatización inteligente, curva de aprendizaje cero."
+          },
+          {
+            "name": "Rendimiento",
+            "description": "Análisis en tiempo real, optimización continua, resultados medibles."
+          },
+          {
+            "name": "Soporte",
+            "description": "Equipo receptivo, documentación completa, comunidad activa."
+          }
+        ]
+      },
+      "stats": {
+        "title": "BasiraPublishing en Cifras",
+        "items": [
+          { "value": "12", "label": "Plataformas integradas" },
+          { "value": "9", "label": "Idiomas soportados" },
+          { "value": "18", "label": "Países objetivo" },
+          { "value": "24/7", "label": "Disponibilidad" }
+        ]
+      },
+      "team": {
+        "title": "El Equipo",
+        "founder": {
+          "name": "Soule Saidou",
+          "role": "Fundador y Desarrollador Principal",
+          "bio": "Apasionado por las tecnologías web y la optimización de la presencia digital, creé BasiraPublishing para satisfacer la creciente necesidad de automatización y centralización en la gestión de redes sociales."
+        }
+      },
+      "contact_cta": {
+        "title": "¿Quiere saber más?",
+        "button": "Contáctenos"
+      }
+    },
+    "cookie_policy": {
+      "title": "Política de Cookies",
+      "subtitle": "Cómo utilizamos las cookies en BasiraPublishing",
+      "last_updated": "Última actualización: Enero 2025",
+      "sections": {
+        "introduction": {
+          "title": "Introducción",
+          "content": "Esta Política de Cookies explica cómo BasiraPublishing utiliza cookies y tecnologías similares para mejorar su experiencia en nuestra plataforma. Al utilizar BasiraPublishing, usted acepta el uso de cookies de conformidad con esta política."
+        },
+        "what_are_cookies": {
+          "title": "¿Qué es una Cookie?",
+          "content": "Una cookie es un pequeño archivo de texto almacenado en su dispositivo (ordenador, smartphone, tableta) cuando visita un sitio web. Las cookies permiten al sitio recordar sus preferencias y mejorar su experiencia de navegación."
+        },
+        "types_of_cookies": {
+          "title": "Tipos de Cookies Utilizadas",
+          "items": [
+            {
+              "title": "Cookies Esenciales (Necesarias)",
+              "description": "Estas cookies son esenciales para el funcionamiento de la plataforma. Permiten la autenticación, seguridad de sesión y navegación. No puede desactivarlas."
+            },
+            {
+              "title": "Cookies de Preferencias",
+              "description": "Estas cookies recuerdan sus elecciones (idioma de la interfaz, tema claro/oscuro, configuración de visualización). Mejoran su comodidad de usuario."
+            },
+            {
+              "title": "Cookies Analíticas",
+              "description": "Estas cookies nos ayudan a comprender cómo utiliza la plataforma (páginas visitadas, tiempo de visita, errores encontrados). Los datos son anonimizados y se utilizan únicamente para mejorar nuestros servicios."
+            },
+            {
+              "title": "Cookies de Rendimiento",
+              "description": "Estas cookies recopilan información sobre el rendimiento de la plataforma (tiempos de carga, errores técnicos) para optimizar la velocidad y fiabilidad."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "Fines de Uso",
+          "items": [
+            "Autenticación y seguridad: Mantener su sesión activa y proteger su cuenta",
+            "Preferencias de usuario: Recordar sus elecciones (idioma, tema, configuración)",
+            "Análisis: Medir el uso de la plataforma (vistas de página, funciones utilizadas)",
+            "Rendimiento: Optimizar tiempos de carga y detectar errores técnicos",
+            "Mejora continua: Identificar áreas de mejora en la experiencia de usuario",
+            "Cumplimiento OAuth: Almacenar temporalmente tokens de autenticación para redes sociales conectadas"
+          ]
+        },
+        "duration": {
+          "title": "Período de Conservación",
+          "content": "• Cookies de sesión: Se eliminan automáticamente al cerrar su navegador\n• Cookies persistentes: Se conservan hasta 12 meses como máximo\n• Cookies de preferencias: Se conservan hasta que se modifiquen o eliminen manualmente\n• Tokens OAuth: Se conservan mientras permanezca conectado a sus cuentas sociales"
+        },
+        "consent": {
+          "title": "Su Consentimiento",
+          "content": "Durante su primera visita a BasiraPublishing, mostramos un banner de consentimiento. Usted puede:\n• Aceptar todas las cookies (recomendado para una experiencia óptima)\n• Rechazar cookies no esenciales (solo se activarán las cookies necesarias)\n• Modificar sus preferencias en cualquier momento vía la configuración de su cuenta\n\nLas cookies esenciales no requieren consentimiento ya que son necesarias para el funcionamiento de la plataforma."
+        },
+        "manage_cookies": {
+          "title": "Gestionar Sus Cookies",
+          "content": "Puede controlar y eliminar las cookies de varias maneras:\n\n1. Vía Configuración de BasiraPublishing:\n   • Vaya a Configuración > Privacidad > Gestión de Cookies\n   • Active/desactive cada categoría de cookies\n\n2. Vía su Navegador:\n   • Chrome: Configuración > Privacidad y seguridad > Cookies\n   • Firefox: Opciones > Privacidad y seguridad > Cookies\n   • Safari: Preferencias > Privacidad > Cookies\n   • Edge: Configuración > Privacidad > Cookies\n\n3. Vía Herramientas de Terceros:\n   • Extensiones de navegador (Privacy Badger, uBlock Origin)\n   • Configuración de privacidad de su sistema operativo\n\nADVERTENCIA: Desactivar ciertas cookies puede afectar el funcionamiento de la plataforma (desconexiones frecuentes, pérdida de preferencias, errores de carga)."
+        }
+      },
+      "contact": {
+        "title": "¿Preguntas sobre las Cookies?",
+        "description": "Si tiene preguntas sobre nuestro uso de cookies, por favor contáctenos:"
+      }
+    },
+    "cookie_consent": {
+      "message": "Utilizamos cookies esenciales para asegurar el funcionamiento de la plataforma y cookies analíticas para mejorar su experiencia. Al continuar, acepta nuestro uso de cookies.",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "settings": "Configuración",
+      "learn_more": "Más información"
+    }
+  },
+  "api": {
+    "title": "Documentación API",
+    "subtitle": "Integra BasiraPublishing en tus aplicaciones",
+    "sections": {
+      "introduction": {
+        "title": "Introducción",
+        "content": "La API de BasiraPublishing te permite acceder programáticamente a todas las funciones de la plataforma: creación de publicaciones, gestión de cuentas, análisis y más.",
+        "note": "La API REST está actualmente en desarrollo y estará disponible en Q4 2025. Esta documentación es una vista previa de las próximas funciones."
+      },
+      "authentication": {
+        "title": "Autenticación",
+        "items": [
+          {
+            "title": "Claves API",
+            "description": "Genera tus claves API desde Configuración > Seguridad > Claves API"
+          },
+          {
+            "title": "Formato de autenticación",
+            "description": "Añade el encabezado: Authorization: Bearer TU_CLAVE_API"
+          },
+          {
+            "title": "Seguridad",
+            "description": "NUNCA compartas tus claves API. Usa variables de entorno."
+          }
+        ]
+      },
+      "endpoints": {
+        "title": "Endpoints Principales",
+        "items": [
+          {
+            "title": "POST /api/v1/posts",
+            "description": "Crea y publica contenido en una o más plataformas",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/analytics",
+            "description": "Recupera tus estadísticas y KPIs por plataforma o proyecto",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/accounts",
+            "description": "Lista todas tus cuentas conectadas con sus estados",
+            "method": "GET"
+          },
+          {
+            "title": "POST /api/v1/media/upload",
+            "description": "Sube imágenes/vídeos a tu biblioteca",
+            "method": "POST"
+          },
+          {
+            "title": "GET /api/v1/keywords",
+            "description": "Busca palabras clave y hashtags en tendencia",
+            "method": "GET"
+          },
+          {
+            "title": "GET /api/v1/projects",
+            "description": "Gestiona tus proyectos temáticos",
+            "method": "GET"
+          }
+        ]
+      },
+      "rate_limits": {
+        "title": "Límites de Uso",
+        "items": [
+          {
+            "title": "Plan Gratuito",
+            "description": "100 solicitudes / hora"
+          },
+          {
+            "title": "Plan Premium",
+            "description": "1000 solicitudes / hora"
+          },
+          {
+            "title": "Plan Enterprise",
+            "description": "10,000 solicitudes / hora (personalizable)"
+          },
+          {
+            "title": "Gestión de desbordamiento",
+            "description": "Encabezado X-RateLimit-Remaining para rastrear tus cuotas"
+          }
+        ]
+      },
+      "examples": {
+        "title": "Ejemplos de Código",
+        "items": [
+          {
+            "title": "JavaScript (Node.js)",
+            "description": "Publica una publicación multiplataforma con fetch()"
+          },
+          {
+            "title": "Python",
+            "description": "Recupera tus análisis con requests"
+          },
+          {
+            "title": "cURL",
+            "description": "Sube una imagen vía línea de comandos"
+          },
+          {
+            "title": "PHP",
+            "description": "Crea un proyecto y asocia cuentas"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title": "¿Interesado en la API?",
+      "description": "Únete a nuestra lista de espera para ser notificado tan pronto como se lance en Q4 2025 y acceder a la beta privada",
+      "button": "Unirse a la lista de espera"
+    }
+  },
+  "accessibility": {
+    "theme": {
+      "switch_to_light": "Cambiar a modo claro",
+      "switch_to_dark": "Cambiar a modo oscuro"
+    },
+    "language": {
+      "select": "Seleccionar un idioma",
+      "menu": "Menú de selección de idioma"
+    },
+    "modal": {
+      "close": "Cerrar"
+    },
+    "scroll": {
+      "to_top": "Volver arriba"
+    },
+    "sidebar": {
+      "toggle": "Mostrar/Ocultar barra lateral",
+      "title": "Barra lateral",
+      "description": "Muestra la barra lateral móvil"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "go_to_previous": "Ir a la página anterior",
+      "go_to_next": "Ir a la página siguiente",
+      "more_pages": "Más páginas"
+    }
+  }
+}

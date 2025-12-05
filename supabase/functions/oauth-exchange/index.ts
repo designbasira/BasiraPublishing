@@ -65,6 +65,11 @@ const platformConfigs: Record<string, {
     clientIdKey: 'THREADS_CLIENT_ID',
     clientSecretKey: 'THREADS_CLIENT_SECRET',
   },
+  snapchat: {
+    tokenUrl: 'https://accounts.snapchat.com/accounts/oauth2/token',
+    clientIdKey: 'SNAPCHAT_CLIENT_ID',
+    clientSecretKey: 'SNAPCHAT_CLIENT_SECRET',
+  },
 };
 
 serve(async (req: Request) => {

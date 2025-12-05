@@ -42,7 +42,10 @@
       "Bash(tasklist /FI 'IMAGENAME eq node.exe')",
       "Bash(git stash:*)",
       "Bash(python:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(npx supabase functions invoke:*)",
+      "Bash(del:*)",
+      "Bash(dir:*)"
     ],
     "deny": [],
     "ask": []
