@@ -54,35 +54,9 @@
       outDir: 'build',
       rollupOptions: {
         output: {
-          manualChunks(id) {
-            // Locale files - separate chunk for all translations
-            if (id.includes('/locales/') && id.endsWith('.json')) {
-              return 'locales';
-            }
-            // React core - loaded everywhere
-            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router-dom/')) {
-              return 'vendor-react';
-            }
-            // Animation library
-            if (id.includes('node_modules/motion/')) {
-              return 'vendor-motion';
-            }
-            // Charts - only used in analytics/dashboard
-            if (id.includes('node_modules/recharts/')) {
-              return 'vendor-charts';
-            }
-            // Supabase - auth and API
-            if (id.includes('node_modules/@supabase/')) {
-              return 'vendor-supabase';
-            }
-            // i18n libraries
-            if (id.includes('node_modules/i18next') || id.includes('node_modules/react-i18next')) {
-              return 'vendor-i18n';
-            }
-            // Radix UI primitives
-            if (id.includes('node_modules/@radix-ui/')) {
-              return 'vendor-radix';
-            }
+        manualChunks: {
+            // Only safe chunks that don't have React dependencies
+            'vendor-supabase': ['@supabase/supabase-js'],
           },
         },
       },

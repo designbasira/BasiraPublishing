@@ -625,63 +625,105 @@ export function CreatePostPage() {
         message: 'Upload des médias...',
       })));
 
+      // Check if publishing ONLY to Telegram (for fast direct upload)
+      const accountsToUseForCheck = selectedProjectId ? projectAccounts : connectedAccounts;
+      const selectedPlatforms = selectedAccountIds
+        .map(id => accountsToUseForCheck.find(acc => acc.id === id)?.platform)
+        .filter(Boolean);
+      const isTelegramOnly = selectedPlatforms.length > 0 &&
+        selectedPlatforms.every(p => p === 'telegram');
+
       // Convert Data URLs to public URLs if needed
       let finalMediaUrls: string[] | undefined = undefined;
+      let finalMediaBase64: string[] | undefined = undefined;
 
       if (imagePreviews.length > 0) {
-        finalMediaUrls = [];
-        const mediaService = new MediaService();
+        // FAST PATH: For Telegram-only, send base64 directly (no Supabase upload needed)
+        if (isTelegramOnly && imagePreviews[0]?.startsWith('data:')) {
+          console.log('[CreatePostPage] FAST PATH: Using direct base64 upload for Telegram');
 
-        for (let i = 0; i < imagePreviews.length; i++) {
-          const preview = imagePreviews[i];
+          // Update progress quickly
+          setPlatformProgress(prev => prev.map(p => ({
+            ...p,
+            status: 'uploading' as const,
+            progress: 25,
+            message: 'Préparation de l\'image...',
+          })));
 
-          // Check if it's a Data URL (base64) - needs to be uploaded first
-          if (preview.startsWith('data:')) {
-            console.log(`[CreatePostPage] Uploading image ${i + 1}/${imagePreviews.length} to storage...`);
+          // Send base64 directly - no upload needed!
+          finalMediaBase64 = imagePreviews.filter(p => p.startsWith('data:'));
 
-            try {
-              // Convert Data URL to File
-              const response = await fetch(preview);
-              const blob = await response.blob();
-              const file = new File([blob], `publish_${Date.now()}_${i}.jpg`, { type: blob.type || 'image/jpeg' });
+          console.log(`[CreatePostPage] Prepared ${finalMediaBase64.length} images for direct upload`);
+        } else {
+          // STANDARD PATH: Upload to Supabase Storage first (for other platforms)
+          finalMediaUrls = [];
+          const mediaService = new MediaService();
 
-              // Upload to Supabase Storage
-              const uploadedMedia = await mediaService.uploadFile(file, undefined, selectedProjectId);
+          for (let i = 0; i < imagePreviews.length; i++) {
+            const preview = imagePreviews[i];
 
-              if (uploadedMedia?.url) {
-                finalMediaUrls.push(uploadedMedia.url);
-                // Register for cleanup after publishing (to save storage space)
-                registerTemporaryFile(uploadedMedia.url);
-                console.log(`[CreatePostPage] Image uploaded: ${uploadedMedia.url}`);
+            // Check if it's a Data URL (base64) - needs to be uploaded first
+            if (preview.startsWith('data:')) {
+              console.log(`[CreatePostPage] Uploading image ${i + 1}/${imagePreviews.length} to storage...`);
 
-                // Update progress
-                const uploadProgress = Math.round((i + 1) / imagePreviews.length * 20) + 5;
+              try {
+                // Convert Data URL to File
+                const response = await fetch(preview);
+                const blob = await response.blob();
+                const file = new File([blob], `publish_${Date.now()}_${i}.jpg`, { type: blob.type || 'image/jpeg' });
+
+                // Upload to Supabase Storage with real-time progress
+                const uploadedMedia = await mediaService.uploadFile(
+                  file,
+                  (progress) => {
+                    // Update progress during upload (5% to 25% range for upload phase)
+                    const baseProgress = 5;
+                    const uploadProgress = baseProgress + Math.round(progress.percentage * 0.20);
+                    setPlatformProgress(prev => prev.map(p => ({
+                      ...p,
+                      status: 'uploading' as const,
+                      progress: uploadProgress,
+                      message: `Upload ${i + 1}/${imagePreviews.length}: ${progress.percentage}%`,
+                    })));
+                  },
+                  selectedProjectId
+                );
+
+                if (uploadedMedia?.url) {
+                  finalMediaUrls.push(uploadedMedia.url);
+                  // Register for cleanup after publishing (to save storage space)
+                  registerTemporaryFile(uploadedMedia.url);
+                  console.log(`[CreatePostPage] Image uploaded: ${uploadedMedia.url}`);
+
+                  // Update progress
+                  const uploadProgress = Math.round((i + 1) / imagePreviews.length * 20) + 5;
+                  setPlatformProgress(prev => prev.map(p => ({
+                    ...p,
+                    progress: uploadProgress,
+                    message: `Image ${i + 1}/${imagePreviews.length} uploadée`,
+                  })));
+                } else {
+                  console.error(`[CreatePostPage] Failed to upload image ${i + 1}`);
+                  toast.error(`Échec de l'upload de l'image ${i + 1}`);
+                }
+              } catch (uploadError) {
+                console.error(`[CreatePostPage] Error uploading image ${i + 1}:`, uploadError);
+                const errorMsg = uploadError instanceof Error ? uploadError.message : 'Erreur inconnue';
+                toast.error(`Erreur upload image ${i + 1}: ${errorMsg}`);
+
+                // Update progress to show upload error
                 setPlatformProgress(prev => prev.map(p => ({
                   ...p,
-                  progress: uploadProgress,
-                  message: `Image ${i + 1}/${imagePreviews.length} uploadée`,
+                  message: `Erreur upload: ${errorMsg.substring(0, 50)}...`,
                 })));
-              } else {
-                console.error(`[CreatePostPage] Failed to upload image ${i + 1}`);
-                toast.error(`Échec de l'upload de l'image ${i + 1}`);
+
+                // Continue without image - will publish text only
+                console.log('[CreatePostPage] Continuing without image due to upload error');
               }
-            } catch (uploadError) {
-              console.error(`[CreatePostPage] Error uploading image ${i + 1}:`, uploadError);
-              const errorMsg = uploadError instanceof Error ? uploadError.message : 'Erreur inconnue';
-              toast.error(`Erreur upload image ${i + 1}: ${errorMsg}`);
-
-              // Update progress to show upload error
-              setPlatformProgress(prev => prev.map(p => ({
-                ...p,
-                message: `Erreur upload: ${errorMsg.substring(0, 50)}...`,
-              })));
-
-              // Continue without image - will publish text only
-              console.log('[CreatePostPage] Continuing without image due to upload error');
+            } else {
+              // Already a public URL (from Media Library)
+              finalMediaUrls.push(preview);
             }
-          } else {
-            // Already a public URL (from Media Library)
-            finalMediaUrls.push(preview);
           }
         }
       } else if (videoPreview) {
@@ -692,7 +734,20 @@ export function CreatePostPage() {
 
           if (videoFile) {
             try {
-              const uploadedMedia = await mediaService.uploadFile(videoFile, undefined, selectedProjectId);
+              const uploadedMedia = await mediaService.uploadFile(
+                videoFile,
+                (progress) => {
+                  // Update progress during video upload (5% to 25% range)
+                  const uploadProgress = 5 + Math.round(progress.percentage * 0.20);
+                  setPlatformProgress(prev => prev.map(p => ({
+                    ...p,
+                    status: 'uploading' as const,
+                    progress: uploadProgress,
+                    message: `Upload vidéo: ${progress.percentage}%`,
+                  })));
+                },
+                selectedProjectId
+              );
               if (uploadedMedia?.url) {
                 finalMediaUrls = [uploadedMedia.url];
                 // Register for cleanup after publishing (to save storage space)
@@ -723,6 +778,7 @@ export function CreatePostPage() {
         {
           text: content,
           mediaUrls: finalMediaUrls,
+          mediaBase64: finalMediaBase64, // For direct Telegram upload (faster)
           mediaType: mediaType === 'none' ? undefined : mediaType,
           platformFormats,
         },

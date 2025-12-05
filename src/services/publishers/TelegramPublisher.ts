@@ -441,20 +441,47 @@ export class TelegramPublisher {
   /**
    * Publie un message via l'Edge Function (recommandé pour le client)
    * Utilise l'Edge Function pour ne pas exposer le token bot côté client
+   *
+   * @param chatId - ID du chat Telegram
+   * @param message - Texte du message
+   * @param photoUrl - URL de l'image (optionnel, pour images déjà uploadées)
+   * @param photoBase64 - Image en base64 (optionnel, pour upload direct - PLUS RAPIDE)
    */
   async publishViaEdgeFunction(
     chatId: string,
     message: string,
-    photoUrl?: string
+    photoUrl?: string,
+    photoBase64?: string
   ): Promise<PublishResult> {
     try {
-      logger.info('Publishing to Telegram via Edge Function', { chatId });
+      logger.info('Publishing to Telegram via Edge Function', {
+        chatId,
+        hasPhotoUrl: !!photoUrl,
+        hasPhotoBase64: !!photoBase64
+      });
 
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
       if (!supabaseUrl || !supabaseKey) {
         throw new Error('Supabase non configuré');
+      }
+
+      // Build request body - prefer base64 for faster upload
+      const body: Record<string, string> = {
+        chat_id: chatId,
+        message: message,
+      };
+
+      if (photoBase64) {
+        // Direct upload via base64 - FASTEST
+        body.photo_base64 = photoBase64;
+        body.photo_filename = `image_${Date.now()}.jpg`;
+        logger.info('Using direct base64 upload (fast path)');
+      } else if (photoUrl) {
+        // URL-based upload
+        body.photo_url = photoUrl;
+        logger.info('Using URL-based upload');
       }
 
       const response = await fetch(
@@ -465,11 +492,7 @@ export class TelegramPublisher {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${supabaseKey}`,
           },
-          body: JSON.stringify({
-            chat_id: chatId,
-            message: message,
-            photo_url: photoUrl,
-          }),
+          body: JSON.stringify(body),
         }
       );
 

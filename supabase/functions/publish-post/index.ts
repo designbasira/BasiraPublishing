@@ -18,10 +18,22 @@ interface PublishRequest {
   content: {
     text: string;
     media_urls?: string[];
+    media_base64?: string[]; // For direct upload (faster for Telegram)
     media_type?: 'image' | 'video' | 'carousel';
     platform_formats?: Record<string, string>;
   };
   scheduled_post_id?: string;
+}
+
+// Helper to decode base64 for direct upload
+function base64ToUint8Array(base64: string): Uint8Array {
+  const base64Data = base64.includes(',') ? base64.split(',')[1] : base64;
+  const binaryString = atob(base64Data);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes;
 }
 
 interface PublishResult {
@@ -363,45 +375,95 @@ async function publishToTelegram(
 
   const text = content.text || '';
   const photoUrl = content.media_urls?.[0];
+  const photoBase64 = content.media_base64?.[0];
 
   let result;
 
-  // Check if we have a valid photo URL (must be http/https, not base64 or blob)
-  const isValidPhotoUrl = photoUrl &&
-    (photoUrl.startsWith('http://') || photoUrl.startsWith('https://')) &&
-    !photoUrl.startsWith('data:') &&
-    !photoUrl.startsWith('blob:');
-
-  if (isValidPhotoUrl && content.media_type === 'image') {
-    // Try to send photo with caption
-    console.log(`[Telegram] Attempting to send photo: ${photoUrl.substring(0, 100)}...`);
+  // FAST PATH: Direct base64 upload (no need for Supabase Storage)
+  if (photoBase64 && content.media_type === 'image') {
+    console.log(`[Telegram] Using FAST direct base64 upload`);
 
     const sendPhotoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+
+    // Convert base64 to binary
+    const imageBytes = base64ToUint8Array(photoBase64);
+    const filename = `image_${Date.now()}.jpg`;
+
+    // Create multipart form data for direct upload
+    const formData = new FormData();
+    formData.append('chat_id', chatId);
+    formData.append('photo', new Blob([imageBytes], { type: 'image/jpeg' }), filename);
+    if (text) {
+      formData.append('caption', text);
+      formData.append('parse_mode', 'HTML');
+    }
+
     const photoResponse = await fetch(sendPhotoUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        photo: photoUrl,
-        caption: text,
-        parse_mode: 'HTML',
-      }),
+      body: formData,
     });
 
     result = await photoResponse.json();
+  }
+  // URL-based upload (slower, requires image to be already uploaded to Supabase)
+  else {
+    // Check if we have a valid photo URL (must be http/https, not base64 or blob)
+    const isValidPhotoUrl = photoUrl &&
+      (photoUrl.startsWith('http://') || photoUrl.startsWith('https://')) &&
+      !photoUrl.startsWith('data:') &&
+      !photoUrl.startsWith('blob:');
 
-    // If photo fails, fallback to text with link
-    if (!result.ok && result.description?.includes('wrong')) {
-      console.log(`[Telegram] Photo failed, falling back to text message`);
+    if (isValidPhotoUrl && content.media_type === 'image') {
+      // Try to send photo with caption
+      console.log(`[Telegram] Sending photo via URL: ${photoUrl.substring(0, 100)}...`);
 
-      const textWithLink = text + (text ? '\n\n' : '') + '📷 ' + photoUrl;
+      const sendPhotoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+      const photoResponse = await fetch(sendPhotoUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          photo: photoUrl,
+          caption: text,
+          parse_mode: 'HTML',
+        }),
+      });
+
+      result = await photoResponse.json();
+
+      // If photo fails, fallback to text with link
+      if (!result.ok && result.description?.includes('wrong')) {
+        console.log(`[Telegram] Photo failed, falling back to text message`);
+
+        const textWithLink = text + (text ? '\n\n' : '') + '📷 ' + photoUrl;
+        const sendMessageUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        const messageResponse = await fetch(sendMessageUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: textWithLink,
+            parse_mode: 'HTML',
+            disable_web_page_preview: false,
+          }),
+        });
+
+        result = await messageResponse.json();
+      }
+    } else {
+      // Send text message (with image link if photo URL exists but isn't valid for Telegram)
+      let finalText = text;
+      if (photoUrl && !isValidPhotoUrl) {
+        console.log(`[Telegram] Photo URL not valid for Telegram API, sending as text`);
+      }
+
       const sendMessageUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
       const messageResponse = await fetch(sendMessageUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: chatId,
-          text: textWithLink,
+          text: finalText || 'Message from BasiraPublishing',
           parse_mode: 'HTML',
           disable_web_page_preview: false,
         }),
@@ -409,26 +471,6 @@ async function publishToTelegram(
 
       result = await messageResponse.json();
     }
-  } else {
-    // Send text message (with image link if photo URL exists but isn't valid for Telegram)
-    let finalText = text;
-    if (photoUrl && !isValidPhotoUrl) {
-      console.log(`[Telegram] Photo URL not valid for Telegram API, sending as text`);
-    }
-
-    const sendMessageUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-    const messageResponse = await fetch(sendMessageUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: finalText || 'Message from BasiraPublishing',
-        parse_mode: 'HTML',
-        disable_web_page_preview: false,
-      }),
-    });
-
-    result = await messageResponse.json();
   }
 
   if (!result.ok) {

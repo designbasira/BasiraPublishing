@@ -21,6 +21,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import { ThemeToggle } from "./ThemeToggle";
 import { NotificationCenter } from "./NotificationCenter";
 import { TokenStatusAlert } from "./TokenStatusAlert";
+import { supabase } from "../lib/supabase";
 
 // Lazy load all dashboard pages for better performance
 const DashboardPage = lazy(() => import("./DashboardPage").then(m => ({ default: m.DashboardPage })));
@@ -126,20 +127,52 @@ export default function App() {
   const [userLoading, setUserLoading] = useState(true);
   const isMountedRef = useRef(true);
 
+  // Process scheduled posts when user loads the app
+  const processScheduledPosts = useCallback(async () => {
+    try {
+      console.log('[Dashboard] Checking for scheduled posts to process...');
+
+      // Call the Edge Function to process scheduled posts
+      const { data, error } = await supabase.functions.invoke('process-scheduled-posts');
+
+      if (error) {
+        console.error('[Dashboard] Error processing scheduled posts:', error);
+        return;
+      }
+
+      if (data?.processed > 0) {
+        console.log(`[Dashboard] Processed ${data.processed} scheduled posts:`, data);
+      } else {
+        console.log('[Dashboard] No scheduled posts to process');
+      }
+    } catch (err) {
+      console.error('[Dashboard] Exception processing scheduled posts:', err);
+    }
+  }, []);
+
   // Récupérer l'utilisateur connecté
   useEffect(() => {
     isMountedRef.current = true;
 
     async function loadUser() {
       try {
-        const supabase = getSupabaseClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        const supabaseClient = getSupabaseClient();
+        const { data: { user } } = await supabaseClient.auth.getUser();
 
         if (!isMountedRef.current) return;
 
         if (user) {
           console.log("[Dashboard] User logged in:", user);
           setUser(user);
+
+          // Process scheduled posts when user is loaded
+          processScheduledPosts();
+
+          // Set up interval to check every minute
+          const interval = setInterval(processScheduledPosts, 60000);
+
+          // Cleanup interval on unmount
+          return () => clearInterval(interval);
         } else {
           console.log("[Dashboard] No user logged in");
         }
@@ -157,7 +190,7 @@ export default function App() {
     return () => {
       isMountedRef.current = false;
     };
-  }, []);
+  }, [processScheduledPosts]);
 
   useEffect(() => {
     const checkMobile = () => {

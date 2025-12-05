@@ -70,34 +70,94 @@ export class MediaService {
 
       log.info('Starting Supabase Storage upload', { filePath, bucket: this.bucketName });
 
-      // Upload vers Supabase Storage with timeout
-      const uploadPromise = supabase.storage
-        .from(this.bucketName)
-        .upload(filePath, file, {
-          cacheControl: '3600',
-          upsert: false,
+      // Get the Supabase URL and session for direct upload with progress
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData?.session?.access_token;
+
+      if (!accessToken) {
+        throw new Error('Utilisateur non authentifié');
+      }
+
+      // Upload with XMLHttpRequest for real progress tracking
+      const uploadUrl = `${supabaseUrl}/storage/v1/object/${this.bucketName}/${filePath}`;
+
+      const uploadResult = await new Promise<{ success: boolean; error?: string }>((resolve) => {
+        const xhr = new XMLHttpRequest();
+
+        // Track when upload starts
+        xhr.upload.onloadstart = () => {
+          log.info('XHR upload started');
+          if (onProgress) {
+            onProgress({ loaded: 0, total: file.size, percentage: 0 });
+          }
+        };
+
+        // Track upload progress
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            const percentage = Math.round((event.loaded / event.total) * 100);
+            log.info('Upload progress', { loaded: event.loaded, total: event.total, percentage });
+            if (onProgress) {
+              onProgress({ loaded: event.loaded, total: event.total, percentage });
+            }
+          }
+        };
+
+        // Track when upload completes (before server response)
+        xhr.upload.onload = () => {
+          log.info('XHR upload data sent, waiting for server response...');
+          if (onProgress) {
+            onProgress({ loaded: file.size, total: file.size, percentage: 100 });
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve({ success: true });
+          } else {
+            const errorMsg = xhr.responseText || `HTTP ${xhr.status}`;
+            log.error('Upload failed', { status: xhr.status, response: errorMsg });
+            resolve({ success: false, error: errorMsg });
+          }
+        };
+
+        xhr.onerror = () => {
+          log.error('Upload network error');
+          resolve({ success: false, error: 'Erreur réseau lors de l\'upload' });
+        };
+
+        xhr.ontimeout = () => {
+          log.error('Upload timeout');
+          resolve({ success: false, error: 'Upload timeout après 5 minutes' });
+        };
+
+        // 5 minutes timeout for large video files
+        xhr.timeout = 300000;
+
+        xhr.open('POST', uploadUrl, true);
+        xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
+        xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+        xhr.setRequestHeader('x-upsert', 'true');
+
+        log.info('Starting XHR upload', {
+          url: uploadUrl,
+          fileType: file.type,
+          fileSize: file.size
         });
 
-      // Add 60 second timeout
-      const timeoutPromise = new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error('Upload timeout après 60 secondes')), 60000);
+        xhr.send(file);
       });
 
-      const { data: uploadData, error: uploadError } = await Promise.race([
-        uploadPromise,
-        timeoutPromise
-      ]) as Awaited<typeof uploadPromise>;
-
-      log.info('Supabase Storage upload completed', { uploadData, uploadError: uploadError?.message });
-
-      if (uploadError) {
-        // Si le bucket n'existe pas, on le crée
-        if (uploadError.message.includes('not found') || uploadError.message.includes('Bucket')) {
-          log.warn('Bucket not found or error, using local storage fallback', { error: uploadError.message });
+      if (!uploadResult.success) {
+        if (uploadResult.error?.includes('not found') || uploadResult.error?.includes('Bucket')) {
+          log.warn('Bucket not found or error, using local storage fallback', { error: uploadResult.error });
           return this.saveToLocalStorage(file, fileType, projectId);
         }
-        throw uploadError;
+        throw new Error(uploadResult.error || 'Upload failed');
       }
+
+      log.info('Supabase Storage upload completed successfully');
 
       if (onProgress) {
         onProgress({ loaded: file.size, total: file.size, percentage: 100 });

@@ -15,6 +15,8 @@ const corsHeaders = {
  * - chat_id: string (e.g., "-1001234567890")
  * - message: string (text content)
  * - photo_url?: string (optional - URL of image to send)
+ * - photo_base64?: string (optional - base64 encoded image for direct upload - FASTER)
+ * - photo_filename?: string (optional - filename for base64 image)
  * - parse_mode?: string (optional - "HTML" or "MarkdownV2", default: "HTML")
  *
  * Response:
@@ -22,6 +24,18 @@ const corsHeaders = {
  * - message_id?: number (if successful)
  * - error?: string (if failed)
  */
+
+// Helper to decode base64
+function base64ToUint8Array(base64: string): Uint8Array {
+  // Remove data URL prefix if present
+  const base64Data = base64.includes(',') ? base64.split(',')[1] : base64;
+  const binaryString = atob(base64Data);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes;
+}
 
 serve(async (req: Request) => {
   // Handle CORS preflight
@@ -43,7 +57,7 @@ serve(async (req: Request) => {
       );
     }
 
-    const { chat_id, message, photo_url, parse_mode = 'HTML' } = await req.json();
+    const { chat_id, message, photo_url, photo_base64, photo_filename, parse_mode = 'HTML' } = await req.json();
 
     if (!chat_id) {
       return new Response(
@@ -55,7 +69,7 @@ serve(async (req: Request) => {
       );
     }
 
-    if (!message && !photo_url) {
+    if (!message && !photo_url && !photo_base64) {
       return new Response(
         JSON.stringify({
           success: false,
@@ -69,9 +83,34 @@ serve(async (req: Request) => {
 
     let result;
 
-    if (photo_url) {
-      // Send photo with caption
-      console.log(`[telegram-publish] Sending photo: ${photo_url}`);
+    if (photo_base64) {
+      // FAST PATH: Direct upload from base64 using multipart/form-data
+      console.log(`[telegram-publish] Sending photo via direct upload (base64)`);
+
+      const sendPhotoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+
+      // Convert base64 to binary
+      const imageBytes = base64ToUint8Array(photo_base64);
+      const filename = photo_filename || 'image.jpg';
+
+      // Create multipart form data
+      const formData = new FormData();
+      formData.append('chat_id', chat_id);
+      formData.append('photo', new Blob([imageBytes], { type: 'image/jpeg' }), filename);
+      if (message) {
+        formData.append('caption', message);
+        formData.append('parse_mode', parse_mode);
+      }
+
+      const photoResponse = await fetch(sendPhotoUrl, {
+        method: 'POST',
+        body: formData,
+      });
+
+      result = await photoResponse.json();
+    } else if (photo_url) {
+      // Send photo with caption via URL
+      console.log(`[telegram-publish] Sending photo via URL: ${photo_url}`);
 
       const sendPhotoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
       const photoResponse = await fetch(sendPhotoUrl, {

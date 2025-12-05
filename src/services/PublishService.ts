@@ -11,6 +11,7 @@ import { ensureValidTokens } from './TokenService';
 export interface PublishContent {
   text: string;
   mediaUrls?: string[];
+  mediaBase64?: string[]; // For direct upload to Telegram (faster)
   mediaType?: 'image' | 'video' | 'carousel';
   platformFormats?: Record<string, string>;
 }
@@ -99,6 +100,7 @@ export async function publishToConnections(
         content: {
           text: content.text,
           media_urls: content.mediaUrls,
+          media_base64: content.mediaBase64, // For direct upload (Telegram)
           media_type: content.mediaType,
           platform_formats: content.platformFormats,
         },
@@ -261,6 +263,7 @@ export async function publishWithProgress(
         content: {
           text: content.text,
           media_urls: content.mediaUrls,
+          media_base64: content.mediaBase64, // For direct upload (Telegram)
           media_type: content.mediaType,
           platform_formats: content.platformFormats,
         },
