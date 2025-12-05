@@ -598,12 +598,32 @@ export function CreatePostPage() {
 
     setPublishing(true);
     setPublishResults({});
-    setPlatformProgress([]);
 
+    // Initialize progress for all selected accounts immediately
     const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
+    const initialProgress: PlatformProgressUpdate[] = selectedAccountIds.map(id => {
+      const account = accountsToUse.find(acc => acc.id === id);
+      return {
+        connectionId: id,
+        platform: account?.platform || 'unknown',
+        username: account?.username || 'unknown',
+        status: 'waiting' as const,
+        progress: 0,
+        message: 'Préparation...',
+      };
+    });
+    setPlatformProgress(initialProgress);
 
     try {
       console.log('[CreatePostPage] Publishing via secure Edge Function...');
+
+      // Update progress to show upload starting
+      setPlatformProgress(prev => prev.map(p => ({
+        ...p,
+        status: 'uploading' as const,
+        progress: 5,
+        message: 'Upload des médias...',
+      })));
 
       // Convert Data URLs to public URLs if needed
       let finalMediaUrls: string[] | undefined = undefined;
@@ -619,22 +639,35 @@ export function CreatePostPage() {
           if (preview.startsWith('data:')) {
             console.log(`[CreatePostPage] Uploading image ${i + 1}/${imagePreviews.length} to storage...`);
 
-            // Convert Data URL to File
-            const response = await fetch(preview);
-            const blob = await response.blob();
-            const file = new File([blob], `publish_${Date.now()}_${i}.jpg`, { type: blob.type || 'image/jpeg' });
+            try {
+              // Convert Data URL to File
+              const response = await fetch(preview);
+              const blob = await response.blob();
+              const file = new File([blob], `publish_${Date.now()}_${i}.jpg`, { type: blob.type || 'image/jpeg' });
 
-            // Upload to Supabase Storage
-            const uploadedMedia = await mediaService.uploadFile(file, undefined, selectedProjectId);
+              // Upload to Supabase Storage
+              const uploadedMedia = await mediaService.uploadFile(file, undefined, selectedProjectId);
 
-            if (uploadedMedia?.url) {
-              finalMediaUrls.push(uploadedMedia.url);
-              // Register for cleanup after publishing (to save storage space)
-              registerTemporaryFile(uploadedMedia.url);
-              console.log(`[CreatePostPage] Image uploaded: ${uploadedMedia.url}`);
-            } else {
-              console.error(`[CreatePostPage] Failed to upload image ${i + 1}`);
-              toast.error(`Échec de l'upload de l'image ${i + 1}`);
+              if (uploadedMedia?.url) {
+                finalMediaUrls.push(uploadedMedia.url);
+                // Register for cleanup after publishing (to save storage space)
+                registerTemporaryFile(uploadedMedia.url);
+                console.log(`[CreatePostPage] Image uploaded: ${uploadedMedia.url}`);
+
+                // Update progress
+                const uploadProgress = Math.round((i + 1) / imagePreviews.length * 20) + 5;
+                setPlatformProgress(prev => prev.map(p => ({
+                  ...p,
+                  progress: uploadProgress,
+                  message: `Image ${i + 1}/${imagePreviews.length} uploadée`,
+                })));
+              } else {
+                console.error(`[CreatePostPage] Failed to upload image ${i + 1}`);
+                toast.error(`Échec de l'upload de l'image ${i + 1}`);
+              }
+            } catch (uploadError) {
+              console.error(`[CreatePostPage] Error uploading image ${i + 1}:`, uploadError);
+              toast.error(`Erreur upload image ${i + 1}: ${uploadError instanceof Error ? uploadError.message : 'Erreur inconnue'}`);
             }
           } else {
             // Already a public URL (from Media Library)
@@ -648,18 +681,31 @@ export function CreatePostPage() {
           const mediaService = new MediaService();
 
           if (videoFile) {
-            const uploadedMedia = await mediaService.uploadFile(videoFile, undefined, selectedProjectId);
-            if (uploadedMedia?.url) {
-              finalMediaUrls = [uploadedMedia.url];
-              // Register for cleanup after publishing (to save storage space)
-              registerTemporaryFile(uploadedMedia.url);
-              console.log(`[CreatePostPage] Video uploaded: ${uploadedMedia.url}`);
+            try {
+              const uploadedMedia = await mediaService.uploadFile(videoFile, undefined, selectedProjectId);
+              if (uploadedMedia?.url) {
+                finalMediaUrls = [uploadedMedia.url];
+                // Register for cleanup after publishing (to save storage space)
+                registerTemporaryFile(uploadedMedia.url);
+                console.log(`[CreatePostPage] Video uploaded: ${uploadedMedia.url}`);
+              }
+            } catch (uploadError) {
+              console.error('[CreatePostPage] Error uploading video:', uploadError);
+              toast.error(`Erreur upload vidéo: ${uploadError instanceof Error ? uploadError.message : 'Erreur inconnue'}`);
             }
           }
         } else {
           finalMediaUrls = [videoPreview];
         }
       }
+
+      // Update progress to show publishing starting
+      setPlatformProgress(prev => prev.map(p => ({
+        ...p,
+        status: 'publishing' as const,
+        progress: 30,
+        message: 'Publication en cours...',
+      })));
 
       // Use the new secure PublishService with progress tracking
       const response = await publishWithProgress(
@@ -760,7 +806,16 @@ export function CreatePostPage() {
 
     } catch (error) {
       console.error('[CreatePostPage] Publish error:', error);
-      toast.error(error instanceof Error ? error.message : 'Erreur lors de la publication');
+      const errorMessage = error instanceof Error ? error.message : 'Erreur lors de la publication';
+      toast.error(errorMessage);
+
+      // Update progress bars to show error state
+      setPlatformProgress(prev => prev.map(p => ({
+        ...p,
+        status: 'error' as const,
+        progress: 100,
+        message: errorMessage,
+      })));
     } finally {
       setPublishing(false);
     }
