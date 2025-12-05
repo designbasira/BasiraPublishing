@@ -667,7 +667,17 @@ export function CreatePostPage() {
               }
             } catch (uploadError) {
               console.error(`[CreatePostPage] Error uploading image ${i + 1}:`, uploadError);
-              toast.error(`Erreur upload image ${i + 1}: ${uploadError instanceof Error ? uploadError.message : 'Erreur inconnue'}`);
+              const errorMsg = uploadError instanceof Error ? uploadError.message : 'Erreur inconnue';
+              toast.error(`Erreur upload image ${i + 1}: ${errorMsg}`);
+
+              // Update progress to show upload error
+              setPlatformProgress(prev => prev.map(p => ({
+                ...p,
+                message: `Erreur upload: ${errorMsg.substring(0, 50)}...`,
+              })));
+
+              // Continue without image - will publish text only
+              console.log('[CreatePostPage] Continuing without image due to upload error');
             }
           } else {
             // Already a public URL (from Media Library)

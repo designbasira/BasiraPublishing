@@ -48,7 +48,7 @@ export class MediaService {
     projectId?: string | null
   ): Promise<MediaFile | null> {
     try {
-      log.info('Uploading file', { fileName: file.name, projectId });
+      log.info('Uploading file', { fileName: file.name, fileSize: file.size, projectId });
 
       // Vérifier le type de fichier
       const fileType = file.type.startsWith('image/') ? 'image' :
@@ -68,18 +68,32 @@ export class MediaService {
         onProgress({ loaded: 0, total: file.size, percentage: 0 });
       }
 
-      // Upload vers Supabase Storage
-      const { data: uploadData, error: uploadError } = await supabase.storage
+      log.info('Starting Supabase Storage upload', { filePath, bucket: this.bucketName });
+
+      // Upload vers Supabase Storage with timeout
+      const uploadPromise = supabase.storage
         .from(this.bucketName)
         .upload(filePath, file, {
           cacheControl: '3600',
           upsert: false,
         });
 
+      // Add 60 second timeout
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error('Upload timeout après 60 secondes')), 60000);
+      });
+
+      const { data: uploadData, error: uploadError } = await Promise.race([
+        uploadPromise,
+        timeoutPromise
+      ]) as Awaited<typeof uploadPromise>;
+
+      log.info('Supabase Storage upload completed', { uploadData, uploadError: uploadError?.message });
+
       if (uploadError) {
         // Si le bucket n'existe pas, on le crée
-        if (uploadError.message.includes('not found')) {
-          log.warn('Bucket not found, using local storage fallback');
+        if (uploadError.message.includes('not found') || uploadError.message.includes('Bucket')) {
+          log.warn('Bucket not found or error, using local storage fallback', { error: uploadError.message });
           return this.saveToLocalStorage(file, fileType, projectId);
         }
         throw uploadError;
@@ -146,8 +160,8 @@ export class MediaService {
       };
     } catch (err) {
       log.error('Error uploading file', err);
-      // Fallback vers le stockage local
-      return this.saveToLocalStorage(file, file.type.startsWith('image/') ? 'image' : 'video', projectId);
+      // Throw the error instead of falling back to base64 (which doesn't work for publishing)
+      throw new Error(`Upload failed: ${err instanceof Error ? err.message : 'Unknown error'}`);
     }
   }
 

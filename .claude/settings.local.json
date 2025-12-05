@@ -45,7 +45,9 @@
       "Bash(npm install:*)",
       "Bash(npx supabase functions invoke:*)",
       "Bash(del:*)",
-      "Bash(dir:*)"
+      "Bash(dir:*)",
+      "Bash(npx supabase:*)",
+      "Bash(npm uninstall:*)"
     ],
     "deny": [],
     "ask": []

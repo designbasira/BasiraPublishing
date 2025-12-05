@@ -1,9 +1,16 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import HttpBackend from 'i18next-http-backend';
 
-// Only import French as default/fallback - others loaded dynamically
+// Import all locales statically for reliability
 import fr from '../locales/fr.json';
+import en from '../locales/en.json';
+import es from '../locales/es.json';
+import it from '../locales/it.json';
+import ptBR from '../locales/pt-BR.json';
+import zh from '../locales/zh.json';
+import ja from '../locales/ja.json';
+import ko from '../locales/ko.json';
+import id from '../locales/id.json';
 
 /**
  * Clé localStorage pour la langue
@@ -62,34 +69,40 @@ function getInitialLanguage(): SupportedLanguage {
 /**
  * Change la langue et la sauvegarde
  */
-export function changeLanguage(languageCode: string): Promise<void> {
+export async function changeLanguage(languageCode: string): Promise<void> {
   console.log('[i18n] Changement de langue vers:', languageCode);
   localStorage.setItem(LANGUAGE_STORAGE_KEY, languageCode);
-  return i18n.changeLanguage(languageCode);
+
+  try {
+    await i18n.changeLanguage(languageCode);
+    console.log('[i18n] Langue changée avec succès:', languageCode);
+  } catch (error) {
+    console.error('[i18n] Erreur lors du changement de langue:', error);
+    throw error;
+  }
 }
 
 // Initialiser i18n avec la langue sauvegardée ou détectée
 const initialLanguage = getInitialLanguage();
 
 i18n
-  .use(HttpBackend) // Load translations from /locales/*.json dynamically
   .use(initReactI18next)
   .init({
-    // Preload French as it's the default - others loaded on demand
+    // All languages loaded statically for instant switching
     resources: {
       fr: { translation: fr },
-    },
-    // Backend configuration for dynamic loading
-    backend: {
-      loadPath: '/locales/{{lng}}.json',
+      en: { translation: en },
+      es: { translation: es },
+      it: { translation: it },
+      'pt-BR': { translation: ptBR },
+      zh: { translation: zh },
+      ja: { translation: ja },
+      ko: { translation: ko },
+      id: { translation: id },
     },
     lng: initialLanguage,
     fallbackLng: 'fr',
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
-    // Only load current language, not all
-    load: 'currentOnly',
-    // Preload only French, load others on demand
-    preload: ['fr'],
     interpolation: {
       escapeValue: false,
     },

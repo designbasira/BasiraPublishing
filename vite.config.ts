@@ -54,29 +54,35 @@
       outDir: 'build',
       rollupOptions: {
         output: {
-          manualChunks: {
+          manualChunks(id) {
+            // Locale files - separate chunk for all translations
+            if (id.includes('/locales/') && id.endsWith('.json')) {
+              return 'locales';
+            }
             // React core - loaded everywhere
-            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-            // Animation library - large, can be deferred
-            'vendor-motion': ['motion'],
+            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router-dom/')) {
+              return 'vendor-react';
+            }
+            // Animation library
+            if (id.includes('node_modules/motion/')) {
+              return 'vendor-motion';
+            }
             // Charts - only used in analytics/dashboard
-            'vendor-charts': ['recharts'],
+            if (id.includes('node_modules/recharts/')) {
+              return 'vendor-charts';
+            }
             // Supabase - auth and API
-            'vendor-supabase': ['@supabase/supabase-js'],
-            // i18n - translations
-            'vendor-i18n': ['i18next', 'react-i18next'],
+            if (id.includes('node_modules/@supabase/')) {
+              return 'vendor-supabase';
+            }
+            // i18n libraries
+            if (id.includes('node_modules/i18next') || id.includes('node_modules/react-i18next')) {
+              return 'vendor-i18n';
+            }
             // Radix UI primitives
-            'vendor-radix': [
-              '@radix-ui/react-dialog',
-              '@radix-ui/react-dropdown-menu',
-              '@radix-ui/react-popover',
-              '@radix-ui/react-select',
-              '@radix-ui/react-tabs',
-              '@radix-ui/react-tooltip',
-              '@radix-ui/react-switch',
-              '@radix-ui/react-checkbox',
-              '@radix-ui/react-scroll-area',
-            ],
+            if (id.includes('node_modules/@radix-ui/')) {
+              return 'vendor-radix';
+            }
           },
         },
       },
