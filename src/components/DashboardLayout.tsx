@@ -338,7 +338,7 @@ export default function App() {
             animate={{ x: 0 }}
             exit={{ x: -280 }}
             transition={{ type: "spring", damping: 20 }}
-            className={`w-[280px] flex flex-col ${
+            className={`w-[280px] flex flex-col h-screen ${
               isMobile ? "fixed inset-y-0 left-0 z-50" : "relative"
             }`}
             style={{
@@ -347,6 +347,7 @@ export default function App() {
                 : 'var(--bg-secondary)',
               borderRight: `1px solid var(--border-primary)`,
               backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+              maxHeight: '100vh',
             }}
           >
             {/* Logo + Theme Toggle */}
@@ -431,8 +432,8 @@ export default function App() {
               })}
             </nav>
 
-            {/* User Profile */}
-            <div className="p-4" style={{ borderTop: '1px solid var(--border-primary)' }}>
+            {/* User Profile - always visible at bottom */}
+            <div className="p-4 flex-shrink-0" style={{ borderTop: '1px solid var(--border-primary)' }}>
               {userLoading ? (
                 <div className="flex items-center justify-center p-3">
                   <div
