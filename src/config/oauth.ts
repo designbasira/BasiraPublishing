@@ -245,15 +245,15 @@ export const pinterestConfig: OAuthConfig = {
  * 2. Activer Login Kit
  * 3. Ajouter le Redirect URI: https://basirapublishing.com/auth/callback/snapchat
  * 4. Générer le Confidential Client ID + Secret
- * 5. Ajouter un Demo User (votre username Snapchat)
- * 6. Ajouter Platform Identifier avec Origin: https://basirapublishing.com
+ * 5. Redirect URI: https://basirapublishing.com/auth/callback/snapchat
+ * 6. Platform Identifier Origin: https://basirapublishing.com
  *
- * NOTE: L'app doit être en mode "Staging" avec un Demo User configuré pour tester
+ * STATUS: PRODUCTION (Approved December 2025)
  */
 export const snapchatConfig: OAuthConfig = {
-  // IMPORTANT: trim() pour éviter les caractères invisibles (\n, espaces) qui causent "Something Went Wrong"
-  clientId: (import.meta.env.VITE_SNAPCHAT_CLIENT_ID || '4ce39c57-1e32-4cca-9f68-ccb0b48b8af4').trim(),
-  clientSecret: (import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || 'bdbShQy9rFqjM5QrHv9hSocsCkdzp8jd7x3zSNDdFj4').trim(),
+  // PRODUCTION credentials - Confidential OAuth 2.0 Client ID
+  clientId: (import.meta.env.VITE_SNAPCHAT_CLIENT_ID || 'a6ac5898-9f81-4f76-b90e-a920271ba7f4').trim(),
+  clientSecret: (import.meta.env.VITE_SNAPCHAT_CLIENT_SECRET || 'Bf5sKStd8hgGi04BeKoXJjKhtRIN8E_mAe4WRJ8_bXg').trim(),
   redirectUri: getRedirectUri('snapchat'),
   authorizationUrl: 'https://accounts.snapchat.com/accounts/oauth2/auth',
   tokenUrl: 'https://accounts.snapchat.com/accounts/oauth2/token',
