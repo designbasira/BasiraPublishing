@@ -24,6 +24,7 @@ import { publishWithProgress, registerTemporaryFile, cleanupTemporaryFiles, Plat
 import { PublishProgressBars } from "./PublishProgressBars";
 import { TokenStatusAlert } from "./TokenStatusAlert";
 import { useTokenRefresh } from "../hooks/useTokenRefresh";
+import { SnapchatShareButton } from "./SnapchatShareButton";
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -39,6 +40,14 @@ const socialPlatforms = [
   { id: "reddit", name: "Reddit", icon: MessageSquare, color: "#FF4500" },
   { id: "telegram", name: "Telegram", icon: Send, color: "#0088cc" },
 ];
+
+// Platforms that don't support automatic publishing via API
+// snapchat: uses Creative Kit (requires user interaction via share button)
+// whatsapp: requires Business API special configuration
+const NON_AUTO_PUBLISHABLE_PLATFORMS = ['whatsapp'];
+
+// Platforms that use Creative Kit (share button instead of auto-publish)
+const CREATIVE_KIT_PLATFORMS = ['snapchat'];
 
 interface ConnectedAccount {
   id: string;
@@ -267,9 +276,30 @@ export function CreatePostPage() {
   };
 
   // Récupérer les comptes à afficher selon le contexte
+  // Filtre les plateformes qui ne supportent pas la publication automatique
   const getAccountsToDisplay = (): ConnectedAccount[] => {
     const accounts = selectedProjectId ? projectAccounts : connectedAccounts;
-    return accounts.filter(acc => acc.connected);
+    return accounts.filter(acc =>
+      acc.connected &&
+      !NON_AUTO_PUBLISHABLE_PLATFORMS.includes(acc.platform.toLowerCase())
+    );
+  };
+
+  // Check if any selected account uses Creative Kit (Snapchat)
+  const hasCreativeKitAccount = (): boolean => {
+    const accounts = getAccountsToDisplay();
+    return selectedAccountIds.some(id => {
+      const account = accounts.find(acc => acc.id === id);
+      return account && CREATIVE_KIT_PLATFORMS.includes(account.platform.toLowerCase());
+    });
+  };
+
+  // Get Snapchat accounts for Creative Kit
+  const getSnapchatAccounts = (): ConnectedAccount[] => {
+    return getAccountsToDisplay().filter(acc =>
+      CREATIVE_KIT_PLATFORMS.includes(acc.platform.toLowerCase()) &&
+      selectedAccountIds.includes(acc.id)
+    );
   };
 
   // Image handling (single)
@@ -1511,6 +1541,32 @@ export function CreatePostPage() {
                   )}
                 </Button>
               </div>
+
+              {/* Snapchat Creative Kit - Share Button */}
+              {hasCreativeKitAccount() && (
+                <div className="mt-4 p-4 rounded-lg border border-yellow-500/30 bg-yellow-500/10">
+                  <div className="flex items-start gap-3">
+                    <Camera className="w-5 h-5 text-yellow-400 mt-0.5 flex-shrink-0" />
+                    <div className="flex-1">
+                      <p className="text-sm text-yellow-300 font-medium mb-2">
+                        Snapchat utilise Creative Kit
+                      </p>
+                      <p className="text-xs text-muted-foreground mb-3">
+                        Cliquez ci-dessous pour ouvrir Snapchat avec votre contenu. Vous devrez confirmer le partage dans l'app.
+                      </p>
+                      <SnapchatShareButton
+                        shareUrl={window.location.href}
+                        stickerUrl={imagePreviews[0] || undefined}
+                        caption={content}
+                        onShareStart={() => console.log('[Snapchat] Share started')}
+                        onShareComplete={() => {
+                          toast.success('Contenu envoyé vers Snapchat !');
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Publishing Progress Bars */}
               <PublishProgressBars

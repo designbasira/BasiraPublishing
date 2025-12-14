@@ -522,6 +522,11 @@ async function publishToplatform(
       return publishToThreads(connection, content);
     case 'telegram':
       return publishToTelegram(connection, content);
+    case 'snapchat':
+      // Snapchat Creative Kit requires user interaction - cannot publish automatically
+      throw new Error('Snapchat utilise Creative Kit - utilisez le bouton "Partager sur Snapchat" pour publier.');
+    case 'whatsapp':
+      throw new Error('WhatsApp Business API nécessite une configuration spéciale. Contactez le support.');
     default:
       throw new Error(`Unsupported platform: ${connection.platform}`);
   }
