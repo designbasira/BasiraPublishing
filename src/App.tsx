@@ -88,14 +88,32 @@ function App() {
 
     // Initialisation de l'auth - une seule fois
     const initializeAuth = async () => {
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
+      // Timeout de sécurité pour éviter le blocage infini
+      const timeoutId = setTimeout(() => {
+        console.warn('[App] Auth initialization timeout - forcing unauthenticated state');
+        if (isMountedRef.current && !authCheckCompleteRef.current) {
+          setIsAuthenticated(false);
+          authCheckCompleteRef.current = true;
+          setAuthReady(true);
+        }
+      }, 10000); // 10 secondes max
 
-        if (!isMountedRef.current) return;
+      try {
+        console.log('[App] Starting auth initialization...');
+        const { data: { session } } = await supabase.auth.getSession();
+        console.log('[App] Got session:', session ? 'yes' : 'no');
+
+        if (!isMountedRef.current) {
+          clearTimeout(timeoutId);
+          return;
+        }
 
         if (session?.user) {
           const exists = await checkUserExists();
-          if (!isMountedRef.current) return;
+          if (!isMountedRef.current) {
+            clearTimeout(timeoutId);
+            return;
+          }
 
           if (exists) {
             setIsAuthenticated(true);
@@ -109,6 +127,7 @@ function App() {
           setIsAuthenticated(false);
         }
       } finally {
+        clearTimeout(timeoutId);
         if (isMountedRef.current) {
           authCheckCompleteRef.current = true;
           setAuthReady(true);
