@@ -49,8 +49,10 @@ export function isTokenExpired(
  */
 export async function validateToken(connectionId: string): Promise<TokenValidationResult> {
   try {
+    // Utiliser la vue social_connections_decrypted pour déchiffrer automatiquement les tokens
+    // Voir: supabase/migrations/001_setup_encryption.sql
     const { data: connection, error } = await supabase
-      .from('social_connections')
+      .from('social_connections_decrypted')
       .select('access_token, expires_at, connected')
       .eq('id', connectionId)
       .single();
@@ -103,8 +105,9 @@ export async function validateTokens(
   const results = new Map<string, TokenValidationResult>();
 
   try {
+    // Utiliser la vue social_connections_decrypted pour déchiffrer automatiquement les tokens
     const { data: connections, error } = await supabase
-      .from('social_connections')
+      .from('social_connections_decrypted')
       .select('id, access_token, expires_at, connected, platform, username')
       .in('id', connectionIds);
 

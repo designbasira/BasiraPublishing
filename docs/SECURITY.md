@@ -160,20 +160,21 @@ await supabase.rpc('save_encrypted_connection', {
 
 #### Chiffrement avec pgcrypto (Supabase)
 
-**✅ IMPLÉMENTÉ - Chiffrement automatique des tokens OAuth**
+**✅ IMPLÉMENTÉ - Chiffrement automatique des tokens OAuth** (23 décembre 2025)
 
-Tous les tokens sont chiffrés au repos avec AES-256 via triggers PostgreSQL.
+**100% des tokens OAuth sont chiffrés** avec AES-256 via triggers PostgreSQL automatiques.
 
 **Architecture:**
-- **Algorithme:** AES-256-GCM (pgcrypto)
-- **Clé:** Stockée dans Supabase Vault (isolée du code)
-- **Trigger:** Chiffrement automatique à l'insertion/mise à jour
-- **Déchiffrement:** Via RPC sécurisées côté serveur
+- **Algorithme:** AES-256 avec compression (pgcrypto)
+- **Clé:** Stockée dans Supabase Vault (isolée du code, configurée le 5 nov 2025)
+- **Trigger:** Chiffrement automatique à l'insertion/mise à jour (`auto_encrypt_tokens()`)
+- **Déchiffrement:** Via vue SQL `social_connections_decrypted`
+- **Status:** 8/8 connexions chiffrées ✅
 
 **Migrations déployées:**
-1. `001_setup_encryption.sql` - Configuration pgcrypto + fonctions
-2. `012a_enable_token_encryption.sql` - Triggers automatiques
-3. `030_social_connections_rpc.sql` - Fonctions RPC déchiffrement
+1. `001_setup_encryption.sql` - Configuration pgcrypto + fonctions (27 nov 2025)
+2. `012a_enable_token_encryption.sql` - Triggers automatiques (27 nov 2025)
+3. `033_encrypt_remaining_tokens.sql` - Migration des tokens existants (23 déc 2025)
 
 **Configuration requise:**
 
@@ -213,32 +214,79 @@ SELECT decrypt_token('wcBMA2Z8SXYK5KqxAQwA...');
 **Utilisation dans le code:**
 
 ```typescript
-// INSERTION: Les tokens sont automatiquement chiffrés par trigger
+// ✅ INSERTION: Les tokens sont automatiquement chiffrés par le trigger
 const { data, error } = await supabase
   .from('social_connections')
   .insert({
     platform: 'instagram',
-    access_token: 'ya29.a0AfH6SMB...', // Chiffré automatiquement
-    refresh_token: '1//0gFt...'         // Chiffré automatiquement
+    access_token: 'ya29.a0AfH6SMB...', // Chiffré automatiquement par trigger
+    refresh_token: '1//0gFt...'         // Chiffré automatiquement par trigger
   });
+// Le trigger auto_encrypt_tokens() chiffre les tokens avant insertion
+// tokens_encrypted sera automatiquement mis à TRUE
 
-// LECTURE: Utiliser RPC pour déchiffrer automatiquement
-const { data } = await supabase
-  .rpc('get_social_connections_decrypted', {
-    p_connected_only: true
-  });
-// Les tokens sont retournés déchiffrés
+// ✅ LECTURE: Utiliser la vue social_connections_decrypted
+const { data: connection } = await supabase
+  .from('social_connections_decrypted') // Vue avec déchiffrement automatique
+  .select('id, platform, username, access_token, refresh_token, expires_at')
+  .eq('id', connectionId)
+  .single();
+// Les tokens sont retournés déchiffrés et prêts à l'emploi
+
+// ❌ INCORRECT - Retourne des tokens chiffrés (inutilisables)
+const { data: connection } = await supabase
+  .from('social_connections') // Table sans déchiffrement
+  .select('access_token')
+  .eq('id', connectionId);
+// connection.access_token sera une chaîne base64 chiffrée
 ```
+
+**Fichiers utilisant le déchiffrement automatique:**
+- `src/services/TokenService.ts` - Fonctions `validateToken()` et `validateTokens()`
+  - Utilise `social_connections_decrypted` pour lire les tokens déchiffrés
+  - Permet la validation et le refresh des tokens OAuth
 
 **Vérifier le statut de chiffrement:**
 
 ```sql
 -- Compter les tokens chiffrés vs non-chiffrés
 SELECT
-  COUNT(*) AS total,
-  COUNT(*) FILTER (WHERE tokens_encrypted = TRUE) AS encrypted,
-  ROUND(100.0 * COUNT(*) FILTER (WHERE tokens_encrypted = TRUE) / COUNT(*), 2) AS percentage
+  COUNT(*) AS total_connections,
+  COUNT(CASE WHEN tokens_encrypted = TRUE THEN 1 END) AS encrypted_connections,
+  COUNT(CASE WHEN tokens_encrypted = FALSE OR tokens_encrypted IS NULL THEN 1 END) AS unencrypted_connections,
+  ROUND(100.0 * COUNT(CASE WHEN tokens_encrypted = TRUE THEN 1 END) / COUNT(*), 2) AS percentage_encrypted
 FROM social_connections;
+
+-- Résultat attendu (23 déc 2025):
+-- total_connections: 8
+-- encrypted_connections: 8
+-- unencrypted_connections: 0
+-- percentage_encrypted: 100.00
+```
+
+**Vérifier que les fonctions et la vue existent:**
+
+```sql
+-- Vérifier les fonctions de chiffrement
+SELECT routine_name, routine_type
+FROM information_schema.routines
+WHERE routine_schema = 'public'
+  AND routine_name IN ('encrypt_token', 'decrypt_token', 'auto_encrypt_tokens')
+ORDER BY routine_name;
+-- Résultat attendu : 3 fonctions
+
+-- Vérifier que la vue déchiffrée existe
+SELECT table_name, table_type
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_name = 'social_connections_decrypted';
+-- Résultat attendu : 1 vue (VIEW)
+
+-- Vérifier que le trigger est actif
+SELECT trigger_name, event_manipulation, event_object_table
+FROM information_schema.triggers
+WHERE trigger_name = 'trigger_auto_encrypt_tokens';
+-- Résultat attendu : trigger sur INSERT et UPDATE
 ```
 
 **Rotation de clé:**
