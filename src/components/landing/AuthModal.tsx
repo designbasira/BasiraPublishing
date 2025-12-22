@@ -86,7 +86,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
         // La redirection vers le dashboard est gérée automatiquement par App.tsx via onAuthStateChange
       }
     } catch (err: any) {
-      console.error("Erreur d'authentification:", err);
+      log.error("Erreur d'authentification", err);
       setError(err.message || "Une erreur est survenue");
     } finally {
       setLoading(false);

@@ -235,7 +235,7 @@ class StockImagesIntegrationService {
       promises.push(
         this.searchUnsplash(params)
           .then((result) => results.set('unsplash', result))
-          .catch((error) => console.error('[Unsplash] Search error:', error))
+          .catch((error) => log.error('Unsplash search error', error))
       );
     }
 
@@ -243,7 +243,7 @@ class StockImagesIntegrationService {
       promises.push(
         this.searchPexels(params)
           .then((result) => results.set('pexels', result))
-          .catch((error) => console.error('[Pexels] Search error:', error))
+          .catch((error) => log.error('Pexels search error', error))
       );
     }
 

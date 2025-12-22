@@ -233,7 +233,7 @@ export class OAuthManager {
         sessionStorage.removeItem('twitter_code_verifier');
       }
 
-      console.log(`[OAuth] Exchanging code for tokens on ${platform}`, {
+      log.debug('Exchanging code for tokens on ${platform}', {
         tokenUrl: config.tokenUrl,
         redirectUri: config.redirectUri,
         hasCode: !!code,
@@ -289,7 +289,7 @@ export class OAuthManager {
 
         if (!response.ok) {
           const errorText = await response.text();
-          console.error(`[OAuth] Error exchanging code for ${platform}:`, {
+          log.error('Error exchanging code for ${platform}', {
             status: response.status,
             statusText: response.statusText,
             error: errorText,
@@ -324,7 +324,7 @@ export class OAuthManager {
       // Note: Snapchat Login Kit API aussi nécessite Edge Function
       const platformsRequiringEdgeFunction = ['twitter', 'tiktok', 'linkedin', 'pinterest', 'reddit', 'threads', 'snapchat'];
 
-      console.log(`[OAuth] Fetching profile for ${platform}`, {
+      log.debug('Fetching profile for ${platform}', {
         hasAccessToken: !!accessToken,
         usingEdgeFunction: platformsRequiringEdgeFunction.includes(platform)
       });
@@ -386,7 +386,7 @@ export class OAuthManager {
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.error(`[OAuth] Error fetching profile for ${platform}:`, {
+        log.error('Error fetching profile for ${platform}', {
           status: response.status,
           statusText: response.statusText,
           error: errorText

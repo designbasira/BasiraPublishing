@@ -71,7 +71,7 @@ export class YouTubeAnalytics {
       const stats = channel.statistics || {};
       const snippet = channel.snippet || {};
 
-      console.log('[YouTubeAnalytics] Channel data received:', {
+      log.debug('Channel data received', {
         id: channel.id,
         name: snippet.title,
         subscribers: stats.subscriberCount,

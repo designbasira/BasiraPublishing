@@ -356,7 +356,7 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   log.debug('[generateAuthUrl] Platform: ${platform}', config);
 
   if (!config || !config.clientId) {
-    console.error(`OAuth config not found or incomplete for ${platform}`, {
+    log.error('OAuth config not found or incomplete for ${platform}', {
       config,
       clientId: config?.clientId,
       hasConfig: !!config
