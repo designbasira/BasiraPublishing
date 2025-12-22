@@ -13,6 +13,9 @@ import { useTranslation } from "react-i18next";
 import { useToast, ToastContainer } from "./ui/toast";
 import { useTheme } from "../contexts/ThemeContext";
 import { TelegramLoginButton } from "./TelegramLoginButton";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('ConnectedAccountsPage');
 
 interface SocialAccount {
   id: number;
@@ -62,7 +65,7 @@ export function ConnectedAccountsPage() {
   // Update selectedProjectId when URL param changes
   useEffect(() => {
     if (projectId) {
-      console.log('[ConnectedAccountsPage] Project from URL:', projectId);
+      log.debug('Project from URL:', projectId);
       setSelectedProjectId(projectId);
     } else {
       setSelectedProjectId(null);
@@ -90,7 +93,7 @@ export function ConnectedAccountsPage() {
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (!document.hidden) {
-        console.log('[ConnectedAccountsPage] Page became visible, reloading connections...');
+        log.debug('Page became visible, reloading connections...');
         loadConnections();
       }
     };
@@ -113,7 +116,7 @@ export function ConnectedAccountsPage() {
       const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
       if (!supabaseUrl || !supabaseKey) {
-        console.warn('Supabase not configured, using local state only');
+        log.warn('Supabase not configured, using local state only');
         setAccounts(socialAccounts);
         return;
       }
@@ -122,12 +125,12 @@ export function ConnectedAccountsPage() {
       const { data: { user }, error: userError } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        console.error('[ConnectedAccountsPage] User not authenticated', userError);
+        log.error('User not authenticated', userError);
         setAccounts(socialAccounts);
         return;
       }
 
-      console.log('[SocialConnectionsAPI] Fetching connected accounts for user:', user.id);
+      log.debug('Fetching connected accounts for user:', user.id);
 
       const { data, error } = await supabase
         .from('social_connections')
@@ -135,16 +138,16 @@ export function ConnectedAccountsPage() {
         .eq('user_id', user.id) // FILTRER PAR USER_ID
         .order('created_at', { ascending: false });
 
-      console.log('[SocialConnectionsAPI] Connected accounts fetched | Data:', { count: data?.length || 0 });
+      log.debug('Connected accounts fetched | Data:', { count: data?.length || 0 });
 
       if (error) {
-        console.error('[SocialConnectionsAPI] Error loading connections:', error);
+        log.error('Error loading connections:', error);
         setAccounts(socialAccounts);
         return;
       }
 
       if (!data || data.length === 0) {
-        console.log('[ConnectedAccountsPage] No connected accounts found');
+        log.debug('No connected accounts found');
         setAccounts(socialAccounts);
         return;
       }
@@ -179,7 +182,7 @@ export function ConnectedAccountsPage() {
         loadAnalyticsInBackground(data, initialAccounts);
       }
     } catch (err) {
-      console.error('Error in loadConnections:', err);
+      log.error('Error in loadConnections:', err);
       setAccounts(socialAccounts);
     }
   };
@@ -219,7 +222,7 @@ export function ConnectedAccountsPage() {
 
             return { platform: connection.platform.toLowerCase(), postsCount };
           } catch (err) {
-            console.error(`[Background] Error fetching analytics for ${connection.platform}:`, err);
+            log.error(`Error fetching analytics for ${connection.platform}`, err);
             return null;
           }
         });
@@ -235,7 +238,7 @@ export function ConnectedAccountsPage() {
         return account;
       }));
     } catch (err) {
-      console.error('[Background] Error loading analytics:', err);
+      log.error('Error loading analytics:', err);
     }
   };
 
@@ -351,14 +354,14 @@ export function ConnectedAccountsPage() {
 
       // Telegram - Use embedded Login Widget instead of OAuth redirect
       if (platform === 'telegram') {
-        console.log('[ConnectedAccountsPage] Opening Telegram Login Widget modal');
+        log.debug('Opening Telegram Login Widget modal');
         setTelegramTargetProjectId(projectId || null);
         setShowTelegramModal(true);
         setLoading({ ...loading, [account.id]: false });
         return;
       }
 
-      console.log(`[ConnectedAccountsPage] Initiating OAuth for ${platform}`, { projectId, existingAccountId, hasProjectId: !!projectId });
+      log.debug(`Initiating OAuth for ${platform}`, { projectId, existingAccountId, hasProjectId: !!projectId });
 
       // Initiate OAuth flow - this will redirect the user
       // Pass projectId if provided to automatically add account to project after OAuth
@@ -366,7 +369,7 @@ export function ConnectedAccountsPage() {
       await oauthManager.initiateOAuth(platform, projectId, existingAccountId);
 
     } catch (err: any) {
-      console.error('Error in handleConnect:', err);
+      log.error('Error in handleConnect:', err);
 
       // Si les credentials OAuth ne sont pas configurés, on affiche un message
       if (err.message?.includes('Configuration OAuth manquante')) {
@@ -401,7 +404,7 @@ export function ConnectedAccountsPage() {
           .eq('platform', platformName);
 
         if (error) {
-          console.error('Error disconnecting account:', error);
+          log.error('Error disconnecting account:', error);
           alert(t('dashboard.pages.connected_accounts.alerts.disconnect_error'));
         } else {
           await loadConnections();
@@ -418,7 +421,7 @@ export function ConnectedAccountsPage() {
         alert(t('dashboard.pages.connected_accounts.alerts.disconnect_success_demo', { platform: account.platform }));
       }
     } catch (err) {
-      console.error('Error in handleDisconnect:', err);
+      log.error('Error in handleDisconnect:', err);
       alert(t('dashboard.pages.connected_accounts.alerts.generic_error'));
     } finally {
       setLoading({ ...loading, [account.id]: false });
@@ -439,7 +442,7 @@ export function ConnectedAccountsPage() {
       // Use lowercase platform name to match database
       const platformName = account.platform.toLowerCase().replace(' (twitter)', '').replace('x (twitter)', 'twitter');
 
-      console.log(`[Refresh] Refreshing account:`, { platform: platformName, dbId: account.dbId, username: account.username });
+      log.debug('Refreshing account', { platform: platformName, dbId: account.dbId, username: account.username });
 
       // Récupérer les données de connexion depuis Supabase en utilisant l'ID spécifique
       const { data: connection, error: fetchError } = await supabase
@@ -449,14 +452,14 @@ export function ConnectedAccountsPage() {
         .single();
 
       if (fetchError || !connection) {
-        console.error('Error fetching connection:', fetchError);
+        log.error('Error fetching connection:', fetchError);
         showToast(t('dashboard.pages.connected_accounts.alerts.refresh_error'), 'error');
         setLoading({ ...loading, [account.id]: false });
         return;
       }
 
       // Récupérer les nouvelles données du profil depuis l'API
-      console.log(`[Refresh] Fetching fresh profile data for ${platformName}...`);
+      log.debug('Fetching fresh profile data for ${platformName}...');
       const profile = await oauthManager.getUserProfile(platformName as any, connection.access_token);
 
       if (!profile) {
@@ -465,7 +468,7 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      console.log(`[Refresh] Profile data received:`, profile);
+      log.debug('Profile data received', profile);
 
       // Extraire les données selon la plateforme
       let followersCount = '0';
@@ -496,7 +499,7 @@ export function ConnectedAccountsPage() {
         // Ajoutez d'autres plateformes ici...
       }
 
-      console.log(`[Refresh] Extracted data:`, { followersCount, postsCount });
+      log.debug('Extracted data', { followersCount, postsCount });
 
       // Mettre à jour dans Supabase en utilisant l'ID spécifique
       const { error: updateError } = await supabase
@@ -509,14 +512,14 @@ export function ConnectedAccountsPage() {
         .eq('id', account.dbId);
 
       if (updateError) {
-        console.error('Error updating connection:', updateError);
+        log.error('Error updating connection:', updateError);
         showToast(t('dashboard.pages.connected_accounts.alerts.refresh_error'), 'error');
       } else {
         showToast(`Données de ${account.platform} (@${account.username}) mises à jour!`, 'success');
         await loadConnections();
       }
     } catch (err) {
-      console.error('Error in handleRefresh:', err);
+      log.error('Error in handleRefresh:', err);
       showToast('Erreur lors de la mise à jour', 'error');
     } finally {
       setLoading({ ...loading, [account.id]: false });
@@ -989,13 +992,13 @@ export function ConnectedAccountsPage() {
                 botName="BasiraPublishingBot"
                 projectId={telegramTargetProjectId}
                 onAuth={(user) => {
-                  console.log('[ConnectedAccountsPage] Telegram auth success:', user);
+                  log.debug('Telegram auth success:', user);
                   setShowTelegramModal(false);
                   showToast('Connexion Telegram reussie!', 'success');
                   loadConnections();
                 }}
                 onError={(error) => {
-                  console.error('[ConnectedAccountsPage] Telegram auth error:', error);
+                  log.error('Telegram auth error:', error);
                   showToast(error, 'error');
                 }}
               />

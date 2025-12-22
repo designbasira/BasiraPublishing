@@ -11,6 +11,9 @@
  */
 
 import { offlineStorage } from './OfflineStorageService';
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('SyncService');
 
 // Types
 export type ConnectionStatus = 'online' | 'offline' | 'slow';
@@ -66,7 +69,7 @@ class SyncService {
     setInterval(() => this.checkConnection(), this.CONNECTION_CHECK_INTERVAL);
 
     // Initialiser le stockage
-    offlineStorage.init().catch(console.error);
+    offlineStorage.init().catch((err) => log.error('Offline storage init error', err));
   }
 
   /**
@@ -106,7 +109,7 @@ class SyncService {
       const previousStatus = this.connectionStatus;
       this.connectionStatus = status;
 
-      console.log(`[Sync] Connection status changed: ${previousStatus} -> ${status}`);
+      log.debug('Connection status changed: ${previousStatus} -> ${status}');
 
       // Si on passe en ligne, synchroniser
       if (status === 'online' && previousStatus === 'offline') {
@@ -119,7 +122,7 @@ class SyncService {
    * Gérer le passage en ligne
    */
   private handleOnline(): void {
-    console.log('[Sync] Browser reports online');
+    log.debug('Browser reports online');
     this.checkConnection();
   }
 
@@ -127,7 +130,7 @@ class SyncService {
    * Gérer le passage hors-ligne
    */
   private handleOffline(): void {
-    console.log('[Sync] Browser reports offline');
+    log.debug('Browser reports offline');
     this.setConnectionStatus('offline');
   }
 
@@ -168,7 +171,7 @@ class SyncService {
       try {
         listener(event);
       } catch (error) {
-        console.error('[Sync] Listener error:', error);
+        log.error('Listener error:', error);
       }
     });
   }
@@ -178,12 +181,12 @@ class SyncService {
    */
   async sync(): Promise<SyncResult> {
     if (this.syncInProgress) {
-      console.log('[Sync] Sync already in progress');
+      log.debug('Sync already in progress');
       return { success: true, synced: 0, failed: 0, errors: [] };
     }
 
     if (!this.isOnline()) {
-      console.log('[Sync] Cannot sync while offline');
+      log.debug('Cannot sync while offline');
       return { success: false, synced: 0, failed: 0, errors: [] };
     }
 
@@ -202,14 +205,14 @@ class SyncService {
       const pendingActions = await offlineStorage.getPendingActions();
       const total = pendingActions.length;
 
-      console.log(`[Sync] Starting sync of ${total} pending actions`);
+      log.debug('Starting sync of ${total} pending actions');
 
       for (let i = 0; i < pendingActions.length; i++) {
         const action = pendingActions[i];
 
         // Ne pas réessayer trop de fois
         if (action.retryCount >= this.MAX_RETRIES) {
-          console.log(`[Sync] Skipping action ${action.id}: max retries exceeded`);
+          log.debug('Skipping action ${action.id}: max retries exceeded');
           result.failed++;
           result.errors.push({
             actionId: action.id,
@@ -228,7 +231,7 @@ class SyncService {
             data: { current: i + 1, total, action },
           });
         } catch (error: any) {
-          console.error(`[Sync] Failed to process action ${action.id}:`, error);
+          log.error(`Failed to process action ${action.id}`, error);
           await offlineStorage.markActionFailed(action.id, error.message);
           result.failed++;
           result.errors.push({
@@ -241,11 +244,11 @@ class SyncService {
       // Mettre à jour le statut
       if (result.failed === 0) {
         this.syncStatus = 'success';
-        console.log(`[Sync] Sync completed: ${result.synced} actions synced`);
+        log.debug('Sync completed: ${result.synced} actions synced');
       } else {
         this.syncStatus = 'error';
         result.success = false;
-        console.log(`[Sync] Sync completed with errors: ${result.synced} synced, ${result.failed} failed`);
+        log.debug('Sync completed with errors: ${result.synced} synced, ${result.failed} failed');
 
         // Planifier une nouvelle tentative
         this.scheduleRetry();
@@ -253,7 +256,7 @@ class SyncService {
 
       this.emit({ type: 'complete', data: result });
     } catch (error: any) {
-      console.error('[Sync] Sync error:', error);
+      log.error('Sync error:', error);
       this.syncStatus = 'error';
       result.success = false;
       result.errors.push({ actionId: 'sync', error: error.message });
@@ -407,7 +410,7 @@ class SyncService {
           const { error: storageError } = await supabase.storage
             .from('media')
             .remove([data.path]);
-          if (storageError) console.warn('Storage delete error:', storageError);
+          if (storageError) log.warn('Storage delete error:', storageError);
         }
 
         // Supprimer de la base

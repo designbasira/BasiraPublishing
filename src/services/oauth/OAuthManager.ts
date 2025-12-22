@@ -5,6 +5,9 @@
 import { SocialPlatform, OAuthTokens, SocialAccount } from '../../types/social';
 import { supabase } from '../../lib/supabase';
 import { generateAuthUrl, generateRandomState, saveOAuthState, validateOAuthState, getOAuthConfig } from '../../config/oauth';
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('OAuthManager');
 
 export class OAuthManager {
   /**
@@ -15,7 +18,7 @@ export class OAuthManager {
    * @param existingAccountId - ID du compte existant à reconnecter (optionnel)
    */
   async initiateOAuth(platform: SocialPlatform, projectId?: string, existingAccountId?: string): Promise<void> {
-    console.log(`Initiating OAuth for ${platform}`, { projectId, existingAccountId });
+    log.debug('Initiating OAuth for ${platform}', { projectId, existingAccountId });
 
     // Générer l'URL d'autorisation
     const authUrl = generateAuthUrl(platform);
@@ -34,7 +37,7 @@ export class OAuthManager {
     // Sauvegarder le projectId si fourni (pour l'ajouter automatiquement après OAuth)
     if (projectId) {
       sessionStorage.setItem('oauth_target_project', projectId);
-      console.log(`[OAuth] Target project saved: ${projectId}`);
+      log.debug('Target project saved: ${projectId}');
     } else {
       // S'assurer qu'il n'y a pas de projectId obsolète
       sessionStorage.removeItem('oauth_target_project');
@@ -43,12 +46,12 @@ export class OAuthManager {
     // Sauvegarder l'ID du compte existant si reconnexion
     if (existingAccountId) {
       sessionStorage.setItem('oauth_existing_account_id', existingAccountId);
-      console.log(`[OAuth] Existing account ID saved for reconnection: ${existingAccountId}`);
+      log.debug('Existing account ID saved for reconnection: ${existingAccountId}');
     } else {
       sessionStorage.removeItem('oauth_existing_account_id');
     }
 
-    console.log(`Redirecting to: ${authUrl}`);
+    log.debug('Redirecting to: ${authUrl}');
 
     // Rediriger vers la page d'autorisation
     window.location.href = authUrl;
@@ -74,7 +77,7 @@ export class OAuthManager {
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
 
       if (sessionError || !session?.user) {
-        console.error('No active session found:', sessionError);
+        log.error('No active session found:', sessionError);
         return null;
       }
 
@@ -123,7 +126,7 @@ export class OAuthManager {
 
       if (existing) {
         // Update existing account for this project
-        console.log('[OAuthManager] Updating existing account:', { platform, username, externalAccountId, projectId, accountId: existing.id });
+        log.debug('Updating existing account:', { platform, username, externalAccountId, projectId, accountId: existing.id });
         const result = await supabase
           .from('social_connections')
           .update(accountData)
@@ -135,7 +138,7 @@ export class OAuthManager {
         error = result.error;
       } else {
         // Insert new account for this project
-        console.log('[OAuthManager] Creating new account:', { platform, username, externalAccountId, projectId });
+        log.debug('Creating new account:', { platform, username, externalAccountId, projectId });
         const result = await supabase
           .from('social_connections')
           .insert(accountData)
@@ -146,13 +149,13 @@ export class OAuthManager {
       }
 
       if (error) {
-        console.error('Error storing tokens:', error);
+        log.error('Error storing tokens:', error);
         return null;
       }
 
       return data as SocialAccount;
     } catch (err) {
-      console.error('Error in storeTokens:', err);
+      log.error('Error in storeTokens:', err);
       return null;
     }
   }
@@ -169,13 +172,13 @@ export class OAuthManager {
         .order('created_at', { ascending: false });
 
       if (error) {
-        console.error('Error fetching accounts:', error);
+        log.error('Error fetching accounts:', error);
         return [];
       }
 
       return data as SocialAccount[];
     } catch (err) {
-      console.error('Error in getConnectedAccounts:', err);
+      log.error('Error in getConnectedAccounts:', err);
       return [];
     }
   }
@@ -192,7 +195,7 @@ export class OAuthManager {
 
       return !error;
     } catch (err) {
-      console.error('Error in disconnectAccount:', err);
+      log.error('Error in disconnectAccount:', err);
       return false;
     }
   }
@@ -216,7 +219,7 @@ export class OAuthManager {
     try {
       const config = getOAuthConfig(platform);
       if (!config) {
-        console.error(`No config found for ${platform}`);
+        log.error('No config found for ${platform}');
         return null;
       }
 
@@ -261,7 +264,7 @@ export class OAuthManager {
 
         if (!response.ok) {
           const errorData = await response.json();
-          console.error(`[OAuth] Edge Function error for ${platform}:`, errorData);
+          log.error('[OAuth] Edge Function error for ${platform}:', errorData);
           return null;
         }
 
@@ -305,7 +308,7 @@ export class OAuthManager {
         scope: data.scope,
       };
     } catch (error) {
-      console.error(`Error in exchangeCodeForTokens for ${platform}:`, error);
+      log.error('Error in exchangeCodeForTokens for ${platform}:', error);
       return null;
     }
   }
@@ -392,11 +395,11 @@ export class OAuthManager {
       }
 
       const profileData = await response.json();
-      console.log(`[OAuth] Profile data received for ${platform}:`, profileData);
+      log.debug('[OAuth] Profile data received for ${platform}:', profileData);
 
       return profileData;
     } catch (error) {
-      console.error(`Error in getUserProfile for ${platform}:`, error);
+      log.error('Error in getUserProfile for ${platform}:', error);
       return null;
     }
   }
@@ -427,7 +430,7 @@ export class OAuthManager {
       });
 
       if (!response.ok) {
-        console.error(`Error refreshing token for ${platform}`);
+        log.error('Error refreshing token for ${platform}');
         return null;
       }
 
@@ -440,7 +443,7 @@ export class OAuthManager {
         token_type: data.token_type,
       };
     } catch (error) {
-      console.error(`Error in refreshToken for ${platform}:`, error);
+      log.error('Error in refreshToken for ${platform}:', error);
       return null;
     }
   }

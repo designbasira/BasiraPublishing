@@ -215,7 +215,7 @@ export async function refreshTokens(
       if (error) {
         // Si l'Edge Function n'existe pas, log une fois et retourne silencieusement
         if (error.message?.includes('Failed to send') || error.message?.includes('FunctionsFetchError')) {
-          console.info('[TokenService] Edge Function non déployée - refresh manuel requis');
+          log.info('Edge Function non déployée - refresh manuel requis');
           return {
             success: false,
             refreshed: 0,
@@ -223,7 +223,7 @@ export async function refreshTokens(
             results: [],
           };
         }
-        console.error('[TokenService] Refresh tokens error:', error);
+        log.error('Refresh tokens error:', error);
         return {
           success: false,
           refreshed: 0,
@@ -235,7 +235,7 @@ export async function refreshTokens(
       return data as RefreshResult;
     } catch (fetchError) {
       // Edge Function non disponible - mode dégradé silencieux
-      console.info('[TokenService] Edge Functions non disponibles');
+      log.info('Edge Functions non disponibles');
       return {
         success: false,
         refreshed: 0,
@@ -244,7 +244,7 @@ export async function refreshTokens(
       };
     }
   } catch (error) {
-    console.error('[TokenService] Refresh tokens exception:', error);
+    log.error('Refresh tokens exception:', error);
     return {
       success: false,
       refreshed: 0,

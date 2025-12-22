@@ -2,6 +2,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useEffect, useState, useRef, useCallback, lazy, Suspense } from "react";
 import { supabase } from "./lib/supabase";
 import { CookieConsentBanner } from "./components/CookieConsentBanner";
+import { createModuleLogger } from "./utils/logger";
+
+const log = createModuleLogger('App');
 
 // Lazy load all pages for better code splitting
 const LandingPage = lazy(() => import("./pages/LandingPage").then(m => ({ default: m.LandingPage })));
@@ -47,7 +50,7 @@ function App() {
   useEffect(() => {
     const hashFragment = window.location.hash;
     if (hashFragment && hashFragment.includes('tgAuthResult=')) {
-      console.log('[App] Telegram auth data detected, redirecting to callback...');
+      log.debug('Telegram auth data detected, redirecting to callback...');
       const savedPlatform = sessionStorage.getItem('oauth_platform');
       if (savedPlatform === 'telegram') {
         window.location.href = '/auth/callback/telegram' + hashFragment;
@@ -65,7 +68,7 @@ function App() {
       if (!isMountedRef.current) return false;
 
       if (userError || !userData?.user) {
-        console.log('[App] User no longer exists, signing out...', userError?.message);
+        log.debug('User no longer exists, signing out...', userError?.message);
         localStorage.clear();
         sessionStorage.clear();
         await supabase.auth.signOut();
@@ -77,7 +80,7 @@ function App() {
 
       return true;
     } catch (error) {
-      console.error('[App] Error checking user existence:', error);
+      log.error('Error checking user existence:', error);
       return true;
     }
   }, []);
@@ -90,7 +93,7 @@ function App() {
     const initializeAuth = async () => {
       // Timeout de sécurité pour éviter le blocage infini
       const timeoutId = setTimeout(() => {
-        console.warn('[App] Auth initialization timeout - forcing unauthenticated state');
+        log.warn('Auth initialization timeout - forcing unauthenticated state');
         if (isMountedRef.current && !authCheckCompleteRef.current) {
           setIsAuthenticated(false);
           authCheckCompleteRef.current = true;
@@ -99,9 +102,9 @@ function App() {
       }, 10000); // 10 secondes max
 
       try {
-        console.log('[App] Starting auth initialization...');
+        log.debug('Starting auth initialization...');
         const { data: { session } } = await supabase.auth.getSession();
-        console.log('[App] Got session:', session ? 'yes' : 'no');
+        log.debug('Got session:', session ? 'yes' : 'no');
 
         if (!isMountedRef.current) {
           clearTimeout(timeoutId);
@@ -122,7 +125,7 @@ function App() {
           setIsAuthenticated(false);
         }
       } catch (error) {
-        console.error('[App] Failed to fetch session:', error);
+        log.error('Failed to fetch session:', error);
         if (isMountedRef.current) {
           setIsAuthenticated(false);
         }
@@ -144,11 +147,11 @@ function App() {
     } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!isMountedRef.current) return;
 
-      console.log('[App] Auth state changed:', event);
+      log.debug('Auth state changed:', event);
 
       // SIGNED_IN est critique - toujours le traiter (OAuth callback)
       if (event === 'SIGNED_IN' && session) {
-        console.log('[App] User signed in via OAuth');
+        log.debug('User signed in via OAuth');
         setIsAuthenticated(true);
         setShouldRedirectToDashboard(true);
         authCheckCompleteRef.current = true;
@@ -164,7 +167,7 @@ function App() {
 
       // Ignorer les autres événements pendant l'initialisation
       if (!authCheckCompleteRef.current) {
-        console.log('[App] Auth event ignored during init:', event);
+        log.debug('Auth event ignored during init:', event);
         return;
       }
 
