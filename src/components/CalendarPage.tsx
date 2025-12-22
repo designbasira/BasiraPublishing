@@ -76,10 +76,10 @@ export function CalendarPage() {
               <CalendarIcon className="w-6 h-6 text-blue-600" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
                 {t('dashboard.pages.calendar.title', 'Calendrier de Publication')}
               </h1>
-              <p className="text-gray-600 mt-1">
+              <p className="mt-1" style={{ color: 'var(--text-secondary)' }}>
                 {t(
                   'dashboard.pages.calendar.subtitle',
                   'Planifiez et gérez vos publications avec récurrence et batch scheduling'
@@ -219,53 +219,113 @@ function ScheduleAnalytics({ projectId }: { projectId?: string }) {
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
         {/* Total planifié */}
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
+        <div
+          className="p-4 rounded-lg border"
+          style={{
+            backgroundColor: 'var(--bg-tertiary)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
           <div className="flex items-center gap-2 mb-2">
-            <CalendarIcon className="w-5 h-5 text-blue-600" />
-            <span className="text-sm text-blue-700 font-medium">Total planifiés</span>
+            <CalendarIcon className="w-5 h-5" style={{ color: 'var(--text-accent)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              Total planifiés
+            </span>
           </div>
-          <div className="text-3xl font-bold text-blue-900">{stats.total}</div>
-          <div className="text-xs text-blue-600 mt-1">Publications à venir</div>
+          <div className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+            {stats.total}
+          </div>
+          <div className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
+            Publications à venir
+          </div>
         </div>
 
         {/* Cette semaine */}
-        <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+        <div
+          className="p-4 rounded-lg border"
+          style={{
+            backgroundColor: 'var(--bg-tertiary)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
           <div className="flex items-center gap-2 mb-2">
-            <CalendarIcon className="w-5 h-5 text-green-600" />
-            <span className="text-sm text-green-700 font-medium">Cette semaine</span>
+            <CalendarIcon className="w-5 h-5" style={{ color: 'var(--text-accent)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              Cette semaine
+            </span>
           </div>
-          <div className="text-3xl font-bold text-green-900">{stats.thisWeek}</div>
-          <div className="text-xs text-green-600 mt-1">7 prochains jours</div>
+          <div className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+            {stats.thisWeek}
+          </div>
+          <div className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
+            7 prochains jours
+          </div>
         </div>
 
         {/* Ce mois */}
-        <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg border border-purple-200">
+        <div
+          className="p-4 rounded-lg border"
+          style={{
+            backgroundColor: 'var(--bg-tertiary)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
           <div className="flex items-center gap-2 mb-2">
-            <CalendarIcon className="w-5 h-5 text-purple-600" />
-            <span className="text-sm text-purple-700 font-medium">Ce mois</span>
+            <CalendarIcon className="w-5 h-5" style={{ color: 'var(--text-accent)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              Ce mois
+            </span>
           </div>
-          <div className="text-3xl font-bold text-purple-900">{stats.thisMonth}</div>
-          <div className="text-xs text-purple-600 mt-1">30 prochains jours</div>
+          <div className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+            {stats.thisMonth}
+          </div>
+          <div className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
+            30 prochains jours
+          </div>
         </div>
 
         {/* Récurrents */}
-        <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-4 rounded-lg border border-orange-200">
+        <div
+          className="p-4 rounded-lg border"
+          style={{
+            backgroundColor: 'var(--bg-tertiary)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
           <div className="flex items-center gap-2 mb-2">
-            <TrendingUp className="w-5 h-5 text-orange-600" />
-            <span className="text-sm text-orange-700 font-medium">Récurrents</span>
+            <TrendingUp className="w-5 h-5" style={{ color: 'var(--text-accent)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              Récurrents
+            </span>
           </div>
-          <div className="text-3xl font-bold text-orange-900">{stats.recurring}</div>
-          <div className="text-xs text-orange-600 mt-1">Séries actives</div>
+          <div className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+            {stats.recurring}
+          </div>
+          <div className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
+            Séries actives
+          </div>
         </div>
 
         {/* Batches */}
-        <div className="bg-gradient-to-br from-pink-50 to-pink-100 p-4 rounded-lg border border-pink-200">
+        <div
+          className="p-4 rounded-lg border"
+          style={{
+            backgroundColor: 'var(--bg-tertiary)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
           <div className="flex items-center gap-2 mb-2">
-            <Upload className="w-5 h-5 text-pink-600" />
-            <span className="text-sm text-pink-700 font-medium">Batches</span>
+            <Upload className="w-5 h-5" style={{ color: 'var(--text-accent)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              Batches
+            </span>
           </div>
-          <div className="text-3xl font-bold text-pink-900">{stats.batches}</div>
-          <div className="text-xs text-pink-600 mt-1">Groupes actifs</div>
+          <div className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+            {stats.batches}
+          </div>
+          <div className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
+            Groupes actifs
+          </div>
         </div>
       </div>
 

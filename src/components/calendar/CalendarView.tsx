@@ -242,7 +242,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   };
 
   return (
-    <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden ${className}`}>
+    <div
+      className={`rounded-lg shadow-lg overflow-hidden ${className}`}
+      style={{ backgroundColor: 'var(--bg-secondary)' }}
+    >
       {/* Header */}
       <div className="p-4 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
@@ -311,7 +314,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           {Object.entries(STATUS_COLORS).map(([status, color]) => (
             <div key={status} className="flex items-center gap-1">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
-              <span className="capitalize text-gray-600 dark:text-gray-400">{status}</span>
+              <span className="capitalize" style={{ color: 'var(--text-secondary)' }}>
+                {status}
+              </span>
             </div>
           ))}
           <div className="flex items-center gap-1 ml-4">
@@ -334,7 +339,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             {DAYS_OF_WEEK.map((day) => (
               <div
                 key={day}
-                className="text-center text-sm font-medium text-gray-500 py-2"
+                className="text-center text-sm font-medium py-2"
+                style={{ color: 'var(--text-secondary)' }}
               >
                 {day}
               </div>
@@ -435,7 +441,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <div className="border-t dark:border-gray-700">
               {Array.from({ length: 24 }).map((_, hour) => (
                 <div key={hour} className="grid grid-cols-8 gap-1 border-b dark:border-gray-700">
-                  <div className="w-16 text-xs text-gray-500 py-2 text-right pr-2">
+                  <div
+                    className="w-16 text-xs py-2 text-right pr-2"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
                     {hour.toString().padStart(2, '0')}:00
                   </div>
                   {Array.from({ length: 7 }).map((_, dayIndex) => {
@@ -548,7 +557,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       {/* Modal détail événement */}
       {selectedEvent && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full mx-4">
+          <div
+            className="rounded-lg shadow-xl max-w-md w-full mx-4"
+            style={{ backgroundColor: 'var(--bg-secondary)' }}
+          >
             <div className="p-4 border-b dark:border-gray-700 flex items-center justify-between">
               <h3 className="font-semibold">Détails de la publication</h3>
               <button
@@ -580,7 +592,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
               {/* Date */}
               <div>
-                <div className="text-sm text-gray-500">Date programmée</div>
+                <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Date programmée
+                </div>
                 <div className="font-medium">
                   {selectedEvent.start.toLocaleDateString('fr-FR', {
                     weekday: 'long',
@@ -595,7 +609,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
               {/* Contenu */}
               <div>
-                <div className="text-sm text-gray-500">Contenu</div>
+                <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Contenu
+                </div>
                 <div className="mt-1 p-3 bg-gray-50 dark:bg-gray-700 rounded">
                   {selectedEvent.post.content}
                 </div>
@@ -603,7 +619,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
               {/* Plateformes */}
               <div>
-                <div className="text-sm text-gray-500">Plateformes</div>
+                <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Plateformes
+                </div>
                 <div className="flex flex-wrap gap-2 mt-1">
                   {selectedEvent.platforms.map((platform, i) => (
                     <span

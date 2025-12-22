@@ -6,7 +6,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, FolderOpen, Layers } from 'lucide-react';
 import { getAllProjects } from '../api/projectsApi';
 import { ProjectWithStats } from '../types/project';
