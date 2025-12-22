@@ -8,6 +8,10 @@ import { useTranslation } from "react-i18next";
 import { getSupabaseClient } from "../../api/supabaseClient";
 import { useTheme } from "../../contexts/ThemeContext";
 
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('AuthModal');
+
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -54,7 +58,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
         if (signUpError) throw signUpError;
 
-        console.log("Inscription réussie:", data);
+        log.debug('Inscription réussie:', data);
 
         // Afficher un message de confirmation
         setError("Vérifiez votre email pour confirmer votre compte !");
@@ -74,7 +78,7 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
         if (signInError) throw signInError;
 
-        console.log("Connexion réussie:", data);
+        log.debug('Connexion réussie:', data);
 
         if (onSuccess) onSuccess();
         onClose();
@@ -111,12 +115,12 @@ export function AuthModal({ isOpen, onClose, mode, onSwitchMode, onSuccess }: Au
 
       if (googleError) throw googleError;
 
-      console.log("Redirection vers Google OAuth:", data);
+      log.debug('Redirection vers Google OAuth:', data);
 
       // La redirection se fait automatiquement
       // Supabase redirigera l'utilisateur vers Google, puis vers le dashboard en production
     } catch (err: any) {
-      console.error("Erreur Google Sign-In:", err);
+      log.error('Erreur Google Sign-In:', err);
       setError(err.message || "Erreur lors de la connexion avec Google");
       setLoading(false);
     }

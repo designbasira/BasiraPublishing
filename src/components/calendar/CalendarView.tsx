@@ -28,6 +28,10 @@ import {
   Star,
 } from 'lucide-react';
 import {
+
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('CalendarView');
   CalendarService,
   ScheduledPost,
   CalendarEvent,
@@ -109,7 +113,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       const slots = CalendarService.getOptimalTimeSlotsForPlatforms(platforms);
       setOptimalSlots(slots);
     } catch (error) {
-      console.error('Error loading events:', error);
+      log.error('Error loading events:', error);
     } finally {
       setLoading(false);
     }

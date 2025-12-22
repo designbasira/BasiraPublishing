@@ -96,7 +96,7 @@ export async function getAllConnectedAccounts(): Promise<ApiResult<SocialAccount
  * @example
  * const result = await saveConnection('instagram', 'john_doe', tokens);
  * if (result.success) {
- *   console.log('Account saved:', result.data);
+ *   log.debug('Account saved:', result.data);
  * }
  */
 export async function saveConnection(
@@ -189,7 +189,7 @@ export async function saveConnection(
  * @example
  * const result = await disconnectAccount('instagram');
  * if (result.success) {
- *   console.log('Account disconnected');
+ *   log.debug('Account disconnected');
  * }
  */
 export async function disconnectAccount(platform: SocialPlatform): Promise<ApiResult<boolean>> {

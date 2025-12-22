@@ -143,7 +143,7 @@ class AIContentServiceClass {
 
       return this.parseResponse(content, request);
     } catch (error) {
-      console.error('Erreur génération contenu:', error);
+      log.error('Erreur génération contenu:', error);
       throw new Error('Impossible de générer le contenu');
     }
   }

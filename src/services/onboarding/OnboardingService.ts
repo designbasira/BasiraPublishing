@@ -354,7 +354,7 @@ class OnboardingService {
     const tour = this.tours.get(tourId);
 
     if (!tour) {
-      console.warn(`[Onboarding] Tour not found: ${tourId}`);
+      log.warn('Tour not found: ${tourId}');
       return null;
     }
 

@@ -13,6 +13,10 @@ import { useState, useEffect, useCallback } from 'react';
 import { syncService, ConnectionStatus, SyncStatus, SyncResult, SyncEvent } from '../services/offline/SyncService';
 import { offlineStorage } from '../services/offline/OfflineStorageService';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('useOffline');
+
 interface UseOfflineReturn {
   // État
   isOnline: boolean;
@@ -218,7 +222,7 @@ export const useAutoSave = ({
         await offlineStorage.saveDraft(id, data, true);
         setLastSaved(new Date());
       } catch (error) {
-        console.error('[AutoSave] Error:', error);
+        log.error('Error:', error);
       } finally {
         setSaving(false);
       }

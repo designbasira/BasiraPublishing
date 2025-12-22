@@ -20,6 +20,10 @@ import {
 } from "lucide-react";
 import { SocialPlatform } from '../types/social';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('socialPlatforms');
+
 /**
  * Métadonnées d'une plateforme sociale
  */

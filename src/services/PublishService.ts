@@ -8,6 +8,10 @@
 import { supabase } from '../lib/supabase';
 import { ensureValidTokens } from './TokenService';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('PublishService');
+
 export interface PublishContent {
   text: string;
   mediaUrls?: string[];
@@ -70,7 +74,7 @@ export async function publishToConnections(
     }
 
     // Valider les tokens avant publication
-    console.log('[PublishService] Validating tokens for', connectionIds.length, 'connections');
+    log.debug('Validating tokens for', connectionIds.length, 'connections');
     const tokenValidities = await ensureValidTokens(connectionIds);
 
     const validConnections = connectionIds.filter((id) => tokenValidities.get(id));
@@ -91,7 +95,7 @@ export async function publishToConnections(
     }
 
     // Appeler l'Edge Function publish-post
-    console.log('[PublishService] Publishing to', validConnections.length, 'connections');
+    log.debug('Publishing to', validConnections.length, 'connections');
 
     const { data, error } = await supabase.functions.invoke('publish-post', {
       body: {
@@ -109,7 +113,7 @@ export async function publishToConnections(
     });
 
     if (error) {
-      console.error('[PublishService] Edge function error:', error);
+      log.error('Edge function error:', error);
       return {
         success: false,
         message: `Erreur de publication: ${error.message}`,
@@ -132,7 +136,7 @@ export async function publishToConnections(
 
     return response;
   } catch (error) {
-    console.error('[PublishService] Exception:', error);
+    log.error('Exception:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'Erreur inconnue',
@@ -194,7 +198,7 @@ export async function publishWithProgress(
     onProgress([...progressState]);
 
     // Validate tokens - update progress to uploading
-    console.log('[PublishService] Validating tokens for', connectionIds.length, 'connections');
+    log.debug('Validating tokens for', connectionIds.length, 'connections');
 
     progressState.forEach((p, i) => {
       progressState[i] = { ...p, status: 'uploading', progress: 10 };
@@ -254,7 +258,7 @@ export async function publishWithProgress(
     }, 300);
 
     // Call the Edge Function
-    console.log('[PublishService] Publishing to', validConnections.length, 'connections');
+    log.debug('Publishing to', validConnections.length, 'connections');
 
     const { data, error } = await supabase.functions.invoke('publish-post', {
       body: {
@@ -273,7 +277,7 @@ export async function publishWithProgress(
     clearInterval(progressInterval);
 
     if (error) {
-      console.error('[PublishService] Edge function error:', error);
+      log.error('Edge function error:', error);
       progressState.forEach((p, i) => {
         if (p.status !== 'error') {
           progressState[i] = { ...p, status: 'error', progress: 100, message: error.message };
@@ -327,7 +331,7 @@ export async function publishWithProgress(
 
     return response;
   } catch (error) {
-    console.error('[PublishService] Exception:', error);
+    log.error('Exception:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'Erreur inconnue',
@@ -377,7 +381,7 @@ export async function publishScheduledPost(scheduledPostId: string): Promise<Pub
       scheduledPostId
     );
   } catch (error) {
-    console.error('[PublishService] publishScheduledPost error:', error);
+    log.error('publishScheduledPost error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'Erreur inconnue',
@@ -411,7 +415,7 @@ export async function getPendingScheduledPosts(): Promise<Array<{
       .order('scheduled_at', { ascending: true });
 
     if (error) {
-      console.error('[PublishService] getPendingScheduledPosts error:', error);
+      log.error('getPendingScheduledPosts error:', error);
       return [];
     }
 
@@ -501,7 +505,7 @@ export async function reschedulePost(
 export function registerTemporaryFile(storagePath: string): void {
   if (storagePath && !storagePath.startsWith('data:') && !storagePath.startsWith('blob:')) {
     temporaryMediaFiles.push(storagePath);
-    console.log('[PublishService] Registered temporary file for cleanup:', storagePath);
+    log.debug('Registered temporary file for cleanup:', storagePath);
   }
 }
 
@@ -514,7 +518,7 @@ export async function cleanupTemporaryFiles(): Promise<{ deleted: number; errors
     return { deleted: 0, errors: 0 };
   }
 
-  console.log('[PublishService] Cleaning up', temporaryMediaFiles.length, 'temporary files...');
+  log.debug('Cleaning up', temporaryMediaFiles.length, 'temporary files...');
 
   let deleted = 0;
   let errors = 0;
@@ -536,14 +540,14 @@ export async function cleanupTemporaryFiles(): Promise<{ deleted: number; errors
         .remove(storagePaths);
 
       if (error) {
-        console.error('[PublishService] Error cleaning up files:', error);
+        log.error('Error cleaning up files:', error);
         errors = storagePaths.length;
       } else {
         deleted = storagePaths.length;
-        console.log('[PublishService] Successfully deleted', deleted, 'temporary files');
+        log.debug('Successfully deleted', deleted, 'temporary files');
       }
     } catch (err) {
-      console.error('[PublishService] Cleanup exception:', err);
+      log.error('Cleanup exception:', err);
       errors = storagePaths.length;
     }
   }

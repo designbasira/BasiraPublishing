@@ -19,6 +19,10 @@ import {
   Info,
 } from 'lucide-react';
 import {
+
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('SecurityDashboard');
   TokenSecurityService,
   TokenSecurityStats,
   SecurityAlert,
@@ -57,7 +61,7 @@ export const SecurityDashboard: React.FC<SecurityDashboardProps> = ({ onClose })
       setAlerts(alertsData);
       setNeedsRotation(rotationData);
     } catch (error) {
-      console.error('Error loading security data:', error);
+      log.error('Error loading security data:', error);
     } finally {
       setLoading(false);
     }

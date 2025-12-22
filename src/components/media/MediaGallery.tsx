@@ -29,6 +29,10 @@ import {
 } from 'lucide-react';
 import { MediaLibraryService, MediaFile, MediaFolder } from '../../services/media';
 
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('MediaGallery');
+
 export interface MediaGalleryProps {
   projectId?: string;
   folderId?: string;
@@ -86,7 +90,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
         setFolders(currentFolders);
       }
     } catch (error) {
-      console.error('Error loading media:', error);
+      log.error('Error loading media:', error);
     } finally {
       setLoading(false);
     }

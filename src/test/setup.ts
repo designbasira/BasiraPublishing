@@ -7,6 +7,10 @@
 import { vi, beforeAll, afterEach, afterAll } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('setup');
+
 // Mock de localStorage
 const localStorageMock = {
   getItem: vi.fn(),

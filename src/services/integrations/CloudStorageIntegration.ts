@@ -74,7 +74,7 @@ class CloudStorageIntegrationService {
     // Charger les tokens sauvegardés
     this.loadSavedAuth();
 
-    console.log('[CloudStorage] Integration initialized');
+    log.debug('Integration initialized');
   }
 
   /**

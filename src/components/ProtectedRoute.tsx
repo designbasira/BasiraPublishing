@@ -11,6 +11,10 @@ import { Navigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { TwoFactorVerification } from "./TwoFactorVerification";
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('ProtectedRoute');
+
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
@@ -64,7 +68,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
           }
         }
       } catch (error) {
-        console.error('[ProtectedRoute] Session check error:', error);
+        log.error('Session check error:', error);
       } finally {
         if (isMountedRef.current) {
           initialCheckDoneRef.current = true;

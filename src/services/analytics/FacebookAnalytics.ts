@@ -46,7 +46,7 @@ export class FacebookAnalytics {
    */
   private async getPageAccessToken(userAccessToken: string, pageId?: string): Promise<{ pageId: string; pageToken: string; pageName: string } | null> {
     try {
-      console.log('[FacebookAnalytics] Fetching page access token');
+      log.debug('Fetching page access token');
 
       const pagesResponse = await fetch(
         `${this.baseUrl}/me/accounts?fields=id,name,access_token&access_token=${userAccessToken}`
@@ -54,15 +54,15 @@ export class FacebookAnalytics {
 
       if (!pagesResponse.ok) {
         const error = await pagesResponse.json();
-        console.error('[FacebookAnalytics] Error fetching pages:', error);
+        log.error('Error fetching pages:', error);
         return null;
       }
 
       const pagesData = await pagesResponse.json();
-      console.log('[FacebookAnalytics] Pages found:', pagesData.data?.length || 0);
+      log.debug('Pages found:', pagesData.data?.length || 0);
 
       if (!pagesData.data || pagesData.data.length === 0) {
-        console.warn('[FacebookAnalytics] No Facebook Pages found. User needs to be admin of a Page.');
+        log.warn('No Facebook Pages found. User needs to be admin of a Page.');
         return null;
       }
 
@@ -75,7 +75,7 @@ export class FacebookAnalytics {
         }
       }
 
-      console.log('[FacebookAnalytics] Using page:', targetPage.name, '(', targetPage.id, ')');
+      log.debug('Using page:', targetPage.name, '(', targetPage.id, ')');
 
       return {
         pageId: targetPage.id,
@@ -83,7 +83,7 @@ export class FacebookAnalytics {
         pageName: targetPage.name,
       };
     } catch (err) {
-      console.error('[FacebookAnalytics] Error getting page access token:', err);
+      log.error('Error getting page access token:', err);
       return null;
     }
   }
@@ -93,13 +93,13 @@ export class FacebookAnalytics {
    */
   async getPageInsights(accessToken: string, pageId?: string): Promise<FacebookPageInsights | null> {
     try {
-      console.log('[FacebookAnalytics] Fetching page insights, pageId:', pageId);
+      log.debug('Fetching page insights, pageId:', pageId);
 
       // Récupérer le Page Access Token (nécessaire pour les insights)
       const pageInfo = await this.getPageAccessToken(accessToken, pageId);
 
       if (!pageInfo) {
-        console.error('[FacebookAnalytics] Could not get page access token');
+        log.error('Could not get page access token');
         return null;
       }
 
@@ -108,18 +108,18 @@ export class FacebookAnalytics {
 
       // Get page info using the Page Token
       const pageUrl = `${this.baseUrl}/${targetPageId}?fields=id,name,fan_count,followers_count&access_token=${pageToken}`;
-      console.log('[FacebookAnalytics] Fetching page info for:', targetPageId);
+      log.debug('Fetching page info for:', targetPageId);
 
       const pageResponse = await fetch(pageUrl);
 
       if (!pageResponse.ok) {
         const error = await pageResponse.json();
-        console.error('[FacebookAnalytics] Page fetch error:', error);
+        log.error('Page fetch error:', error);
         return null;
       }
 
       const pageData = await pageResponse.json();
-      console.log('[FacebookAnalytics] Page data received:', pageData);
+      log.debug('Page data received:', pageData);
 
       // Get page insights using Page Token
       let insights = {
@@ -150,10 +150,10 @@ export class FacebookAnalytics {
           }
         } else {
           const error = await insightsResponse.json();
-          console.warn('[FacebookAnalytics] Insights error:', error);
+          log.warn('Insights error:', error);
         }
       } catch (err) {
-        console.warn('[FacebookAnalytics] Insights not available:', err);
+        log.warn('Insights not available:', err);
       }
 
       return {
@@ -167,7 +167,7 @@ export class FacebookAnalytics {
         postEngagements: insights.post_engagements,
       };
     } catch (err) {
-      console.error('[FacebookAnalytics] Error fetching page insights:', err);
+      log.error('Error fetching page insights:', err);
       return null;
     }
   }
@@ -177,13 +177,13 @@ export class FacebookAnalytics {
    */
   async getRecentPostMetrics(accessToken: string, pageId?: string, limit: number = 25): Promise<FacebookPostMetrics[]> {
     try {
-      console.log('[FacebookAnalytics] Fetching recent posts');
+      log.debug('Fetching recent posts');
 
       // Get Page Token (required for post insights)
       const pageInfo = await this.getPageAccessToken(accessToken, pageId);
 
       if (!pageInfo) {
-        console.error('[FacebookAnalytics] No page access token available');
+        log.error('No page access token available');
         return [];
       }
 
@@ -196,7 +196,7 @@ export class FacebookAnalytics {
 
       if (!response.ok) {
         const error = await response.json();
-        console.error('[FacebookAnalytics] Posts fetch error:', error);
+        log.error('Posts fetch error:', error);
         return [];
       }
 
@@ -232,7 +232,7 @@ export class FacebookAnalytics {
               }
             }
           } catch (err) {
-            console.warn(`[FacebookAnalytics] Insights not available for post ${post.id}`);
+            log.warn('Insights not available for post ${post.id}');
           }
 
           const reactions = post.reactions?.summary?.total_count || 0;
@@ -260,7 +260,7 @@ export class FacebookAnalytics {
 
       return postsWithMetrics;
     } catch (err) {
-      console.error('[FacebookAnalytics] Error fetching post metrics:', err);
+      log.error('Error fetching post metrics:', err);
       return [];
     }
   }
@@ -270,13 +270,13 @@ export class FacebookAnalytics {
    */
   async getDailyInsights(accessToken: string, pageId?: string, days: number = 30): Promise<FacebookDailyInsights[]> {
     try {
-      console.log('[FacebookAnalytics] Fetching daily insights for', days, 'days');
+      log.debug('Fetching daily insights for', days, 'days');
 
       // Get Page Token (required for page insights)
       const pageInfo = await this.getPageAccessToken(accessToken, pageId);
 
       if (!pageInfo) {
-        console.warn('[FacebookAnalytics] No page access token available for daily insights');
+        log.warn('No page access token available for daily insights');
         return [];
       }
 
@@ -291,7 +291,7 @@ export class FacebookAnalytics {
       );
 
       if (!response.ok) {
-        console.warn('[FacebookAnalytics] Daily insights not available');
+        log.warn('Daily insights not available');
         return [];
       }
 
@@ -328,7 +328,7 @@ export class FacebookAnalytics {
         new Date(a.date).getTime() - new Date(b.date).getTime()
       );
     } catch (err) {
-      console.error('[FacebookAnalytics] Error fetching daily insights:', err);
+      log.error('Error fetching daily insights:', err);
       return [];
     }
   }

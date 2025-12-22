@@ -43,7 +43,7 @@ export class YouTubeAnalytics {
    */
   async getChannelInsights(accessToken: string): Promise<YouTubeChannelInsights | null> {
     try {
-      console.log('[YouTubeAnalytics] Fetching channel insights');
+      log.debug('Fetching channel insights');
 
       const response = await fetch(
         `${this.baseUrl}/channels?part=snippet,statistics&mine=true`,
@@ -56,14 +56,14 @@ export class YouTubeAnalytics {
 
       if (!response.ok) {
         const error = await response.json();
-        console.error('[YouTubeAnalytics] Channel fetch error:', error);
+        log.error('Channel fetch error:', error);
         return null;
       }
 
       const data = await response.json();
 
       if (!data.items || data.items.length === 0) {
-        console.error('[YouTubeAnalytics] No channel found');
+        log.error('No channel found');
         return null;
       }
 
@@ -87,7 +87,7 @@ export class YouTubeAnalytics {
         thumbnailUrl: snippet.thumbnails?.default?.url,
       };
     } catch (err) {
-      console.error('[YouTubeAnalytics] Error fetching channel insights:', err);
+      log.error('Error fetching channel insights:', err);
       return null;
     }
   }
@@ -97,7 +97,7 @@ export class YouTubeAnalytics {
    */
   async getRecentVideoMetrics(accessToken: string, limit: number = 10): Promise<YouTubeVideoMetrics[]> {
     try {
-      console.log('[YouTubeAnalytics] Fetching recent videos');
+      log.debug('Fetching recent videos');
 
       // First, get the uploads playlist
       const channelResponse = await fetch(
@@ -110,7 +110,7 @@ export class YouTubeAnalytics {
       );
 
       if (!channelResponse.ok) {
-        console.error('[YouTubeAnalytics] Error fetching channel contentDetails');
+        log.error('Error fetching channel contentDetails');
         return [];
       }
 
@@ -123,7 +123,7 @@ export class YouTubeAnalytics {
       const uploadsPlaylistId = channelData.items[0].contentDetails?.relatedPlaylists?.uploads;
 
       if (!uploadsPlaylistId) {
-        console.error('[YouTubeAnalytics] No uploads playlist found');
+        log.error('No uploads playlist found');
         return [];
       }
 
@@ -138,7 +138,7 @@ export class YouTubeAnalytics {
       );
 
       if (!playlistResponse.ok) {
-        console.error('[YouTubeAnalytics] Error fetching playlist items');
+        log.error('Error fetching playlist items');
         return [];
       }
 
@@ -162,7 +162,7 @@ export class YouTubeAnalytics {
       );
 
       if (!statsResponse.ok) {
-        console.error('[YouTubeAnalytics] Error fetching video statistics');
+        log.error('Error fetching video statistics');
         return [];
       }
 
@@ -194,7 +194,7 @@ export class YouTubeAnalytics {
         };
       });
     } catch (err) {
-      console.error('[YouTubeAnalytics] Error fetching video metrics:', err);
+      log.error('Error fetching video metrics:', err);
       return [];
     }
   }
@@ -205,7 +205,7 @@ export class YouTubeAnalytics {
    */
   async getDailyInsights(accessToken: string, channelId: string, days: number = 30): Promise<YouTubeDailyInsights[]> {
     try {
-      console.log('[YouTubeAnalytics] Fetching daily insights for', days, 'days');
+      log.debug('Fetching daily insights for', days, 'days');
 
       const endDate = new Date();
       const startDate = new Date();
@@ -231,7 +231,7 @@ export class YouTubeAnalytics {
 
       if (!response.ok) {
         const error = await response.json();
-        console.warn('[YouTubeAnalytics] Daily insights not available:', error);
+        log.warn('Daily insights not available:', error);
         // Return empty array if analytics not available
         return [];
       }
@@ -250,7 +250,7 @@ export class YouTubeAnalytics {
         subscribersLost: row[4] || 0,
       }));
     } catch (err) {
-      console.error('[YouTubeAnalytics] Error fetching daily insights:', err);
+      log.error('Error fetching daily insights:', err);
       return [];
     }
   }

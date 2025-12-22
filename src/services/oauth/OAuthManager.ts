@@ -264,7 +264,7 @@ export class OAuthManager {
 
         if (!response.ok) {
           const errorData = await response.json();
-          log.error('[OAuth] Edge Function error for ${platform}:', errorData);
+          log.error('Edge Function error for ${platform}:', errorData);
           return null;
         }
 
@@ -395,7 +395,7 @@ export class OAuthManager {
       }
 
       const profileData = await response.json();
-      log.debug('[OAuth] Profile data received for ${platform}:', profileData);
+      log.debug('Profile data received for ${platform}:', profileData);
 
       return profileData;
     } catch (error) {

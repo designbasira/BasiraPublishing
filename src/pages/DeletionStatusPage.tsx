@@ -13,6 +13,10 @@ import {
 } from "lucide-react";
 import { getSupabaseClient } from "../api/supabaseClient";
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('DeletionStatusPage');
+
 interface DeletionRequest {
   id: string;
   email: string;
@@ -65,7 +69,7 @@ export function DeletionStatusPage() {
 
       setRequest(data);
     } catch (err) {
-      console.error('Error loading deletion status:', err);
+      log.error('Error loading deletion status:', err);
       setError("Erreur lors du chargement du statut");
     } finally {
       setLoading(false);

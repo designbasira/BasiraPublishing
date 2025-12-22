@@ -25,6 +25,10 @@ import {
   User,
 } from 'lucide-react';
 import {
+
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('CommentsPanel');
   CollaborationService,
   Comment,
   EntityType,
@@ -59,7 +63,7 @@ export const CommentsPanel: React.FC<CommentsPanelProps> = ({
       const data = await CollaborationService.getComments(entityType, entityId);
       setComments(data);
     } catch (error) {
-      console.error('Error loading comments:', error);
+      log.error('Error loading comments:', error);
     } finally {
       setLoading(false);
     }
@@ -86,7 +90,7 @@ export const CommentsPanel: React.FC<CommentsPanelProps> = ({
         setNewComment('');
       }
     } catch (error) {
-      console.error('Error adding comment:', error);
+      log.error('Error adding comment:', error);
     } finally {
       setSubmitting(false);
     }
@@ -117,7 +121,7 @@ export const CommentsPanel: React.FC<CommentsPanelProps> = ({
         setReplyContent('');
       }
     } catch (error) {
-      console.error('Error adding reply:', error);
+      log.error('Error adding reply:', error);
     } finally {
       setSubmitting(false);
     }
@@ -152,7 +156,7 @@ export const CommentsPanel: React.FC<CommentsPanelProps> = ({
         setEditContent('');
       }
     } catch (error) {
-      console.error('Error editing comment:', error);
+      log.error('Error editing comment:', error);
     } finally {
       setSubmitting(false);
     }
@@ -176,7 +180,7 @@ export const CommentsPanel: React.FC<CommentsPanelProps> = ({
         );
       }
     } catch (error) {
-      console.error('Error deleting comment:', error);
+      log.error('Error deleting comment:', error);
     }
   };
 
@@ -193,7 +197,7 @@ export const CommentsPanel: React.FC<CommentsPanelProps> = ({
         );
       }
     } catch (error) {
-      console.error('Error resolving comment:', error);
+      log.error('Error resolving comment:', error);
     }
   };
 

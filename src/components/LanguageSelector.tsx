@@ -5,6 +5,10 @@ import { useState, useRef, useEffect } from "react";
 import { changeLanguage as changeLanguageCentralized } from "../lib/i18n";
 import { useTheme } from "../contexts/ThemeContext";
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('LanguageSelector');
+
 const languages = [
   { code: "fr", name: "Français", flag: "🇫🇷" },
   { code: "en", name: "English", flag: "🇬🇧" },
@@ -34,7 +38,7 @@ export function LanguageSelector({ direction = 'down' }: LanguageSelectorProps) 
     // Utiliser la fonction centralisée qui sauvegarde dans localStorage
     await changeLanguageCentralized(langCode);
     setIsOpen(false);
-    console.log('[LanguageSelector] Langue changée vers:', langCode);
+    log.debug('Langue changée vers:', langCode);
   };
 
   // Gérer la fermeture avec Escape

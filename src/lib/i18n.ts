@@ -12,6 +12,10 @@ import ja from '../locales/ja.json';
 import ko from '../locales/ko.json';
 import id from '../locales/id.json';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('i18n');
+
 /**
  * Clé localStorage pour la langue
  * IMPORTANT: Utilisée par toute l'application (landing page + dashboard)
@@ -70,14 +74,14 @@ function getInitialLanguage(): SupportedLanguage {
  * Change la langue et la sauvegarde
  */
 export async function changeLanguage(languageCode: string): Promise<void> {
-  console.log('[i18n] Changement de langue vers:', languageCode);
+  log.debug('Changement de langue vers:', languageCode);
   localStorage.setItem(LANGUAGE_STORAGE_KEY, languageCode);
 
   try {
     await i18n.changeLanguage(languageCode);
-    console.log('[i18n] Langue changée avec succès:', languageCode);
+    log.debug('Langue changée avec succès:', languageCode);
   } catch (error) {
-    console.error('[i18n] Erreur lors du changement de langue:', error);
+    log.error('Erreur lors du changement de langue:', error);
     throw error;
   }
 }

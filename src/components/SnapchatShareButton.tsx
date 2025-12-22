@@ -11,6 +11,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 import { Button } from './ui/button';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('SnapchatShareButton');
+
 interface SnapchatShareButtonProps {
   shareUrl?: string;
   stickerUrl?: string;
@@ -43,12 +47,12 @@ function loadSnapKitSDK(): Promise<void> {
     script.async = true;
 
     script.onload = () => {
-      console.log('[SnapKit] Creative Kit SDK loaded');
+      log.debug('Creative Kit SDK loaded');
       resolve();
     };
 
     script.onerror = () => {
-      console.error('[SnapKit] Failed to load Creative Kit SDK');
+      log.error('Failed to load Creative Kit SDK');
       reject(new Error('Failed to load Snapchat SDK'));
     };
 
@@ -125,7 +129,7 @@ export function SnapchatShareButton({
         }
       })
       .catch((err) => {
-        console.error('[SnapKit] SDK load error:', err);
+        log.error('SDK load error:', err);
       });
   }, [stickerUrl, caption, customButton]);
 
@@ -248,7 +252,7 @@ export async function shareToSnapchat(options: {
       message: 'Ouverture de Snapchat pour partager...',
     };
   } catch (error) {
-    console.error('[SnapKit] Share error:', error);
+    log.error('Share error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'Erreur de partage Snapchat',

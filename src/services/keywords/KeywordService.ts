@@ -13,6 +13,10 @@ import {
 } from "../../types/keywords";
 import { SocialPlatform } from "../../types/social";
 
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('KeywordService');
+
 // Données statiques de mots-clés tendance par plateforme
 const MOCK_KEYWORDS_BY_PLATFORM: Record<
   SocialPlatform,
@@ -351,7 +355,7 @@ class KeywordService {
     resultsCount: number
   ): Promise<void> {
     // Implémenté dans le composant avec Supabase
-    console.log("Saving query:", { userId, query, platforms, resultsCount });
+    log.debug('Saving query:', { userId, query, platforms, resultsCount });
   }
 
   /**

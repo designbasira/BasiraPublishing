@@ -7,6 +7,10 @@
 
 import { getSupabaseClient } from '../api/supabaseClient';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('NotificationService');
+
 // Types
 export interface AppNotification {
   id: string;
@@ -69,7 +73,7 @@ class NotificationServiceClass {
    */
   async requestBrowserPermission(): Promise<boolean> {
     if (!('Notification' in window)) {
-      console.warn('[NotificationService] Browser notifications not supported');
+      log.warn('Browser notifications not supported');
       return false;
     }
 
@@ -99,7 +103,7 @@ class NotificationServiceClass {
    */
   async sendBrowserNotification(title: string, options?: NotificationOptions): Promise<void> {
     if (!this.isBrowserNotificationEnabled()) {
-      console.log('[NotificationService] Browser notifications not enabled');
+      log.debug('Browser notifications not enabled');
       return;
     }
 
@@ -119,7 +123,7 @@ class NotificationServiceClass {
         notification.close();
       };
     } catch (error) {
-      console.error('[NotificationService] Error sending browser notification:', error);
+      log.error('Error sending browser notification:', error);
     }
   }
 
@@ -154,7 +158,7 @@ class NotificationServiceClass {
         .single();
 
       if (error) {
-        console.warn('[NotificationService] Could not save to Supabase:', error);
+        log.warn('Could not save to Supabase:', error);
         // Fallback: localStorage
         return this.saveToLocalStorage(notification);
       }
@@ -172,7 +176,7 @@ class NotificationServiceClass {
 
       return saved;
     } catch (error) {
-      console.error('[NotificationService] Error creating notification:', error);
+      log.error('Error creating notification:', error);
       return this.saveToLocalStorage(notification);
     }
   }
@@ -212,13 +216,13 @@ class NotificationServiceClass {
         .limit(limit);
 
       if (error) {
-        console.warn('[NotificationService] Could not fetch from Supabase:', error);
+        log.warn('Could not fetch from Supabase:', error);
         return this.getFromLocalStorage();
       }
 
       return data || [];
     } catch (error) {
-      console.error('[NotificationService] Error fetching notifications:', error);
+      log.error('Error fetching notifications:', error);
       return this.getFromLocalStorage();
     }
   }
@@ -256,7 +260,7 @@ class NotificationServiceClass {
         .update({ read: true })
         .eq('id', notificationId);
     } catch (error) {
-      console.error('[NotificationService] Error marking as read:', error);
+      log.error('Error marking as read:', error);
     }
 
     this.notifyListeners();
@@ -283,7 +287,7 @@ class NotificationServiceClass {
         .eq('user_id', userId)
         .eq('read', false);
     } catch (error) {
-      console.error('[NotificationService] Error marking all as read:', error);
+      log.error('Error marking all as read:', error);
     }
 
     this.notifyListeners();
@@ -312,7 +316,7 @@ class NotificationServiceClass {
         .delete()
         .eq('id', notificationId);
     } catch (error) {
-      console.error('[NotificationService] Error deleting notification:', error);
+      log.error('Error deleting notification:', error);
     }
 
     this.notifyListeners();
@@ -344,7 +348,7 @@ class NotificationServiceClass {
         count = dbCount;
       }
     } catch (error) {
-      console.error('[NotificationService] Error counting unread:', error);
+      log.error('Error counting unread:', error);
     }
 
     return count;

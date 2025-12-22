@@ -4,6 +4,10 @@
 
 import { getSupabaseClient } from '../api/supabaseClient';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('PostService');
+
 // Types de formats disponibles par plateforme
 export interface PlatformFormat {
   id: string;
@@ -129,14 +133,14 @@ class PostServiceClass {
         .single();
 
       if (error) {
-        console.error('[PostService] Error creating scheduled post:', error);
+        log.error('Error creating scheduled post:', error);
         // Fallback localStorage
         return this.saveScheduledPostLocally(post);
       }
 
       return data;
     } catch (error) {
-      console.error('[PostService] Error in createScheduledPost:', error);
+      log.error('Error in createScheduledPost:', error);
       return this.saveScheduledPostLocally(post);
     }
   }
@@ -179,7 +183,7 @@ class PostServiceClass {
       const { data, error } = await query;
 
       if (error) {
-        console.error('[PostService] Error fetching scheduled posts:', error);
+        log.error('Error fetching scheduled posts:', error);
         return this.getLocalScheduledPosts(userId, status);
       }
 
@@ -187,7 +191,7 @@ class PostServiceClass {
       const localPosts = this.getLocalScheduledPosts(userId, status);
       return [...(data || []), ...localPosts];
     } catch (error) {
-      console.error('[PostService] Error in getScheduledPosts:', error);
+      log.error('Error in getScheduledPosts:', error);
       return this.getLocalScheduledPosts(userId, status);
     }
   }
@@ -240,7 +244,7 @@ class PostServiceClass {
 
       return !error;
     } catch (error) {
-      console.error('[PostService] Error updating scheduled post status:', error);
+      log.error('Error updating scheduled post status:', error);
       return false;
     }
   }
@@ -272,7 +276,7 @@ class PostServiceClass {
 
       return !error;
     } catch (error) {
-      console.error('[PostService] Error deleting scheduled post:', error);
+      log.error('Error deleting scheduled post:', error);
       return false;
     }
   }
@@ -306,13 +310,13 @@ class PostServiceClass {
         .single();
 
       if (error) {
-        console.error('[PostService] Error creating draft:', error);
+        log.error('Error creating draft:', error);
         return this.saveDraftLocally(draft);
       }
 
       return data;
     } catch (error) {
-      console.error('[PostService] Error in createDraft:', error);
+      log.error('Error in createDraft:', error);
       return this.saveDraftLocally(draft);
     }
   }
@@ -349,7 +353,7 @@ class PostServiceClass {
         .order('updated_at', { ascending: false });
 
       if (error) {
-        console.error('[PostService] Error fetching drafts:', error);
+        log.error('Error fetching drafts:', error);
         return this.getLocalDrafts(userId);
       }
 
@@ -357,7 +361,7 @@ class PostServiceClass {
       const localDrafts = this.getLocalDrafts(userId);
       return [...(data || []), ...localDrafts];
     } catch (error) {
-      console.error('[PostService] Error in getDrafts:', error);
+      log.error('Error in getDrafts:', error);
       return this.getLocalDrafts(userId);
     }
   }
@@ -393,7 +397,7 @@ class PostServiceClass {
 
       return !error;
     } catch (error) {
-      console.error('[PostService] Error updating draft:', error);
+      log.error('Error updating draft:', error);
       return false;
     }
   }
@@ -418,7 +422,7 @@ class PostServiceClass {
 
       return !error;
     } catch (error) {
-      console.error('[PostService] Error deleting draft:', error);
+      log.error('Error deleting draft:', error);
       return false;
     }
   }

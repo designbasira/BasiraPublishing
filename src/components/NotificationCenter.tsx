@@ -22,6 +22,10 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import { getSupabaseClient } from '../api/supabaseClient';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('NotificationCenter');
+
 interface NotificationCenterProps {
   className?: string;
 }
@@ -60,7 +64,7 @@ export function NotificationCenter({ className = '' }: NotificationCenterProps) 
         setUnreadCount(count);
       }
     } catch (error) {
-      console.error('[NotificationCenter] Error loading user:', error);
+      log.error('Error loading user:', error);
     }
   };
 
@@ -73,7 +77,7 @@ export function NotificationCenter({ className = '' }: NotificationCenterProps) 
       setNotifications(data);
       setUnreadCount(data.filter(n => !n.read).length);
     } catch (error) {
-      console.error('[NotificationCenter] Error loading notifications:', error);
+      log.error('Error loading notifications:', error);
     } finally {
       setLoading(false);
     }

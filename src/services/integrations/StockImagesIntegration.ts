@@ -70,7 +70,7 @@ class StockImagesIntegrationService {
    */
   initialize(config: StockConfig): void {
     this.config = config;
-    console.log('[StockImages] Integration initialized');
+    log.debug('Integration initialized');
   }
 
   /**

@@ -8,6 +8,10 @@ import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { getSupabaseClient } from "../api/supabaseClient";
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('DataDeletionCallbackPage');
+
 /**
  * Page de callback pour la suppression de données
  * URL à enregistrer dans Facebook Developer Portal: https://basirapublishing.com/data-deletion
@@ -48,7 +52,7 @@ export function DataDeletionCallbackPage() {
         });
 
       if (insertError) {
-        console.error('Error creating deletion request:', insertError);
+        log.error('Error creating deletion request:', insertError);
         toast.error("Impossible d'enregistrer la demande. Veuillez réessayer plus tard.");
         setIsSubmitting(false);
         return;
@@ -57,7 +61,7 @@ export function DataDeletionCallbackPage() {
       // 3. Vérifier que l'URL Supabase est configurée
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       if (!supabaseUrl) {
-        console.error('Supabase URL missing from environment');
+        log.error('Supabase URL missing from environment');
         toast.error("Configuration manquante. Veuillez contacter le support.");
         setIsSubmitting(false);
         return;
@@ -121,7 +125,7 @@ export function DataDeletionCallbackPage() {
 
         toast.info("Aucun compte trouvé avec cet email. Demande enregistrée.");
       } else {
-        console.error('Error from Edge Function:', result.error);
+        log.error('Error from Edge Function:', result.error);
         toast.error("Erreur lors de la suppression. Veuillez réessayer.");
       }
 
@@ -129,7 +133,7 @@ export function DataDeletionCallbackPage() {
       setStatusUrl(url);
 
     } catch (error) {
-      console.error('Erreur lors de la demande de suppression:', error);
+      log.error('Erreur lors de la demande de suppression:', error);
       toast.error("Erreur lors de l'enregistrement. Veuillez réessayer ou nous contacter.");
     } finally {
       setIsSubmitting(false);

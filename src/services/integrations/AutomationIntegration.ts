@@ -285,7 +285,7 @@ class AutomationIntegrationService {
     await Promise.all(
       subscribers.map((sub) =>
         this.sendWebhook(sub, event).catch((error) => {
-          console.error(`[Webhook] Failed to send to ${sub.url}:`, error);
+          log.error('[Webhook] Failed to send to ${sub.url}:', error);
         })
       )
     );
@@ -383,7 +383,7 @@ class AutomationIntegrationService {
     }
 
     // En production, exécuter l'action réelle
-    console.log(`[Automation] Executing action: ${actionId}`, parameters);
+    log.debug('[Automation] Executing action: ${actionId}', parameters);
 
     // Simulation de résultat
     return {

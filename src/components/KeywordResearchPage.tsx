@@ -35,6 +35,10 @@ import { supabase } from "../lib/supabase";
 import { toast } from "sonner";
 import { useTheme } from "../contexts/ThemeContext";
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('KeywordResearchPage');
+
 // Icônes de plateformes
 const platformIcons: Record<SocialPlatform, string> = {
   instagram: "📸",
@@ -149,7 +153,7 @@ export function KeywordResearchPage() {
 
       toast.success(`${results.length} suggestions trouvées`);
     } catch (error) {
-      console.error("Search error:", error);
+      log.error('Search error:', error);
       toast.error("Erreur lors de la recherche");
     } finally {
       setIsSearching(false);
@@ -198,7 +202,7 @@ export function KeywordResearchPage() {
       // Recharger l'historique
       loadSearchHistory();
     } catch (error) {
-      console.error("Error saving search:", error);
+      log.error('Error saving search:', error);
     }
   };
 
@@ -222,7 +226,7 @@ export function KeywordResearchPage() {
 
       setSearchHistory(data || []);
     } catch (error) {
-      console.error("Error loading history:", error);
+      log.error('Error loading history:', error);
     }
   };
 

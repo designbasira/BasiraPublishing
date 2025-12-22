@@ -45,23 +45,23 @@ export class InstagramAnalytics {
    */
   async getAccountInsights(accessToken: string, igUserId: string): Promise<InstagramInsights | null> {
     try {
-      console.log('[InstagramAnalytics] Fetching account insights for user:', igUserId);
+      log.debug('Fetching account insights for user:', igUserId);
 
       // Get profile info
       const profileUrl = `${this.baseUrl}/${igUserId}?fields=username,followers_count,follows_count,media_count&access_token=${accessToken}`;
-      console.log('[InstagramAnalytics] Fetching profile from:', profileUrl.replace(accessToken, 'TOKEN_HIDDEN'));
+      log.debug('Fetching profile from:', profileUrl.replace(accessToken, 'TOKEN_HIDDEN'));
 
       const profileResponse = await fetch(profileUrl);
 
       if (!profileResponse.ok) {
         const error = await profileResponse.json();
-        console.error('[InstagramAnalytics] Profile fetch error:', error);
-        console.error('[InstagramAnalytics] Status:', profileResponse.status, profileResponse.statusText);
+        log.error('Profile fetch error:', error);
+        log.error('Status:', profileResponse.status, profileResponse.statusText);
         return null;
       }
 
       const profileData = await profileResponse.json();
-      console.log('[InstagramAnalytics] Profile data received:', profileData);
+      log.debug('Profile data received:', profileData);
 
       // Get insights (requires Instagram Business account)
       let insights: any = {
@@ -91,7 +91,7 @@ export class InstagramAnalytics {
           }
         }
       } catch (err) {
-        console.warn('[InstagramAnalytics] Insights not available (may require Business account):', err);
+        log.warn('Insights not available (may require Business account):', err);
       }
 
       return {
@@ -105,7 +105,7 @@ export class InstagramAnalytics {
         emailContacts: insights.email_contacts || 0,
       };
     } catch (err) {
-      console.error('[InstagramAnalytics] Error fetching account insights:', err);
+      log.error('Error fetching account insights:', err);
       return null;
     }
   }
@@ -115,7 +115,7 @@ export class InstagramAnalytics {
    */
   async getRecentMediaMetrics(accessToken: string, igUserId: string, limit: number = 25): Promise<InstagramMediaMetrics[]> {
     try {
-      console.log('[InstagramAnalytics] Fetching recent media for user:', igUserId);
+      log.debug('Fetching recent media for user:', igUserId);
 
       const response = await fetch(
         `${this.baseUrl}/${igUserId}/media?fields=id,caption,media_type,media_url,thumbnail_url,timestamp,permalink,like_count,comments_count&limit=${limit}&access_token=${accessToken}`
@@ -123,7 +123,7 @@ export class InstagramAnalytics {
 
       if (!response.ok) {
         const error = await response.json();
-        console.error('[InstagramAnalytics] Media fetch error:', error);
+        log.error('Media fetch error:', error);
         return [];
       }
 
@@ -157,7 +157,7 @@ export class InstagramAnalytics {
               }
             }
           } catch (err) {
-            console.warn(`[InstagramAnalytics] Insights not available for media ${media.id}`);
+            log.warn('Insights not available for media ${media.id}');
           }
 
           const likeCount = media.like_count || 0;
@@ -183,7 +183,7 @@ export class InstagramAnalytics {
 
       return mediaWithMetrics;
     } catch (err) {
-      console.error('[InstagramAnalytics] Error fetching media metrics:', err);
+      log.error('Error fetching media metrics:', err);
       return [];
     }
   }
@@ -193,7 +193,7 @@ export class InstagramAnalytics {
    */
   async getDailyInsights(accessToken: string, igUserId: string, days: number = 30): Promise<InstagramDailyInsights[]> {
     try {
-      console.log('[InstagramAnalytics] Fetching daily insights for', days, 'days');
+      log.debug('Fetching daily insights for', days, 'days');
 
       // Instagram API permet de récupérer jusqu'à 30 jours de données
       const since = Math.floor(Date.now() / 1000) - (days * 24 * 60 * 60);
@@ -204,7 +204,7 @@ export class InstagramAnalytics {
       );
 
       if (!response.ok) {
-        console.warn('[InstagramAnalytics] Daily insights not available');
+        log.warn('Daily insights not available');
         return [];
       }
 
@@ -240,7 +240,7 @@ export class InstagramAnalytics {
         new Date(a.date).getTime() - new Date(b.date).getTime()
       );
     } catch (err) {
-      console.error('[InstagramAnalytics] Error fetching daily insights:', err);
+      log.error('Error fetching daily insights:', err);
       return [];
     }
   }

@@ -12,6 +12,10 @@ import { supabase } from "../lib/supabase";
 import { useTheme } from "../contexts/ThemeContext";
 import * as OTPAuth from "otpauth";
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('TwoFactorVerification');
+
 interface TwoFactorVerificationProps {
   userId: string;
   userEmail: string;
@@ -92,7 +96,7 @@ export function TwoFactorVerification({
         setError("Code invalide. Vérifiez votre application d'authentification.");
       }
     } catch (err: any) {
-      console.error("[2FA] Verification error:", err);
+      log.error('Verification error:', err);
       setError("Erreur lors de la vérification. Réessayez.");
     } finally {
       setVerifying(false);

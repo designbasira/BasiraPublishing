@@ -66,7 +66,7 @@ class CanvaIntegrationService {
     await this.loadCanvaSDK();
 
     this.isInitialized = true;
-    console.log('[Canva] Integration initialized');
+    log.debug('Integration initialized');
   }
 
   /**
@@ -104,7 +104,7 @@ class CanvaIntegrationService {
     const dimensions = DESIGN_DIMENSIONS[designType];
 
     // Simulation - En production, utiliser le SDK Canva réel
-    console.log('[Canva] Opening editor for new design:', designType);
+    log.debug('Opening editor for new design:', designType);
 
     // L'API Canva Button SDK
     // window.Canva.DesignButton.initialize({
@@ -148,7 +148,7 @@ class CanvaIntegrationService {
       throw new Error('Canva integration not initialized');
     }
 
-    console.log('[Canva] Opening editor for existing image:', imageUrl);
+    log.debug('Opening editor for existing image:', imageUrl);
 
     // En production, utiliser le SDK Canva réel avec l'image comme background
     // Pour démo, ouvrir Canva

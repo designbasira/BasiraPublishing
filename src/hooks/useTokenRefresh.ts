@@ -13,6 +13,10 @@ import {
 } from '../services/TokenService';
 import { supabase } from '../lib/supabase';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('useTokenRefresh');
+
 interface UseTokenRefreshOptions {
   /**
    * Intervalle de vérification en millisecondes (défaut: 5 minutes)
@@ -104,7 +108,7 @@ export function useTokenRefresh(
         await refreshAllInternal();
       }
     } catch (error) {
-      console.error('[useTokenRefresh] Check expired error:', error);
+      log.error('Check expired error:', error);
       onError?.(error instanceof Error ? error : new Error('Unknown error'));
     }
   }, [autoRefresh, onError]);
@@ -136,7 +140,7 @@ export function useTokenRefresh(
 
       return result;
     } catch (error) {
-      console.error('[useTokenRefresh] Refresh all error:', error);
+      log.error('Refresh all error:', error);
       onError?.(error instanceof Error ? error : new Error('Unknown error'));
       return {
         success: false,
@@ -175,7 +179,7 @@ export function useTokenRefresh(
 
         return result;
       } catch (error) {
-        console.error('[useTokenRefresh] Refresh one error:', error);
+        log.error('Refresh one error:', error);
         onError?.(error instanceof Error ? error : new Error('Unknown error'));
         return {
           success: false,

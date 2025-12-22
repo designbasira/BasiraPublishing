@@ -2,6 +2,10 @@ import { useEffect, useRef, useCallback, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Loader2, CheckCircle, AlertCircle, HelpCircle } from 'lucide-react';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('TelegramLoginButton');
+
 interface TelegramUser {
   id: number;
   first_name: string;
@@ -54,7 +58,7 @@ export function TelegramLoginButton({
 
   // Step 1: Handle Telegram widget auth
   const handleTelegramAuth = useCallback(async (user: TelegramUser) => {
-    console.log('[TelegramLoginButton] Auth received:', user);
+    log.debug('Auth received:', user);
     setTelegramUser(user);
     setStep('chat_id');
   }, []);
@@ -144,14 +148,14 @@ export function TelegramLoginButton({
         .single();
 
       if (insertError) {
-        console.error('[TelegramLoginButton] Failed to save connection:', insertError);
+        log.error('Failed to save connection:', insertError);
         setVerifyError('Échec de la sauvegarde de la connexion');
         setStep('error');
         setIsVerifying(false);
         return;
       }
 
-      console.log('[TelegramLoginButton] Connection saved:', newAccount?.id);
+      log.debug('Connection saved:', newAccount?.id);
       setStep('success');
       setIsVerifying(false);
 
@@ -161,7 +165,7 @@ export function TelegramLoginButton({
       }, 1500);
 
     } catch (err: any) {
-      console.error('[TelegramLoginButton] Error:', err);
+      log.error('Error:', err);
       setVerifyError(err.message || 'Erreur lors de la vérification');
       setStep('chat_id');
       setIsVerifying(false);

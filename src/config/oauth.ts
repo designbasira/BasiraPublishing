@@ -4,6 +4,10 @@
 
 import { SocialPlatform } from '../types/social';
 
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('oauth');
+
 export interface OAuthConfig {
   clientId: string;
   clientSecret?: string;
@@ -28,7 +32,7 @@ const getRedirectUri = (platform: SocialPlatform): string => {
   // This avoids needing to configure a separate redirect URI for Instagram
   const callbackPlatform = platform === 'instagram' ? 'facebook' : platform;
 
-  console.log(`[getRedirectUri] Platform: ${platform}, hostname: ${window.location.hostname}, baseUrl: ${baseUrl}`);
+  log.debug('Platform: ${platform}, hostname: ${window.location.hostname}, baseUrl: ${baseUrl}');
 
   return `${baseUrl}/auth/callback/${callbackPlatform}`;
 };
@@ -40,7 +44,7 @@ const FACEBOOK_APP_SECRET = import.meta.env.VITE_FACEBOOK_APP_SECRET || '';
 
 // Vérification au chargement
 if (typeof window !== 'undefined' && (!FACEBOOK_APP_ID || !FACEBOOK_APP_SECRET)) {
-  console.warn('[OAuth] Facebook credentials not configured. Set VITE_FACEBOOK_APP_ID and VITE_FACEBOOK_APP_SECRET in .env');
+  log.warn('Facebook credentials not configured. Set VITE_FACEBOOK_APP_ID and VITE_FACEBOOK_APP_SECRET in .env');
 }
 
 // TikTok credentials - PRODUCTION
@@ -349,7 +353,7 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
   const config = getOAuthConfig(platform);
 
   // DEBUG LOG
-  console.log(`[generateAuthUrl] Platform: ${platform}`, config);
+  log.debug('[generateAuthUrl] Platform: ${platform}', config);
 
   if (!config || !config.clientId) {
     console.error(`OAuth config not found or incomplete for ${platform}`, {
@@ -392,7 +396,7 @@ export const generateAuthUrl = (platform: SocialPlatform): string | null => {
     const codeVerifier = generateCodeVerifier();
     sessionStorage.setItem('twitter_code_verifier', codeVerifier);
 
-    console.log('[Twitter OAuth] code_verifier generated:', codeVerifier.substring(0, 10) + '...');
+    log.debug('code_verifier generated:', codeVerifier.substring(0, 10) + '...');
 
     params.append('code_challenge', codeVerifier);
     params.append('code_challenge_method', 'plain');
