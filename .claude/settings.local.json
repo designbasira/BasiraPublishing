@@ -51,7 +51,8 @@
       "Bash(set SUPABASE_ACCESS_TOKEN=sbp_727ed054047555435ecef4f32bd278e92f04f72d)",
       "Bash(if exist .vercel rmdir /s /q .vercel)",
       "Bash(git config:*)",
-      "Bash(./deploy.bat)"
+      "Bash(./deploy.bat)",
+      "Bash(powershell:*)"
     ],
     "deny": [],
     "ask": []

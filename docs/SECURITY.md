@@ -160,42 +160,97 @@ await supabase.rpc('save_encrypted_connection', {
 
 #### Chiffrement avec pgcrypto (Supabase)
 
-**À implémenter dans Supabase :**
+**✅ IMPLÉMENTÉ - Chiffrement automatique des tokens OAuth**
+
+Tous les tokens sont chiffrés au repos avec AES-256 via triggers PostgreSQL.
+
+**Architecture:**
+- **Algorithme:** AES-256-GCM (pgcrypto)
+- **Clé:** Stockée dans Supabase Vault (isolée du code)
+- **Trigger:** Chiffrement automatique à l'insertion/mise à jour
+- **Déchiffrement:** Via RPC sécurisées côté serveur
+
+**Migrations déployées:**
+1. `001_setup_encryption.sql` - Configuration pgcrypto + fonctions
+2. `012a_enable_token_encryption.sql` - Triggers automatiques
+3. `030_social_connections_rpc.sql` - Fonctions RPC déchiffrement
+
+**Configuration requise:**
+
+1. **Générer une clé de chiffrement forte:**
+
+```bash
+# Sur Linux/Mac
+openssl rand -base64 32
+
+# Sur Windows PowerShell
+$rng = New-Object System.Security.Cryptography.RNGCryptoServiceProvider
+$bytes = New-Object byte[] 32
+$rng.GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
+```
+
+2. **Configurer dans Supabase Vault:**
+
+- Aller sur: Dashboard > Settings > Vault
+- Créer un nouveau secret:
+  - **Name:** `encryption_key`
+  - **Secret:** Coller la clé générée
+- ⚠️ **Sauvegarder la clé dans un gestionnaire de mots de passe!**
+
+**Fonctions disponibles:**
 
 ```sql
--- 1. Activer l'extension pgcrypto
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- Chiffrer un token
+SELECT encrypt_token('mon_token_secret');
+-- Retourne: wcBMA2Z8SXYK5KqxAQwA...
 
--- 2. Créer une clé de chiffrement (à stocker dans Vault)
-SELECT set_config('app.encryption_key', 'VOTRE_CLE_FORTE_32_CHARS_MIN', false);
+-- Déchiffrer un token
+SELECT decrypt_token('wcBMA2Z8SXYK5KqxAQwA...');
+-- Retourne: mon_token_secret
+```
 
--- 3. Fonction pour chiffrer
-CREATE OR REPLACE FUNCTION encrypt_token(token TEXT)
-RETURNS TEXT AS $$
-  SELECT encode(
-    pgp_sym_encrypt(
-      token,
-      current_setting('app.encryption_key')
-    ),
-    'base64'
-  );
-$$ LANGUAGE SQL;
+**Utilisation dans le code:**
 
--- 4. Fonction pour déchiffrer
-CREATE OR REPLACE FUNCTION decrypt_token(encrypted_token TEXT)
-RETURNS TEXT AS $$
-  SELECT pgp_sym_decrypt(
-    decode(encrypted_token, 'base64'),
-    current_setting('app.encryption_key')
-  );
-$$ LANGUAGE SQL;
+```typescript
+// INSERTION: Les tokens sont automatiquement chiffrés par trigger
+const { data, error } = await supabase
+  .from('social_connections')
+  .insert({
+    platform: 'instagram',
+    access_token: 'ya29.a0AfH6SMB...', // Chiffré automatiquement
+    refresh_token: '1//0gFt...'         // Chiffré automatiquement
+  });
 
--- 5. Utilisation
-INSERT INTO social_connections (platform, access_token)
-VALUES ('instagram', encrypt_token('token_value'));
+// LECTURE: Utiliser RPC pour déchiffrer automatiquement
+const { data } = await supabase
+  .rpc('get_social_connections_decrypted', {
+    p_connected_only: true
+  });
+// Les tokens sont retournés déchiffrés
+```
 
-SELECT platform, decrypt_token(access_token) as token
+**Vérifier le statut de chiffrement:**
+
+```sql
+-- Compter les tokens chiffrés vs non-chiffrés
+SELECT
+  COUNT(*) AS total,
+  COUNT(*) FILTER (WHERE tokens_encrypted = TRUE) AS encrypted,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE tokens_encrypted = TRUE) / COUNT(*), 2) AS percentage
 FROM social_connections;
+```
+
+**Rotation de clé:**
+
+⚠️ Ne pas changer la clé sans suivre la procédure de rotation complète (voir section Rotation de Clé ci-dessous).
+
+```sql
+-- ⚠️ PROCÉDURE COMPLÈTE REQUISE - NE PAS EXÉCUTER SEUL
+-- 1. Déchiffrer avec ancienne clé
+-- 2. Changer clé dans Vault
+-- 3. Rechiffrer avec nouvelle clé
+-- Voir docs/SECURITY.md section "Rotation de Clé"
 ```
 
 ### 3. Expiration et Refresh des Tokens

@@ -49,11 +49,13 @@ export async function getAllConnectedAccounts(): Promise<ApiResult<SocialAccount
     }
 
     const supabase = getSupabaseClient();
+
+    // Utiliser la RPC pour obtenir les tokens déchiffrés automatiquement
+    // Les tokens sont chiffrés en base mais déchiffrés par la fonction serveur
     const { data, error } = await supabase
-      .from('social_connections')
-      .select('*')
-      .eq('connected', true)
-      .order('created_at', { ascending: false });
+      .rpc('get_social_connections_decrypted', {
+        p_connected_only: true
+      });
 
     if (error) {
       log.error('Failed to fetch connected accounts', error);
@@ -134,15 +136,16 @@ export async function saveConnection(
 
     const supabase = getSupabaseClient();
 
-    // TODO: SÉCURITÉ CRITIQUE - Chiffrer les tokens avant stockage
-    // Voir: docs/SECURITY.md pour implémenter pgcrypto
+    // SÉCURITÉ: Les tokens sont automatiquement chiffrés via le trigger auto_encrypt_tokens()
+    // Voir: supabase/migrations/012a_enable_token_encryption.sql
+    // et docs/SECURITY.md pour plus de détails
     const { data, error } = await supabase
       .from('social_connections')
       .upsert({
         platform: platformValidation.sanitizedValue,
         username: usernameValidation.sanitizedValue,
-        access_token: tokens.access_token, // TODO: Chiffrer
-        refresh_token: tokens.refresh_token, // TODO: Chiffrer
+        access_token: tokens.access_token, // Chiffré automatiquement par trigger
+        refresh_token: tokens.refresh_token, // Chiffré automatiquement par trigger
         expires_at: tokens.expires_at
           ? new Date(tokens.expires_at * 1000).toISOString()
           : null,
