@@ -25,6 +25,9 @@ import { PublishProgressBars } from "./PublishProgressBars";
 import { TokenStatusAlert } from "./TokenStatusAlert";
 import { useTokenRefresh } from "../hooks/useTokenRefresh";
 import { SnapchatShareButton } from "./SnapchatShareButton";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('CreatePostPage');
 
 const socialPlatforms = [
   { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
@@ -71,7 +74,7 @@ export function CreatePostPage() {
       }
     },
     onError: (error) => {
-      console.error('[CreatePostPage] Token refresh error:', error);
+      log.error('Token refresh error:', error);
     },
   });
 
@@ -147,7 +150,7 @@ export function CreatePostPage() {
         setCurrentUserId(user.id);
       }
     } catch (err) {
-      console.error('Error loading current user:', err);
+      log.error('Error loading current user:', err);
     }
   };
 
@@ -167,7 +170,7 @@ export function CreatePostPage() {
       const data = await PostService.getDrafts(currentUserId);
       setDrafts(data);
     } catch (err) {
-      console.error('Error loading drafts:', err);
+      log.error('Error loading drafts:', err);
     } finally {
       setLoadingDrafts(false);
     }
@@ -181,7 +184,7 @@ export function CreatePostPage() {
       const data = await PostService.getScheduledPosts(currentUserId, 'scheduled');
       setScheduledPosts(data);
     } catch (err) {
-      console.error('Error loading scheduled posts:', err);
+      log.error('Error loading scheduled posts:', err);
     } finally {
       setLoadingScheduled(false);
     }
@@ -222,7 +225,7 @@ export function CreatePostPage() {
       const { data: { user }, error: userError } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        console.error('[CreatePostPage] User not authenticated', userError);
+        log.error('User not authenticated', userError);
         return;
       }
 
@@ -233,14 +236,14 @@ export function CreatePostPage() {
         .eq('connected', true);
 
       if (error) {
-        console.error('Error loading connected accounts:', error);
+        log.error('Error loading connected accounts:', error);
         return;
       }
 
       setConnectedAccounts(data || []);
-      console.log('[CreatePostPage] Loaded connected accounts:', data);
+      log.debug('Loaded connected accounts:', data);
     } catch (err) {
-      console.error('Error in loadConnectedAccounts:', err);
+      log.error('Error in loadConnectedAccounts:', err);
     }
   };
 
@@ -259,10 +262,10 @@ export function CreatePostPage() {
           connected: acc.connected,
         }));
         setProjectAccounts(accounts);
-        console.log('[CreatePostPage] Loaded project accounts:', accounts);
+        log.debug('Loaded project accounts:', accounts);
       }
     } catch (err) {
-      console.error('Error loading project accounts:', err);
+      log.error('Error loading project accounts:', err);
     }
   };
 
@@ -474,7 +477,7 @@ export function CreatePostPage() {
         toast.error(t('dashboard.pages.create_post.alerts.save_error'));
       }
     } catch (err) {
-      console.error('Error in saveDraft:', err);
+      log.error('Error in saveDraft:', err);
       toast.error(t('dashboard.pages.create_post.alerts.save_error'));
     } finally {
       setSavingDraft(false);
@@ -572,7 +575,7 @@ export function CreatePostPage() {
             platformNames
           );
         } catch (notifError) {
-          console.error('[CreatePostPage] Error sending notification:', notifError);
+          log.error('Error sending notification:', notifError);
         }
 
         toast.success(`${t('dashboard.pages.create_post.alerts.publish_scheduled')} ${scheduledDateTime.toLocaleString()}`);
@@ -585,7 +588,7 @@ export function CreatePostPage() {
         toast.error(t('dashboard.pages.create_post.alerts.schedule_error'));
       }
     } catch (err) {
-      console.error('Error in handleSchedule:', err);
+      log.error('Error in handleSchedule:', err);
       toast.error(t('dashboard.pages.create_post.alerts.schedule_error'));
     } finally {
       setSavingDraft(false);
@@ -645,7 +648,7 @@ export function CreatePostPage() {
     setPlatformProgress(initialProgress);
 
     try {
-      console.log('[CreatePostPage] Publishing via secure Edge Function...');
+      log.debug('Publishing via secure Edge Function...');
 
       // Update progress to show upload starting
       setPlatformProgress(prev => prev.map(p => ({
@@ -670,7 +673,7 @@ export function CreatePostPage() {
       if (imagePreviews.length > 0) {
         // FAST PATH: For Telegram-only, send base64 directly (no Supabase upload needed)
         if (isTelegramOnly && imagePreviews[0]?.startsWith('data:')) {
-          console.log('[CreatePostPage] FAST PATH: Using direct base64 upload for Telegram');
+          log.debug('FAST PATH: Using direct base64 upload for Telegram');
 
           // Update progress quickly
           setPlatformProgress(prev => prev.map(p => ({
@@ -683,7 +686,7 @@ export function CreatePostPage() {
           // Send base64 directly - no upload needed!
           finalMediaBase64 = imagePreviews.filter(p => p.startsWith('data:'));
 
-          console.log(`[CreatePostPage] Prepared ${finalMediaBase64.length} images for direct upload`);
+          log.debug('Prepared ${finalMediaBase64.length} images for direct upload');
         } else {
           // STANDARD PATH: Upload to Supabase Storage first (for other platforms)
           finalMediaUrls = [];
@@ -694,7 +697,7 @@ export function CreatePostPage() {
 
             // Check if it's a Data URL (base64) - needs to be uploaded first
             if (preview.startsWith('data:')) {
-              console.log(`[CreatePostPage] Uploading image ${i + 1}/${imagePreviews.length} to storage...`);
+              log.debug('Uploading image ${i + 1}/${imagePreviews.length} to storage...');
 
               try {
                 // Convert Data URL to File
@@ -723,7 +726,7 @@ export function CreatePostPage() {
                   finalMediaUrls.push(uploadedMedia.url);
                   // Register for cleanup after publishing (to save storage space)
                   registerTemporaryFile(uploadedMedia.url);
-                  console.log(`[CreatePostPage] Image uploaded: ${uploadedMedia.url}`);
+                  log.debug('Image uploaded: ${uploadedMedia.url}');
 
                   // Update progress
                   const uploadProgress = Math.round((i + 1) / imagePreviews.length * 20) + 5;
@@ -733,11 +736,11 @@ export function CreatePostPage() {
                     message: `Image ${i + 1}/${imagePreviews.length} uploadée`,
                   })));
                 } else {
-                  console.error(`[CreatePostPage] Failed to upload image ${i + 1}`);
+                  log.error('Failed to upload image ${i + 1}');
                   toast.error(`Échec de l'upload de l'image ${i + 1}`);
                 }
               } catch (uploadError) {
-                console.error(`[CreatePostPage] Error uploading image ${i + 1}:`, uploadError);
+                log.error(`Error uploading image ${i + 1}`, uploadError);
                 const errorMsg = uploadError instanceof Error ? uploadError.message : 'Erreur inconnue';
                 toast.error(`Erreur upload image ${i + 1}: ${errorMsg}`);
 
@@ -748,7 +751,7 @@ export function CreatePostPage() {
                 })));
 
                 // Continue without image - will publish text only
-                console.log('[CreatePostPage] Continuing without image due to upload error');
+                log.debug('Continuing without image due to upload error');
               }
             } else {
               // Already a public URL (from Media Library)
@@ -759,7 +762,7 @@ export function CreatePostPage() {
       } else if (videoPreview) {
         // Handle video upload if it's a Data URL
         if (videoPreview.startsWith('data:') || videoPreview.startsWith('blob:')) {
-          console.log('[CreatePostPage] Uploading video to storage...');
+          log.debug('Uploading video to storage...');
           const mediaService = new MediaService();
 
           if (videoFile) {
@@ -782,10 +785,10 @@ export function CreatePostPage() {
                 finalMediaUrls = [uploadedMedia.url];
                 // Register for cleanup after publishing (to save storage space)
                 registerTemporaryFile(uploadedMedia.url);
-                console.log(`[CreatePostPage] Video uploaded: ${uploadedMedia.url}`);
+                log.debug('Video uploaded: ${uploadedMedia.url}');
               }
             } catch (uploadError) {
-              console.error('[CreatePostPage] Error uploading video:', uploadError);
+              log.error('Error uploading video:', uploadError);
               toast.error(`Erreur upload vidéo: ${uploadError instanceof Error ? uploadError.message : 'Erreur inconnue'}`);
             }
           }
@@ -865,7 +868,7 @@ export function CreatePostPage() {
           }
         }
       } catch (notifError) {
-        console.error('[CreatePostPage] Error sending publish notifications:', notifError);
+        log.error('Error sending publish notifications:', notifError);
       }
 
       // Show summary
@@ -892,16 +895,16 @@ export function CreatePostPage() {
           try {
             const cleanup = await cleanupTemporaryFiles();
             if (cleanup.deleted > 0) {
-              console.log(`[CreatePostPage] Cleaned up ${cleanup.deleted} temporary files to save storage`);
+              log.debug('Cleaned up ${cleanup.deleted} temporary files to save storage');
             }
           } catch (cleanupError) {
-            console.error('[CreatePostPage] Cleanup error:', cleanupError);
+            log.error('Cleanup error:', cleanupError);
           }
         }, 5000); // Wait 5 seconds before cleanup
       }
 
     } catch (error) {
-      console.error('[CreatePostPage] Publish error:', error);
+      log.error('Publish error:', error);
       const errorMessage = error instanceof Error ? error.message : 'Erreur lors de la publication';
       toast.error(errorMessage);
 
@@ -1558,7 +1561,7 @@ export function CreatePostPage() {
                         shareUrl={window.location.href}
                         stickerUrl={imagePreviews[0] || undefined}
                         caption={content}
-                        onShareStart={() => console.log('[Snapchat] Share started')}
+                        onShareStart={() => log.debug('Snapchat share started')}
                         onShareComplete={() => {
                           toast.success('Contenu envoyé vers Snapchat !');
                         }}

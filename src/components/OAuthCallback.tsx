@@ -8,6 +8,9 @@ import { validateOAuthState } from '../config/oauth';
 import { SocialPlatform } from '../types/social';
 import { supabase } from '../lib/supabase';
 import { useTheme } from '../contexts/ThemeContext';
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('OAuthCallback');
 
 interface OAuthCallbackProps {
   onComplete?: () => void;
@@ -45,7 +48,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       const targetProjectId = sessionStorage.getItem('oauth_target_project');
       const existingAccountId = sessionStorage.getItem('oauth_existing_account_id');
 
-      console.log('[Telegram Callback] Saving connection:', {
+      log.debug('Saving Telegram connection', {
         username,
         telegramId: telegramData.id,
         projectId: targetProjectId,
@@ -78,7 +81,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           .single();
 
         if (updateError) {
-          console.error('[Telegram Callback] Failed to reconnect:', updateError);
+          log.error('Failed to reconnect:', updateError);
           throw new Error('Échec de la reconnexion Telegram');
         }
 
@@ -116,14 +119,14 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           .single();
 
         if (insertError) {
-          console.error('[Telegram Callback] Failed to create connection:', insertError);
+          log.error('Failed to create connection:', insertError);
           throw new Error('Échec de la création de la connexion Telegram');
         }
 
         account = newAccount;
       }
 
-      console.log('[Telegram Callback] Connection saved successfully:', account?.id);
+      log.debug('Connection saved successfully:', account?.id);
 
       // Succès !
       setStatus('success');
@@ -145,7 +148,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       }, 2500);
 
     } catch (err: any) {
-      console.error('[Telegram Callback] Error:', err);
+      log.error('Error:', err);
       setStatus('error');
       setMessage(err.message || 'Erreur lors de la connexion Telegram');
       sessionStorage.removeItem('oauth_platform');
@@ -168,10 +171,10 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           const tgAuthResult = hashFragment.split('tgAuthResult=')[1];
           if (tgAuthResult) {
             telegramDataFromHash = JSON.parse(decodeURIComponent(tgAuthResult));
-            console.log('[OAuth Callback] Telegram data from hash fragment:', telegramDataFromHash);
+            log.debug('Telegram data from hash fragment:', telegramDataFromHash);
           }
         } catch (parseError) {
-          console.error('[OAuth Callback] Failed to parse Telegram hash data:', parseError);
+          log.error('Failed to parse Telegram hash data:', parseError);
         }
       }
 
@@ -205,7 +208,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       // Handle Telegram Login Widget callback (different from OAuth)
       if (savedPlatform === 'telegram' && telegramId && telegramHash) {
-        console.log('[OAuth Callback] Telegram Login Widget callback detected', {
+        log.debug('Telegram Login Widget callback detected', {
           id: telegramId,
           username: telegramUsername,
           firstName: telegramFirstName
@@ -237,7 +240,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       */
 
       // Log pour debug
-      console.log('[OAuth Callback] State validation:', {
+      log.debug('State validation', {
         receivedState: state,
         savedState: sessionStorage.getItem(`oauth_state_${savedPlatform}`),
         platform: savedPlatform
@@ -261,7 +264,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         throw new Error('Échec de la récupération du profil');
       }
 
-      console.log('[OAuth Callback] RAW Profile data received:', JSON.stringify(profile, null, 2));
+      log.debug('RAW Profile data received:', JSON.stringify(profile, null, 2));
 
       // Extraire le username et external_account_id selon la plateforme
       let username = '';
@@ -279,7 +282,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           break;
         case 'tiktok':
           // TikTok API returns data in profile.data.user structure
-          console.log('[OAuth Callback] TikTok profile structure:', {
+          log.debug('TikTok profile structure', {
             hasData: !!profile.data,
             hasUser: !!profile.data?.user,
             displayName: profile.data?.user?.display_name,
@@ -291,7 +294,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           followersCount = profile.data?.user?.follower_count?.toString() || '0';
           postsCount = profile.data?.user?.video_count?.toString() || '0';
           profileData = profile.data?.user;
-          console.log('[OAuth Callback] Extracted TikTok data:', { username, externalAccountId, followersCount, postsCount });
+          log.debug('Extracted TikTok data:', { username, externalAccountId, followersCount, postsCount });
           break;
         case 'youtube':
           username = profile.items?.[0]?.snippet?.title || '';
@@ -308,7 +311,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           break;
         case 'linkedin':
           // OpenID Connect userinfo format: name, given_name, family_name, sub, email, picture
-          console.log('[OAuth Callback] LinkedIn profile structure:', {
+          log.debug('LinkedIn profile structure', {
             name: profile.name,
             given_name: profile.given_name,
             family_name: profile.family_name,
@@ -338,7 +341,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           break;
         case 'pinterest':
           // Pinterest API v5 user_account response
-          console.log('[OAuth Callback] Pinterest profile structure:', profile);
+          log.debug('Pinterest profile structure:', profile);
           username = profile.username || profile.business_name || '';
           externalAccountId = profile.id || '';
           followersCount = profile.follower_count?.toString() || '0';
@@ -354,7 +357,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           break;
         case 'reddit':
           // Reddit API response
-          console.log('[OAuth Callback] Reddit profile structure:', profile);
+          log.debug('Reddit profile structure:', profile);
           username = profile.name || '';
           externalAccountId = profile.id || '';
           followersCount = profile.subreddit?.subscribers?.toString() || '0';
@@ -369,7 +372,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         case 'snapchat':
           // Snapchat Login Kit /v1/me response
           // Structure: { data: { me: { externalId, displayName, bitmoji: { avatar } } } }
-          console.log('[OAuth Callback] Snapchat profile structure:', profile);
+          log.debug('Snapchat profile structure:', profile);
           const snapchatMe = profile.data?.me || profile.me || profile;
           username = snapchatMe.displayName || snapchatMe.display_name || '';
           externalAccountId = snapchatMe.externalId || snapchatMe.external_id || snapchatMe.id || '';
@@ -384,7 +387,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           externalAccountId = '';
       }
 
-      console.log('[OAuth Callback] Extracted data:', { username, externalAccountId, followersCount, postsCount });
+      log.debug('Extracted data:', { username, externalAccountId, followersCount, postsCount });
 
       setMessage('Sauvegarde de la connexion...');
 
@@ -395,7 +398,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
 
       if (existingAccountId) {
         // RECONNEXION: Mettre à jour le compte existant au lieu d'en créer un nouveau
-        console.log('[OAuth Callback] Reconnecting existing account:', existingAccountId);
+        log.debug('Reconnecting existing account:', existingAccountId);
 
         const { data: updatedAccount, error: updateError } = await supabase
           .from('social_connections')
@@ -418,12 +421,12 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           .single();
 
         if (updateError) {
-          console.error('[OAuth Callback] Failed to reconnect account:', updateError);
+          log.error('Failed to reconnect account:', updateError);
           throw new Error('Échec de la reconnexion du compte');
         }
 
         account = updatedAccount;
-        console.log('[OAuth Callback] Account reconnected successfully:', account.id);
+        log.debug('Account reconnected successfully:', account.id);
 
         // Nettoyer l'ID du compte existant
         sessionStorage.removeItem('oauth_existing_account_id');
@@ -432,7 +435,7 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         // Récupérer le projectId cible
         const targetProjectId = sessionStorage.getItem('oauth_target_project');
 
-        console.log('[OAuth Callback] Storing tokens for new account:', savedPlatform, { username, externalAccountId, projectId: targetProjectId });
+        log.debug('Storing tokens for new account:', savedPlatform, { username, externalAccountId, projectId: targetProjectId });
 
         // NOUVEAU: Passer le projectId pour créer le compte directement dans le projet
         account = await oauthManager.storeTokens(
@@ -444,11 +447,11 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
         );
 
         if (!account) {
-          console.error('[OAuth Callback] Failed to store tokens in Supabase');
+          log.error('Failed to store tokens in Supabase');
           throw new Error('Échec de la sauvegarde de la connexion');
         }
 
-        console.log('[OAuth Callback] Tokens stored successfully. Account ID:', account.id, 'Project ID:', targetProjectId);
+        log.debug('Tokens stored successfully. Account ID:', account.id, 'Project ID:', targetProjectId);
 
         // Mettre à jour les informations supplémentaires pour le nouveau compte
         const { error: updateError } = await supabase
@@ -461,9 +464,9 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
           .eq('id', account.id);
 
         if (updateError) {
-          console.error('[OAuth Callback] Failed to update profile data:', updateError);
+          log.error('Failed to update profile data:', updateError);
         } else {
-          console.log('[OAuth Callback] Profile data updated successfully');
+          log.debug('Profile data updated successfully');
         }
       }
 
@@ -482,10 +485,10 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
       sessionStorage.removeItem('oauth_platform');
 
       // Callback de succès
-      console.log('[OAuth Callback] Success! Redirecting to accounts page in 2.5s...');
+      log.debug('Success! Redirecting to accounts page in 2.5s...');
       setTimeout(() => {
         if (onComplete) {
-          console.log('[OAuth Callback] Calling onComplete callback');
+          log.debug('Calling onComplete callback');
           onComplete();
         } else {
           // Vérifier s'il faut rediriger vers un projet spécifique
@@ -495,18 +498,18 @@ export function OAuthCallback({ onComplete, onError }: OAuthCallbackProps) {
             sessionStorage.removeItem('oauth_target_project');
             // Rediriger vers la page des projets avec le projet dans l'URL
             const redirectUrl = `/projets/${redirectToProject}`;
-            console.log('[OAuth Callback] Redirecting to project:', redirectUrl);
+            log.debug('Redirecting to project:', redirectUrl);
             window.location.replace(redirectUrl);
           } else {
             // Rediriger vers la page des projets après 2.5 secondes (plus long pour s'assurer que les données sont sauvegardées)
             const redirectUrl = '/projets';
-            console.log('[OAuth Callback] Redirecting to:', redirectUrl);
+            log.debug('Redirecting to:', redirectUrl);
             window.location.replace(redirectUrl);
           }
         }
       }, 2500);
     } catch (err: any) {
-      console.error('OAuth callback error:', err);
+      log.error('OAuth callback error:', err);
       setStatus('error');
       setMessage(err.message || 'Une erreur est survenue lors de la connexion');
 

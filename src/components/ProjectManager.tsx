@@ -39,6 +39,9 @@ import { SocialAccount } from '../types/social';
 import { useTranslation } from 'react-i18next';
 import { getPlatformMetadata } from '../constants/socialPlatforms';
 import { useTheme } from '../contexts/ThemeContext';
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('ProjectManager');
 
 interface SocialAccountFromParent {
   id: number;
@@ -217,7 +220,7 @@ export function ProjectManager({
   };
 
   const handleToggleAccount = async (projectId: string, accountId: string, isCurrentlyInProject: boolean) => {
-    console.log('[ProjectManager] handleToggleAccount called:', {
+    log.debug('handleToggleAccount called', {
       projectId,
       accountId,
       isCurrentlyInProject,
@@ -252,13 +255,13 @@ export function ProjectManager({
   };
 
   const handleSelectProject = (projectId: string) => {
-    console.log('[ProjectManager] handleSelectProject called with:', projectId);
-    console.log('[ProjectManager] Current location:', window.location.pathname);
+    log.debug('handleSelectProject called with:', projectId);
+    log.debug('Current location:', window.location.pathname);
 
     // Navigate to /projets/:projectId
     navigate(`/projets/${projectId}`);
 
-    console.log('[ProjectManager] After navigate, location:', window.location.pathname);
+    log.debug('After navigate, location:', window.location.pathname);
 
     // Also call the callback if provided (for backward compatibility)
     if (onProjectSelect) {
@@ -283,7 +286,7 @@ export function ProjectManager({
         alert(result.error || t('dashboard.project_manager.alerts.remove_account_error'));
       }
     } catch (err) {
-      console.error('Error removing account from project:', err);
+      log.error('Error removing account from project:', err);
       alert('Une erreur est survenue');
     }
   };
@@ -296,7 +299,7 @@ export function ProjectManager({
     try {
       const { supabase } = await import('../lib/supabase');
 
-      console.log('[ProjectManager] Disconnecting account:', { accountId, platform, username });
+      log.debug('Disconnecting account:', { accountId, platform, username });
 
       // Marquer le compte comme déconnecté dans la base de données
       const { data, error } = await supabase
@@ -310,23 +313,23 @@ export function ProjectManager({
         .select();
 
       if (error) {
-        console.error('Error disconnecting account:', error);
+        log.error('Error disconnecting account:', error);
         alert('Erreur lors de la déconnexion du compte');
         return;
       }
 
-      console.log('[ProjectManager] Account disconnected:', data);
+      log.debug('Account disconnected:', data);
 
       // Recharger les données
       if (selectedProjectId) {
-        console.log('[ProjectManager] Reloading selected project:', selectedProjectId);
+        log.debug('Reloading selected project:', selectedProjectId);
         await loadSelectedProject(selectedProjectId);
       }
       await loadData();
 
       alert(`${platform} (@${username}) a été déconnecté avec succès`);
     } catch (err) {
-      console.error('Error in handleDisconnectAccount:', err);
+      log.error('Error in handleDisconnectAccount:', err);
       alert('Une erreur est survenue lors de la déconnexion');
     }
   };
@@ -650,7 +653,7 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
   const { t } = useTranslation();
 
   // Debug: Log si l'image existe
-  console.log('ProjectFolderCard - project:', project.name, 'cover_image:', project.cover_image);
+  log.debug('ProjectFolderCard - project:', project.name, 'cover_image:', project.cover_image);
 
   return (
     <motion.div
@@ -675,10 +678,10 @@ function ProjectFolderCard({ project, onClick, onEdit, onDelete, theme }: Projec
                 alt={project.name}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  console.error('Failed to load image:', project.cover_image);
+                  log.error('Failed to load image:', project.cover_image);
                   e.currentTarget.style.display = 'none';
                 }}
-                onLoad={() => console.log('Image loaded successfully:', project.cover_image)}
+                onLoad={() => log.debug('Image loaded successfully', project.cover_image)}
               />
               <div
                 className="absolute inset-0"
@@ -799,14 +802,14 @@ function ProjectDetailView({
   );
 
   // Debug logging
-  console.log('[ProjectDetailView] Project accounts IDs:', projectAccountIds);
-  console.log('[ProjectDetailView] Available social accounts:', availableSocialAccounts.map(a => ({
+  log.debug('Project accounts IDs:', projectAccountIds);
+  log.debug('Available social accounts', availableSocialAccounts.map(a => ({
     platform: a.platform,
     connected: a.connected,
     dbId: a.dbId,
     dbIdType: typeof a.dbId,
   })));
-  console.log('[ProjectDetailView] Connected accounts not in project:', connectedAccountsNotInProject.map(a => ({
+  log.debug('Connected accounts not in project', connectedAccountsNotInProject.map(a => ({
     platform: a.platform,
     dbId: a.dbId,
   })));

@@ -16,6 +16,10 @@ import { useTheme } from "../contexts/ThemeContext";
 import { toast } from "sonner";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
+import { createModuleLogger } from "../utils/logger";
+
+// Initialize module logger
+const log = createModuleLogger('Settings');
 
 // Types pour les API Keys
 interface ApiKey {
@@ -103,7 +107,7 @@ export function SettingsPage() {
     // La clé utilisée par l'application est 'basirapublishing_language' (voir src/lib/i18n.ts)
     const storedLang = localStorage.getItem('basirapublishing_language');
     const result = i18nLang || storedLang || "fr";
-    console.log('[Settings] getCurrentLanguage:', { i18nLang, storedLang, result });
+    log.debug('getCurrentLanguage', { i18nLang, storedLang, result });
     return result;
   };
 
@@ -156,11 +160,11 @@ export function SettingsPage() {
 
   // Charger les données utilisateur
   useEffect(() => {
-    console.log("[Settings] useEffect triggered - loading data");
+    log.debug('useEffect triggered - loading data');
 
     // Timeout de sécurité: si le chargement prend plus de 5 secondes, forcer la fin du loading
     const safetyTimeout = setTimeout(() => {
-      console.warn("[Settings] Safety timeout triggered - forcing loading to false");
+      log.warn('Safety timeout triggered - forcing loading to false');
       setLoading(false);
     }, 5000);
 
@@ -170,7 +174,7 @@ export function SettingsPage() {
       load2FASettings(),
       loadApiKeys()
     ]).catch(err => {
-      console.error("[Settings] Error loading data:", err);
+      log.error('Error loading data', err);
       setLoading(false);
     }).finally(() => {
       clearTimeout(safetyTimeout);
@@ -222,13 +226,13 @@ export function SettingsPage() {
             });
 
           if (error) {
-            console.warn("[Settings] Could not save to Supabase:", error);
+            log.warn('Could not save to Supabase', error);
           }
         }
 
         toast.success(t('dashboard.settings.notifications.saved_auto') || "Préférences sauvegardées");
       } catch (error) {
-        console.error("[Settings] Auto-save error:", error);
+        log.error('Auto-save error', error);
         toast.error(t('dashboard.settings.messages.error_saving') || "Erreur de sauvegarde");
       } finally {
         setSavingNotifications(false);
@@ -259,7 +263,7 @@ export function SettingsPage() {
       const { data: { user } } = await supabase.auth.getUser();
 
       if (!user) {
-        console.log("[Settings] No user logged in");
+        log.debug('No user logged in');
         setLoading(false);
         return;
       }
@@ -298,20 +302,20 @@ export function SettingsPage() {
             darkMode: dbPrefs.dark_mode ?? true,
             notifications: dbPrefs.notifications || preferences.notifications,
           };
-          console.log("[Settings] Loaded preferences from Supabase, using i18n language:", currentLanguage);
+          log.debug('Loaded preferences from Supabase, using i18n language:', currentLanguage);
 
           // Mettre à jour la langue dans Supabase si elle diffère
           if (dbPrefs.language !== currentLanguage) {
-            console.log("[Settings] Syncing language to Supabase:", currentLanguage);
+            log.debug('Syncing language to Supabase:', currentLanguage);
             supabase
               .from("user_preferences")
               .update({ language: currentLanguage })
               .eq("user_id", user.id)
-              .then(() => console.log("[Settings] Language synced to Supabase"));
+              .then(() => log.debug('Language synced to Supabase'));
           }
         }
       } catch (dbError) {
-        console.warn("[Settings] Could not load from Supabase:", dbError);
+        log.warn('Could not load from Supabase:', dbError);
       }
 
       // 2. Fallback: localStorage
@@ -324,9 +328,9 @@ export function SettingsPage() {
               ...parsedPrefs,
               language: currentLanguage,
             };
-            console.log("[Settings] Loaded preferences from localStorage");
+            log.debug('Loaded preferences from localStorage');
           } catch (parseError) {
-            console.log("[Settings] Error parsing localStorage preferences");
+            log.debug('Error parsing localStorage preferences');
           }
         }
       }
@@ -345,12 +349,12 @@ export function SettingsPage() {
       }
 
       const endTime = performance.now();
-      console.log(`[Settings] Page loaded in ${(endTime - startTime).toFixed(2)}ms`);
+      log.debug('Page loaded in ${(endTime - startTime).toFixed(2)}ms');
 
     } catch (error) {
-      console.error("[Settings] Error loading user data:", error);
+      log.error('Error loading user data:', error);
     } finally {
-      console.log("[Settings] loadUserData finished, setting loading to false");
+      log.debug('loadUserData finished, setting loading to false');
       setLoading(false);
     }
   }
@@ -393,10 +397,10 @@ export function SettingsPage() {
           });
 
         if (profileError) {
-          console.warn("[Settings] Could not save to user_profiles table:", profileError);
+          log.warn('Could not save to user_profiles table:', profileError);
         }
       } catch (tableError) {
-        console.warn("[Settings] Table user_profiles may not exist:", tableError);
+        log.warn('Table user_profiles may not exist:', tableError);
       }
 
       setMessage({ type: "success", text: t('dashboard.settings.messages.profile_updated') });
@@ -405,7 +409,7 @@ export function SettingsPage() {
       await loadUserData();
 
     } catch (error: any) {
-      console.error("[Settings] Error saving profile:", error);
+      log.error('Error saving profile:', error);
       setMessage({ type: "error", text: error.message || t('dashboard.settings.messages.error_saving') });
     } finally {
       setSaving(false);
@@ -455,12 +459,12 @@ export function SettingsPage() {
                 updated_at: new Date().toISOString(),
               });
           } catch (tableError) {
-            console.warn("[Settings] Could not save avatar to user_profiles:", tableError);
+            log.warn('Could not save avatar to user_profiles:', tableError);
           }
 
           setMessage({ type: "success", text: t('dashboard.settings.messages.photo_updated') });
         } catch (error: any) {
-          console.error("[Settings] Error saving avatar:", error);
+          log.error('Error saving avatar:', error);
           setMessage({ type: "error", text: t('dashboard.settings.messages.error_saving') });
         } finally {
           setUploadingAvatar(false);
@@ -470,7 +474,7 @@ export function SettingsPage() {
       reader.readAsDataURL(file);
 
     } catch (error: any) {
-      console.error("[Settings] Error uploading avatar:", error);
+      log.error('Error uploading avatar:', error);
       setMessage({ type: "error", text: error.message || t('dashboard.settings.messages.error_uploading') });
       setUploadingAvatar(false);
     }
@@ -504,16 +508,16 @@ export function SettingsPage() {
           });
 
         if (error) {
-          console.warn("[Settings] Could not save preferences to database:", error);
+          log.warn('Could not save preferences to database:', error);
         }
       } catch (tableError) {
-        console.warn("[Settings] Table user_preferences may not exist:", tableError);
+        log.warn('Table user_preferences may not exist:', tableError);
       }
 
       setMessage({ type: "success", text: t('dashboard.settings.messages.preferences_saved') });
 
     } catch (error: any) {
-      console.error("[Settings] Error saving preferences:", error);
+      log.error('Error saving preferences:', error);
       setMessage({ type: "error", text: error.message || t('dashboard.settings.messages.error_saving') });
     } finally {
       setSaving(false);
@@ -540,29 +544,29 @@ export function SettingsPage() {
         });
       }
     } catch (err) {
-      console.warn("[Settings] Could not load 2FA settings:", err);
+      log.warn('Could not load 2FA settings:', err);
     }
   }
 
   // Activer/Désactiver 2FA
   async function handle2FAToggle(enabled: boolean) {
-    console.log("[Settings] handle2FAToggle called with:", enabled);
+    log.debug('handle2FAToggle called with:', enabled);
 
     // Empêcher les appels multiples avec ref (plus fiable que state)
     if (isGenerating2FARef.current) {
-      console.log("[Settings] Already generating 2FA (ref), ignoring...");
+      log.debug('Already generating 2FA (ref), ignoring...');
       return;
     }
 
     // Empêcher les appels multiples avec state
     if (enabling2FA) {
-      console.log("[Settings] Already processing 2FA toggle (state), ignoring...");
+      log.debug('Already processing 2FA toggle (state), ignoring...');
       return;
     }
 
     // Si on veut activer et que le setup est déjà affiché avec un QR code, ne rien faire
     if (enabled && show2FASetup && qrCodeDataUrl) {
-      console.log("[Settings] 2FA setup already shown with QR code, ignoring...");
+      log.debug('2FA setup already shown with QR code, ignoring...');
       return;
     }
 
@@ -582,11 +586,11 @@ export function SettingsPage() {
           throw new Error("Non connecté");
         }
 
-        console.log("[Settings] User found:", currentUser.email);
+        log.debug('User found:', currentUser.email);
 
         // Créer une instance TOTP avec un secret aléatoire
         const secret = new OTPAuth.Secret({ size: 20 });
-        console.log("[Settings] Secret generated");
+        log.debug('Secret generated');
 
         const totp = new OTPAuth.TOTP({
           issuer: "BasiraPublishing",
@@ -596,11 +600,11 @@ export function SettingsPage() {
           period: 30,
           secret: secret,
         });
-        console.log("[Settings] TOTP instance created");
+        log.debug('TOTP instance created');
 
         // Générer l'URI pour le QR code
         const otpauthUri = totp.toString();
-        console.log("[Settings] OTPAuth URI generated");
+        log.debug('OTPAuth URI generated');
 
         // Générer le QR code en data URL
         const qrDataUrl = await QRCode.toDataURL(otpauthUri, {
@@ -611,7 +615,7 @@ export function SettingsPage() {
             light: '#FFFFFF',
           },
         });
-        console.log("[Settings] QR code generated successfully");
+        log.debug('QR code generated successfully');
 
         setTotpSecret(secret.base32);
         setTotpInstance(totp);
@@ -619,7 +623,7 @@ export function SettingsPage() {
         setShow2FASetup(true);
         toast.success("QR code généré !");
       } catch (err: any) {
-        console.error("[Settings] Error generating 2FA secret:", err);
+        log.error('Error generating 2FA secret:', err);
         toast.error("Erreur: " + (err.message || "Erreur lors de la génération du QR code"));
         isGenerating2FARef.current = false; // Réinitialiser en cas d'erreur
       } finally {
@@ -648,7 +652,7 @@ export function SettingsPage() {
         setTotpInstance(null);
         toast.success("Authentification à deux facteurs désactivée");
       } catch (err: any) {
-        console.error("[Settings] Error disabling 2FA:", err);
+        log.error('Error disabling 2FA:', err);
         toast.error(err.message || "Erreur lors de la désactivation 2FA");
       } finally {
         setEnabling2FA(false);
@@ -660,13 +664,13 @@ export function SettingsPage() {
   async function confirm2FASetup() {
     // Empêcher les appels multiples
     if (enabling2FA) {
-      console.log("[Settings] Already enabling 2FA, ignoring duplicate call");
+      log.debug('Already enabling 2FA, ignoring duplicate call');
       return;
     }
 
-    console.log("[Settings] confirm2FASetup called");
-    console.log("[Settings] verificationCode:", verificationCode, "length:", verificationCode.length);
-    console.log("[Settings] totpInstance:", !!totpInstance, "totpSecret:", !!totpSecret);
+    log.debug('confirm2FASetup called');
+    log.debug('verificationCode:', verificationCode, "length:", verificationCode.length);
+    log.debug('totpInstance:', !!totpInstance, "totpSecret:", !!totpSecret);
 
     // Réinitialiser l'erreur
     setTwoFAError(null);
@@ -682,7 +686,7 @@ export function SettingsPage() {
       const errorMsg = "Erreur: Secret TOTP non généré. Veuillez réessayer.";
       setTwoFAError(errorMsg);
       toast.error(errorMsg);
-      console.error("[Settings] Missing totpInstance or totpSecret");
+      log.error('Missing totpInstance or totpSecret');
       return;
     }
 
@@ -691,20 +695,20 @@ export function SettingsPage() {
 
     try {
       // Valider le code TOTP entré par l'utilisateur
-      console.log("[Settings] Validating TOTP code...");
+      log.debug('Validating TOTP code...');
 
       // Générer le code actuel pour comparaison directe
       const currentCode = totpInstance.generate();
-      console.log("[Settings] Generated code (current):", currentCode);
-      console.log("[Settings] User entered:", verificationCode);
+      log.debug('Generated code (current):', currentCode);
+      log.debug('User entered:', verificationCode);
 
       // Validation avec fenêtre étendue (±5 périodes = ±150 secondes)
       const delta = totpInstance.validate({ token: verificationCode, window: 5 });
-      console.log("[Settings] TOTP validation result (delta):", delta);
+      log.debug('TOTP validation result (delta):', delta);
 
       // Comparaison directe comme fallback
       const directMatch = verificationCode === currentCode;
-      console.log("[Settings] Direct code match:", directMatch);
+      log.debug('Direct code match:', directMatch);
 
       if (delta === null && !directMatch) {
         const errorMsg = `Code invalide. Le code attendu est: ${currentCode}. Vérifiez que l'heure de votre téléphone est synchronisée.`;
@@ -714,7 +718,7 @@ export function SettingsPage() {
         return;
       }
 
-      console.log("[Settings] Code is valid! Saving 2FA settings...");
+      log.debug('Code is valid! Saving 2FA settings...');
 
       // Sauvegarder dans Supabase
       const supabase = getSupabaseClient();
@@ -753,10 +757,10 @@ export function SettingsPage() {
 
       // Message de succès visible
       toast.success("✅ Authentification à deux facteurs activée avec succès !");
-      console.log("[Settings] 2FA enabled successfully!");
+      log.debug('2FA enabled successfully!');
 
     } catch (err: any) {
-      console.error("[Settings] Error enabling 2FA:", err);
+      log.error('Error enabling 2FA:', err);
       setTwoFAError(err.message || "Erreur lors de l'activation 2FA");
       toast.error(err.message || "Erreur lors de l'activation 2FA");
     } finally {
@@ -782,7 +786,7 @@ export function SettingsPage() {
         setApiKeys(data);
       }
     } catch (err) {
-      console.warn("[Settings] Could not load API keys:", err);
+      log.warn('Could not load API keys:', err);
     } finally {
       setLoadingApiKeys(false);
     }
@@ -833,7 +837,7 @@ export function SettingsPage() {
       setNewKeyScopes(["read"]);
       toast.success("Clé API générée avec succès !");
     } catch (err: any) {
-      console.error("[Settings] Error generating API key:", err);
+      log.error('Error generating API key:', err);
       toast.error(err.message || "Erreur lors de la génération de la clé");
     } finally {
       setCreatingKey(false);
@@ -856,7 +860,7 @@ export function SettingsPage() {
       setApiKeys(prev => prev.filter(k => k.id !== keyId));
       toast.success("Clé API supprimée");
     } catch (err: any) {
-      console.error("[Settings] Error deleting API key:", err);
+      log.error('Error deleting API key:', err);
       toast.error(err.message || "Erreur lors de la suppression");
     } finally {
       setDeletingKeyId(null);
@@ -892,7 +896,7 @@ export function SettingsPage() {
         throw new Error("Échec de la copie");
       }
     } catch (err) {
-      console.error("[Settings] Copy to clipboard failed:", err);
+      log.error('Copy to clipboard failed:', err);
       toast.error("Impossible de copier. Sélectionnez et copiez manuellement.");
     }
   }
@@ -949,7 +953,7 @@ export function SettingsPage() {
       });
 
       if (signInError) {
-        console.error("[Settings] Current password verification failed:", signInError);
+        log.error('Current password verification failed:', signInError);
         setMessage({ type: "error", text: "Mot de passe actuel incorrect" });
         setSaving(false);
         return;
@@ -973,7 +977,7 @@ export function SettingsPage() {
       });
 
     } catch (error: any) {
-      console.error("[Settings] Error changing password:", error);
+      log.error('Error changing password:', error);
       setMessage({ type: "error", text: error.message || "Erreur lors du changement de mot de passe" });
     } finally {
       setSaving(false);

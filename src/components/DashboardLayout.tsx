@@ -22,6 +22,9 @@ import { ThemeToggle } from "./ThemeToggle";
 import { NotificationCenter } from "./NotificationCenter";
 import { TokenStatusAlert } from "./TokenStatusAlert";
 import { supabase } from "../lib/supabase";
+import { createModuleLogger } from "../utils/logger";
+
+const log = createModuleLogger('DashboardLayout');
 
 // Lazy load all dashboard pages for better performance
 const DashboardPage = lazy(() => import("./DashboardPage").then(m => ({ default: m.DashboardPage })));
@@ -130,23 +133,23 @@ export default function App() {
   // Process scheduled posts when user loads the app
   const processScheduledPosts = useCallback(async () => {
     try {
-      console.log('[Dashboard] Checking for scheduled posts to process...');
+      log.debug('Checking for scheduled posts to process...');
 
       // Call the Edge Function to process scheduled posts
       const { data, error } = await supabase.functions.invoke('process-scheduled-posts');
 
       if (error) {
-        console.error('[Dashboard] Error processing scheduled posts:', error);
+        log.error('Error processing scheduled posts:', error);
         return;
       }
 
       if (data?.processed > 0) {
-        console.log(`[Dashboard] Processed ${data.processed} scheduled posts:`, data);
+        log.info(`Processed ${data.processed} scheduled posts`, data);
       } else {
-        console.log('[Dashboard] No scheduled posts to process');
+        log.debug('No scheduled posts to process');
       }
     } catch (err) {
-      console.error('[Dashboard] Exception processing scheduled posts:', err);
+      log.error('Exception processing scheduled posts:', err);
     }
   }, []);
 
@@ -162,7 +165,7 @@ export default function App() {
         if (!isMountedRef.current) return;
 
         if (user) {
-          console.log("[Dashboard] User logged in:", user);
+          log.debug('User logged in:', user);
           setUser(user);
 
           // Process scheduled posts when user is loaded
@@ -174,10 +177,10 @@ export default function App() {
           // Cleanup interval on unmount
           return () => clearInterval(interval);
         } else {
-          console.log("[Dashboard] No user logged in");
+          log.debug('No user logged in');
         }
       } catch (error) {
-        console.error("[Dashboard] Error loading user:", error);
+        log.error('Error loading user:', error);
       } finally {
         if (isMountedRef.current) {
           setUserLoading(false);
@@ -206,11 +209,11 @@ export default function App() {
 
   const renderPage = () => {
     const path = location.pathname;
-    console.log('[DashboardLayout] renderPage called with path:', path);
+    log.debug('renderPage called with path:', path);
 
     // Handle OAuth callback route
     if (path.startsWith('/auth/callback')) {
-      console.log('[DashboardLayout] Rendering OAuthCallback');
+      log.debug('Rendering OAuthCallback');
       return <OAuthCallback />;
     }
 
@@ -227,27 +230,27 @@ export default function App() {
 
     // Handle API docs page explicitly
     if (path === '/api-docs' || path.startsWith('/api-docs')) {
-      console.log('[DashboardLayout] Rendering ApiDocsPage');
+      log.debug('Rendering ApiDocsPage');
       return <ApiDocsPage />;
     }
 
     // Handle dashboard pages
     // Check for /projets/:projectId route first
     if (path.startsWith('/projets/')) {
-      console.log('[DashboardLayout] Rendering ConnectedAccountsPage for project path:', path);
+      log.debug('Rendering ConnectedAccountsPage for project path:', path);
       return <ConnectedAccountsPage />;
     }
 
     switch (path) {
       case "/dashboard":
-        console.log('[DashboardLayout] Rendering DashboardPage');
+        log.debug('Rendering DashboardPage');
         return <DashboardPage />;
       case "/creer":
         return <CreatePostPage />;
       case "/media":
         return <MediaLibraryPage />;
       case "/projets":
-        console.log('[DashboardLayout] Rendering ConnectedAccountsPage for /projets');
+        log.debug('Rendering ConnectedAccountsPage for /projets');
         return <ConnectedAccountsPage />;
       case "/analytics":
         return <AnalyticsPage />;
@@ -259,7 +262,7 @@ export default function App() {
       case "/api-docs":
         return <ApiDocsPage />;
       default:
-        console.log('[DashboardLayout] Rendering DEFAULT (ConnectedAccountsPage/Projects) for path:', path);
+        log.debug('Rendering DEFAULT (ConnectedAccountsPage/Projects) for path:', path);
         return <ConnectedAccountsPage />;
     }
   };
@@ -273,16 +276,16 @@ export default function App() {
 
   // Fonction de déconnexion
   const handleLogout = useCallback(async () => {
-    console.log("[Dashboard] Logout button clicked");
+    log.debug('Logout button clicked');
     try {
       const supabase = getSupabaseClient();
       const { error } = await supabase.auth.signOut();
 
       if (error) {
-        console.error("[Dashboard] Supabase signOut error:", error);
+        log.error('Supabase signOut error:', error);
       }
 
-      console.log("[Dashboard] User logged out successfully");
+      log.debug('User logged out successfully');
 
       // Nettoyer le localStorage
       localStorage.removeItem('sb-auth-token');
@@ -291,7 +294,7 @@ export default function App() {
       // Rediriger vers la page d'accueil
       window.location.href = '/';
     } catch (error) {
-      console.error("[Dashboard] Error logging out:", error);
+      log.error('Error logging out:', error);
       // Fallback: forcer la redirection même en cas d'erreur
       localStorage.clear();
       window.location.href = '/';

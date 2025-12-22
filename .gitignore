@@ -11,8 +11,9 @@ build/
 # Claude Code local settings
 .claude/settings.local.json
 
-# UI Design files (already copied to src/components/landing/)
+# UI Design files (obsolete, removed)
 src/UI_UX_Design_Multi-Réseaux_Sociaux/
+src/UI_UXLandingpage/
 
 # Google OAuth credentials (sensitive)
 config/google/
