@@ -83,6 +83,10 @@ export interface ScheduledPost {
   status: 'scheduled' | 'publishing' | 'published' | 'failed' | 'cancelled';
   publish_results?: Record<string, { success: boolean; message: string }>;
   error_message?: string;
+  recurrence_rule?: any; // JSONB - RecurrenceRule
+  parent_post_id?: string; // UUID of parent post for recurring series
+  timezone?: string; // User timezone (e.g., 'Europe/Paris')
+  batch_id?: string; // UUID for batch operations
   created_at?: string;
   updated_at?: string;
 }
@@ -443,6 +447,73 @@ class PostServiceClass {
    */
   getFormatsForPlatform(platform: string): PlatformFormat[] {
     return PLATFORM_FORMATS[platform.toLowerCase()] || [];
+  }
+
+  /**
+   * Obtenir les statistiques de planification pour un utilisateur
+   */
+  async getScheduleStats(userId: string): Promise<{
+    total: number;
+    thisWeek: number;
+    thisMonth: number;
+    recurring: number;
+    batches: number;
+  }> {
+    try {
+      const supabase = getSupabaseClient();
+      const now = new Date();
+      const oneWeekLater = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const oneMonthLater = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+      // Récupérer tous les posts planifiés (scheduled)
+      const { data: allPosts, error: allError } = await supabase
+        .from('scheduled_posts')
+        .select('id, scheduled_at, recurrence_rule, parent_post_id, batch_id')
+        .eq('user_id', userId)
+        .eq('status', 'scheduled')
+        .gte('scheduled_at', now.toISOString());
+
+      if (allError) {
+        log.error('Error fetching schedule stats:', allError);
+        return { total: 0, thisWeek: 0, thisMonth: 0, recurring: 0, batches: 0 };
+      }
+
+      const posts = allPosts || [];
+
+      // Calculer les statistiques
+      const total = posts.length;
+
+      const thisWeek = posts.filter(p => {
+        const scheduledDate = new Date(p.scheduled_at);
+        return scheduledDate <= oneWeekLater;
+      }).length;
+
+      const thisMonth = posts.filter(p => {
+        const scheduledDate = new Date(p.scheduled_at);
+        return scheduledDate <= oneMonthLater;
+      }).length;
+
+      // Compter les séries récurrentes uniques (posts parent uniquement)
+      const recurringParents = new Set(
+        posts
+          .filter(p => p.recurrence_rule && !p.parent_post_id)
+          .map(p => p.id)
+      );
+      const recurring = recurringParents.size;
+
+      // Compter les batches uniques
+      const uniqueBatches = new Set(
+        posts
+          .filter(p => p.batch_id)
+          .map(p => p.batch_id)
+      );
+      const batches = uniqueBatches.size;
+
+      return { total, thisWeek, thisMonth, recurring, batches };
+    } catch (error) {
+      log.error('Error in getScheduleStats:', error);
+      return { total: 0, thisWeek: 0, thisMonth: 0, recurring: 0, batches: 0 };
+    }
   }
 }
 

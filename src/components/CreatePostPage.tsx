@@ -5,7 +5,7 @@ import { Textarea } from "./ui/textarea";
 import { Input } from "./ui/input";
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare, CheckCircle2, AlertCircle, Loader2, X, Hash, FileText, Trash2 } from "lucide-react";
+import { Image, Video, Calendar, Clock, Instagram, Youtube, Twitter, Send, Sparkles, Upload, Facebook, MessageCircle, Pin, Camera, Phone, AtSign, MessageSquare, CheckCircle2, AlertCircle, Loader2, X, Hash, FileText, Trash2, Users } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { supabase } from "../lib/supabase";
 import { FacebookPublisher } from "../services/publishers/FacebookPublisher";
@@ -21,10 +21,15 @@ import { getSupabaseClient } from "../api/supabaseClient";
 import { PostService, Draft, ScheduledPost } from "../services/PostService";
 import { PlatformFormatSelector } from "./PlatformFormatSelector";
 import { publishWithProgress, registerTemporaryFile, cleanupTemporaryFiles, PlatformProgressUpdate } from "../services/PublishService";
+import { RecurrenceSelector } from "./calendar/RecurrenceSelector";
+import { TimezoneSelector } from "./calendar/TimezoneSelector";
+import { RecurrenceRule, CalendarService } from "../services/calendar/CalendarService";
 import { PublishProgressBars } from "./PublishProgressBars";
 import { TokenStatusAlert } from "./TokenStatusAlert";
 import { useTokenRefresh } from "../hooks/useTokenRefresh";
 import { SnapchatShareButton } from "./SnapchatShareButton";
+import WhatsAppContactManager from "./whatsapp/WhatsAppContactManager";
+import { getWhatsAppContacts, getBroadcastLists, getBroadcastListContacts, type WhatsAppContact, type WhatsAppBroadcastList } from "../api/whatsappApi";
 import { createModuleLogger } from "../utils/logger";
 
 const log = createModuleLogger('CreatePostPage');
@@ -46,8 +51,8 @@ const socialPlatforms = [
 
 // Platforms that don't support automatic publishing via API
 // snapchat: uses Creative Kit (requires user interaction via share button)
-// whatsapp: requires Business API special configuration
-const NON_AUTO_PUBLISHABLE_PLATFORMS = ['whatsapp'];
+// Note: WhatsApp now supports automatic publishing via Business API
+const NON_AUTO_PUBLISHABLE_PLATFORMS: string[] = [];
 
 // Platforms that use Creative Kit (share button instead of auto-publish)
 const CREATIVE_KIT_PLATFORMS = ['snapchat'];
@@ -104,6 +109,8 @@ export function CreatePostPage() {
   const [scheduledDate, setScheduledDate] = useState("");
   const [scheduledTime, setScheduledTime] = useState("");
   const [isScheduled, setIsScheduled] = useState(false);
+  const [recurrenceRule, setRecurrenceRule] = useState<RecurrenceRule | undefined>();
+  const [customTimezone, setCustomTimezone] = useState<string | undefined>();
 
   // AI Assistant
   const [generatingAI, setGeneratingAI] = useState(false);
@@ -127,6 +134,13 @@ export function CreatePostPage() {
   // Media Selector
   const [showMediaSelector, setShowMediaSelector] = useState(false);
   const [mediaSelectorType, setMediaSelectorType] = useState<'single' | 'carousel'>('single');
+
+  // WhatsApp Recipients
+  const [whatsappRecipients, setWhatsappRecipients] = useState<string[]>([]);
+  const [showWhatsAppContactManager, setShowWhatsAppContactManager] = useState(false);
+  const [whatsappContacts, setWhatsappContacts] = useState<WhatsAppContact[]>([]);
+  const [whatsappLists, setWhatsappLists] = useState<WhatsAppBroadcastList[]>([]);
+  const [selectedWhatsAppListId, setSelectedWhatsAppListId] = useState<string | null>(null);
 
   // User ID for saving
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -219,6 +233,26 @@ export function CreatePostPage() {
     }
   }, [selectedProjectId]);
 
+  // Load WhatsApp contacts and lists when user or project changes
+  useEffect(() => {
+    if (currentUserId) {
+      loadWhatsAppData();
+    }
+  }, [currentUserId, selectedProjectId]);
+
+  const loadWhatsAppData = async () => {
+    try {
+      const [contacts, lists] = await Promise.all([
+        getWhatsAppContacts(selectedProjectId || undefined),
+        getBroadcastLists(selectedProjectId || undefined),
+      ]);
+      setWhatsappContacts(contacts);
+      setWhatsappLists(lists);
+    } catch (error) {
+      log.error('Error loading WhatsApp data:', error);
+    }
+  };
+
   const loadConnectedAccounts = async () => {
     try {
       // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses comptes uniquement
@@ -303,6 +337,34 @@ export function CreatePostPage() {
       CREATIVE_KIT_PLATFORMS.includes(acc.platform.toLowerCase()) &&
       selectedAccountIds.includes(acc.id)
     );
+  };
+
+  // Check if WhatsApp is selected
+  const isWhatsAppSelected = (): boolean => {
+    const accounts = selectedProjectId ? projectAccounts : connectedAccounts;
+    return selectedAccountIds.some(id => {
+      const account = accounts.find(acc => acc.id === id);
+      return account && account.platform.toLowerCase() === 'whatsapp';
+    });
+  };
+
+  // Handle WhatsApp broadcast list selection
+  const handleWhatsAppListChange = async (listId: string) => {
+    setSelectedWhatsAppListId(listId);
+    if (listId) {
+      try {
+        const listContacts = await getBroadcastListContacts(listId);
+        const phoneNumbers = listContacts
+          .filter(c => c.opt_in) // Only include opted-in contacts
+          .map(c => c.phone_number);
+        setWhatsappRecipients(phoneNumbers);
+      } catch (error) {
+        log.error('Error loading list contacts:', error);
+        toast.error('Failed to load broadcast list contacts');
+      }
+    } else {
+      setWhatsappRecipients([]);
+    }
   };
 
   // Image handling (single)
@@ -545,6 +607,53 @@ export function CreatePostPage() {
 
     setSavingDraft(true);
     try {
+      // Si récurrence activée, créer plusieurs posts
+      if (recurrenceRule) {
+        const dates = CalendarService.generateRecurrenceDates(
+          scheduledDateTime,
+          recurrenceRule,
+          Math.min(recurrenceRule.count || 52, 100) // Limiter à 100 posts max
+        );
+
+        const parentId = crypto.randomUUID();
+        let createdCount = 0;
+
+        const selectedTimezone = customTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+        for (const date of dates) {
+          const scheduledPost: Omit<ScheduledPost, 'id' | 'created_at' | 'updated_at'> = {
+            user_id: currentUserId,
+            content,
+            account_ids: selectedAccountIds,
+            platform_formats: platformFormats,
+            media_type: mediaType,
+            image_urls: imagePreviews,
+            video_url: videoPreview || undefined,
+            scheduled_at: date.toISOString(),
+            status: 'scheduled',
+            recurrence_rule: recurrenceRule,
+            parent_post_id: parentId,
+            timezone: selectedTimezone,
+          };
+
+          await PostService.createScheduledPost(scheduledPost);
+          createdCount++;
+        }
+
+        toast.success(
+          t(
+            'dashboard.pages.create_post.alerts.recurring_scheduled',
+            `${createdCount} publications récurrentes planifiées`
+          )
+        );
+        setIsScheduled(true);
+        loadScheduledPosts();
+        return;
+      }
+
+      // Sinon, créer un seul post
+      const selectedTimezone = customTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+
       const scheduledPost: Omit<ScheduledPost, 'id' | 'created_at' | 'updated_at'> = {
         user_id: currentUserId,
         content,
@@ -555,6 +664,7 @@ export function CreatePostPage() {
         video_url: videoPreview || undefined,
         scheduled_at: scheduledDateTime.toISOString(),
         status: 'scheduled',
+        timezone: selectedTimezone,
       };
 
       const savedPost = await PostService.createScheduledPost(scheduledPost);
@@ -610,6 +720,8 @@ export function CreatePostPage() {
     setIsScheduled(false);
     setDraftName('');
     setReceivedKeywords([]);
+    setWhatsappRecipients([]);
+    setSelectedWhatsAppListId(null);
   };
 
   const handlePublish = async () => {
@@ -814,6 +926,7 @@ export function CreatePostPage() {
           mediaBase64: finalMediaBase64, // For direct Telegram upload (faster)
           mediaType: mediaType === 'none' ? undefined : mediaType,
           platformFormats,
+          whatsappRecipients: isWhatsAppSelected() ? whatsappRecipients : undefined,
         },
         (progress) => {
           setPlatformProgress(progress);
@@ -1351,6 +1464,84 @@ export function CreatePostPage() {
             </motion.div>
           )}
 
+          {/* WhatsApp Recipients Selector */}
+          {isWhatsAppSelected() && (
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.17 }}
+            >
+              <Card
+                className="p-4 sm:p-6"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+                  borderColor: 'var(--border-primary)',
+                  backdropFilter: theme === 'light' ? 'var(--blur-glass)' : 'none',
+                }}
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold flex items-center gap-2" style={{ color: 'var(--text-heading)' }}>
+                      <Phone className="w-5 h-5" style={{ color: '#25D366' }} />
+                      WhatsApp Recipients
+                    </h3>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowWhatsAppContactManager(true)}
+                      className="flex items-center gap-2"
+                    >
+                      <Users className="w-4 h-4" />
+                      Manage Contacts
+                    </Button>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                      Select Broadcast List
+                    </label>
+                    <select
+                      value={selectedWhatsAppListId || ''}
+                      onChange={(e) => handleWhatsAppListChange(e.target.value)}
+                      className="w-full px-3 py-2 border rounded-lg"
+                      style={{
+                        backgroundColor: 'var(--bg-primary)',
+                        borderColor: 'var(--border-primary)',
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      <option value="">-- Select a broadcast list --</option>
+                      {whatsappLists.filter(list => list.is_active).map((list) => (
+                        <option key={list.id} value={list.id}>
+                          {list.name} ({list.contact_ids.length} contacts)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {whatsappRecipients.length > 0 && (
+                    <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                      <p className="text-sm font-medium text-green-800 dark:text-green-200">
+                        ✓ {whatsappRecipients.length} recipient(s) selected
+                      </p>
+                      <p className="text-xs text-green-600 dark:text-green-300 mt-1">
+                        Your message will be sent to all contacts in this broadcast list
+                      </p>
+                    </div>
+                  )}
+
+                  {!selectedWhatsAppListId && (
+                    <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                      <p className="text-sm text-yellow-800 dark:text-yellow-200">
+                        ⚠️ Please select a broadcast list or manage your contacts first
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </Card>
+            </motion.div>
+          )}
+
           {/* Draft Save */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -1507,6 +1698,31 @@ export function CreatePostPage() {
                   />
                 </div>
               </div>
+
+              {/* Récurrence */}
+              {scheduledDate && scheduledTime && (
+                <div className="mt-4 space-y-3">
+                  <RecurrenceSelector
+                    value={recurrenceRule}
+                    onChange={setRecurrenceRule}
+                    startDate={new Date(`${scheduledDate}T${scheduledTime}`)}
+                    className="w-full"
+                  />
+
+                  {/* Timezone */}
+                  <div>
+                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
+                      {t('dashboard.pages.create_post.fields.timezone', 'Fuseau horaire')}
+                    </label>
+                    <TimezoneSelector
+                      value={customTimezone}
+                      onChange={setCustomTimezone}
+                      className="w-full"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row items-stretch gap-3 mt-4">
                 <Button
                   variant="outline"
@@ -1811,6 +2027,21 @@ export function CreatePostPage() {
           onClose={() => setShowMediaSelector(false)}
           multiSelect={mediaSelectorType === 'carousel'}
         />
+      )}
+
+      {/* WhatsApp Contact Manager Modal */}
+      {showWhatsAppContactManager && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="w-full max-w-6xl">
+            <WhatsAppContactManager
+              projectId={selectedProjectId || undefined}
+              onClose={() => {
+                setShowWhatsAppContactManager(false);
+                loadWhatsAppData(); // Reload data after closing
+              }}
+            />
+          </div>
+        </div>
       )}
     </div>
   );

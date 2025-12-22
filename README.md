@@ -20,6 +20,7 @@
 - 📊 **Analytics** - Suivez vos performances
 - 🖼️ **Bibliothèque Média** - Gérez vos images et vidéos
 - 🔍 **Recherche de Mots-Clés** - Optimisez votre contenu
+- 📅 **Calendrier Unifié** - Planification avancée avec récurrence et timezone
 
 ## 🚀 Installation Rapide
 
@@ -73,6 +74,22 @@ L'application sera accessible sur **http://localhost:5173**
 - **[Landing Page & Authentification](docs/LANDING-PAGE-INTEGRATION.md)** - Nouveau système d'auth
 - **[Système de Projets](docs/PROJECTS-SYSTEM.md)** - Organisation par thématiques
 - **[Changelog](docs/CHANGELOG.md)** - Historique des changements
+
+### 📅 Système de Calendrier Unifié (Décembre 2025)
+
+- **Publications Récurrentes** - Programmez des posts quotidiens, hebdomadaires ou mensuels
+- **Support Timezone Global** - 47 timezones disponibles pour publications internationales
+- **Analytics de Planification** - Statistiques en temps réel sur vos posts planifiés
+- **CalendarView Visuel** - Interface calendrier pour gérer toutes vos publications
+- **Détection de Conflits** - Alertes si plusieurs posts planifiés simultanément
+- **Batch Scheduling** - Importez et planifiez plusieurs posts d'un coup
+
+**Fichiers clés:**
+- [src/components/CalendarPage.tsx](src/components/CalendarPage.tsx) - Interface principale
+- [src/components/calendar/RecurrenceSelector.tsx](src/components/calendar/RecurrenceSelector.tsx) - Gestion récurrence
+- [src/components/calendar/TimezoneSelector.tsx](src/components/calendar/TimezoneSelector.tsx) - Sélection timezone
+- [src/services/PostService.ts](src/services/PostService.ts) - Statistiques de planification
+- [supabase/migrations/032_add_recurrence_support.sql](supabase/migrations/032_add_recurrence_support.sql) - Base de données
 
 ### 🔗 Intégrations OAuth
 
@@ -140,14 +157,18 @@ L'application sera accessible sur **http://localhost:5173**
 - ✅ Interface Analytics
 - ✅ Interface Recherche de mots-clés
 - ✅ Page Paramètres
+- ✅ Calendrier unifié avec récurrence
+- ✅ Support 47 timezones
+- ✅ Planification de posts
+- ✅ Batch scheduling
 
 ### En Développement 🚧
 
-- 🚧 Publication automatique
-- 🚧 Planification de posts (Scheduler)
 - 🚧 Analytics en temps réel
 - 🚧 Génération de contenu par IA
 - 🚧 Collaboration d'équipe
+- 🚧 Tests A/B de contenu
+- 🚧 Modération de commentaires
 
 ## 🚀 Déploiement Production
 
@@ -216,4 +237,4 @@ Ce projet est sous licence propriétaire. Tous droits réservés © 2025 BasiraP
 
 ---
 
-**Version actuelle**: 2.0 | **Dernière mise à jour**: 2025-11-10
+**Version actuelle**: 2.1.0 | **Dernière mise à jour**: 2025-12-23

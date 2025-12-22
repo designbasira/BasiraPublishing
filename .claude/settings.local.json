@@ -52,7 +52,10 @@
       "Bash(if exist .vercel rmdir /s /q .vercel)",
       "Bash(git config:*)",
       "Bash(./deploy.bat)",
-      "Bash(powershell:*)"
+      "Bash(powershell:*)",
+      "Bash(set VITE_SUPABASE_URL)",
+      "Bash(set SUPABASE_SERVICE_ROLE_KEY)",
+      "Bash(grep:*)"
     ],
     "deny": [],
     "ask": []

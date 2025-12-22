@@ -496,6 +496,127 @@ async function publishToTelegram(
   };
 }
 
+// WhatsApp Business API Publisher
+async function publishToWhatsApp(
+  connection: SocialConnection,
+  content: PublishRequest['content'],
+  recipients?: string[]
+): Promise<{ postId: string; postUrl?: string }> {
+  const whatsappAccessToken = Deno.env.get('WHATSAPP_ACCESS_TOKEN');
+  const whatsappPhoneId = Deno.env.get('WHATSAPP_PHONE_NUMBER_ID');
+
+  if (!whatsappAccessToken || !whatsappPhoneId) {
+    throw new Error('WhatsApp credentials not configured in environment variables');
+  }
+
+  // Si pas de destinataires fournis, utiliser external_account_id comme numéro par défaut
+  // (pour compatibilité avec l'ancien système)
+  const phoneNumbers = recipients && recipients.length > 0
+    ? recipients
+    : connection.external_account_id
+    ? [connection.external_account_id]
+    : [];
+
+  if (phoneNumbers.length === 0) {
+    throw new Error('No recipients specified for WhatsApp message');
+  }
+
+  const results = [];
+  let successCount = 0;
+  let failCount = 0;
+
+  // Envoi à tous les destinataires
+  for (const phoneNumber of phoneNumbers) {
+    try {
+      const url = `https://graph.facebook.com/v18.0/${whatsappPhoneId}/messages`;
+
+      let messageData: any = {
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        to: phoneNumber,
+      };
+
+      // Déterminer le type de message
+      if (content.media_urls && content.media_urls.length > 0) {
+        if (content.media_type === 'image') {
+          messageData.type = 'image';
+          messageData.image = {
+            link: content.media_urls[0],
+            caption: content.text || '',
+          };
+        } else if (content.media_type === 'video') {
+          messageData.type = 'video';
+          messageData.video = {
+            link: content.media_urls[0],
+            caption: content.text || '',
+          };
+        } else {
+          // Autre type de média, envoyer comme document
+          messageData.type = 'document';
+          messageData.document = {
+            link: content.media_urls[0],
+            caption: content.text || '',
+            filename: content.media_urls[0].split('/').pop() || 'document',
+          };
+        }
+      } else {
+        // Message texte simple
+        messageData.type = 'text';
+        messageData.text = {
+          body: content.text,
+          preview_url: true,
+        };
+      }
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${whatsappAccessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(messageData),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error?.message || 'WhatsApp API error');
+      }
+
+      const data = await response.json();
+      results.push({
+        phoneNumber,
+        messageId: data.messages[0].id,
+        success: true,
+      });
+      successCount++;
+    } catch (error) {
+      console.error(`Failed to send to ${phoneNumber}:`, error);
+      results.push({
+        phoneNumber,
+        error: error.message,
+        success: false,
+      });
+      failCount++;
+    }
+  }
+
+  // Si tous les envois ont échoué, throw error
+  if (successCount === 0) {
+    throw new Error(`Failed to send WhatsApp message to all ${failCount} recipients`);
+  }
+
+  // Retourner un résumé
+  return {
+    postId: `whatsapp_broadcast_${Date.now()}`,
+    postUrl: undefined,
+    metadata: {
+      totalSent: successCount,
+      totalFailed: failCount,
+      recipients: results,
+    },
+  };
+}
+
 // Main publisher dispatcher
 async function publishToplatform(
   connection: SocialConnection,
@@ -526,7 +647,7 @@ async function publishToplatform(
       // Snapchat Creative Kit requires user interaction - cannot publish automatically
       throw new Error('Snapchat utilise Creative Kit - utilisez le bouton "Partager sur Snapchat" pour publier.');
     case 'whatsapp':
-      throw new Error('WhatsApp Business API nécessite une configuration spéciale. Contactez le support.');
+      return publishToWhatsApp(connection, content);
     default:
       throw new Error(`Unsupported platform: ${connection.platform}`);
   }

@@ -237,6 +237,7 @@ function App() {
           {/* Dashboard Routes - Protected (all use same layout) */}
           <Route path="/dashboard" element={protectedDashboard} />
           <Route path="/creer" element={protectedDashboard} />
+          <Route path="/calendrier" element={protectedDashboard} />
           <Route path="/media" element={protectedDashboard} />
           <Route path="/projets" element={protectedDashboard} />
           <Route path="/projets/:projectId" element={protectedDashboard} />

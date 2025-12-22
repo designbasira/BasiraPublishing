@@ -28,16 +28,15 @@ import {
   Star,
 } from 'lucide-react';
 import {
-
-import { createModuleLogger } from '../../utils/logger';
-
-const log = createModuleLogger('CalendarView');
   CalendarService,
   ScheduledPost,
   CalendarEvent,
   STATUS_COLORS,
   OptimalTimeSlot,
 } from '../../services/calendar/CalendarService';
+import { createModuleLogger } from '../../utils/logger';
+
+const log = createModuleLogger('CalendarView');
 
 type ViewMode = 'month' | 'week' | 'day';
 

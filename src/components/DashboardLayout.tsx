@@ -14,6 +14,7 @@ import {
   X,
   LogOut,
   Loader2,
+  Calendar,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getSupabaseClient } from "../api/supabaseClient";
@@ -29,6 +30,7 @@ const log = createModuleLogger('DashboardLayout');
 // Lazy load all dashboard pages for better performance
 const DashboardPage = lazy(() => import("./DashboardPage").then(m => ({ default: m.DashboardPage })));
 const CreatePostPage = lazy(() => import("./CreatePostPage").then(m => ({ default: m.CreatePostPage })));
+const CalendarPage = lazy(() => import("./CalendarPage").then(m => ({ default: m.CalendarPage })));
 const MediaLibraryPage = lazy(() => import("./MediaLibraryPage").then(m => ({ default: m.MediaLibraryPage })));
 const ConnectedAccountsPage = lazy(() => import("./ConnectedAccountsPage").then(m => ({ default: m.ConnectedAccountsPage })));
 const AnalyticsPage = lazy(() => import("./AnalyticsPage").then(m => ({ default: m.AnalyticsPage })));
@@ -82,6 +84,7 @@ const PageLoader = () => {
 type Page =
   | "dashboard"
   | "create"
+  | "calendar"
   | "media"
   | "accounts"
   | "analytics"
@@ -108,6 +111,7 @@ export default function App() {
       icon: LayoutDashboard,
     },
     { id: "create" as Page, path: "/creer", label: t('dashboard.nav.create'), icon: PenSquare },
+    { id: "calendar" as Page, path: "/calendrier", label: t('dashboard.nav.calendar', 'Calendrier'), icon: Calendar },
     { id: "media" as Page, path: "/media", label: t('dashboard.nav.media'), icon: Image },
     {
       id: "analytics" as Page,
@@ -247,6 +251,9 @@ export default function App() {
         return <DashboardPage />;
       case "/creer":
         return <CreatePostPage />;
+      case "/calendrier":
+        log.debug('Rendering CalendarPage');
+        return <CalendarPage />;
       case "/media":
         return <MediaLibraryPage />;
       case "/projets":

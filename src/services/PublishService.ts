@@ -18,6 +18,7 @@ export interface PublishContent {
   mediaBase64?: string[]; // For direct upload to Telegram (faster)
   mediaType?: 'image' | 'video' | 'carousel';
   platformFormats?: Record<string, string>;
+  whatsappRecipients?: string[]; // Phone numbers for WhatsApp recipients
 }
 
 // Track temporary files for cleanup after publishing

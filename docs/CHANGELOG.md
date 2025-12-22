@@ -6,6 +6,84 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [2.1.0] - 2025-12-23
+
+### ✨ Nouvelles Fonctionnalités
+
+#### Système de Calendrier Unifié
+- **Publications récurrentes** : Support complet pour posts quotidiens, hebdomadaires, mensuels
+- **Gestion timezone** : 47 timezones organisés par région (America, Europe, Asia, Pacific, Africa)
+- **Analytics de planification** : Statistiques en temps réel (total planifié, cette semaine, ce mois, récurrents, batches)
+- **Interface calendrier** : CalendarPage avec vue calendrier et analytics
+- **RecurrenceSelector** : Interface utilisateur pour configurer la récurrence
+- **TimezoneSelector** : Sélecteur de timezone avec recherche et détection automatique
+
+### 🗄️ Base de Données
+
+#### Migration 032 - Support Récurrence et Batch
+- Ajout de 4 colonnes à `scheduled_posts` :
+  - `recurrence_rule` (JSONB) : Règle de récurrence
+  - `parent_post_id` (UUID) : Liaison posts récurrents
+  - `timezone` (TEXT) : Timezone utilisateur
+  - `batch_id` (UUID) : Groupement de posts
+- Nouvelle table `scheduled_post_batches` : Gestion des batches
+- 5 fonctions SQL helper : `get_recurring_series_posts()`, `get_batch_posts()`, `get_batch_stats()`, `cancel_batch()`, `update_batch_post_count()`
+- 2 vues analytics : `recurring_posts_view`, `batch_stats_view`
+- Indexes et RLS policies pour performance et sécurité
+
+### 🎨 Interface Utilisateur
+
+#### Nouveaux Composants
+- `CalendarPage.tsx` (20.16 kB) : Page calendrier principale avec tabs Calendar/Analytics
+- `TimezoneSelector.tsx` (240 lignes) : Sélecteur de timezone avec 47 zones organisées par région
+- `ScheduleAnalytics.tsx` : Dashboard de statistiques de planification
+
+#### Modifications
+- `CreatePostPage.tsx` (+5.46 kB) : Ajout RecurrenceSelector et TimezoneSelector
+- `DashboardLayout.tsx` : Ajout navigation vers /calendrier avec icône Calendar
+- `App.tsx` : Route /calendrier ajoutée
+- `PostService.ts` (+65 lignes) : Méthode `getScheduleStats()` avec données réelles Supabase
+
+### 📊 Performances
+
+- Build réussi : 42.94s
+- CreatePostPage : 90.77 kB (inclut timezone et récurrence)
+- CalendarPage : 20.16 kB
+- Total bundle : 948.19 kB
+
+### 🔧 Améliorations Techniques
+
+- Détection automatique du timezone navigateur avec `Intl.DateTimeFormat().resolvedOptions().timeZone`
+- Fallback timezone sur timezone par défaut si non défini
+- Statistiques calculées en temps réel depuis Supabase (thisWeek, thisMonth, recurring, batches)
+- Support complet des séries de posts récurrents avec parent_post_id
+- Limitation à 100 posts max par récurrence pour sécurité
+- Génération de dates de récurrence avec CalendarService.generateRecurrenceDates()
+
+### 🐛 Corrections
+
+- Fix missing `useProjects` hook : remplacement par `useParams` dans CalendarPage
+- Fix broken import dans CalendarView.tsx : logger import déplacé
+- Fix colonne `project_id` inexistante dans `recurring_posts_view`
+- Fix colonne `media_urls` → `image_urls` dans les vues
+
+### 📁 Fichiers Ajoutés/Modifiés
+
+**Nouveaux fichiers :**
+- `src/components/CalendarPage.tsx`
+- `src/components/calendar/TimezoneSelector.tsx`
+- `supabase/migrations/032_add_recurrence_support.sql` (488 lignes)
+
+**Fichiers modifiés :**
+- `src/components/CreatePostPage.tsx`
+- `src/components/DashboardLayout.tsx`
+- `src/App.tsx`
+- `src/services/PostService.ts`
+- `src/services/calendar/CalendarService.ts`
+- `README.md` (documentation système calendrier)
+
+---
+
 ## [Décembre 2025] - Conformité Facebook App Review
 
 ### Ajouté
