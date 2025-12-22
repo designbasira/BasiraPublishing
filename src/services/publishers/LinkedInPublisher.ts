@@ -187,11 +187,22 @@ export class LinkedInPublisher {
         }
       } else if (content.videoUrl) {
         shareMediaCategory = 'VIDEO';
-        // L'upload vidéo est plus complexe et nécessite un workflow différent
-        return {
-          success: false,
-          error: 'L\'upload de vidéo LinkedIn n\'est pas encore implémenté',
-        };
+
+        // Upload de la vidéo
+        logger.info('[LinkedInPublisher] Uploading video', { videoUrl: content.videoUrl });
+        const videoAsset = await this.uploadVideo(accessToken, authorUrn, content.videoUrl);
+
+        if (!videoAsset) {
+          return {
+            success: false,
+            error: 'Échec de l\'upload de la vidéo',
+          };
+        }
+
+        media.push({
+          status: 'READY',
+          media: videoAsset,
+        });
       } else if (content.articleUrl) {
         shareMediaCategory = 'ARTICLE';
         media.push({
@@ -334,6 +345,171 @@ export class LinkedInPublisher {
       logger.error('Error uploading image to LinkedIn', error);
       return null;
     }
+  }
+
+  /**
+   * Upload une vidéo sur LinkedIn avec support du chunked upload
+   */
+  private async uploadVideo(
+    accessToken: string,
+    ownerUrn: string,
+    videoUrl: string
+  ): Promise<string | null> {
+    try {
+      // Étape 1: Télécharger la vidéo pour obtenir sa taille
+      logger.info('[LinkedInPublisher] Fetching video', { videoUrl });
+      const videoResponse = await fetch(videoUrl);
+      if (!videoResponse.ok) {
+        throw new Error('Impossible de télécharger la vidéo');
+      }
+
+      const videoBlob = await videoResponse.blob();
+      const videoSize = videoBlob.size;
+
+      logger.info('[LinkedInPublisher] Video fetched', { size: videoSize });
+
+      // Étape 2: Enregistrer l'upload vidéo
+      const registerResponse = await fetch(`${this.baseUrl}/assets?action=registerUpload`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+          'X-Restli-Protocol-Version': '2.0.0',
+        },
+        body: JSON.stringify({
+          registerUploadRequest: {
+            recipes: ['urn:li:digitalmediaRecipe:feedshare-video'],
+            owner: ownerUrn,
+            serviceRelationships: [
+              {
+                relationshipType: 'OWNER',
+                identifier: 'urn:li:userGeneratedContent',
+              },
+            ],
+          },
+        }),
+      });
+
+      if (!registerResponse.ok) {
+        const error = await registerResponse.json();
+        throw new Error(error.message || 'Échec de l\'enregistrement de l\'upload vidéo');
+      }
+
+      const registerData = await registerResponse.json();
+      const uploadUrl = registerData.value?.uploadMechanism?.['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']?.uploadUrl;
+      const asset = registerData.value?.asset;
+
+      if (!uploadUrl || !asset) {
+        throw new Error('URL d\'upload vidéo non reçue');
+      }
+
+      // Étape 3: Upload de la vidéo
+      // Si la vidéo est > 25MB, utiliser chunked upload
+      const CHUNK_SIZE = 4 * 1024 * 1024; // 4MB par chunk
+
+      if (videoSize > 25 * 1024 * 1024) {
+        // Chunked upload pour les vidéos > 25MB
+        logger.info('[LinkedInPublisher] Using chunked upload', { videoSize, chunkSize: CHUNK_SIZE });
+
+        const totalChunks = Math.ceil(videoSize / CHUNK_SIZE);
+
+        for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+          const start = chunkIndex * CHUNK_SIZE;
+          const end = Math.min(start + CHUNK_SIZE, videoSize);
+          const chunk = videoBlob.slice(start, end);
+
+          logger.info(`[LinkedInPublisher] Uploading chunk ${chunkIndex + 1}/${totalChunks}`, { start, end });
+
+          const chunkUploadResponse = await fetch(uploadUrl, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Type': 'application/octet-stream',
+              'Content-Range': `bytes ${start}-${end - 1}/${videoSize}`,
+            },
+            body: chunk,
+          });
+
+          if (!chunkUploadResponse.ok) {
+            throw new Error(`Échec de l'upload du chunk ${chunkIndex + 1}`);
+          }
+        }
+
+        logger.info('[LinkedInPublisher] All chunks uploaded successfully');
+      } else {
+        // Upload direct pour les vidéos < 25MB
+        logger.info('[LinkedInPublisher] Using direct upload', { videoSize });
+
+        const uploadResponse = await fetch(uploadUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': videoBlob.type,
+          },
+          body: videoBlob,
+        });
+
+        if (!uploadResponse.ok) {
+          throw new Error('Échec de l\'upload de la vidéo');
+        }
+      }
+
+      logger.info('[LinkedInPublisher] Video uploaded successfully', { asset });
+
+      // Étape 4: Attendre que LinkedIn traite la vidéo
+      await this.waitForVideoProcessing(accessToken, asset);
+
+      return asset;
+    } catch (error) {
+      logger.error('[LinkedInPublisher] Error uploading video', error);
+      return null;
+    }
+  }
+
+  /**
+   * Attend que LinkedIn termine le traitement de la vidéo
+   */
+  private async waitForVideoProcessing(
+    accessToken: string,
+    assetUrn: string,
+    maxAttempts: number = 30
+  ): Promise<void> {
+    logger.info('[LinkedInPublisher] Waiting for video processing', { assetUrn });
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        const encodedUrn = encodeURIComponent(assetUrn);
+        const response = await fetch(`${this.baseUrl}/assets/${encodedUrn}`, {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'X-Restli-Protocol-Version': '2.0.0',
+          },
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const status = data.recipes?.['urn:li:digitalmediaRecipe:feedshare-video']?.status;
+
+          logger.info('[LinkedInPublisher] Video processing status', { status, attempt: attempt + 1 });
+
+          if (status === 'AVAILABLE') {
+            logger.info('[LinkedInPublisher] Video processing completed');
+            return;
+          }
+
+          if (status === 'PROCESSING_FAILED') {
+            throw new Error('Le traitement de la vidéo a échoué');
+          }
+        }
+
+        // Attendre 2 secondes avant le prochain essai
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+      } catch (error) {
+        logger.warn('[LinkedInPublisher] Error checking video status', { attempt, error });
+      }
+    }
+
+    logger.warn('[LinkedInPublisher] Video processing timeout - proceeding anyway');
   }
 
   /**

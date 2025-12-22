@@ -91,11 +91,38 @@ const TONE_MODIFIERS: Record<string, string> = {
 };
 
 class AIContentServiceClass {
-  private config: AIConfig = {
-    provider: 'mock',
-    maxTokens: 1000,
-    temperature: 0.7,
-  };
+  private config: AIConfig;
+
+  constructor() {
+    // Initialiser la configuration depuis les variables d'environnement
+    const provider = (import.meta.env.VITE_AI_PROVIDER as AIProvider) || 'mock';
+    const apiKey =
+      provider === 'openai'
+        ? import.meta.env.VITE_OPENAI_API_KEY
+        : provider === 'claude'
+        ? import.meta.env.VITE_ANTHROPIC_API_KEY
+        : undefined;
+    const model =
+      provider === 'openai'
+        ? import.meta.env.VITE_OPENAI_MODEL || 'gpt-4-turbo-preview'
+        : provider === 'claude'
+        ? import.meta.env.VITE_ANTHROPIC_MODEL || 'claude-3-sonnet-20240229'
+        : undefined;
+    const maxTokens =
+      provider === 'openai'
+        ? parseInt(import.meta.env.VITE_OPENAI_MAX_TOKENS || '1000')
+        : provider === 'claude'
+        ? parseInt(import.meta.env.VITE_ANTHROPIC_MAX_TOKENS || '1000')
+        : 1000;
+
+    this.config = {
+      provider,
+      apiKey,
+      model,
+      maxTokens,
+      temperature: 0.7,
+    };
+  }
 
   /**
    * Configure le service AI

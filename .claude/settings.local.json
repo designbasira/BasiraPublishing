@@ -47,7 +47,11 @@
       "Bash(del:*)",
       "Bash(dir:*)",
       "Bash(npx supabase:*)",
-      "Bash(npm uninstall:*)"
+      "Bash(npm uninstall:*)",
+      "Bash(set SUPABASE_ACCESS_TOKEN=sbp_727ed054047555435ecef4f32bd278e92f04f72d)",
+      "Bash(if exist .vercel rmdir /s /q .vercel)",
+      "Bash(git config:*)",
+      "Bash(./deploy.bat)"
     ],
     "deny": [],
     "ask": []

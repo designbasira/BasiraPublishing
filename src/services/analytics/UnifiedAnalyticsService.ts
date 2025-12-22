@@ -649,6 +649,30 @@ class UnifiedAnalyticsServiceClass {
         ? ((secondHalfImpressions - firstHalfImpressions) / firstHalfImpressions) * 100
         : 0;
 
+    // Calculer la croissance des followers
+    const firstHalfFollowers = firstHalf.reduce((sum, d) => sum + d.followers, 0);
+    const secondHalfFollowers = secondHalf.reduce((sum, d) => sum + d.followers, 0);
+    const followersGrowth =
+      firstHalfFollowers > 0
+        ? ((secondHalfFollowers - firstHalfFollowers) / firstHalfFollowers) * 100
+        : 0;
+
+    // Calculer la croissance du reach
+    const firstHalfReach = firstHalf.reduce((sum, d) => sum + (d.reach || 0), 0);
+    const secondHalfReach = secondHalf.reduce((sum, d) => sum + (d.reach || 0), 0);
+    const reachGrowth =
+      firstHalfReach > 0
+        ? ((secondHalfReach - firstHalfReach) / firstHalfReach) * 100
+        : 0;
+
+    // Calculer la croissance de l'engagement
+    const firstHalfEngagement = firstHalf.reduce((sum, d) => sum + d.engagement, 0);
+    const secondHalfEngagement = secondHalf.reduce((sum, d) => sum + d.engagement, 0);
+    const engagementGrowth =
+      firstHalfEngagement > 0
+        ? ((secondHalfEngagement - firstHalfEngagement) / firstHalfEngagement) * 100
+        : 0;
+
     // Breakdown par plateforme
     const platformBreakdown: AnalyticsSummary['platformBreakdown'] = {};
     accounts.forEach((account) => {
@@ -666,10 +690,10 @@ class UnifiedAnalyticsServiceClass {
       totalReach,
       totalImpressions,
       avgEngagement,
-      followersGrowth: 0, // TODO: Calculer à partir des données historiques
-      reachGrowth: 0,
+      followersGrowth,
+      reachGrowth,
       impressionsGrowth,
-      engagementGrowth: 0,
+      engagementGrowth,
       accountsCount: accounts.length,
       platformBreakdown,
     };
