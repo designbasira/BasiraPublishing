@@ -78,11 +78,15 @@ export const instagramConfig: OAuthConfig = {
   // Utiliser Facebook Login pour accéder à Instagram Graph API
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
-  // DEVELOPMENT MODE: Use ONLY public_profile
-  // Instagram permissions require App Review and Business Verification
-  // For now, we connect via Facebook to prepare for future Instagram integration
+  // Scopes pour Instagram Business (Dev mode = ton compte seulement)
+  // Note: Ton compte Instagram doit être un compte Business/Creator lié à une Page Facebook
   scopes: [
-    'public_profile' // Only permission that works in Development mode
+    'public_profile',
+    'instagram_basic',            // Accès au profil Instagram Business
+    'instagram_content_publish',  // Publier sur Instagram
+    'instagram_manage_insights',  // Voir les analytics
+    'pages_show_list',            // Voir les Pages (requis pour Instagram)
+    'pages_read_engagement'       // Lire engagement des Pages
   ],
   responseType: 'code'
 };
@@ -178,10 +182,15 @@ export const linkedinConfig: OAuthConfig = {
  *
  * NOTE: Telegram utilise un Login Widget (pas OAuth standard)
  * L'authentification se fait via un widget JavaScript ou une popup
- * Le bot_token est utilisé pour vérifier les données reçues (HMAC-SHA-256)
+ *
+ * IMPORTANT SÉCURITÉ:
+ * - Le bot_id (partie avant le ':') est public et utilisé pour le widget
+ * - Le token complet (avec le secret après ':') est SERVEUR ONLY
+ * - La vérification HMAC-SHA-256 se fait via l'Edge Function telegram-verify-admin
  */
 export const telegramConfig: OAuthConfig = {
-  clientId: import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '8534533125:AAGdVOoBQwJ06gvC1LOdKeG0RsOr1knavik',
+  // SÉCURITÉ: Seulement l'ID du bot (partie publique), PAS le token secret
+  clientId: '8534533125', // Bot ID only - extracted from bot token
   redirectUri: getRedirectUri('telegram'),
   authorizationUrl: 'https://oauth.telegram.org/auth',
   tokenUrl: '', // Telegram utilise un système différent (Login Widget)
@@ -209,9 +218,13 @@ export const facebookConfig: OAuthConfig = {
   redirectUri: getRedirectUri('facebook'),
   authorizationUrl: 'https://www.facebook.com/v18.0/dialog/oauth',
   tokenUrl: 'https://graph.facebook.com/v18.0/oauth/access_token',
-  // Use ONLY public_profile - the only permission that works in Development mode
+  // Scopes pour publier sur Pages Facebook (Dev mode = ton compte seulement)
   scopes: [
-    'public_profile'
+    'public_profile',
+    'pages_show_list',         // Voir la liste des Pages
+    'pages_read_engagement',   // Lire les stats d'engagement
+    'pages_manage_posts',      // Publier sur les Pages
+    'pages_read_user_content'  // Lire le contenu des Pages
   ],
   responseType: 'code'
 };
