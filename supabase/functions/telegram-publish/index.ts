@@ -1,4 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { checkRateLimit, RATE_LIMITS, rateLimitResponse, getRateLimitHeaders } from '../_shared/rateLimit.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -55,6 +57,33 @@ serve(async (req: Request) => {
         }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
+    }
+
+    // Authentifier l'utilisateur et appliquer le rate limiting
+    const authHeader = req.headers.get('Authorization');
+    let userId = 'anonymous';
+
+    if (authHeader) {
+      const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+      const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+      const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+      const token = authHeader.replace('Bearer ', '');
+      const { data: { user } } = await supabase.auth.getUser(token);
+      if (user) {
+        userId = user.id;
+      }
+    }
+
+    // Rate limiting par utilisateur
+    const rateLimitResult = await checkRateLimit(
+      userId,
+      RATE_LIMITS.publish,
+      'telegram-publish'
+    );
+
+    if (!rateLimitResult.allowed) {
+      return rateLimitResponse(rateLimitResult, RATE_LIMITS.publish);
     }
 
     const { chat_id, message, photo_url, photo_base64, photo_filename, parse_mode = 'HTML' } = await req.json();

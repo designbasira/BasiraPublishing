@@ -54,15 +54,50 @@
       outDir: 'build',
       rollupOptions: {
         output: {
-        manualChunks: {
-            // Only safe chunks that don't have React dependencies
-            'vendor-supabase': ['@supabase/supabase-js'],
+          // Code splitting intelligent pour optimiser le chargement
+          manualChunks: (id: string) => {
+            // Bibliothèques React core
+            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+              return 'vendor-react';
+            }
+            // React Router
+            if (id.includes('node_modules/react-router')) {
+              return 'vendor-router';
+            }
+            // Motion/Framer Motion (animations)
+            if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) {
+              return 'vendor-motion';
+            }
+            // Tous les composants Radix UI ensemble
+            if (id.includes('node_modules/@radix-ui')) {
+              return 'vendor-radix';
+            }
+            // Recharts et D3 (graphiques)
+            if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-')) {
+              return 'vendor-charts';
+            }
+            // Supabase
+            if (id.includes('node_modules/@supabase')) {
+              return 'vendor-supabase';
+            }
+            // i18next et traductions
+            if (id.includes('node_modules/i18next') || id.includes('node_modules/react-i18next')) {
+              return 'vendor-i18n';
+            }
+            // Lucide icons (peut être volumineux)
+            if (id.includes('node_modules/lucide-react')) {
+              return 'vendor-icons';
+            }
+            // Autres vendors node_modules
+            if (id.includes('node_modules')) {
+              return 'vendor-misc';
+            }
           },
         },
       },
     },
     server: {
-      port: 3000,
+      port: 3004,
       open: true,
     },
   });

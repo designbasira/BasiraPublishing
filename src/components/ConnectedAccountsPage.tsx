@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Instagram, Youtube, X, MessageCircle, Send, CheckCircle2, XCircle as XCircleIcon, RefreshCw, Facebook, Pin, Camera, Phone, AtSign, MessageSquare, Lightbulb, Sparkles } from "lucide-react";
+import { CheckCircle2, XCircle as XCircleIcon, RefreshCw, Lightbulb, Sparkles } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { oauthManager } from "../services/oauth/OAuthManager";
 // Analytics services are lazy-loaded in loadAnalyticsInBackground for better performance
@@ -14,6 +14,11 @@ import { useToast, ToastContainer } from "./ui/toast";
 import { useTheme } from "../contexts/ThemeContext";
 import { TelegramLoginButton } from "./TelegramLoginButton";
 import { createModuleLogger } from "../utils/logger";
+import { GlobeContinentSelector } from "./GlobeContinentSelector";
+import { ContinentPlatformGrid } from "./ContinentPlatformGrid";
+import { ContinentId } from "../constants/continentPlatforms";
+import { SOCIAL_PLATFORMS, getPlatformMetadata } from "../constants/socialPlatforms";
+import { SocialPlatform } from "../types/social";
 
 const log = createModuleLogger('ConnectedAccountsPage');
 
@@ -33,20 +38,24 @@ interface SocialAccount {
 // Couleur gold uniforme pour tous les logos
 const GOLD_COLOR = "#D4AF37";
 
-const socialAccounts: SocialAccount[] = [
-  { id: 1, platform: "Instagram", username: "", icon: Instagram, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 2, platform: "TikTok", username: "", icon: MessageCircle, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 3, platform: "YouTube", username: "", icon: Youtube, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 4, platform: "X (Twitter)", username: "", icon: X, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 5, platform: "Facebook", username: "", icon: Facebook, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 6, platform: "LinkedIn", username: "", icon: MessageSquare, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 7, platform: "Pinterest", username: "", icon: Pin, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 8, platform: "Snapchat", username: "", icon: Camera, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 9, platform: "WhatsApp", username: "", icon: Phone, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 10, platform: "Threads", username: "", icon: AtSign, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 11, platform: "Reddit", username: "", icon: MessageSquare, connected: false, followers: "0", color: GOLD_COLOR },
-  { id: 12, platform: "Telegram", username: "", icon: Send, connected: false, followers: "0", color: GOLD_COLOR },
-];
+// Build socialAccounts dynamically from SOCIAL_PLATFORMS
+const socialAccounts: SocialAccount[] = SOCIAL_PLATFORMS.map((p, i) => ({
+  id: i + 1,
+  platform: p.displayName,
+  username: '',
+  icon: p.icon,
+  connected: false,
+  followers: '0',
+  color: GOLD_COLOR,
+}));
+
+// Map from platform displayName to platformId for connection logic
+const displayNameToPlatformId: Record<string, string> = {};
+SOCIAL_PLATFORMS.forEach(p => {
+  displayNameToPlatformId[p.displayName] = p.id;
+  // Also handle special display names
+  if (p.id === 'twitter') displayNameToPlatformId['X (Twitter)'] = 'twitter';
+});
 
 export function ConnectedAccountsPage() {
   const { t } = useTranslation();
@@ -60,7 +69,18 @@ export function ConnectedAccountsPage() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(projectId || null);
   const [showTelegramModal, setShowTelegramModal] = useState(false);
   const [telegramTargetProjectId, setTelegramTargetProjectId] = useState<string | null>(null);
+  const [selectedContinent, setSelectedContinent] = useState<ContinentId>('africa');
   const { toasts, showToast, removeToast } = useToast();
+
+  // Build set of connected platform IDs for the grid
+  const connectedPlatformIds = new Set(
+    accounts
+      .filter(a => a.connected)
+      .map(a => {
+        // Map displayName back to platformId
+        return displayNameToPlatformId[a.platform] || a.platform.toLowerCase();
+      })
+  );
 
   // Update selectedProjectId when URL param changes
   useEffect(() => {
@@ -154,8 +174,10 @@ export function ConnectedAccountsPage() {
 
       // PERFORMANCE: Display accounts immediately with cached data
       const initialAccounts = socialAccounts.map((template) => {
+        // Map displayName to platformId for DB matching
+        const templatePlatformId = displayNameToPlatformId[template.platform] || template.platform.toLowerCase();
         const connection = data?.find(c =>
-          c.platform.toLowerCase() === template.platform.toLowerCase()
+          c.platform.toLowerCase() === templatePlatformId
         );
 
         if (connection) {
@@ -246,23 +268,8 @@ export function ConnectedAccountsPage() {
     setLoading({ ...loading, [account.id]: true });
 
     try {
-      // Map platform names to match SocialPlatform type
-      const platformMap: Record<string, string> = {
-        'Instagram': 'instagram',
-        'TikTok': 'tiktok',
-        'YouTube': 'youtube',
-        'X (Twitter)': 'twitter',
-        'Facebook': 'facebook',
-        'LinkedIn': 'linkedin',
-        'Pinterest': 'pinterest',
-        'Snapchat': 'snapchat',
-        'WhatsApp': 'whatsapp',
-        'Threads': 'threads',
-        'Reddit': 'reddit',
-        'Telegram': 'telegram'
-      };
-
-      const platform = platformMap[account.platform] as any;
+      // Map platform display names to platform IDs using centralized mapping
+      const platform = (displayNameToPlatformId[account.platform] || account.platform.toLowerCase()) as any;
 
       if (!platform) {
         throw new Error(t('dashboard.pages.connected_accounts.alerts.platform_not_supported', { platform: account.platform }));
@@ -395,8 +402,8 @@ export function ConnectedAccountsPage() {
 
       // If Supabase is configured, delete from database
       if (supabaseUrl && supabaseKey) {
-        // Use lowercase platform name to match database
-        const platformName = account.platform.toLowerCase();
+        // Use centralized mapping to get platform ID
+        const platformName = displayNameToPlatformId[account.platform] || account.platform.toLowerCase();
 
         const { error } = await supabase
           .from('social_connections')
@@ -439,8 +446,8 @@ export function ConnectedAccountsPage() {
         return;
       }
 
-      // Use lowercase platform name to match database
-      const platformName = account.platform.toLowerCase().replace(' (twitter)', '').replace('x (twitter)', 'twitter');
+      // Use centralized mapping to get platform ID
+      const platformName = displayNameToPlatformId[account.platform] || account.platform.toLowerCase();
 
       log.debug('Refreshing account', { platform: platformName, dbId: account.dbId, username: account.username });
 
@@ -639,6 +646,60 @@ export function ConnectedAccountsPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </Card>
+      </motion.div>
+
+      {/* Globe 3D + Continent Grid */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="mb-8"
+      >
+        <Card
+          className="p-6"
+          style={{
+            backgroundColor: theme === 'light' ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
+            borderColor: 'var(--border-primary)',
+          }}
+        >
+          <GlobeContinentSelector
+            onContinentSelect={setSelectedContinent}
+            selectedContinent={selectedContinent}
+          />
+          <div className="mt-6">
+            <ContinentPlatformGrid
+              continent={selectedContinent}
+              connectedPlatforms={connectedPlatformIds}
+              onPlatformClick={(platformId) => {
+                // Find the account in the list by platform ID
+                const meta = getPlatformMetadata(platformId);
+                if (!meta) return;
+                const account = accounts.find(
+                  a => displayNameToPlatformId[a.platform] === platformId || a.platform.toLowerCase() === platformId
+                );
+                if (account) {
+                  if (account.connected) {
+                    showToast(`${meta.displayName} est deja connecte`, 'info');
+                  } else {
+                    handleConnect(account, selectedProjectId || undefined);
+                  }
+                } else {
+                  // Platform exists but no account template yet — still try to connect
+                  const tempAccount: SocialAccount = {
+                    id: Date.now(),
+                    platform: meta.displayName,
+                    username: '',
+                    icon: meta.icon,
+                    connected: false,
+                    followers: '0',
+                    color: GOLD_COLOR,
+                  };
+                  handleConnect(tempAccount, selectedProjectId || undefined);
+                }
+              }}
+            />
           </div>
         </Card>
       </motion.div>

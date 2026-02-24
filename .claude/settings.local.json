@@ -55,7 +55,19 @@
       "Bash(powershell:*)",
       "Bash(set VITE_SUPABASE_URL)",
       "Bash(set SUPABASE_SERVICE_ROLE_KEY)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(gh auth status:*)",
+      "Bash(winget install:*)",
+      "Bash(where:*)",
+      "Bash(\"%USERPROFILE%\\\\scoop\\\\shims\\\\scoop\" bucket add supabase https://github.com/supabase/scoop-bucket.git)",
+      "Bash(C:Userssaidoscoopshimsscoop bucket add supabase https://github.com/supabase/scoop-bucket.git)",
+      "Bash(docker --version:*)",
+      "Bash(node -e:*)",
+      "Bash(node scripts/run-migrations.js:*)",
+      "Bash(VITE_SUPABASE_URL=\"https://cyyahmwjvfnyqjbekaom.supabase.co\" SUPABASE_SERVICE_ROLE_KEY=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5eWFobXdqdmZueXFqYmVrYW9tIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MTU4NTQ4NSwiZXhwIjoyMDc3MTYxNDg1fQ.XfWUvOtafo6AlP7bMKq75UCPs6nTU2w9roBDDjbbW-4\" node:*)",
+      "Bash(sort:*)",
+      "Bash(git -C \"e:\\\\c\\\\projet\\\\DesignBasira\\\\BasiraPublish\\\\BasiraPublishing\" diff --stat)",
+      "Bash(git reset:*)"
     ],
     "deny": [],
     "ask": []

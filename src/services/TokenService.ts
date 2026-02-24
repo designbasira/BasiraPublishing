@@ -3,9 +3,16 @@
  *
  * Ce service centralise la validation et le refresh des tokens OAuth.
  * Il communique avec les Edge Functions Supabase pour les opérations sécurisées.
+ *
+ * SÉCURITÉ: Ce service n'accède JAMAIS directement aux tokens décryptés.
+ * Toute validation se fait côté serveur via l'Edge Function validate-token.
+ * Cela empêche l'exposition des tokens via XSS.
  */
 
 import { supabase } from '../lib/supabase';
+import { createModuleLogger } from '../utils/logger';
+
+const log = createModuleLogger('TokenService');
 
 export interface TokenValidationResult {
   valid: boolean;
@@ -28,6 +35,8 @@ export interface RefreshResult {
 
 /**
  * Vérifie si un token est expiré ou sur le point d'expirer
+ * NOTE: Cette fonction utilise les métadonnées publiques (expires_at)
+ * et ne touche jamais aux tokens eux-mêmes
  * @param expiresAt - Date d'expiration du token
  * @param bufferMinutes - Minutes de marge avant expiration (défaut: 5)
  */
@@ -46,69 +55,102 @@ export function isTokenExpired(
 
 /**
  * Valide un token pour une connexion spécifique
+ * SÉCURITÉ: Utilise l'Edge Function validate-token, pas d'accès direct aux tokens
  */
 export async function validateToken(connectionId: string): Promise<TokenValidationResult> {
-  try {
-    // Utiliser la vue social_connections_decrypted pour déchiffrer automatiquement les tokens
-    // Voir: supabase/migrations/001_setup_encryption.sql
-    const { data: connection, error } = await supabase
-      .from('social_connections_decrypted')
-      .select('access_token, expires_at, connected')
-      .eq('id', connectionId)
-      .single();
-
-    if (error || !connection) {
-      return {
-        valid: false,
-        needsRefresh: false,
-        error: 'Connection not found',
-      };
-    }
-
-    if (!connection.connected) {
-      return {
-        valid: false,
-        needsRefresh: false,
-        error: 'Connection is disconnected',
-      };
-    }
-
-    if (!connection.access_token) {
-      return {
-        valid: false,
-        needsRefresh: false,
-        error: 'No access token found',
-      };
-    }
-
-    const needsRefresh = isTokenExpired(connection.expires_at);
-
-    return {
-      valid: !needsRefresh,
-      needsRefresh,
-    };
-  } catch (error) {
-    return {
-      valid: false,
-      needsRefresh: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    };
-  }
+  const results = await validateTokens([connectionId]);
+  return results.get(connectionId) || {
+    valid: false,
+    needsRefresh: false,
+    error: 'Validation failed',
+  };
 }
 
 /**
  * Valide les tokens pour plusieurs connexions
+ * SÉCURITÉ: Utilise l'Edge Function validate-token côté serveur
+ * Le client ne reçoit JAMAIS les tokens, seulement leur statut de validité
  */
 export async function validateTokens(
   connectionIds: string[]
 ): Promise<Map<string, TokenValidationResult>> {
   const results = new Map<string, TokenValidationResult>();
 
+  if (connectionIds.length === 0) {
+    return results;
+  }
+
   try {
-    // Utiliser la vue social_connections_decrypted pour déchiffrer automatiquement les tokens
+    log.debug('Validating tokens via Edge Function', { count: connectionIds.length });
+
+    // Appeler l'Edge Function validate-token
+    const { data, error } = await supabase.functions.invoke('validate-token', {
+      body: {
+        connection_ids: connectionIds,
+      },
+    });
+
+    if (error) {
+      // Si l'Edge Function n'est pas disponible, fallback sur les métadonnées publiques
+      if (error.message?.includes('Failed to send') || error.message?.includes('FunctionsFetchError')) {
+        log.warn('Edge Function non disponible - utilisation du fallback métadonnées');
+        return await validateTokensFallback(connectionIds);
+      }
+
+      log.error('validate-token error:', error);
+      connectionIds.forEach((id) => {
+        results.set(id, {
+          valid: false,
+          needsRefresh: false,
+          error: error.message,
+        });
+      });
+      return results;
+    }
+
+    // Mapper les résultats de l'Edge Function
+    const validations = data?.validations || {};
+    connectionIds.forEach((id) => {
+      if (validations[id]) {
+        results.set(id, validations[id]);
+      } else {
+        results.set(id, {
+          valid: false,
+          needsRefresh: false,
+          error: 'Validation not returned',
+        });
+      }
+    });
+
+    return results;
+  } catch (error) {
+    log.error('validateTokens exception:', error);
+    connectionIds.forEach((id) => {
+      results.set(id, {
+        valid: false,
+        needsRefresh: false,
+        error: error instanceof Error ? error.message : 'Unknown error',
+      });
+    });
+    return results;
+  }
+}
+
+/**
+ * Fallback pour la validation quand l'Edge Function n'est pas disponible
+ * SÉCURITÉ: Utilise UNIQUEMENT les métadonnées publiques (expires_at, connected)
+ * et N'ACCÈDE JAMAIS aux tokens décryptés
+ */
+async function validateTokensFallback(
+  connectionIds: string[]
+): Promise<Map<string, TokenValidationResult>> {
+  const results = new Map<string, TokenValidationResult>();
+
+  try {
+    // SÉCURITÉ: Utiliser la table publique, PAS la vue décryptée
     const { data: connections, error } = await supabase
-      .from('social_connections_decrypted')
-      .select('id, access_token, expires_at, connected, platform, username')
+      .from('social_connections')
+      .select('id, expires_at, connected')
       .in('id', connectionIds);
 
     if (error) {
@@ -148,15 +190,7 @@ export async function validateTokens(
         return;
       }
 
-      if (!connection.access_token) {
-        results.set(id, {
-          valid: false,
-          needsRefresh: false,
-          error: 'No access token found',
-        });
-        return;
-      }
-
+      // Vérifier l'expiration avec les métadonnées publiques
       const needsRefresh = isTokenExpired(connection.expires_at);
       results.set(id, {
         valid: !needsRefresh,
@@ -218,7 +252,7 @@ export async function refreshTokens(
       if (error) {
         // Si l'Edge Function n'existe pas, log une fois et retourne silencieusement
         if (error.message?.includes('Failed to send') || error.message?.includes('FunctionsFetchError')) {
-          log.info('Edge Function non déployée - refresh manuel requis');
+          log.info('Edge Function refresh-tokens non déployée');
           return {
             success: false,
             refreshed: 0,
@@ -330,6 +364,7 @@ export async function ensureValidTokens(
 
 /**
  * Obtient les connexions avec des tokens expirés pour un utilisateur
+ * NOTE: Utilise uniquement les métadonnées publiques (expires_at)
  */
 export async function getExpiredConnections(userId?: string): Promise<Array<{
   id: string;

@@ -5,9 +5,9 @@
  */
 
 import { supabase } from '../lib/supabase';
-import { logger } from '../utils/logger';
+import { createModuleLogger } from '../utils/logger';
 
-const log = logger.child({ module: 'WhatsAppAPI' });
+const log = createModuleLogger('WhatsAppAPI');
 
 // ========================================
 // Types

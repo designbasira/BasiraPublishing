@@ -31,31 +31,29 @@ import { SnapchatShareButton } from "./SnapchatShareButton";
 import WhatsAppContactManager from "./whatsapp/WhatsAppContactManager";
 import { getWhatsAppContacts, getBroadcastLists, getBroadcastListContacts, type WhatsAppContact, type WhatsAppBroadcastList } from "../api/whatsappApi";
 import { createModuleLogger } from "../utils/logger";
+import { AssistedPublishModal, type AssistedPublishResult } from "./AssistedPublishModal";
 
 const log = createModuleLogger('CreatePostPage');
 
-const socialPlatforms = [
-  { id: "instagram", name: "Instagram", icon: Instagram, color: "#E1306C" },
-  { id: "tiktok", name: "TikTok", icon: MessageCircle, color: "#000000" },
-  { id: "youtube", name: "YouTube", icon: Youtube, color: "#FF0000" },
-  { id: "twitter", name: "X (Twitter)", icon: Twitter, color: "#1DA1F2" },
-  { id: "facebook", name: "Facebook", icon: Facebook, color: "#1877F2" },
-  { id: "linkedin", name: "LinkedIn", icon: MessageSquare, color: "#0A66C2" },
-  { id: "pinterest", name: "Pinterest", icon: Pin, color: "#E60023" },
-  { id: "snapchat", name: "Snapchat", icon: Camera, color: "#FFFC00" },
-  { id: "whatsapp", name: "WhatsApp", icon: Phone, color: "#25D366" },
-  { id: "threads", name: "Threads", icon: AtSign, color: "#000000" },
-  { id: "reddit", name: "Reddit", icon: MessageSquare, color: "#FF4500" },
-  { id: "telegram", name: "Telegram", icon: Send, color: "#0088cc" },
-];
+// Import centralized platform definitions
+import { SOCIAL_PLATFORMS } from "../constants/socialPlatforms";
+
+const socialPlatforms = SOCIAL_PLATFORMS.map(p => ({
+  id: p.id,
+  name: p.displayName,
+  icon: p.icon,
+  color: p.brandColor,
+}));
 
 // Platforms that don't support automatic publishing via API
 // snapchat: uses Creative Kit (requires user interaction via share button)
-// Note: WhatsApp now supports automatic publishing via Business API
 const NON_AUTO_PUBLISHABLE_PLATFORMS: string[] = [];
 
 // Platforms that use Creative Kit (share button instead of auto-publish)
 const CREATIVE_KIT_PLATFORMS = ['snapchat'];
+
+// All platforms use assisted publishing (popup window + copy/paste) until API authorization is obtained
+const ASSISTED_PLATFORMS = SOCIAL_PLATFORMS.map(p => p.id);
 
 interface ConnectedAccount {
   id: string;
@@ -141,6 +139,16 @@ export function CreatePostPage() {
   const [whatsappContacts, setWhatsappContacts] = useState<WhatsAppContact[]>([]);
   const [whatsappLists, setWhatsappLists] = useState<WhatsAppBroadcastList[]>([]);
   const [selectedWhatsAppListId, setSelectedWhatsAppListId] = useState<string | null>(null);
+
+  // Assisted Publishing (Meta platforms)
+  const [showAssistedModal, setShowAssistedModal] = useState(false);
+  const [assistedPlatforms, setAssistedPlatforms] = useState<{ id: string; platform: string; username: string }[]>([]);
+  const [assistedContent, setAssistedContent] = useState<{
+    text: string;
+    mediaUrls?: string[];
+    mediaType?: 'image' | 'video' | 'carousel';
+    platformFormats?: Record<string, string>;
+  }>({ text: '' });
 
   // User ID for saving
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -346,6 +354,26 @@ export function CreatePostPage() {
       const account = accounts.find(acc => acc.id === id);
       return account && account.platform.toLowerCase() === 'whatsapp';
     });
+  };
+
+  // Get selected accounts split by publishing mode (direct vs assisted)
+  const getSelectedAccountsByMode = () => {
+    const accounts = selectedProjectId ? projectAccounts : connectedAccounts;
+    const direct: { id: string; platform: string; username: string }[] = [];
+    const assisted: { id: string; platform: string; username: string }[] = [];
+
+    for (const id of selectedAccountIds) {
+      const account = accounts.find(acc => acc.id === id);
+      if (!account) continue;
+      const info = { id: account.id, platform: account.platform, username: account.username };
+      if (ASSISTED_PLATFORMS.includes(account.platform.toLowerCase())) {
+        assisted.push(info);
+      } else {
+        direct.push(info);
+      }
+    }
+
+    return { direct, assisted };
   };
 
   // Handle WhatsApp broadcast list selection
@@ -724,6 +752,21 @@ export function CreatePostPage() {
     setSelectedWhatsAppListId(null);
   };
 
+  // Handle assisted publish modal completion
+  const handleAssistedPublishComplete = (results: AssistedPublishResult[]) => {
+    const publishedCount = results.filter(r => r.success).length;
+    if (publishedCount > 0) {
+      const newResults: Record<string, { success: boolean; message: string }> = {};
+      results.forEach(r => {
+        newResults[`${r.platform}-${r.username}`] = {
+          success: r.success,
+          message: r.success ? 'Publié manuellement' : 'Non publié',
+        };
+      });
+      setPublishResults(prev => ({ ...prev, ...newResults }));
+    }
+  };
+
   const handlePublish = async () => {
     if (!content.trim()) {
       toast.error(t('dashboard.pages.create_post.alerts.enter_content'));
@@ -735,6 +778,29 @@ export function CreatePostPage() {
       return;
     }
 
+    // Split accounts by publishing mode
+    const { direct, assisted } = getSelectedAccountsByMode();
+
+    // If there are assisted platforms, prepare and show the modal
+    if (assisted.length > 0) {
+      setAssistedPlatforms(assisted);
+      setAssistedContent({
+        text: content,
+        mediaUrls: imagePreviews.length > 0 ? imagePreviews : undefined,
+        mediaType: mediaType === 'none' ? undefined : mediaType,
+        platformFormats,
+      });
+      setShowAssistedModal(true);
+    }
+
+    // If no direct accounts, skip the API publishing entirely
+    if (direct.length === 0) {
+      return;
+    }
+
+    // Continue with direct API publishing for non-assisted platforms
+    const directAccountIds = direct.map(d => d.id);
+
     // Check for expired tokens
     if (expiredCount > 0) {
       toast.warning(t('dashboard.pages.create_post.alerts.tokens_expired',
@@ -744,9 +810,9 @@ export function CreatePostPage() {
     setPublishing(true);
     setPublishResults({});
 
-    // Initialize progress for all selected accounts immediately
+    // Initialize progress for direct accounts only
     const accountsToUse = selectedProjectId ? projectAccounts : connectedAccounts;
-    const initialProgress: PlatformProgressUpdate[] = selectedAccountIds.map(id => {
+    const initialProgress: PlatformProgressUpdate[] = directAccountIds.map(id => {
       const account = accountsToUse.find(acc => acc.id === id);
       return {
         connectionId: id,
@@ -772,7 +838,7 @@ export function CreatePostPage() {
 
       // Check if publishing ONLY to Telegram (for fast direct upload)
       const accountsToUseForCheck = selectedProjectId ? projectAccounts : connectedAccounts;
-      const selectedPlatforms = selectedAccountIds
+      const selectedPlatforms = directAccountIds
         .map(id => accountsToUseForCheck.find(acc => acc.id === id)?.platform)
         .filter(Boolean);
       const isTelegramOnly = selectedPlatforms.length > 0 &&
@@ -917,9 +983,9 @@ export function CreatePostPage() {
         message: 'Publication en cours...',
       })));
 
-      // Use the new secure PublishService with progress tracking
+      // Use the new secure PublishService with progress tracking (direct accounts only)
       const response = await publishWithProgress(
-        selectedAccountIds,
+        directAccountIds,
         {
           text: content,
           mediaUrls: finalMediaUrls,
@@ -1369,6 +1435,7 @@ export function CreatePostPage() {
                   if (!platform) return null;
 
                   const Icon = platform.icon;
+                  if (!Icon || typeof Icon !== 'function') return null;
                   const isSelected = selectedAccountIds.includes(account.id);
 
                   return (
@@ -1382,9 +1449,18 @@ export function CreatePostPage() {
                       }`}
                     >
                       {/* Connected Badge */}
-                      <div className="absolute top-1 right-1">
+                      <div className="absolute top-1 right-1 flex items-center gap-0.5">
                         <CheckCircle2 className="w-3 h-3 text-green-500" />
                       </div>
+
+                      {/* Assisted Publishing Badge */}
+                      {ASSISTED_PLATFORMS.includes(account.platform.toLowerCase()) && (
+                        <div className="absolute bottom-1 right-1">
+                          <span className="text-[9px] px-1 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-medium">
+                            Manuel
+                          </span>
+                        </div>
+                      )}
 
                       <div className="flex items-center gap-2 sm:gap-3">
                         <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? "text-gold" : "text-gold"}`} />
@@ -1411,6 +1487,7 @@ export function CreatePostPage() {
                   ))
                   .map((platform) => {
                     const Icon = platform.icon;
+                    if (!Icon || typeof Icon !== 'function') return null;
                     return (
                       <button
                         key={platform.id}
@@ -2043,6 +2120,15 @@ export function CreatePostPage() {
           </div>
         </div>
       )}
+
+      {/* Assisted Publish Modal (Meta platforms) */}
+      <AssistedPublishModal
+        open={showAssistedModal}
+        onOpenChange={setShowAssistedModal}
+        platforms={assistedPlatforms}
+        content={assistedContent}
+        onComplete={handleAssistedPublishComplete}
+      />
     </div>
   );
 }

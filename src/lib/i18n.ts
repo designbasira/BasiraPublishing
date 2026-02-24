@@ -1,17 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-
-// Import all locales statically for reliability
-import fr from '../locales/fr.json';
-import en from '../locales/en.json';
-import es from '../locales/es.json';
-import it from '../locales/it.json';
-import ptBR from '../locales/pt-BR.json';
-import zh from '../locales/zh.json';
-import ja from '../locales/ja.json';
-import ko from '../locales/ko.json';
-import id from '../locales/id.json';
-
 import { createModuleLogger } from '../utils/logger';
 
 const log = createModuleLogger('i18n');
@@ -25,6 +13,64 @@ export const LANGUAGE_STORAGE_KEY = 'basirapublishing_language';
 // Supported languages
 export const SUPPORTED_LANGUAGES = ['fr', 'en', 'es', 'it', 'pt-BR', 'zh', 'ja', 'ko', 'id'] as const;
 export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
+
+// Cache des langues déjà chargées
+const loadedLanguages = new Set<string>();
+
+/**
+ * Charge dynamiquement une langue
+ * Utilise dynamic import pour le code splitting
+ */
+async function loadLanguage(lng: SupportedLanguage): Promise<void> {
+  if (loadedLanguages.has(lng)) {
+    return; // Déjà chargé
+  }
+
+  try {
+    let translations;
+
+    // Dynamic imports pour chaque langue
+    switch (lng) {
+      case 'fr':
+        translations = await import('../locales/fr.json');
+        break;
+      case 'en':
+        translations = await import('../locales/en.json');
+        break;
+      case 'es':
+        translations = await import('../locales/es.json');
+        break;
+      case 'it':
+        translations = await import('../locales/it.json');
+        break;
+      case 'pt-BR':
+        translations = await import('../locales/pt-BR.json');
+        break;
+      case 'zh':
+        translations = await import('../locales/zh.json');
+        break;
+      case 'ja':
+        translations = await import('../locales/ja.json');
+        break;
+      case 'ko':
+        translations = await import('../locales/ko.json');
+        break;
+      case 'id':
+        translations = await import('../locales/id.json');
+        break;
+      default:
+        log.warn('Langue non supportée, fallback vers fr:', lng);
+        translations = await import('../locales/fr.json');
+    }
+
+    i18n.addResourceBundle(lng, 'translation', translations.default || translations, true, true);
+    loadedLanguages.add(lng);
+    log.debug('Langue chargée dynamiquement:', lng);
+  } catch (error) {
+    log.error('Erreur lors du chargement de la langue:', lng, error);
+    throw error;
+  }
+}
 
 /**
  * Récupère la langue sauvegardée ou détecte la langue du navigateur
@@ -72,12 +118,18 @@ function getInitialLanguage(): SupportedLanguage {
 
 /**
  * Change la langue et la sauvegarde
+ * Charge dynamiquement la langue si nécessaire
  */
 export async function changeLanguage(languageCode: string): Promise<void> {
   log.debug('Changement de langue vers:', languageCode);
   localStorage.setItem(LANGUAGE_STORAGE_KEY, languageCode);
 
   try {
+    // Charger la langue dynamiquement si pas encore chargée
+    if (!loadedLanguages.has(languageCode)) {
+      await loadLanguage(languageCode as SupportedLanguage);
+    }
+
     await i18n.changeLanguage(languageCode);
     log.debug('Langue changée avec succès:', languageCode);
   } catch (error) {
@@ -86,25 +138,20 @@ export async function changeLanguage(languageCode: string): Promise<void> {
   }
 }
 
-// Initialiser i18n avec la langue sauvegardée ou détectée
+// Initialiser i18n avec la langue détectée
 const initialLanguage = getInitialLanguage();
+
+// Charger la langue par défaut (fr) synchronement pour éviter le flash
+// Les autres langues seront chargées à la demande
+import fr from '../locales/fr.json';
 
 i18n
   .use(initReactI18next)
   .init({
-    // All languages loaded statically for instant switching
     resources: {
       fr: { translation: fr },
-      en: { translation: en },
-      es: { translation: es },
-      it: { translation: it },
-      'pt-BR': { translation: ptBR },
-      zh: { translation: zh },
-      ja: { translation: ja },
-      ko: { translation: ko },
-      id: { translation: id },
     },
-    lng: initialLanguage,
+    lng: 'fr', // Démarrer avec fr, puis charger la langue correcte
     fallbackLng: 'fr',
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
     interpolation: {
@@ -114,5 +161,17 @@ i18n
       useSuspense: false,
     },
   });
+
+// Marquer fr comme chargé
+loadedLanguages.add('fr');
+
+// Charger la langue initiale si différente de fr
+if (initialLanguage !== 'fr') {
+  loadLanguage(initialLanguage).then(() => {
+    i18n.changeLanguage(initialLanguage);
+  }).catch((err) => {
+    log.error('Erreur lors du chargement de la langue initiale:', err);
+  });
+}
 
 export default i18n;

@@ -3,6 +3,7 @@
  */
 
 export type SocialPlatform =
+  // Originaux
   | 'instagram'
   | 'tiktok'
   | 'youtube'
@@ -14,7 +15,52 @@ export type SocialPlatform =
   | 'snapchat'
   | 'whatsapp'
   | 'threads'
-  | 'reddit';
+  | 'reddit'
+  // Afrique
+  | 'facebook-messenger'
+  | 'viber'
+  | 'imo'
+  | 'ayoba'
+  | 'eskimi'
+  | 'nairaland'
+  | 'tiktok-lite'
+  // Amérique du Nord
+  | 'discord'
+  | 'twitch'
+  | 'tumblr'
+  | 'bereal'
+  | 'nextdoor'
+  | 'quora'
+  | 'patreon'
+  | 'substack'
+  | 'bluesky'
+  | 'mastodon'
+  | 'truth-social'
+  | 'clubhouse'
+  // Amérique du Sud
+  | 'kwai'
+  | 'likee'
+  // Europe
+  | 'vkontakte'
+  | 'odnoklassniki'
+  | 'tenten'
+  | 'jodel'
+  // Asie
+  | 'wechat'
+  | 'qq'
+  | 'qzone'
+  | 'sina-weibo'
+  | 'douyin'
+  | 'xiaohongshu'
+  | 'bilibili'
+  | 'line'
+  | 'kakaotalk'
+  | 'kakaostory'
+  | 'zalo'
+  | 'naver-band'
+  | 'sharechat'
+  | 'moj'
+  | 'chingari';
 
 export interface OAuthTokens {
   access_token: string;

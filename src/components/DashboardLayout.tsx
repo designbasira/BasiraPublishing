@@ -22,6 +22,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import { ThemeToggle } from "./ThemeToggle";
 import { NotificationCenter } from "./NotificationCenter";
 import { TokenStatusAlert } from "./TokenStatusAlert";
+import { RealtimeAlertsBadge } from "./dashboard/RealtimeAlertsBadge";
 import { supabase } from "../lib/supabase";
 import { createModuleLogger } from "../utils/logger";
 
@@ -579,6 +580,7 @@ export default function App() {
 
           {/* Quick Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
+            <RealtimeAlertsBadge />
             <NotificationCenter />
             <motion.button
               whileHover={{ scale: 1.05 }}

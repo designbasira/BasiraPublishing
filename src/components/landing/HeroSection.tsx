@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { Button } from "../ui/button";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../../contexts/ThemeContext";
 import { LaptopAnimation } from "./LaptopAnimation";
+import { useReducedMotion, motionConfig } from "../../hooks/useReducedMotion";
 
 interface HeroSectionProps {
   onOpenAuthModal: (mode: "login" | "signup") => void;
@@ -28,6 +29,15 @@ const socialPlatforms = [
 export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const { motionLevel } = useReducedMotion();
+
+  // Configuration des animations selon le niveau de motion
+  const bgAnimationConfig = useMemo(() => ({
+    duration: motionLevel === 'full' ? 8 : motionLevel === 'reduced' ? 12 : 0,
+    repeat: motionConfig.repeat[motionLevel],
+    blur: motionLevel === 'minimal' ? 0 : motionLevel === 'reduced' ? 20 : 48,
+    orbCount: motionLevel === 'minimal' ? 0 : motionLevel === 'reduced' ? 1 : 3,
+  }), [motionLevel]);
 
   return (
     <section
@@ -46,32 +56,54 @@ export function HeroSection({ onOpenAuthModal }: HeroSectionProps) {
           } 0%, transparent 70%)`,
         }}
       />
-      <div className="absolute inset-0">
-        {[...Array(3)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full blur-3xl"
-            style={{
-              width: 400 + i * 200,
-              height: 400 + i * 200,
-              left: `${20 + i * 20}%`,
-              top: `${10 + i * 15}%`,
-              backgroundColor: theme === 'light'
-                ? 'rgba(255, 195, 39, 0.1)'
-                : 'rgba(212, 175, 55, 0.1)',
-            }}
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3],
-            }}
-            transition={{
-              duration: 8 + i * 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
+      {/* Animated background orbs - conditionnels selon motionLevel */}
+      {bgAnimationConfig.orbCount > 0 && (
+        <div className="absolute inset-0">
+          {[...Array(bgAnimationConfig.orbCount)].map((_, i) => (
+            bgAnimationConfig.duration > 0 ? (
+              <motion.div
+                key={i}
+                className="absolute rounded-full"
+                style={{
+                  width: 400 + i * 200,
+                  height: 400 + i * 200,
+                  left: `${20 + i * 20}%`,
+                  top: `${10 + i * 15}%`,
+                  backgroundColor: theme === 'light'
+                    ? 'rgba(255, 195, 39, 0.1)'
+                    : 'rgba(212, 175, 55, 0.1)',
+                  filter: `blur(${bgAnimationConfig.blur}px)`,
+                }}
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.3, 0.5, 0.3],
+                }}
+                transition={{
+                  duration: bgAnimationConfig.duration + i * 2,
+                  repeat: bgAnimationConfig.repeat,
+                  ease: "easeInOut",
+                }}
+              />
+            ) : (
+              <div
+                key={i}
+                className="absolute rounded-full"
+                style={{
+                  width: 400 + i * 200,
+                  height: 400 + i * 200,
+                  left: `${20 + i * 20}%`,
+                  top: `${10 + i * 15}%`,
+                  backgroundColor: theme === 'light'
+                    ? 'rgba(255, 195, 39, 0.1)'
+                    : 'rgba(212, 175, 55, 0.1)',
+                  filter: `blur(${bgAnimationConfig.blur}px)`,
+                  opacity: 0.4,
+                }}
+              />
+            )
+          ))}
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">

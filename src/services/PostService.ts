@@ -67,6 +67,129 @@ export const PLATFORM_FORMATS: Record<string, PlatformFormat[]> = {
   telegram: [
     { id: 'tg-any', name: 'Libre', aspectRatio: 'libre', width: 1280, height: 1280, description: 'Tout format' },
   ],
+  // Generic format for all new platforms
+  'facebook-messenger': [
+    { id: 'msg-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Message image' },
+  ],
+  viber: [
+    { id: 'vb-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Message' },
+  ],
+  imo: [
+    { id: 'imo-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Message' },
+  ],
+  ayoba: [
+    { id: 'ayoba-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Post' },
+  ],
+  eskimi: [
+    { id: 'esk-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Post' },
+  ],
+  nairaland: [
+    { id: 'nl-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1200, height: 675, description: 'Post forum' },
+  ],
+  'tiktok-lite': [
+    { id: 'ttl-vertical', name: 'Vertical', aspectRatio: '9:16', width: 1080, height: 1920, description: 'Video' },
+  ],
+  discord: [
+    { id: 'dc-any', name: 'Libre', aspectRatio: 'libre', width: 1280, height: 1280, description: 'Tout format' },
+  ],
+  twitch: [
+    { id: 'tw-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1920, height: 1080, description: 'Stream' },
+  ],
+  tumblr: [
+    { id: 'tmb-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+    { id: 'tmb-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1280, height: 720, description: 'Post large' },
+  ],
+  bereal: [
+    { id: 'br-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'BeReal' },
+  ],
+  nextdoor: [
+    { id: 'nd-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1200, height: 675, description: 'Post' },
+  ],
+  quora: [
+    { id: 'qr-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1200, height: 675, description: 'Reponse' },
+  ],
+  patreon: [
+    { id: 'pt-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1600, height: 900, description: 'Post' },
+  ],
+  substack: [
+    { id: 'ss-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1456, height: 816, description: 'Article' },
+  ],
+  bluesky: [
+    { id: 'bs-square', name: 'Carre', aspectRatio: '1:1', width: 1000, height: 1000, description: 'Post' },
+  ],
+  mastodon: [
+    { id: 'mst-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Toot' },
+  ],
+  'truth-social': [
+    { id: 'ts-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1200, height: 675, description: 'Truth' },
+  ],
+  clubhouse: [
+    { id: 'ch-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Room cover' },
+  ],
+  kwai: [
+    { id: 'kw-vertical', name: 'Vertical', aspectRatio: '9:16', width: 1080, height: 1920, description: 'Video' },
+  ],
+  likee: [
+    { id: 'lk-vertical', name: 'Vertical', aspectRatio: '9:16', width: 1080, height: 1920, description: 'Video' },
+  ],
+  vkontakte: [
+    { id: 'vk-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+    { id: 'vk-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1200, height: 675, description: 'Post large' },
+  ],
+  odnoklassniki: [
+    { id: 'ok-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+  ],
+  tenten: [
+    { id: 'tt-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Audio' },
+  ],
+  jodel: [
+    { id: 'jd-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Jodel' },
+  ],
+  wechat: [
+    { id: 'wc-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Moment' },
+  ],
+  qq: [
+    { id: 'qq-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+  ],
+  qzone: [
+    { id: 'qz-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+  ],
+  'sina-weibo': [
+    { id: 'wb-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Weibo' },
+  ],
+  douyin: [
+    { id: 'dy-vertical', name: 'Vertical', aspectRatio: '9:16', width: 1080, height: 1920, description: 'Video' },
+  ],
+  xiaohongshu: [
+    { id: 'xhs-portrait', name: 'Portrait', aspectRatio: '3:4', width: 1080, height: 1440, description: 'Note' },
+  ],
+  bilibili: [
+    { id: 'bl-landscape', name: 'Paysage', aspectRatio: '16:9', width: 1920, height: 1080, description: 'Video' },
+  ],
+  line: [
+    { id: 'ln-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Timeline' },
+  ],
+  kakaotalk: [
+    { id: 'kt-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Message' },
+  ],
+  kakaostory: [
+    { id: 'ks-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Story' },
+  ],
+  zalo: [
+    { id: 'zl-square', name: 'Carre', aspectRatio: '1:1', width: 800, height: 800, description: 'Message' },
+  ],
+  'naver-band': [
+    { id: 'nb-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+  ],
+  sharechat: [
+    { id: 'sc-square', name: 'Carre', aspectRatio: '1:1', width: 1080, height: 1080, description: 'Post' },
+  ],
+  moj: [
+    { id: 'mj-vertical', name: 'Vertical', aspectRatio: '9:16', width: 1080, height: 1920, description: 'Video' },
+  ],
+  chingari: [
+    { id: 'cg-vertical', name: 'Vertical', aspectRatio: '9:16', width: 1080, height: 1920, description: 'Video' },
+  ],
 };
 
 // Interface pour une publication programmée

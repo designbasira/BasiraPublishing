@@ -9,60 +9,27 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import {
-  Instagram,
-  Youtube,
-  Twitter,
-  Facebook,
-  MessageCircle,
-  MessageSquare,
-  Pin,
-  Camera,
-  Phone,
-  AtSign,
-  Send,
   Image,
   Monitor,
   Smartphone,
   Square,
   RectangleHorizontal,
   RectangleVertical,
-  Check
+  Check,
+  ExternalLink,
 } from 'lucide-react';
 import { PLATFORM_FORMATS, PlatformFormat } from '../services/PostService';
 import { useTheme } from '../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import { SOCIAL_PLATFORMS } from '../constants/socialPlatforms';
 
-// Icônes des plateformes
-const platformIcons: Record<string, React.ComponentType<any>> = {
-  instagram: Instagram,
-  tiktok: MessageCircle,
-  youtube: Youtube,
-  twitter: Twitter,
-  facebook: Facebook,
-  linkedin: MessageSquare,
-  pinterest: Pin,
-  snapchat: Camera,
-  whatsapp: Phone,
-  threads: AtSign,
-  reddit: MessageSquare,
-  telegram: Send,
-};
-
-// Couleurs des plateformes
-const platformColors: Record<string, string> = {
-  instagram: '#E1306C',
-  tiktok: '#000000',
-  youtube: '#FF0000',
-  twitter: '#1DA1F2',
-  facebook: '#1877F2',
-  linkedin: '#0A66C2',
-  pinterest: '#E60023',
-  snapchat: '#FFFC00',
-  whatsapp: '#25D366',
-  threads: '#000000',
-  reddit: '#FF4500',
-  telegram: '#0088cc',
-};
+// Build icon and color records dynamically from centralized config
+const platformIcons: Record<string, React.ComponentType<any>> = {};
+const platformColors: Record<string, string> = {};
+SOCIAL_PLATFORMS.forEach(p => {
+  platformIcons[p.id] = p.icon;
+  platformColors[p.id] = p.brandColor;
+});
 
 interface PlatformFormatSelectorProps {
   selectedAccountIds: string[];

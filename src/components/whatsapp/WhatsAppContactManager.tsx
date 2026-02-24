@@ -27,9 +27,9 @@ import {
   type WhatsAppBroadcastList,
   type CreateContactInput,
 } from '../../api/whatsappApi';
-import { logger } from '../../utils/logger';
+import { createModuleLogger } from '../../utils/logger';
 
-const log = logger.child({ module: 'WhatsAppContactManager' });
+const log = createModuleLogger('WhatsAppContactManager');
 
 interface WhatsAppContactManagerProps {
   projectId?: string;

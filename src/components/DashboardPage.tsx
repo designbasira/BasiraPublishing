@@ -5,7 +5,6 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../contexts/ThemeContext";
-import { supabase } from "../lib/supabase";
 import { MediaService } from "../services/MediaService";
 import { InstagramAnalytics } from "../services/analytics/InstagramAnalytics";
 import { FacebookAnalytics } from "../services/analytics/FacebookAnalytics";
@@ -13,6 +12,10 @@ import { ProjectSelector } from "./ProjectSelector";
 import { getProjectWithAccounts } from "../api/projectsApi";
 import { PeriodSelector, PeriodType, CustomRange, getPeriodDays } from "./dashboard/PeriodSelector";
 import { createModuleLogger } from "../utils/logger";
+import { getCachedUser } from "../hooks/useAuth";
+import { supabase } from "../lib/supabase";
+import { useRealtimeAnalytics } from "../hooks/useRealtimeAnalytics";
+import { RealtimeWidget } from "./dashboard/RealtimeWidget";
 
 const log = createModuleLogger('DashboardPage');
 
@@ -141,6 +144,13 @@ export function DashboardPage() {
   const [customRange, setCustomRange] = useState<CustomRange | undefined>(undefined);
   const [periodError, setPeriodError] = useState<string | null>(null);
 
+  // Hook Realtime Analytics
+  const {
+    recentEvents,
+    dashboardSummary,
+    isLoadingEvents,
+  } = useRealtimeAnalytics({ autoSubscribe: true });
+
   // Charger les données quand le projet ou la période change
   useEffect(() => {
     const rangeDays = getPeriodDays(engagementPeriod, customRange);
@@ -198,8 +208,8 @@ export function DashboardPage() {
         // Charger TOUS les comptes connectés de l'utilisateur (tous projets confondus)
         setSelectedProjectName(null);
 
-        // IMPORTANT: Récupérer l'utilisateur connecté pour filtrer ses comptes uniquement
-        const { data: { user } } = await supabase.auth.getUser();
+        // IMPORTANT: Utiliser le cache auth pour éviter les appels redondants
+        const user = await getCachedUser();
 
         if (!user) {
           log.error('User not authenticated');
@@ -255,56 +265,90 @@ export function DashboardPage() {
 
       setPlatformDistribution(platformData);
 
-      // Fetch real analytics data
+      // Fetch real analytics data - PARALLÉLISÉ pour performance
       const instagramAnalytics = new InstagramAnalytics();
       const facebookAnalytics = new FacebookAnalytics();
 
+      // Fonction helper pour récupérer les analytics d'un compte Instagram
+      async function fetchInstagramAnalytics(account: any) {
+        const igUserId = account.profile_data?.id || 'me';
+
+        // Exécuter les 3 requêtes en parallèle pour chaque compte
+        const [insights, media, dailyInsights] = await Promise.all([
+          instagramAnalytics.getAccountInsights(account.access_token, igUserId),
+          instagramAnalytics.getRecentMediaMetrics(account.access_token, igUserId, 15),
+          instagramAnalytics.getDailyInsights(account.access_token, igUserId, rangeDays * 2),
+        ]);
+
+        return { platform: 'instagram', account, insights, media, dailyInsights };
+      }
+
+      // Fonction helper pour récupérer les analytics d'un compte Facebook
+      async function fetchFacebookAnalytics(account: any) {
+        const pageId = account.profile_data?.id;
+
+        // Exécuter les 3 requêtes en parallèle pour chaque compte
+        const [insights, posts, dailyInsights] = await Promise.all([
+          facebookAnalytics.getPageInsights(account.access_token, pageId),
+          facebookAnalytics.getRecentPostMetrics(account.access_token, pageId, 15),
+          facebookAnalytics.getDailyInsights(account.access_token, pageId, rangeDays * 2),
+        ]);
+
+        return { platform: 'facebook', account, insights, posts, dailyInsights };
+      }
+
+      // Lancer toutes les requêtes en parallèle
+      log.info('Fetching analytics for all accounts in parallel...', { accountCount: accounts.length });
+
+      const analyticsPromises = accounts.map((account: any) => {
+        if (account.platform === 'instagram') {
+          return fetchInstagramAnalytics(account).catch(err => {
+            log.error('Instagram analytics failed', { username: account.username, error: err });
+            return null;
+          });
+        } else if (account.platform === 'facebook') {
+          return fetchFacebookAnalytics(account).catch(err => {
+            log.error('Facebook analytics failed', { username: account.username, error: err });
+            return null;
+          });
+        }
+        return Promise.resolve(null);
+      });
+
+      const analyticsResults = await Promise.all(analyticsPromises);
+
+      // Agréger les résultats
       let totalFollowers = 0;
       let totalReach = 0;
       let totalImpressions = 0;
       let totalEngagement = 0;
-
-      // Pour les données de croissance
       let previousFollowers = 0;
       let previousReach = 0;
       let previousEngagement = 0;
 
-      // Pour les données du graphique d'engagement (7 derniers jours)
       const dailyEngagementMap: { [date: string]: { likes: number; reach: number; impressions: number } } = {};
-
-      // Pour les posts récents
       const allPosts: SocialMediaPost[] = [];
 
-      for (const account of accounts) {
-        log.debug('Fetching analytics', { platform: account.platform, username: account.username });
+      for (const result of analyticsResults) {
+        if (!result) continue;
 
-        if (account.platform === 'instagram') {
-          const igUserId = account.profile_data?.id || 'me';
-          const insights = await instagramAnalytics.getAccountInsights(
-            account.access_token,
-            igUserId
-          );
+        if (result.platform === 'instagram') {
+          const { insights, media, dailyInsights } = result;
 
           if (insights) {
             log.debug('Instagram data received', { insights });
             totalFollowers += insights.followerCount;
             totalReach += insights.reach;
             totalImpressions += insights.impressions;
+          }
 
-            // Get media for engagement calculation AND recent posts
-            const media = await instagramAnalytics.getRecentMediaMetrics(
-              account.access_token,
-              igUserId,
-              15
-            );
-
-            const engagementCount = media.reduce((sum, m) =>
+          if (media && media.length > 0) {
+            const engagementCount = media.reduce((sum: number, m: any) =>
               sum + m.likeCount + m.commentsCount + (m.savedCount || 0), 0
             );
             totalEngagement += engagementCount;
 
-            // Ajouter les posts récents
-            media.forEach(m => {
+            media.forEach((m: any) => {
               allPosts.push({
                 id: m.id,
                 platform: 'instagram',
@@ -318,7 +362,6 @@ export function DashboardPage() {
                 permalink: m.permalink,
               });
 
-              // Agréger les données par jour pour le graphique
               const postDate = m.timestamp.split('T')[0];
               if (!dailyEngagementMap[postDate]) {
                 dailyEngagementMap[postDate] = { likes: 0, reach: 0, impressions: 0 };
@@ -327,37 +370,27 @@ export function DashboardPage() {
               dailyEngagementMap[postDate].reach += m.reach || 0;
               dailyEngagementMap[postDate].impressions += m.impressions || 0;
             });
+          }
 
-            // Récupérer les insights quotidiens pour la croissance
-            // On demande le double de jours pour comparer la période avec la période précédente
-            const dailyInsights = await instagramAnalytics.getDailyInsights(
-              account.access_token,
-              igUserId,
-              rangeDays * 2
-            );
+          if (dailyInsights && dailyInsights.length >= rangeDays) {
+            const currentPeriod = dailyInsights.slice(-rangeDays);
+            const previousPeriod = dailyInsights.slice(-rangeDays * 2, -rangeDays);
 
-            if (dailyInsights.length >= rangeDays) {
-              // Calculer les totaux de la période vs période précédente
-              const currentPeriod = dailyInsights.slice(-rangeDays);
-              const previousPeriod = dailyInsights.slice(-rangeDays * 2, -rangeDays);
-
-              currentPeriod.forEach(d => {
-                const dateStr = d.date;
-                if (!dailyEngagementMap[dateStr]) {
-                  dailyEngagementMap[dateStr] = { likes: 0, reach: 0, impressions: 0 };
-                }
-                dailyEngagementMap[dateStr].reach += d.reach;
-                dailyEngagementMap[dateStr].impressions += d.impressions;
-              });
-
-              if (previousPeriod.length > 0) {
-                previousReach += previousPeriod.reduce((sum, d) => sum + d.reach, 0);
+            currentPeriod.forEach((d: any) => {
+              const dateStr = d.date;
+              if (!dailyEngagementMap[dateStr]) {
+                dailyEngagementMap[dateStr] = { likes: 0, reach: 0, impressions: 0 };
               }
+              dailyEngagementMap[dateStr].reach += d.reach;
+              dailyEngagementMap[dateStr].impressions += d.impressions;
+            });
+
+            if (previousPeriod.length > 0) {
+              previousReach += previousPeriod.reduce((sum: number, d: any) => sum + d.reach, 0);
             }
           }
-        } else if (account.platform === 'facebook') {
-          const pageId = account.profile_data?.id;
-          const insights = await facebookAnalytics.getPageInsights(account.access_token, pageId);
+        } else if (result.platform === 'facebook') {
+          const { insights, posts, dailyInsights } = result;
 
           if (insights) {
             log.debug('Facebook data received', { insights });
@@ -365,15 +398,10 @@ export function DashboardPage() {
             totalReach += insights.reach;
             totalImpressions += insights.impressions;
             totalEngagement += insights.postEngagements;
+          }
 
-            // Get recent posts
-            const posts = await facebookAnalytics.getRecentPostMetrics(
-              account.access_token,
-              pageId,
-              15
-            );
-
-            posts.forEach(p => {
+          if (posts && posts.length > 0) {
+            posts.forEach((p: any) => {
               allPosts.push({
                 id: p.id,
                 platform: 'facebook',
@@ -388,7 +416,6 @@ export function DashboardPage() {
                 permalink: p.permalink,
               });
 
-              // Agréger les données par jour pour le graphique
               const postDate = p.createdTime.split('T')[0];
               if (!dailyEngagementMap[postDate]) {
                 dailyEngagementMap[postDate] = { likes: 0, reach: 0, impressions: 0 };
@@ -397,36 +424,31 @@ export function DashboardPage() {
               dailyEngagementMap[postDate].reach += p.reach || 0;
               dailyEngagementMap[postDate].impressions += p.impressions || 0;
             });
+          }
 
-            // Récupérer les insights quotidiens pour la croissance
-            const dailyInsights = await facebookAnalytics.getDailyInsights(
-              account.access_token,
-              pageId,
-              rangeDays * 2
-            );
+          if (dailyInsights && dailyInsights.length >= rangeDays) {
+            const currentPeriod = dailyInsights.slice(-rangeDays);
+            const previousPeriod = dailyInsights.slice(-rangeDays * 2, -rangeDays);
 
-            if (dailyInsights.length >= rangeDays) {
-              const currentPeriod = dailyInsights.slice(-rangeDays);
-              const previousPeriod = dailyInsights.slice(-rangeDays * 2, -rangeDays);
-
-              currentPeriod.forEach(d => {
-                const dateStr = d.date;
-                if (!dailyEngagementMap[dateStr]) {
-                  dailyEngagementMap[dateStr] = { likes: 0, reach: 0, impressions: 0 };
-                }
-                dailyEngagementMap[dateStr].reach += d.reach;
-                dailyEngagementMap[dateStr].impressions += d.impressions;
-                dailyEngagementMap[dateStr].likes += d.engagement;
-              });
-
-              if (previousPeriod.length > 0) {
-                previousReach += previousPeriod.reduce((sum, d) => sum + d.reach, 0);
-                previousEngagement += previousPeriod.reduce((sum, d) => sum + d.engagement, 0);
+            currentPeriod.forEach((d: any) => {
+              const dateStr = d.date;
+              if (!dailyEngagementMap[dateStr]) {
+                dailyEngagementMap[dateStr] = { likes: 0, reach: 0, impressions: 0 };
               }
+              dailyEngagementMap[dateStr].reach += d.reach;
+              dailyEngagementMap[dateStr].impressions += d.impressions;
+              dailyEngagementMap[dateStr].likes += d.engagement;
+            });
+
+            if (previousPeriod.length > 0) {
+              previousReach += previousPeriod.reduce((sum: number, d: any) => sum + d.reach, 0);
+              previousEngagement += previousPeriod.reduce((sum: number, d: any) => sum + d.engagement, 0);
             }
           }
         }
       }
+
+      log.info('All analytics fetched in parallel', { accountCount: accounts.length });
 
       // Trier les posts par date et prendre les 10 plus récents
       allPosts.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
@@ -816,6 +838,15 @@ export function DashboardPage() {
           </Card>
         </motion.div>
       </div>
+
+      {/* Realtime Activity Widget */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35 }}
+      >
+        <RealtimeWidget events={recentEvents} isLoading={isLoadingEvents} maxEvents={5} />
+      </motion.div>
 
       {/* Recent Posts from Social Networks */}
       <motion.div

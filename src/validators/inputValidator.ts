@@ -221,7 +221,14 @@ export function validatePlatform(platform: string): ValidationResult {
   const validPlatforms: SocialPlatform[] = [
     'instagram', 'tiktok', 'youtube', 'twitter', 'facebook',
     'linkedin', 'pinterest', 'snapchat', 'whatsapp', 'threads',
-    'reddit', 'telegram'
+    'reddit', 'telegram',
+    'facebook-messenger', 'viber', 'imo', 'ayoba', 'eskimi', 'nairaland', 'tiktok-lite',
+    'discord', 'twitch', 'tumblr', 'bereal', 'nextdoor', 'quora', 'patreon', 'substack',
+    'bluesky', 'mastodon', 'truth-social', 'clubhouse',
+    'kwai', 'likee',
+    'vkontakte', 'odnoklassniki', 'tenten', 'jodel',
+    'wechat', 'qq', 'qzone', 'sina-weibo', 'douyin', 'xiaohongshu', 'bilibili',
+    'line', 'kakaotalk', 'kakaostory', 'zalo', 'naver-band', 'sharechat', 'moj', 'chingari',
   ];
 
   if (!validPlatforms.includes(sanitized as SocialPlatform)) {

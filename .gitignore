@@ -20,3 +20,5 @@ config/google/
 
 .vercel
 .env*.local
+
+.vercel
